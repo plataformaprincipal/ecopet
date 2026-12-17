@@ -68,7 +68,7 @@ export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) 
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-banner-title"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80 md:p-5"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80 pr-20 md:p-5 md:pr-24"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-4">
         <div>

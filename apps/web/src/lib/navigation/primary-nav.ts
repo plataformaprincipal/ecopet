@@ -108,7 +108,7 @@ export const PUBLIC_DESKTOP_NAVIGATION: PrimaryNavItem[] = [
     labelKey: "nav.services",
     mobileLabelKey: "pub.nav.servicesShort",
     icon: Scissors,
-    href: "/servicos",
+    href: "/marketplace/servicos",
     match: ["/servicos", "/marketplace/servicos"],
   },
   {

@@ -95,10 +95,24 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
+let fallbackValue: I18nContextValue | null = null;
+
+/** Fora do I18nProvider (ex.: pré-renderização de not-found), usa pt-BR em vez de quebrar a página. */
+function getFallbackValue(): I18nContextValue {
+  if (!fallbackValue) {
+    fallbackValue = {
+      t: createTranslator("pt-BR"),
+      locale: "pt-BR",
+      ready: false,
+      setLocale: () => {},
+    };
+  }
+  return fallbackValue;
+}
+
 export function useTranslation() {
   const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error("useTranslation must be used within I18nProvider");
-  return ctx;
+  return ctx ?? getFallbackValue();
 }
 
 /** Como useTranslation, mas retorna null fora do I18nProvider (ex.: global-error). */
