@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +18,7 @@ type Settings = {
 };
 
 export function AdminSettingsPanel() {
+  const { t } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -67,8 +70,8 @@ export function AdminSettingsPanel() {
   if (loading) {
     return (
       <>
-        <AdminPageHeader title="Configurações" />
-        <p className="p-6 text-sm text-muted-foreground" role="status">Carregando…</p>
+        <AdminPageHeader title={t("adm.adminSettingsPanel.configuracoes")} />
+        <p className="p-6 text-sm text-muted-foreground" role="status">{t("adm.adminSettingsPanel.carregando")}</p>
       </>
     );
   }
@@ -76,7 +79,7 @@ export function AdminSettingsPanel() {
   if (!settings) {
     return (
       <>
-        <AdminPageHeader title="Configurações" />
+        <AdminPageHeader title={t("adm.adminSettingsPanel.configuracoes")} />
         <p className="p-6 text-sm text-red-600" role="alert">{error || "Configurações indisponíveis."}</p>
       </>
     );
@@ -85,8 +88,8 @@ export function AdminSettingsPanel() {
   return (
     <>
       <AdminPageHeader
-        title="Configurações da Plataforma"
-        description="Preferências gerais da plataforma EccoPet. Alterações geram AuditLog."
+        title={t("adm.adminSettingsPanel.configuracoesDaPlataforma")}
+        description={t("adm.adminSettingsPanel.preferenciasGeraisDaPlataformaEccopet")}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Configurações" }]}
       />
       <div className="max-w-2xl space-y-6 p-6">
@@ -100,12 +103,12 @@ export function AdminSettingsPanel() {
             onChange={(e) => setSettings({ ...settings, maintenanceMode: e.target.checked })}
             className="h-4 w-4 rounded border"
           />
-          <span className="text-sm font-medium">Modo manutenção</span>
+          <span className="text-sm font-medium">{t("adm.adminSettingsPanel.modoManutencao")}</span>
         </label>
 
         <div>
           <label htmlFor="maintenanceMessage" className="mb-1 block text-sm font-medium">
-            Mensagem de manutenção
+            {t("adm.adminSettingsPanel.mensagemDeManutencao")}
           </label>
           <Input
             id="maintenanceMessage"
@@ -129,7 +132,7 @@ export function AdminSettingsPanel() {
 
         <div>
           <label htmlFor="supportEmail" className="mb-1 block text-sm font-medium">
-            E-mail de suporte
+            {t("adm.adminSettingsPanel.eMailDeSuporte")}
           </label>
           <Input
             id="supportEmail"
@@ -141,7 +144,7 @@ export function AdminSettingsPanel() {
 
         <div>
           <label htmlFor="contactEmail" className="mb-1 block text-sm font-medium">
-            E-mail de contato
+            {t("adm.adminSettingsPanel.eMailDeContato")}
           </label>
           <Input
             id="contactEmail"

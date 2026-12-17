@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 type Props = {
   type: "success" | "error";
   message: string;
@@ -23,7 +24,7 @@ export function AdminAlert({ type, message, onDismiss }: Props) {
           className="shrink-0 text-xs underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
           aria-label="Fechar alerta"
         >
-          Fechar
+          <T k="adm.adminAlert.fechar" />
         </button>
       )}
     </div>

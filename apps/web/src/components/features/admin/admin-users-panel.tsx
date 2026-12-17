@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,6 +28,7 @@ type UserRow = {
 };
 
 export function AdminUsersPanel() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -89,8 +92,8 @@ export function AdminUsersPanel() {
   return (
     <>
       <AdminPageHeader
-        title="Usuários"
-        description="Busca, filtros, paginação e gestão de contas."
+        title={t("adm.adminUsersPanel.usuarios")}
+        description={t("adm.adminUsersPanel.buscaFiltrosPaginacaoEGestao")}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Usuários" }]}
       />
       <div className="space-y-4 p-4 sm:p-6">
@@ -103,8 +106,8 @@ export function AdminUsersPanel() {
           }}
         >
           <Input
-            aria-label="Buscar por nome ou e-mail"
-            placeholder="Nome ou e-mail"
+            aria-label={t("adm.adminUsersPanel.buscarPorNomeOuE")}
+            placeholder={t("adm.adminUsersPanel.nomeOuEMail")}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className="max-w-xs"
@@ -117,7 +120,7 @@ export function AdminUsersPanel() {
             className="max-w-[140px]"
           />
           <Input
-            aria-label="Cadastro a partir de"
+            aria-label={t("adm.adminUsersPanel.cadastroAPartirDe")}
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
@@ -129,9 +132,9 @@ export function AdminUsersPanel() {
             onChange={(e) => setRole(e.target.value)}
             className="rounded-md border bg-background px-3 py-2 text-sm"
           >
-            <option value="">Todas as roles</option>
+            <option value="">{t("adm.adminUsersPanel.todasAsRoles")}</option>
             <option value="CLIENT">Cliente</option>
-            <option value="PARTNER">Parceiro</option>
+            <option value="PARTNER">{t("adm.adminUsersPanel.parceiro")}</option>
             <option value="ONG">ONG</option>
             <option value="ADMIN">Admin</option>
           </select>
@@ -141,13 +144,13 @@ export function AdminUsersPanel() {
             onChange={(e) => setStatus(e.target.value)}
             className="rounded-md border bg-background px-3 py-2 text-sm"
           >
-            <option value="">Todos os status</option>
+            <option value="">{t("adm.adminUsersPanel.todosOsStatus")}</option>
             <option value="ACTIVE">Ativo</option>
             <option value="PENDING">Pendente</option>
             <option value="SUSPENDED">Suspenso</option>
             <option value="REJECTED">Rejeitado</option>
           </select>
-          <Button type="submit">Buscar</Button>
+          <Button type="submit">{t("adm.adminUsersPanel.buscar")}</Button>
         </form>
 
         {success && <AdminAlert type="success" message={success} onDismiss={() => setSuccess("")} />}
@@ -155,12 +158,12 @@ export function AdminUsersPanel() {
 
         {loading && (
           <p className="text-sm text-muted-foreground" role="status">
-            Carregando usuários…
+            {t("adm.adminUsersPanel.carregandoUsuarios")}
           </p>
         )}
 
         {!loading && rows.length === 0 && (
-          <AdminEmptyState title="Nenhum usuário encontrado" description="Ajuste os filtros e tente novamente." />
+          <AdminEmptyState title={t("adm.adminUsersPanel.nenhumUsuarioEncontrado")} description={t("adm.adminUsersPanel.ajusteOsFiltrosETente")} />
         )}
 
         {!loading && rows.length > 0 && (
@@ -169,15 +172,15 @@ export function AdminUsersPanel() {
               <thead className="border-b bg-muted/40 text-left text-xs uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Nome</th>
-                  <th className="px-4 py-3">E-mail</th>
+                  <th className="px-4 py-3">{t("adm.adminUsersPanel.eMail")}</th>
                   <th className="px-4 py-3">Role</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Cidade</th>
-                  <th className="px-4 py-3">Cadastro</th>
-                  <th className="px-4 py-3">Último login</th>
-                  <th className="px-4 py-3">Pedidos</th>
+                  <th className="px-4 py-3">{t("adm.adminUsersPanel.cadastro")}</th>
+                  <th className="px-4 py-3">{t("adm.adminUsersPanel.ultimoLogin")}</th>
+                  <th className="px-4 py-3">{t("adm.adminUsersPanel.pedidos")}</th>
                   <th className="px-4 py-3">Pets</th>
-                  <th className="px-4 py-3">Ações</th>
+                  <th className="px-4 py-3">{t("adm.adminUsersPanel.acoes")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -235,7 +238,7 @@ export function AdminUsersPanel() {
               Anterior
             </Button>
             <span className="text-sm text-muted-foreground">
-              Página {page} de {totalPages}
+              {t("adm.adminUsersPanel.pagina")} {page} de {totalPages}
             </span>
             <Button
               variant="outline"
@@ -243,7 +246,7 @@ export function AdminUsersPanel() {
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
             >
-              Próxima
+              {t("adm.adminUsersPanel.proxima")}
             </Button>
           </div>
         )}

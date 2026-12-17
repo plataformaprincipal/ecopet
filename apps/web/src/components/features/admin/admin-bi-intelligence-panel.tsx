@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ import { AdminEvents } from "@/lib/analytics/events";
 type Props = { domain?: BiDomain };
 
 export function AdminBiIntelligencePanel({ domain = "executive" }: Props) {
+  const { t } = useTranslation();
   const [data, setData] = useState<ErpModuleResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -85,10 +88,10 @@ export function AdminBiIntelligencePanel({ domain = "executive" }: Props) {
   return (
     <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
       <nav
-        aria-label="Módulos BI"
+        aria-label={t("adm.adminBiIntelligencePanel.modulosBi")}
         className="h-fit rounded-xl border border-zinc-200/80 bg-white p-3 m-4 mb-0 lg:mb-4 dark:border-white/10 dark:bg-card sm:ml-6"
       >
-        <p className="mb-1 px-2 text-sm font-semibold">Centro de Inteligência</p>
+        <p className="mb-1 px-2 text-sm font-semibold">{t("adm.adminBiIntelligencePanel.centroDeInteligencia")}</p>
         <p className="mb-3 px-2 text-xs text-muted-foreground">
           First-party EccoPet + GA4 Data API
         </p>
@@ -113,7 +116,7 @@ export function AdminBiIntelligencePanel({ domain = "executive" }: Props) {
         </ul>
         <div className="mt-4 space-y-1 border-t border-zinc-100 pt-3 dark:border-white/10">
           <Button asChild size="sm" variant="ghost" className="w-full justify-start">
-            <Link href="/admin/integracoes/google-analytics">Diagnóstico GA4</Link>
+            <Link href="/admin/integracoes/google-analytics">{t("adm.adminBiIntelligencePanel.diagnosticoGa4")}</Link>
           </Button>
           <Button asChild size="sm" variant="ghost" className="w-full justify-start">
             <Link href="/admin/analytics">Analytics ERP</Link>
@@ -125,7 +128,7 @@ export function AdminBiIntelligencePanel({ domain = "executive" }: Props) {
         <div className="flex flex-wrap items-end gap-2 px-4 pt-4 sm:px-6">
           <div>
             <label className="text-xs text-muted-foreground" htmlFor="bi-period">
-              Período
+              {t("adm.adminBiIntelligencePanel.periodo")}
             </label>
             <select
               id="bi-period"
@@ -143,11 +146,11 @@ export function AdminBiIntelligencePanel({ domain = "executive" }: Props) {
           {period === "custom" ? (
             <>
               <div>
-                <label className="text-xs text-muted-foreground">De</label>
+                <label className="text-xs text-muted-foreground">{t("adm.adminBiIntelligencePanel.de")}</label>
                 <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="w-36" />
               </div>
               <div>
-                <label className="text-xs text-muted-foreground">Até</label>
+                <label className="text-xs text-muted-foreground">{t("adm.adminBiIntelligencePanel.ate")}</label>
                 <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="w-36" />
               </div>
             </>

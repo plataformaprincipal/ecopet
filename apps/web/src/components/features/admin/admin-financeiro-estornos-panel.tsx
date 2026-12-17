@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ type RefundRow = {
 };
 
 export function AdminFinanceiroEstornosPanel() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<RefundRow[]>([]);
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -95,7 +98,7 @@ export function AdminFinanceiroEstornosPanel() {
     <div className="space-y-4 p-4 md:p-6">
       <AdminPageHeader
         title="Estornos"
-        description="Solicitações do cliente e estornos processados."
+        description={t("adm.adminFinanceiroEstornosPanel.solicitacoesDoClienteEEstornos")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Financeiro", href: "/admin/financeiro" },
@@ -115,19 +118,19 @@ export function AdminFinanceiroEstornosPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Histórico</CardTitle>
+          <CardTitle className="text-base">{t("adm.adminFinanceiroEstornosPanel.historico")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b">
-                <th className="p-2">Pedido</th>
+                <th className="p-2">{t("adm.adminFinanceiroEstornosPanel.pedido")}</th>
                 <th className="p-2">Tipo</th>
-                <th className="p-2">Valor</th>
+                <th className="p-2">{t("adm.adminFinanceiroEstornosPanel.valor")}</th>
                 <th className="p-2">Status</th>
                 <th className="p-2">Solicitante</th>
                 <th className="p-2">Motivo</th>
-                <th className="p-2">Ações</th>
+                <th className="p-2">{t("adm.adminFinanceiroEstornosPanel.acoes")}</th>
               </tr>
             </thead>
             <tbody>
@@ -173,7 +176,7 @@ export function AdminFinanceiroEstornosPanel() {
             </tbody>
           </table>
           {rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhum estorno registrado.</p>
+            <p className="text-sm text-muted-foreground">{t("adm.adminFinanceiroEstornosPanel.nenhumEstornoRegistrado")}</p>
           ) : null}
         </CardContent>
       </Card>

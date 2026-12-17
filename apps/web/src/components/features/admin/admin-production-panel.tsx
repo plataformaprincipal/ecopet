@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,6 +28,7 @@ const SECTIONS = [
 ] as const;
 
 export function AdminProductionPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ProductionReadinessReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,8 +66,8 @@ export function AdminProductionPanel() {
   return (
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
-        title="Produção"
-        description="Status geral, segurança, LGPD, SEO, analytics e checklist de lançamento."
+        title={t("adm.adminProductionPanel.producao")}
+        description={t("adm.adminProductionPanel.statusGeralSegurancaLgpdSeo")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Produção" },
@@ -75,7 +78,7 @@ export function AdminProductionPanel() {
             Atualizar
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/producao/google-tag-manager">Produção GTM</Link>
+            <Link href="/admin/producao/google-tag-manager">{t("adm.adminProductionPanel.producaoGtm")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -86,7 +89,7 @@ export function AdminProductionPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminProductionPanel.carregando")}</p> : null}
 
       {data ? (
         <>
@@ -107,7 +110,7 @@ export function AdminProductionPanel() {
               <Metric label="PASS" value={data.summary.pass} />
               <Metric label="WARN" value={data.summary.warn} />
               <Metric label="FAIL" value={data.summary.fail} />
-              <Metric label="MANUAL/N-A" value={data.summary.manual} />
+              <Metric label={t("adm.adminProductionPanel.manualNA")} value={data.summary.manual} />
             </CardContent>
           </Card>
 
@@ -127,7 +130,7 @@ export function AdminProductionPanel() {
           {section === "status" || section === "integracoes" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Serviços & Integrações</CardTitle>
+                <CardTitle>{t("adm.adminProductionPanel.servicosIntegracoes")}</CardTitle>
                 <CardDescription>Sem secrets — apenas status sanitizado.</CardDescription>
               </CardHeader>
               <CardContent className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -152,20 +155,20 @@ export function AdminProductionPanel() {
           {section === "diagnostics" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Diagnostics rápidos</CardTitle>
+                <CardTitle>{t("adm.adminProductionPanel.diagnosticsRapidos")}</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2 text-sm">
                 <Button asChild size="sm" variant="outline">
-                  <Link href="/admin/producao/google-tag-manager">Produção GTM</Link>
+                  <Link href="/admin/producao/google-tag-manager">{t("adm.adminProductionPanel.producaoGtm")}</Link>
                 </Button>
                 <Button asChild size="sm" variant="outline">
-                  <Link href="/admin/integracoes/google-tag-manager">GTM Governança</Link>
+                  <Link href="/admin/integracoes/google-tag-manager">{t("adm.adminProductionPanel.gtmGovernanca")}</Link>
                 </Button>
                 <Button asChild size="sm" variant="outline">
                   <Link href="/admin/integracoes/google-analytics">GA Backend Ops</Link>
                 </Button>
                 <Button asChild size="sm" variant="outline">
-                  <Link href="/admin/integracoes">Hub Integrações</Link>
+                  <Link href="/admin/integracoes">{t("adm.adminProductionPanel.hubIntegracoes")}</Link>
                 </Button>
                 <Button asChild size="sm" variant="outline">
                   <Link href="/admin/bi">Business Intelligence</Link>
@@ -201,7 +204,7 @@ export function AdminProductionPanel() {
                     Google Analytics
                   </Link>
                 </p>
-                <p className="text-xs">Logs sanitizados — sem tokens, cookies ou PII.</p>
+                <p className="text-xs">{t("adm.adminProductionPanel.logsSanitizadosSemTokensCookies")}</p>
               </CardContent>
             </Card>
           ) : null}
@@ -209,11 +212,11 @@ export function AdminProductionPanel() {
           {section === "versoes" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Versões</CardTitle>
+                <CardTitle>{t("adm.adminProductionPanel.versoes")}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
                 <div className="rounded-md border p-3">
-                  <p className="text-xs text-muted-foreground">Módulo produção</p>
+                  <p className="text-xs text-muted-foreground">{t("adm.adminProductionPanel.moduloProducao")}</p>
                   <p className="font-medium">{data.version}</p>
                 </div>
                 <div className="rounded-md border p-3">
@@ -242,8 +245,7 @@ export function AdminProductionPanel() {
                   ) : null}
                 </CardTitle>
                 <CardDescription>
-                  Resumo sanitizado — sem senhas. Backups diários e PITR exigem confirmação no
-                  Dashboard Supabase.
+                  {t("adm.adminProductionPanel.resumoSanitizadoSemSenhasBackups")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
@@ -260,8 +262,8 @@ export function AdminProductionPanel() {
                   </p>
                 </div>
                 <div className="rounded-md border p-3">
-                  <p className="text-xs text-muted-foreground">Backups diários</p>
-                  <p className="font-medium">Confirmar no Dashboard (Pro)</p>
+                  <p className="text-xs text-muted-foreground">{t("adm.adminProductionPanel.backupsDiarios")}</p>
+                  <p className="font-medium">{t("adm.adminProductionPanel.confirmarNoDashboardPro")}</p>
                 </div>
                 <div className="rounded-md border p-3">
                   <p className="text-xs text-muted-foreground">PITR</p>
@@ -278,7 +280,7 @@ export function AdminProductionPanel() {
                   <p className="font-medium">{data.supabase?.storagePrimary ?? "—"}</p>
                 </div>
                 <div className="rounded-md border p-3 sm:col-span-2">
-                  <p className="text-xs text-muted-foreground">Última auditoria (report)</p>
+                  <p className="text-xs text-muted-foreground">{t("adm.adminProductionPanel.ultimaAuditoriaReport")}</p>
                   <p className="font-medium">
                     {data.supabase?.lastAuditAt
                       ? new Date(data.supabase.lastAuditAt).toLocaleString("pt-BR")
@@ -316,7 +318,7 @@ export function AdminProductionPanel() {
                       <p className="text-xs text-muted-foreground">{c.detail}</p>
                       {c.href ? (
                         <Link href={c.href} className="text-xs underline underline-offset-2">
-                          Abrir
+                          {t("adm.adminProductionPanel.abrir")}
                         </Link>
                       ) : null}
                     </div>
@@ -324,7 +326,7 @@ export function AdminProductionPanel() {
                   </div>
                 ))}
                 {filteredChecks.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Nenhum item nesta seção.</p>
+                  <p className="text-sm text-muted-foreground">{t("adm.adminProductionPanel.nenhumItemNestaSecao")}</p>
                 ) : null}
               </CardContent>
             </Card>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,6 +33,7 @@ type Payload = {
 };
 
 export function AdminAiOperationalPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -92,8 +95,7 @@ export function AdminAiOperationalPanel() {
         <div>
           <h2 className="text-lg font-semibold">IA Operacional</h2>
           <p className="text-sm text-muted-foreground">
-            Feature flags, automações, orquestrador, Marketplace/Explorar/Meu Pet e previsões
-            explicáveis.
+            {t("adm.adminAiOperationalPanel.featureFlagsAutomacoesOrquestradorMarketplace")}
           </p>
         </div>
         <Button type="button" variant="outline" onClick={() => void load()} disabled={loading}>
@@ -111,7 +113,7 @@ export function AdminAiOperationalPanel() {
         <CardHeader>
           <CardTitle className="text-base">Feature flags</CardTitle>
           <CardDescription>
-            Controle via env <code className="text-xs">AI_FLAG_*</code> — sem exibir segredos.
+            Controle via env <code className="text-xs">AI_FLAG_*</code> {t("adm.adminAiOperationalPanel.semExibirSegredos")}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
@@ -119,16 +121,16 @@ export function AdminAiOperationalPanel() {
             <AdminStatusBadge key={key} status={on ? `${key}:ON` : `${key}:OFF`} />
           ))}
           {!Object.keys(flags).length && loading ? (
-            <p className="text-sm text-muted-foreground">Carregando…</p>
+            <p className="text-sm text-muted-foreground">{t("adm.adminAiOperationalPanel.carregando")}</p>
           ) : null}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Regras de automação</CardTitle>
+          <CardTitle className="text-base">{t("adm.adminAiOperationalPanel.regrasDeAutomacao")}</CardTitle>
           <CardDescription>
-            Persistência em AIJob + notificação in-app com deduplicação 24h.
+            {t("adm.adminAiOperationalPanel.persistenciaEmAijobNotificacaoIn")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -160,11 +162,11 @@ export function AdminAiOperationalPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Execuções recentes</CardTitle>
+          <CardTitle className="text-base">{t("adm.adminAiOperationalPanel.execucoesRecentes")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {(data?.recentJobs ?? []).length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nenhuma execução recente.</p>
+            <p className="text-sm text-muted-foreground">{t("adm.adminAiOperationalPanel.nenhumaExecucaoRecente")}</p>
           ) : (
             (data?.recentJobs ?? []).map((job) => (
               <div key={job.id} className="flex flex-wrap items-center gap-2 text-sm">
@@ -182,7 +184,7 @@ export function AdminAiOperationalPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Módulos operacionais</CardTitle>
+          <CardTitle className="text-base">{t("adm.adminAiOperationalPanel.modulosOperacionais")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {(data?.diagnostics.modules ?? []).map((m) => (

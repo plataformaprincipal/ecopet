@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -68,6 +70,7 @@ type GaDiag = {
 };
 
 export function AdminGoogleAnalyticsPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<GaDiag | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
@@ -145,7 +148,7 @@ export function AdminGoogleAnalyticsPanel() {
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title="Google Analytics 4"
-        description="Tracking client + camada Backend Ops (health, cache, fila, diagnóstico)."
+        description={t("adm.adminGoogleAnalyticsPanel.trackingClientCamadaBackendOps")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Integrações", href: "/admin/integracoes" },
@@ -157,10 +160,10 @@ export function AdminGoogleAnalyticsPanel() {
             Atualizar
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/bi/google-analytics">BI / Aquisição</Link>
+            <Link href="/admin/bi/google-analytics">{t("adm.adminGoogleAnalyticsPanel.biAquisicao")}</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/integracoes">Voltar</Link>
+            <Link href="/admin/integracoes">{t("adm.adminGoogleAnalyticsPanel.voltar")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -176,7 +179,7 @@ export function AdminGoogleAnalyticsPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminGoogleAnalyticsPanel.carregando")}</p> : null}
 
       {data ? (
         <>
@@ -216,17 +219,17 @@ export function AdminGoogleAnalyticsPanel() {
                   <AdminStatusBadge status={backend.health.status} />
                 </CardTitle>
                 <CardDescription>
-                  Health, cache, fila JobQueue e Data API — sem Measurement ID completo.
+                  {t("adm.adminGoogleAnalyticsPanel.healthCacheFilaJobqueueE")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid gap-3 text-sm sm:grid-cols-3">
                   <Metric label="Alive" value={backend.health.alive ? "sim" : "não"} />
                   <Metric label="Ready" value={backend.health.ready ? "sim" : "não"} />
-                  <Metric label="Versão ops" value={backend.version} />
+                  <Metric label={t("adm.adminGoogleAnalyticsPanel.versaoOps")} value={backend.version} />
                   <Metric label="Build" value={backend.health.build ?? "—"} />
                   <Metric label="Ambiente" value={backend.health.environment} />
-                  <Metric label="Catálogo eventos" value={backend.catalogEventCount} />
+                  <Metric label={t("adm.adminGoogleAnalyticsPanel.catalogoEventos")} value={backend.catalogEventCount} />
                   <Metric label="Data API" value={backend.dataApiStatus} />
                   <Metric
                     label="Property"
@@ -234,8 +237,8 @@ export function AdminGoogleAnalyticsPanel() {
                   />
                   <Metric label="Diag ms" value={backend.responseMs} />
                   <Metric label="Avg ms" value={backend.health.avgResponseMs ?? "—"} />
-                  <Metric label="Último sync" value={backend.ops.lastSyncAt ?? "—"} />
-                  <Metric label="Último erro" value={backend.ops.lastErrorCode ?? "—"} />
+                  <Metric label={t("adm.adminGoogleAnalyticsPanel.ultimoSync")} value={backend.ops.lastSyncAt ?? "—"} />
+                  <Metric label={t("adm.adminGoogleAnalyticsPanel.ultimoErro")} value={backend.ops.lastErrorCode ?? "—"} />
                   <Metric
                     label="Cache"
                     value={`${backend.cache.size}/${backend.cache.hits + backend.cache.misses} hits · size ${backend.cache.size} · TTL ${backend.cache.ttlSec}s`}

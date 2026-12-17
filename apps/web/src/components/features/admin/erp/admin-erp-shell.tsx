@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import type { ErpAiInsight, ErpAlert, ErpKpi, ErpModuleResponse, ErpTimelineEvent } from "@/lib/admin/erp/types";
 import { AdminPageHeader } from "../ui/admin-page-header";
@@ -47,6 +49,7 @@ export function AdminErpShell({
   onTabChange,
   onFilter,
 }: Props) {
+  const { t } = useTranslation();
   const kpis = data?.kpis ?? data?.metrics ?? [];
   const charts = data?.charts ?? [];
   const items = data?.items ?? [];
@@ -91,11 +94,11 @@ export function AdminErpShell({
 
         {loading && (
           <p className="text-sm text-muted-foreground" role="status">
-            Carregando dados corporativos…
+            {t("adm.adminErpShell.carregandoDadosCorporativos")}
           </p>
         )}
 
-        {forbidden && <AdminEmptyState title="Sem permissão" description="Você não tem acesso a este módulo." />}
+        {forbidden && <AdminEmptyState title={t("adm.adminErpShell.semPermissao")} description={t("adm.adminErpShell.voceNaoTemAcessoA")} />}
         {error && !forbidden && <AdminAlert type="error" message={error} onDismiss={() => {}} />}
 
         <AdminTabs tabs={displayTabs} active={activeTab} onChange={onTabChange} />
@@ -129,7 +132,7 @@ export function AdminErpShell({
               </div>
             )}
             {kpis.length === 0 && charts.length === 0 && (
-              <AdminEmptyState description="Nenhum KPI ou gráfico disponível para este módulo." />
+              <AdminEmptyState description={t("adm.adminErpShell.nenhumKpiOuGraficoDisponivel")} />
             )}
           </div>
         )}
@@ -139,7 +142,7 @@ export function AdminErpShell({
             {items.length > 0 ? (
               <AdminDataTable rows={items} />
             ) : (
-              <AdminEmptyState description="Nenhum registro tabular no período." />
+              <AdminEmptyState description={t("adm.adminErpShell.nenhumRegistroTabularNoPeriodo")} />
             )}
             {data?.tables?.map((t) => (
               <section key={t.id} className="mt-4">
@@ -164,7 +167,7 @@ export function AdminErpShell({
                 ))}
               </ol>
             ) : (
-              <AdminEmptyState description="Nenhum evento no histórico." />
+              <AdminEmptyState description={t("adm.adminErpShell.nenhumEventoNoHistorico")} />
             )}
           </>
         )}
@@ -183,7 +186,7 @@ export function AdminErpShell({
                 }))}
               />
             ) : (
-              <AdminEmptyState description="Nenhum workflow em execução." />
+              <AdminEmptyState description={t("adm.adminErpShell.nenhumWorkflowEmExecucao")} />
             )}
           </>
         )}

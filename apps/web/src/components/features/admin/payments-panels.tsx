@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +18,7 @@ type PaymentRow = {
 };
 
 export function AdminPaymentsPanel() {
+  const { t } = useTranslation();
   const [payments, setPayments] = useState<PaymentRow[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -28,13 +31,13 @@ export function AdminPaymentsPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="text-sm text-muted-foreground">Carregando…</p>;
+  if (loading) return <p className="text-sm text-muted-foreground">{t("adm.paymentsPanels.carregando")}</p>;
 
   if (!payments.length) {
     return (
       <Card>
         <CardContent className="p-6 text-sm text-muted-foreground">
-          Nenhum pagamento registrado. Pagamentos reais aparecerão aqui após configuração do gateway (Etapa 9B).
+          {t("adm.paymentsPanels.nenhumPagamentoRegistradoPagamentosReais")}
         </CardContent>
       </Card>
     );
@@ -59,6 +62,7 @@ export function AdminPaymentsPanel() {
 }
 
 export function AdminPaymentEventsPanel() {
+  const { t } = useTranslation();
   const [events, setEvents] = useState<Array<{
     id: string;
     provider: string;
@@ -79,13 +83,13 @@ export function AdminPaymentEventsPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="text-sm text-muted-foreground">Carregando…</p>;
+  if (loading) return <p className="text-sm text-muted-foreground">{t("adm.paymentsPanels.carregando")}</p>;
 
   if (!events.length) {
     return (
       <Card>
         <CardContent className="p-6 text-sm text-muted-foreground">
-          Nenhum evento de pagamento registrado.
+          {t("adm.paymentsPanels.nenhumEventoDePagamentoRegistrado")}
         </CardContent>
       </Card>
     );
@@ -93,7 +97,7 @@ export function AdminPaymentEventsPanel() {
 
   return (
     <Card>
-      <CardHeader><CardTitle className="text-base">Eventos de pagamento</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-base">{t("adm.paymentsPanels.eventosDePagamento")}</CardTitle></CardHeader>
       <CardContent>
         <ul className="space-y-2 text-sm">
           {events.map((e) => (

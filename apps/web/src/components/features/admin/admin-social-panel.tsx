@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AdminPageHeader } from "./ui/admin-page-header";
@@ -10,6 +12,7 @@ import { AdminSocialReportsPanel } from "@/components/features/social/feed/admin
 import { fetchGestorSection } from "@/lib/gestor/client-api";
 
 export function AdminSocialPanel() {
+  const { t } = useTranslation();
   const [metrics, setMetrics] = useState<{ label: string; value: number }[]>([]);
   const [topHashtags, setTopHashtags] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,11 +36,11 @@ export function AdminSocialPanel() {
     <>
       <AdminPageHeader
         title="Social / Comunidade"
-        description="Engajamento, moderação e denúncias — dados reais do banco."
+        description={t("adm.adminSocialPanel.engajamentoModeracaoEDenunciasDados")}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Social" }]}
       />
       <div className="space-y-8 p-4 sm:p-6">
-        {loading && <p className="text-sm text-muted-foreground">Carregando métricas…</p>}
+        {loading && <p className="text-sm text-muted-foreground">{t("adm.adminSocialPanel.carregandoMetricas")}</p>}
         {!loading && metrics.length > 0 && (
           <AdminMetricGrid items={metrics.map((m) => ({ label: m.label, value: m.value }))} columns={4} />
         )}
@@ -53,7 +56,7 @@ export function AdminSocialPanel() {
               Posts recentes
             </h2>
             <Link href="/dashboard/admin/social/posts" className="text-sm text-ecopet-green hover:underline">
-              Ver painel completo
+              {t("adm.adminSocialPanel.verPainelCompleto")}
             </Link>
           </div>
           <AdminSocialModerationPanel type="posts" />
@@ -61,10 +64,10 @@ export function AdminSocialPanel() {
         <section aria-labelledby="social-reports-heading">
           <div className="mb-4 flex items-center justify-between">
             <h2 id="social-reports-heading" className="text-lg font-semibold">
-              Denúncias pendentes
+              {t("adm.adminSocialPanel.denunciasPendentes")}
             </h2>
             <Link href="/dashboard/admin/social/reports" className="text-sm text-ecopet-green hover:underline">
-              Ver todas
+              {t("adm.adminSocialPanel.verTodas")}
             </Link>
           </div>
           <AdminSocialReportsPanel />

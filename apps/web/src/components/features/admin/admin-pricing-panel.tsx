@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,6 +56,7 @@ function brl(cents?: number | null) {
 }
 
 export function AdminPricingPanel() {
+  const { t } = useTranslation();
   const [dash, setDash] = useState<Dashboard | null>(null);
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [suite, setSuite] = useState("");
@@ -137,14 +140,14 @@ export function AdminPricingPanel() {
     <div className="space-y-6 p-6" data-testid="admin-pricing-tower">
       <AdminPageHeader
         title="Pricing Control Tower"
-        description="Fonte única de verdade comercial. Versão ACTIVE não é editada in-place."
+        description={t("adm.adminPricingPanel.fonteUnicaDeVerdadeComercial")}
       />
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="admin-pricing-dashboard">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Versão ativa</CardTitle>
+            <CardTitle className="text-sm">{t("adm.adminPricingPanel.versaoAtiva")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm">
             <p data-testid="admin-pricing-active-version">{dash?.activeVersion.version ?? "—"}</p>
@@ -155,22 +158,22 @@ export function AdminPricingPanel() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Próxima versão</CardTitle>
+            <CardTitle className="text-sm">{t("adm.adminPricingPanel.proximaVersao")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm">{dash?.nextVersion?.version ?? "Nenhuma agendada"}</CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Catálogo</CardTitle>
+            <CardTitle className="text-sm">{t("adm.adminPricingPanel.catalogo")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm">
             {dash ? `${dash.catalogCounts.TOTAL} SKUs oficiais` : "—"}
-            <p className="text-muted-foreground">Exceções {dash?.exceptions ?? 0} · Promos {dash?.promotions ?? 0}</p>
+            <p className="text-muted-foreground">{t("adm.adminPricingPanel.excecoes")} {dash?.exceptions ?? 0} · Promos {dash?.promotions ?? 0}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Alertas de margem</CardTitle>
+            <CardTitle className="text-sm">{t("adm.adminPricingPanel.alertasDeMargem")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm" data-testid="admin-pricing-margin-alerts">
             {dash?.marginAlerts.length ? dash.marginAlerts.map((a) => <p key={a.sku}>{a.sku}</p>) : "Nenhum alerta"}
@@ -180,13 +183,13 @@ export function AdminPricingPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Catálogo</CardTitle>
+          <CardTitle>{t("adm.adminPricingPanel.catalogo")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-2">
             <Input
               data-testid="admin-pricing-search"
-              placeholder="SKU ou nome"
+              placeholder={t("adm.adminPricingPanel.skuOuNome")}
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
@@ -196,7 +199,7 @@ export function AdminPricingPanel() {
               value={suite}
               onChange={(e) => setSuite(e.target.value)}
             >
-              <option value="">Todas as suítes</option>
+              <option value="">{t("adm.adminPricingPanel.todasAsSuites")}</option>
               {SUITES.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -210,7 +213,7 @@ export function AdminPricingPanel() {
                 <tr className="text-left">
                   <th>SKU</th>
                   <th>Nome</th>
-                  <th>Suíte</th>
+                  <th>{t("adm.adminPricingPanel.suite")}</th>
                   <th>Modo</th>
                   <th>Status</th>
                 </tr>
@@ -247,14 +250,14 @@ export function AdminPricingPanel() {
             <p>Modo: {selected.pricingMode}</p>
             <p>Disponibilidade: {selected.commercialAvailability}</p>
             <p>billingEnabled: {String((selected as { billingEnabled?: boolean }).billingEnabled ?? selected.commercialAvailability === "PURCHASABLE")}</p>
-            <p>Referência/ticket: {brl(selected.referenceTicketCents ?? selected.amountCents)}</p>
+            <p>{t("adm.adminPricingPanel.referenciaTicket")} {brl(selected.referenceTicketCents ?? selected.amountCents)}</p>
             <p>Tutor ref.: {brl(selected.referenceTutorCents)}</p>
             <p>Base prestador: {brl(selected.providerBaseCents)}</p>
             <p>
               Faixa: {brl(selected.rangeMinCents)} – {brl(selected.rangeMaxCents)}
             </p>
             <p>Documento: {selected.sourceDocument}</p>
-            <p>Seção: {selected.sourceSection}</p>
+            <p>{t("adm.adminPricingPanel.secao")} {selected.sourceSection}</p>
           </CardContent>
         </Card>
       ) : null}
@@ -266,9 +269,9 @@ export function AdminPricingPanel() {
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-2">
             <select className="rounded border px-3 py-2 text-sm" value={calcKind} onChange={(e) => setCalcKind(e.target.value)}>
-              <option value="PRODUCT">Produto</option>
-              <option value="SERVICE">Serviço</option>
-              <option value="HEALTH">Saúde</option>
+              <option value="PRODUCT">{t("adm.adminPricingPanel.produto")}</option>
+              <option value="SERVICE">{t("adm.adminPricingPanel.servico")}</option>
+              <option value="HEALTH">{t("adm.adminPricingPanel.saude")}</option>
             </select>
             <Input type="number" step="0.01" value={calcAmount} onChange={(e) => setCalcAmount(e.target.value)} />
             <Button onClick={() => void simulate()} disabled={busy}>
@@ -279,9 +282,9 @@ export function AdminPricingPanel() {
             <dl className="grid gap-1 text-sm sm:grid-cols-2">
               <dt>Cliente paga</dt>
               <dd>{display.customerPays}</dd>
-              <dt>Valor econômico do parceiro</dt>
+              <dt>{t("adm.adminPricingPanel.valorEconomicoDoParceiro")}</dt>
               <dd>{display.partnerEconomic}</dd>
-              <dt>Comissão EccoPet</dt>
+              <dt>{t("adm.adminPricingPanel.comissaoEccopet")}</dt>
               <dd>{display.eccopetCommission}</dd>
               <dt>Taxa fixa / booking</dt>
               <dd>
@@ -291,26 +294,26 @@ export function AdminPricingPanel() {
               <dd>{display.reserve}</dd>
               <dt>PSP (Estimativa)</dt>
               <dd>{display.pspEstimate}</dd>
-              <dt>Contribuição (Estimativa)</dt>
+              <dt>{t("adm.adminPricingPanel.contribuicaoEstimativa")}</dt>
               <dd>{display.contributionEstimate}</dd>
               <dt>Payout (Estimativa)</dt>
               <dd data-testid="admin-pricing-payout-estimate">{display.payoutEstimate}</dd>
             </dl>
           ) : null}
-          <p className="text-xs text-muted-foreground">PSP, imposto e payout são estimativas — não valores liquidados.</p>
+          <p className="text-xs text-muted-foreground">{t("adm.adminPricingPanel.pspImpostoEPayoutSao")}</p>
         </CardContent>
       </Card>
 
       <Card data-testid="admin-pricing-versions">
         <CardHeader>
-          <CardTitle>Versões</CardTitle>
+          <CardTitle>{t("adm.adminPricingPanel.versoes")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap items-end gap-2">
           <Input value={draftName} onChange={(e) => setDraftName(e.target.value)} />
           <Button onClick={() => void createDraft()} disabled={busy} data-testid="admin-pricing-create-draft">
-            Criar draft
+            {t("adm.adminPricingPanel.criarDraft")}
           </Button>
-          <p className="text-xs text-muted-foreground">A versão ACTIVE não é editada diretamente. Mudança material exige nova versão.</p>
+          <p className="text-xs text-muted-foreground">{t("adm.adminPricingPanel.aVersaoActiveNaoE")}</p>
         </CardContent>
       </Card>
     </div>

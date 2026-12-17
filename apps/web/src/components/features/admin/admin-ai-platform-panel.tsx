@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +29,7 @@ async function fetchJson<T>(path: string): Promise<T> {
 }
 
 export function AdminAiPlatformPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<AiPlatformData | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -68,7 +71,7 @@ export function AdminAiPlatformPanel() {
   }, [load]);
 
   if (loading) {
-    return <p className="p-6 text-sm text-muted-foreground">Carregando plataforma de IA…</p>;
+    return <p className="p-6 text-sm text-muted-foreground">{t("adm.adminAiPlatformPanel.carregandoPlataformaDeIa")}</p>;
   }
 
   if (error) {
@@ -82,7 +85,7 @@ export function AdminAiPlatformPanel() {
       <div>
         <h1 className="font-display text-2xl font-bold">Plataforma AI-First</h1>
         <p className="text-sm text-muted-foreground">
-          Infraestrutura centralizada de IA — agentes, modelos, prompts, logs e integrações.
+          {t("adm.adminAiPlatformPanel.infraestruturaCentralizadaDeIaAgentes")}
         </p>
       </div>
 
@@ -117,13 +120,13 @@ export function AdminAiPlatformPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Logs e custos</CardTitle>
-          <CardDescription>Últimas 500 requisições registradas na plataforma.</CardDescription>
+          <CardTitle>{t("adm.adminAiPlatformPanel.logsECustos")}</CardTitle>
+          <CardDescription>{t("adm.adminAiPlatformPanel.ultimas500RequisicoesRegistradasNa")}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-3">
           <div className="rounded border p-3 text-center">
             <p className="text-2xl font-bold">{data.stats.totalRequests}</p>
-            <p className="text-xs text-muted-foreground">Requisições</p>
+            <p className="text-xs text-muted-foreground">{t("adm.adminAiPlatformPanel.requisicoes")}</p>
           </div>
           <div className="rounded border p-3 text-center">
             <p className="text-2xl font-bold">{data.stats.totalTokens.toLocaleString("pt-BR")}</p>
@@ -139,7 +142,7 @@ export function AdminAiPlatformPanel() {
       {data.governance && (
         <Card>
           <CardHeader>
-            <CardTitle>Governança OpenAI</CardTitle>
+            <CardTitle>{t("adm.adminAiPlatformPanel.governancaOpenai")}</CardTitle>
             <CardDescription>
               Modelo {data.governance.config.model} · limite diário {data.governance.config.dailyUserLimit} ·
               orçamento {data.governance.config.monthlyBudgetCents}¢ ·{" "}
@@ -149,7 +152,7 @@ export function AdminAiPlatformPanel() {
           <CardContent className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded border p-3 text-center">
               <p className="text-2xl font-bold">{data.governance.usage.total}</p>
-              <p className="text-xs text-muted-foreground">Uso no mês</p>
+              <p className="text-xs text-muted-foreground">{t("adm.adminAiPlatformPanel.usoNoMes")}</p>
             </div>
             <div className="rounded border p-3 text-center">
               <p className="text-2xl font-bold">{data.governance.usage.errors}</p>
@@ -161,7 +164,7 @@ export function AdminAiPlatformPanel() {
             </div>
             <div className="rounded border p-3 text-center">
               <p className="text-2xl font-bold">{data.governance.pendingModeration}</p>
-              <p className="text-xs text-muted-foreground">Moderação pendente</p>
+              <p className="text-xs text-muted-foreground">{t("adm.adminAiPlatformPanel.moderacaoPendente")}</p>
             </div>
           </CardContent>
         </Card>
@@ -170,7 +173,7 @@ export function AdminAiPlatformPanel() {
       <Card>
         <CardHeader>
           <CardTitle>Agentes cadastrados</CardTitle>
-          <CardDescription>Cada agente possui prompt, permissões, ferramentas e memória próprios.</CardDescription>
+          <CardDescription>{t("adm.adminAiPlatformPanel.cadaAgentePossuiPromptPermissoes")}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.agents.map((agent) => (
@@ -185,7 +188,7 @@ export function AdminAiPlatformPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Modelos disponíveis</CardTitle>
+          <CardTitle>{t("adm.adminAiPlatformPanel.modelosDisponiveis")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {data.models.map((m) => (
@@ -199,7 +202,7 @@ export function AdminAiPlatformPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Pontos de integração</CardTitle>
+          <CardTitle>{t("adm.adminAiPlatformPanel.pontosDeIntegracao")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-2">
           {data.integrationPoints.map((p) => (

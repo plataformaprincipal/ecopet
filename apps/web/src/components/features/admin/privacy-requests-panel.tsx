@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DataTable } from "@/components/features/gestor-admin/data-table";
@@ -13,6 +15,7 @@ type RequestRow = {
 };
 
 export function AdminPrivacyRequestsPanel() {
+  const { t } = useTranslation();
   const [items, setItems] = useState<RequestRow[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +44,7 @@ export function AdminPrivacyRequestsPanel() {
         emptyLabel="Nenhuma solicitação LGPD registrada."
       />
       <Link href="/dashboard/admin" className="text-sm underline">
-        Voltar ao admin
+        {t("adm.privacyRequestsPanel.voltarAoAdmin")}
       </Link>
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -53,6 +55,7 @@ const VERDICT_LABEL: Record<string, string> = {
 };
 
 export function AdminAiExecutivePanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ExecutivePayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,7 +91,7 @@ export function AdminAiExecutivePanel() {
         <div>
           <h2 className="text-lg font-semibold">Dashboard Executivo — IA</h2>
           <p className="text-sm text-muted-foreground">
-            Status, custos, latência, uso por módulo/usuário, alertas e parecer de produção.
+            {t("adm.adminAiExecutivePanel.statusCustosLatenciaUsoPor")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -99,7 +102,7 @@ export function AdminAiExecutivePanel() {
             <Link href="/admin/ai/enterprise">Enterprise</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/ai/foundation">Fundação</Link>
+            <Link href="/admin/ai/foundation">{t("adm.adminAiExecutivePanel.fundacao")}</Link>
           </Button>
         </div>
       </div>
@@ -127,16 +130,16 @@ export function AdminAiExecutivePanel() {
           </Card>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
-            <Metric label="Latência média" value={`${d.kpis.avgLatencyMs} ms`} />
-            <Metric label="Latência p95" value={`${d.kpis.p95LatencyMs} ms`} />
-            <Metric label="Latência máx" value={`${d.kpis.maxLatencyMs} ms`} />
+            <Metric label={t("adm.adminAiExecutivePanel.latenciaMedia")} value={`${d.kpis.avgLatencyMs} ms`} />
+            <Metric label={t("adm.adminAiExecutivePanel.latenciaP95")} value={`${d.kpis.p95LatencyMs} ms`} />
+            <Metric label={t("adm.adminAiExecutivePanel.latenciaMax")} value={`${d.kpis.maxLatencyMs} ms`} />
             <Metric label="Erros 24h" value={d.kpis.errors24h} />
             <Metric label="Requests 24h" value={d.kpis.requests24h} />
             <Metric label="Msgs hoje" value={d.kpis.messagesToday} />
             <Metric label="Custo hoje USD" value={d.kpis.costDailyUsd.toFixed(4)} />
-            <Metric label="Custo mês USD" value={d.kpis.costMonthlyUsd.toFixed(4)} />
-            <Metric label="Tokens mês" value={d.kpis.tokensMonth} />
-            <Metric label="Usuários ativos (mês)" value={d.kpis.activeUsersMonth} />
+            <Metric label={t("adm.adminAiExecutivePanel.custoMesUsd")} value={d.kpis.costMonthlyUsd.toFixed(4)} />
+            <Metric label={t("adm.adminAiExecutivePanel.tokensMes")} value={d.kpis.tokensMonth} />
+            <Metric label={t("adm.adminAiExecutivePanel.usuariosAtivosMes")} value={d.kpis.activeUsersMonth} />
             <Metric label="Conversas ativas" value={d.kpis.conversationsActive} />
             <Metric label="Tools usadas 24h" value={d.kpis.toolsUsed24h} />
           </div>
@@ -168,11 +171,11 @@ export function AdminAiExecutivePanel() {
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>Uso por módulo</CardTitle>
+                <CardTitle>{t("adm.adminAiExecutivePanel.usoPorModulo")}</CardTitle>
               </CardHeader>
               <CardContent className="max-h-64 space-y-1 overflow-y-auto text-sm">
                 {Object.keys(d.usageByModule).length === 0 ? (
-                  <p className="text-muted-foreground">Sem dados no período.</p>
+                  <p className="text-muted-foreground">{t("adm.adminAiExecutivePanel.semDadosNoPeriodo")}</p>
                 ) : (
                   Object.entries(d.usageByModule)
                     .sort((a, b) => b[1] - a[1])
@@ -187,11 +190,11 @@ export function AdminAiExecutivePanel() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Top usuários</CardTitle>
+                <CardTitle>{t("adm.adminAiExecutivePanel.topUsuarios")}</CardTitle>
               </CardHeader>
               <CardContent className="max-h-64 space-y-1 overflow-y-auto text-sm">
                 {d.topUsers.length === 0 ? (
-                  <p className="text-muted-foreground">Sem dados no período.</p>
+                  <p className="text-muted-foreground">{t("adm.adminAiExecutivePanel.semDadosNoPeriodo")}</p>
                 ) : (
                   d.topUsers.slice(0, 15).map((u) => (
                     <div key={u.userId} className="flex justify-between border-b py-1">
@@ -206,7 +209,7 @@ export function AdminAiExecutivePanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Checklist de produção</CardTitle>
+              <CardTitle>{t("adm.adminAiExecutivePanel.checklistDeProducao")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {r.items.map((item) => (
@@ -221,7 +224,7 @@ export function AdminAiExecutivePanel() {
           </Card>
         </>
       ) : loading ? (
-        <p className="text-sm text-muted-foreground">Carregando dashboard…</p>
+        <p className="text-sm text-muted-foreground">{t("adm.adminAiExecutivePanel.carregandoDashboard")}</p>
       ) : null}
     </div>
   );

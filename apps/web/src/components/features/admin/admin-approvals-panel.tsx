@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,6 +55,7 @@ async function reviewAccount(userId: string, action: "approve" | "reject" | "sus
 }
 
 export function AdminApprovalsPanel() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("partners-pending");
   const [rows, setRows] = useState<AccountRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -154,11 +157,11 @@ export function AdminApprovalsPanel() {
   return (
     <>
       <AdminHeader
-        title="Aprovações"
-        description="Revise parceiros e ONGs pendentes, rejeitados ou suspensos."
+        title={t("adm.adminApprovalsPanel.aprovacoes")}
+        description={t("adm.adminApprovalsPanel.reviseParceirosEOngsPendentes")}
       />
       <div className="space-y-4 p-6">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtros de aprovação">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("adm.adminApprovalsPanel.filtrosDeAprovacao")}>
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -178,11 +181,11 @@ export function AdminApprovalsPanel() {
         {success && <AdminAlert type="success" message={success} onDismiss={() => setSuccess("")} />}
         {error && <AdminAlert type="error" message={error} onDismiss={() => setError("")} />}
 
-        {loading && <p className="text-sm text-muted-foreground" role="status">Carregando…</p>}
+        {loading && <p className="text-sm text-muted-foreground" role="status">{t("adm.adminApprovalsPanel.carregando")}</p>}
 
         {!loading && rows.length === 0 && (
           <p className="rounded-lg border border-dashed px-4 py-12 text-center text-sm text-muted-foreground">
-            Nenhuma conta nesta categoria.
+            {t("adm.adminApprovalsPanel.nenhumaContaNestaCategoria")}
           </p>
         )}
 
@@ -207,7 +210,7 @@ export function AdminApprovalsPanel() {
                       {isPartner ? "Parceiro" : "ONG"} · {doc ?? "—"} · {row.phone ?? "—"} · {city}/{state}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Cadastro: {new Date(row.createdAt).toLocaleDateString("pt-BR")} · Status: {status}
+                      {t("adm.adminApprovalsPanel.cadastro")} {new Date(row.createdAt).toLocaleDateString("pt-BR")} · Status: {status}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -240,11 +243,11 @@ export function AdminApprovalsPanel() {
                 {(tab.includes("pending") || tab === "rejected") && (
                   <div className="mt-3">
                     <label htmlFor={`reason-${row.id}`} className="sr-only">
-                      Motivo da rejeição ou suspensão
+                      {t("adm.adminApprovalsPanel.motivoDaRejeicaoOuSuspensao")}
                     </label>
                     <Input
                       id={`reason-${row.id}`}
-                      placeholder="Motivo (obrigatório para rejeição)"
+                      placeholder={t("adm.adminApprovalsPanel.motivoObrigatorioParaRejeicao")}
                       value={reasonById[row.id] ?? ""}
                       onChange={(e) => setReasonById((prev) => ({ ...prev, [row.id]: e.target.value }))}
                     />
@@ -264,7 +267,7 @@ export function AdminApprovalsPanel() {
           >
             <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-card">
               <h2 id="confirm-title" className="font-semibold">
-                Confirmar ação
+                {t("adm.adminApprovalsPanel.confirmarAcao")}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {confirm.action === "approve" && "Deseja aprovar esta conta?"}
@@ -273,14 +276,14 @@ export function AdminApprovalsPanel() {
               </p>
               <div className="mt-4 flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setConfirm(null)}>
-                  Cancelar
+                  {t("adm.adminApprovalsPanel.cancelar")}
                 </Button>
                 <Button
                   variant={confirm.action === "approve" ? "default" : "destructive"}
                   disabled={busyId === confirm.userId}
                   onClick={() => void executeAction(confirm.userId, confirm.action)}
                 >
-                  Confirmar
+                  {t("adm.adminApprovalsPanel.confirmar")}
                 </Button>
               </div>
             </div>

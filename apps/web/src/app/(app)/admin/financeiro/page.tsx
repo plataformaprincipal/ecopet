@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 ﻿import Link from "next/link";
 import { AdminModulePage } from "@/components/features/admin/admin-module-page";
 
@@ -6,11 +7,11 @@ export default function AdminPage() {
     <div className="space-y-4">
       <div className="px-6 pt-4 text-sm">
         <Link href="/admin/financeiro/ledger" className="underline">
-          Ledger, saldos, repasses, chargebacks e conciliação
+          <T k="adm.page.ledgerSaldosRepassesChargebacksE" />
         </Link>
         {" · "}
         <Link href="/admin/financeiro/conciliacao" className="underline">
-          Conciliação
+          <T k="adm.page.conciliacao" />
         </Link>
         {" · "}
         <Link href="/api/admin/financeiro/alerts" className="underline">

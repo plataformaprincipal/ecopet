@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -76,6 +78,7 @@ function formatCheckedAt(iso?: string) {
 }
 
 export function AdminIntegracoesPanel() {
+  const { t } = useTranslation();
   const [integrations, setIntegrations] = useState<IntegrationStatusItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -306,8 +309,8 @@ export function AdminIntegracoesPanel() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Integrações"
-        description="Status dos provedores externos (Phase 3). Secrets nunca são exibidos."
+        title={t("adm.adminIntegracoesPanel.integracoes")}
+        description={t("adm.adminIntegracoesPanel.statusDosProvedoresExternosPhase")}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Integrações" }]}
       >
         <Button variant="outline" size="sm" onClick={() => void loadStatuses()} disabled={loading}>
@@ -318,7 +321,7 @@ export function AdminIntegracoesPanel() {
       <div className="space-y-4 px-4 pb-6 sm:px-6">
         {loading ? (
           <p className="text-sm text-muted-foreground" role="status">
-            Carregando status das integrações…
+            {t("adm.adminIntegracoesPanel.carregandoStatusDasIntegracoes")}
           </p>
         ) : null}
 
@@ -340,9 +343,9 @@ export function AdminIntegracoesPanel() {
 
         <Card className="border-zinc-200/80 dark:border-white/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">Diagnósticos avançados</CardTitle>
+            <CardTitle className="text-base">{t("adm.adminIntegracoesPanel.diagnosticosAvancados")}</CardTitle>
             <CardDescription>
-              Painéis sanitizados — Turnstile, Firebase, Google Maps, Analytics e Tag Manager.
+              {t("adm.adminIntegracoesPanel.paineisSanitizadosTurnstileFirebaseGoogle")}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
@@ -380,14 +383,14 @@ export function AdminIntegracoesPanel() {
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">Última checagem</p>
+                    <p className="text-xs font-medium text-muted-foreground">{t("adm.adminIntegracoesPanel.ultimaChecagem")}</p>
                     <p>{formatCheckedAt(item.lastCheckedAt)}</p>
                   </div>
 
                   {item.missingVariables.length > 0 ? (
                     <div>
                       <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
-                        Variáveis ausentes
+                        {t("adm.adminIntegracoesPanel.variaveisAusentes")}
                       </p>
                       <ul className="mt-1 list-inside list-disc font-mono text-xs text-amber-800 dark:text-amber-300">
                         {item.missingVariables.map((v) => (
@@ -396,7 +399,7 @@ export function AdminIntegracoesPanel() {
                       </ul>
                     </div>
                   ) : (
-                    <p className="text-xs text-muted-foreground">Nenhuma variável obrigatória ausente.</p>
+                    <p className="text-xs text-muted-foreground">{t("adm.adminIntegracoesPanel.nenhumaVariavelObrigatoriaAusente")}</p>
                   )}
 
                   {item.capabilities.length > 0 ? (
@@ -433,7 +436,7 @@ export function AdminIntegracoesPanel() {
                   {item.provider === "turnstile" ? (
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <Button asChild size="sm" variant="outline">
-                        <Link href="/admin/integracoes/turnstile">Abrir diagnóstico Turnstile</Link>
+                        <Link href="/admin/integracoes/turnstile">{t("adm.adminIntegracoesPanel.abrirDiagnosticoTurnstile")}</Link>
                       </Button>
                     </div>
                   ) : null}
@@ -441,7 +444,7 @@ export function AdminIntegracoesPanel() {
                   {item.provider === "push" ? (
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <Button asChild size="sm" variant="outline">
-                        <Link href="/admin/integracoes/firebase">Diagnóstico Firebase / FCM</Link>
+                        <Link href="/admin/integracoes/firebase">{t("adm.adminIntegracoesPanel.diagnosticoFirebaseFcm")}</Link>
                       </Button>
                       <Button asChild size="sm" variant="outline">
                         <Link href="/admin/notificacoes/push">Painel Push</Link>
@@ -452,10 +455,10 @@ export function AdminIntegracoesPanel() {
                   {item.provider === "google_maps" ? (
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <Button asChild size="sm" variant="outline">
-                        <Link href="/admin/integracoes/google-maps">Diagnóstico Google Maps</Link>
+                        <Link href="/admin/integracoes/google-maps">{t("adm.adminIntegracoesPanel.diagnosticoGoogleMaps")}</Link>
                       </Button>
                       <Button asChild size="sm" variant="outline">
-                        <Link href="/admin/localizacoes">Localizações</Link>
+                        <Link href="/admin/localizacoes">{t("adm.adminIntegracoesPanel.localizacoes")}</Link>
                       </Button>
                     </div>
                   ) : null}
@@ -464,12 +467,12 @@ export function AdminIntegracoesPanel() {
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <Button asChild size="sm" variant="outline">
                         <Link href="/admin/integracoes/google-analytics">
-                          Diagnóstico Google Analytics 4
+                          {t("adm.adminIntegracoesPanel.diagnosticoGoogleAnalytics4")}
                         </Link>
                       </Button>
                       <Button asChild size="sm" variant="outline">
                         <Link href="/admin/integracoes/google-tag-manager">
-                          Diagnóstico Google Tag Manager
+                          {t("adm.adminIntegracoesPanel.diagnosticoGoogleTagManager")}
                         </Link>
                       </Button>
                     </div>
@@ -478,7 +481,7 @@ export function AdminIntegracoesPanel() {
                   {item.provider === "mercado_pago" ? (
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <p className="text-xs font-medium text-muted-foreground">
-                        Diagnóstico API Orders (sem cobrança)
+                        {t("adm.adminIntegracoesPanel.diagnosticoApiOrdersSemCobranca")}
                       </p>
                       {mpDiag ? (
                         <ul className="space-y-1 text-[11px] text-muted-foreground">
@@ -497,14 +500,14 @@ export function AdminIntegracoesPanel() {
                             cancelados {mpDiag.counts.cancelled} · estornos {mpDiag.counts.refunded}
                           </li>
                           <li>
-                            Último webhook:{" "}
+                            {t("adm.adminIntegracoesPanel.ultimoWebhook")}{" "}
                             {mpDiag.lastWebhook
                               ? `${mpDiag.lastWebhook.eventType} (${mpDiag.lastWebhook.status})`
                               : "nenhum"}
                           </li>
-                          <li>Último sucesso: {mpDiag.lastSuccessAt ?? "—"}</li>
-                          <li>Último erro: {mpDiag.lastErrorSanitized ?? "—"}</li>
-                          {mpDiag.latencyMs != null ? <li>Latência probe: {mpDiag.latencyMs}ms</li> : null}
+                          <li>{t("adm.adminIntegracoesPanel.ultimoSucesso")} {mpDiag.lastSuccessAt ?? "—"}</li>
+                          <li>{t("adm.adminIntegracoesPanel.ultimoErro")} {mpDiag.lastErrorSanitized ?? "—"}</li>
+                          {mpDiag.latencyMs != null ? <li>{t("adm.adminIntegracoesPanel.latenciaProbe")} {mpDiag.latencyMs}ms</li> : null}
                           {mpDiag.probe ? (
                             <li>
                               Probe: {mpDiag.probe.code} — {mpDiag.probe.message}
@@ -514,7 +517,7 @@ export function AdminIntegracoesPanel() {
                           {mpDiag.sanitizedMessage ? <li>{mpDiag.sanitizedMessage}</li> : null}
                         </ul>
                       ) : (
-                        <p className="text-[11px] text-muted-foreground">Carregue o diagnóstico.</p>
+                        <p className="text-[11px] text-muted-foreground">{t("adm.adminIntegracoesPanel.carregueODiagnostico")}</p>
                       )}
                       <div className="flex flex-wrap gap-2">
                         <Button
@@ -531,7 +534,7 @@ export function AdminIntegracoesPanel() {
                           disabled={mpDiagBusy || !item.configured}
                           onClick={() => void loadMpDiagnostics(true)}
                         >
-                          Probe API (sem cobrança)
+                          {t("adm.adminIntegracoesPanel.probeApiSemCobranca")}
                         </Button>
                       </div>
                     </div>
@@ -540,15 +543,15 @@ export function AdminIntegracoesPanel() {
                   {item.provider === "resend" && item.configured ? (
                     <div className="space-y-2 border-t border-zinc-100 pt-3 dark:border-white/10">
                       <p className="text-xs font-medium text-muted-foreground">
-                        Enviar e-mail de teste (ADMIN)
+                        {t("adm.adminIntegracoesPanel.enviarEMailDeTeste")}
                       </p>
                       <input
                         type="email"
                         value={testEmailTo}
                         onChange={(e) => setTestEmailTo(e.target.value)}
-                        placeholder="destinatario@exemplo.com"
+                        placeholder={t("adm.adminIntegracoesPanel.destinatarioExemploCom")}
                         className="w-full rounded-md border border-zinc-200 bg-transparent px-2 py-1.5 text-xs dark:border-white/10"
-                        aria-label="Destinatário do e-mail de teste"
+                        aria-label={t("adm.adminIntegracoesPanel.destinatarioDoEMailDe")}
                       />
                       <Button
                         size="sm"
@@ -563,7 +566,7 @@ export function AdminIntegracoesPanel() {
                         </p>
                       ) : null}
                       <p className="text-[11px] text-muted-foreground">
-                        A chave Resend nunca é exibida. Status: {item.status}
+                        {t("adm.adminIntegracoesPanel.aChaveResendNuncaE")} {item.status}
                       </p>
                     </div>
                   ) : null}
@@ -578,7 +581,7 @@ export function AdminIntegracoesPanel() {
       <div className="space-y-4 border-t border-zinc-200/80 pt-4 dark:border-white/10">
         <AdminModulePage moduleId="integracoes" />
         <section className="mx-4 mb-6 rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card sm:mx-6">
-          <h2 className="mb-3 font-semibold">ERP — testar e ativar integrações</h2>
+          <h2 className="mb-3 font-semibold">{t("adm.adminIntegracoesPanel.erpTestarEAtivarIntegracoes")}</h2>
           {erpFeedback ? (
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{erpFeedback}</p>
           ) : null}
@@ -613,7 +616,7 @@ export function AdminIntegracoesPanel() {
               </div>
             ))}
             {erpRows.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Nenhuma integração ERP listada.</p>
+              <p className="text-sm text-muted-foreground">{t("adm.adminIntegracoesPanel.nenhumaIntegracaoErpListada")}</p>
             ) : null}
           </div>
         </section>

@@ -1,13 +1,16 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { AdminAiSection } from "@/components/features/admin/admin-ai-section";
 import { Badge } from "@/components/ui/badge";
 
 export default function AdminAiAgentsPage() {
+  const { t } = useTranslation();
   return (
     <AdminAiSection
       title="Agentes"
-      description="13 agentes especializados com prompts, modelos, ferramentas e permissões."
+      description={t("adm.page.13AgentesEspecializadosComPrompts")}
       endpoint="/api/ai/agents"
       render={(data) => {
         const agents = (data as { agents: { id: string; name: string; description: string; tools: string[] }[] }).agents ?? [];

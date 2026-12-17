@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -27,6 +29,7 @@ type PaymentRow = {
 };
 
 export function AdminFinanceiroPagamentosPanel() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<PaymentRow[]>([]);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
@@ -95,7 +98,7 @@ export function AdminFinanceiroPagamentosPanel() {
     <div className="space-y-4 p-4 md:p-6">
       <AdminPageHeader
         title="Pagamentos"
-        description="Pagamentos Mercado Pago — estorno total/parcial com consulta oficial."
+        description={t("adm.adminFinanceiroPagamentosPanel.pagamentosMercadoPagoEstornoTotal")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Financeiro", href: "/admin/financeiro" },
@@ -107,7 +110,7 @@ export function AdminFinanceiroPagamentosPanel() {
             <Link href="/admin/financeiro/estornos">Estornos</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <Link href="/admin/financeiro/conciliacao">Conciliação</Link>
+            <Link href="/admin/financeiro/conciliacao">{t("adm.adminFinanceiroPagamentosPanel.conciliacao")}</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
             <Link href="/admin/mercado-pago/eventos">Hub MP</Link>
@@ -117,11 +120,11 @@ export function AdminFinanceiroPagamentosPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Filtros</CardTitle>
+          <CardTitle className="text-base">{t("adm.adminFinanceiroPagamentosPanel.filtros")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           <Input
-            placeholder="Buscar ID / pedido / referência"
+            placeholder={t("adm.adminFinanceiroPagamentosPanel.buscarIdPedidoReferencia")}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className="max-w-xs"
@@ -132,7 +135,7 @@ export function AdminFinanceiroPagamentosPanel() {
             onChange={(e) => setStatus(e.target.value)}
             aria-label="Status"
           >
-            <option value="">Todos</option>
+            <option value="">{t("adm.adminFinanceiroPagamentosPanel.todos")}</option>
             <option value="APPROVED">APPROVED</option>
             <option value="PENDING">PENDING</option>
             <option value="PARTIALLY_REFUNDED">PARTIALLY_REFUNDED</option>
@@ -157,17 +160,17 @@ export function AdminFinanceiroPagamentosPanel() {
         <table className="w-full text-left text-sm">
           <thead className="bg-muted/40">
             <tr>
-              <th className="p-2">Pedido</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.pedido")}</th>
               <th className="p-2">Cliente</th>
-              <th className="p-2">Parceiro</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.parceiro")}</th>
               <th className="p-2">Pricing</th>
-              <th className="p-2">Valor</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.valor")}</th>
               <th className="p-2">EccoPet</th>
-              <th className="p-2">Parceiro R$</th>
-              <th className="p-2">Método</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.parceiroR")}</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.metodo")}</th>
               <th className="p-2">Status</th>
-              <th className="p-2">Reembolsável</th>
-              <th className="p-2">Ações</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.reembolsavel")}</th>
+              <th className="p-2">{t("adm.adminFinanceiroPagamentosPanel.acoes")}</th>
             </tr>
           </thead>
           <tbody>
@@ -210,14 +213,14 @@ export function AdminFinanceiroPagamentosPanel() {
           </tbody>
         </table>
         {!loading && rows.length === 0 ? (
-          <p className="p-4 text-sm text-muted-foreground">Nenhum pagamento.</p>
+          <p className="p-4 text-sm text-muted-foreground">{t("adm.adminFinanceiroPagamentosPanel.nenhumPagamento")}</p>
         ) : null}
       </div>
 
       {refundPaymentId ? (
         <Card className="border-amber-300">
           <CardHeader>
-            <CardTitle className="text-base">Confirmar estorno</CardTitle>
+            <CardTitle className="text-base">{t("adm.adminFinanceiroPagamentosPanel.confirmarEstorno")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <label className="flex items-center gap-2 text-sm">
@@ -226,7 +229,7 @@ export function AdminFinanceiroPagamentosPanel() {
                 checked={refundFull}
                 onChange={(e) => setRefundFull(e.target.checked)}
               />
-              Estorno total do saldo
+              {t("adm.adminFinanceiroPagamentosPanel.estornoTotalDoSaldo")}
             </label>
             {!refundFull ? (
               <Input
@@ -235,23 +238,23 @@ export function AdminFinanceiroPagamentosPanel() {
                 min="0.01"
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
-                aria-label="Valor parcial"
+                aria-label={t("adm.adminFinanceiroPagamentosPanel.valorParcial")}
               />
             ) : null}
             <Input
-              placeholder="Motivo obrigatório"
+              placeholder={t("adm.adminFinanceiroPagamentosPanel.motivoObrigatorio")}
               value={refundReason}
               onChange={(e) => setRefundReason(e.target.value)}
             />
             <p className="text-xs text-muted-foreground">
-              Estoque não é devolvido automaticamente. O prazo de crédito depende do meio e do banco.
+              {t("adm.adminFinanceiroPagamentosPanel.estoqueNaoEDevolvidoAutomaticamente")}
             </p>
             <div className="flex gap-2">
               <Button type="button" disabled={busy || refundReason.length < 5} onClick={() => void executeRefund()}>
-                Confirmar estorno
+                {t("adm.adminFinanceiroPagamentosPanel.confirmarEstorno")}
               </Button>
               <Button type="button" variant="ghost" onClick={() => setRefundPaymentId(null)}>
-                Cancelar
+                {t("adm.adminFinanceiroPagamentosPanel.cancelar")}
               </Button>
             </div>
           </CardContent>

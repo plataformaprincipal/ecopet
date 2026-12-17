@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AdminPageHeader } from "@/components/features/admin/ui/admin-page-header";
 
 export default function AdminFinanceiroConciliacaoPage() {
+  const { t } = useTranslation();
   const [result, setResult] = useState<unknown>(null);
   const [settlement, setSettlement] = useState<unknown>(null);
   const [lookupId, setLookupId] = useState("");
@@ -54,8 +57,8 @@ export default function AdminFinanceiroConciliacaoPage() {
   return (
     <div className="space-y-4 p-4 md:p-6">
       <AdminPageHeader
-        title="Conciliação financeira"
-        description="Compara pedidos/pagamentos EccoPet com registros e detecta divergências."
+        title={t("adm.page.conciliacaoFinanceira")}
+        description={t("adm.page.comparaPedidosPagamentosEccopetCom")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Financeiro", href: "/admin/financeiro" },
@@ -69,7 +72,7 @@ export default function AdminFinanceiroConciliacaoPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Executar conciliação</CardTitle>
+          <CardTitle className="text-base">{t("adm.page.executarConciliacao")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <Button type="button" onClick={() => void run()} disabled={loading}>
@@ -94,7 +97,7 @@ export default function AdminFinanceiroConciliacaoPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           <Input
-            placeholder="orderId ou paymentId"
+            placeholder={t("adm.page.orderidOuPaymentid")}
             value={lookupId}
             onChange={(e) => setLookupId(e.target.value)}
           />

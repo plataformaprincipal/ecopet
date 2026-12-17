@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -43,6 +45,7 @@ type Diagnostics = {
 };
 
 export function AdminAiEnterprisePanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Diagnostics | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -75,7 +78,7 @@ export function AdminAiEnterprisePanel() {
         <div>
           <h2 className="text-lg font-semibold">IA Enterprise</h2>
           <p className="text-sm text-muted-foreground">
-            Health, custos, Function Calling, segurança, performance e diagnóstico de produção.
+            {t("adm.adminAiEnterprisePanel.healthCustosFunctionCallingSeguranca")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -86,7 +89,7 @@ export function AdminAiEnterprisePanel() {
             <Link href="/admin/ai/costs">Custos legado</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/ai/modules">Módulos</Link>
+            <Link href="/admin/ai/modules">{t("adm.adminAiEnterprisePanel.modulos")}</Link>
           </Button>
         </div>
       </div>
@@ -106,7 +109,7 @@ export function AdminAiEnterprisePanel() {
                 <AdminStatusBadge status={data.health.status} />
               </CardTitle>
               <CardDescription>
-                Latência: {data.health.latencyMs ?? "—"} ms · Configurado:{" "}
+                {t("adm.adminAiEnterprisePanel.latencia")} {data.health.latencyMs ?? "—"} ms · Configurado:{" "}
                 {data.configured ? "sim" : "não"}
               </CardDescription>
             </CardHeader>
@@ -114,15 +117,15 @@ export function AdminAiEnterprisePanel() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Metric label="Custo hoje (USD)" value={data.costs.daily.costUsd.toFixed(4)} />
-            <Metric label="Custo mês (USD)" value={data.costs.monthly.costUsd.toFixed(4)} />
-            <Metric label="Tokens (mês)" value={data.costs.monthly.tokens} />
+            <Metric label={t("adm.adminAiEnterprisePanel.custoMesUsd")} value={data.costs.monthly.costUsd.toFixed(4)} />
+            <Metric label={t("adm.adminAiEnterprisePanel.tokensMes")} value={data.costs.monthly.tokens} />
             <Metric label="Falhas 24h" value={data.observability.failures} />
           </div>
 
           {data.costs.alerts.length ? (
             <Card>
               <CardHeader>
-                <CardTitle>Alertas de custo</CardTitle>
+                <CardTitle>{t("adm.adminAiEnterprisePanel.alertasDeCusto")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-1 text-sm">
                 {data.costs.alerts.map((a) => (
@@ -167,11 +170,11 @@ export function AdminAiEnterprisePanel() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Segurança</CardTitle>
+                <CardTitle>{t("adm.adminAiEnterprisePanel.seguranca")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-1 text-sm">
                 <Flag ok={data.security.promptFirewall} label="Prompt Firewall" />
-                <Flag ok={data.security.sensitiveSanitize} label="Sanitize sensível" />
+                <Flag ok={data.security.sensitiveSanitize} label={t("adm.adminAiEnterprisePanel.sanitizeSensivel")} />
                 <Flag ok={data.security.securityEventsTable} label="AISecurityEvent" />
                 <Flag ok={data.files.uploadCloudinary} label="Upload Cloudinary" />
                 <Flag ok={data.files.ocr} label="OCR" />
@@ -185,7 +188,7 @@ export function AdminAiEnterprisePanel() {
               </CardHeader>
               <CardContent className="space-y-1 text-sm">
                 <p>Requests 24h: {data.observability.requests}</p>
-                <p>Latência média tools: {data.observability.avgToolLatencyMs} ms</p>
+                <p>{t("adm.adminAiEnterprisePanel.latenciaMediaTools")} {data.observability.avgToolLatencyMs} ms</p>
                 <p>Cache: {data.cache.backend} (Redis-ready: {data.cache.redisReady ? "sim" : "não"})</p>
                 <p>
                   Jobs backend: {data.jobs.backend} · filas completas:{" "}
@@ -197,11 +200,11 @@ export function AdminAiEnterprisePanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Ferramentas (mês)</CardTitle>
+              <CardTitle>{t("adm.adminAiEnterprisePanel.ferramentasMes")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               {Object.keys(data.costs.byTool).length === 0 ? (
-                <p className="text-muted-foreground">Nenhuma execução registrada ainda.</p>
+                <p className="text-muted-foreground">{t("adm.adminAiEnterprisePanel.nenhumaExecucaoRegistradaAinda")}</p>
               ) : (
                 Object.entries(data.costs.byTool).map(([name, v]) => (
                   <div key={name} className="flex justify-between rounded border px-3 py-2">
@@ -218,7 +221,7 @@ export function AdminAiEnterprisePanel() {
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>Logs de tools</CardTitle>
+                <CardTitle>{t("adm.adminAiEnterprisePanel.logsDeTools")}</CardTitle>
               </CardHeader>
               <CardContent className="max-h-64 space-y-2 overflow-y-auto text-xs">
                 {data.observability.recentTools.map((t) => (
@@ -235,11 +238,11 @@ export function AdminAiEnterprisePanel() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Eventos de segurança</CardTitle>
+                <CardTitle>{t("adm.adminAiEnterprisePanel.eventosDeSeguranca")}</CardTitle>
               </CardHeader>
               <CardContent className="max-h-64 space-y-2 overflow-y-auto text-xs">
                 {data.observability.recentSecurity.length === 0 ? (
-                  <p className="text-muted-foreground">Nenhum evento recente.</p>
+                  <p className="text-muted-foreground">{t("adm.adminAiEnterprisePanel.nenhumEventoRecente")}</p>
                 ) : (
                   data.observability.recentSecurity.map((s) => (
                     <div key={s.id} className="flex justify-between border-b py-1">
@@ -255,7 +258,7 @@ export function AdminAiEnterprisePanel() {
           </div>
         </>
       ) : loading ? (
-        <p className="text-sm text-muted-foreground">Carregando…</p>
+        <p className="text-sm text-muted-foreground">{t("adm.adminAiEnterprisePanel.carregando")}</p>
       ) : null}
     </div>
   );

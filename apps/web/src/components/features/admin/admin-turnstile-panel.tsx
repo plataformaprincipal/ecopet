@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -40,6 +42,7 @@ type TurnstileDiag = {
 };
 
 export function AdminTurnstilePanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<TurnstileDiag | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +75,7 @@ export function AdminTurnstilePanel() {
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title="Cloudflare Turnstile"
-        description="Proteção anti-bot — configuração sanitizada, métricas e fluxos protegidos."
+        description={t("adm.adminTurnstilePanel.protecaoAntiBotConfiguracaoSanitizada")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Integrações", href: "/admin/integracoes" },
@@ -84,7 +87,7 @@ export function AdminTurnstilePanel() {
             Atualizar
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/integracoes">Voltar às integrações</Link>
+            <Link href="/admin/integracoes">{t("adm.adminTurnstilePanel.voltarAsIntegracoes")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -95,7 +98,7 @@ export function AdminTurnstilePanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminTurnstilePanel.carregando")}</p> : null}
 
       {data ? (
         <>
@@ -134,21 +137,21 @@ export function AdminTurnstilePanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Métricas (24h)</CardTitle>
+              <CardTitle>{t("adm.adminTurnstilePanel.metricas24h")}</CardTitle>
               <CardDescription>Eventos sanitizados — sem tokens nem IPs brutos.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-3 text-sm sm:grid-cols-3">
-              <Metric label="Total" value={data.metrics.total} />
+              <Metric label={t("adm.adminTurnstilePanel.total")} value={data.metrics.total} />
               <Metric label="Aprovadas" value={data.metrics.approved} />
               <Metric label="Rejeitadas" value={data.metrics.rejected} />
-              <Metric label="Taxa de sucesso" value={`${data.metrics.successRate}%`} />
+              <Metric label={t("adm.adminTurnstilePanel.taxaDeSucesso")} value={`${data.metrics.successRate}%`} />
               <Metric label="Hostname" value={data.metrics.hostnameFailures} />
               <Metric label="Action" value={data.metrics.actionFailures} />
               <Metric label="Expirados/reuso" value={data.metrics.expired} />
-              <Metric label="Indisponível" value={data.metrics.unavailable} />
+              <Metric label={t("adm.adminTurnstilePanel.indisponivel")} value={data.metrics.unavailable} />
               <Metric label="Config" value={data.metrics.configErrors} />
               <p className="sm:col-span-3 text-muted-foreground">
-                Último sucesso: {data.metrics.lastSuccessAt ?? "—"} · Último erro:{" "}
+                {t("adm.adminTurnstilePanel.ultimoSucesso")} {data.metrics.lastSuccessAt ?? "—"} · Último erro:{" "}
                 {data.metrics.lastErrorAt ?? "—"} ({data.metrics.lastErrorCode ?? "—"})
               </p>
             </CardContent>
@@ -177,7 +180,7 @@ export function AdminTurnstilePanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Notas de segurança</CardTitle>
+              <CardTitle>{t("adm.adminTurnstilePanel.notasDeSeguranca")}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">

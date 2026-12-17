@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -29,6 +31,7 @@ type Overview = {
 };
 
 export function AdminPushNotificationsPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Overview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -139,8 +142,8 @@ export function AdminPushNotificationsPanel() {
   return (
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
-        title="Notificações Push"
-        description="Envio administrativo controlado via FCM — com confirmação, AuditLog e limite de taxa."
+        title={t("adm.adminPushNotificationsPanel.notificacoesPush")}
+        description={t("adm.adminPushNotificationsPanel.envioAdministrativoControladoViaFcm")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Notificações", href: "/admin/notificacoes" },
@@ -148,7 +151,7 @@ export function AdminPushNotificationsPanel() {
         ]}
       >
         <Button asChild variant="outline">
-          <Link href="/admin/integracoes/firebase">Diagnóstico Firebase</Link>
+          <Link href="/admin/integracoes/firebase">{t("adm.adminPushNotificationsPanel.diagnosticoFirebase")}</Link>
         </Button>
       </AdminPageHeader>
 
@@ -158,12 +161,12 @@ export function AdminPushNotificationsPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminPushNotificationsPanel.carregando")}</p> : null}
 
       {data ? (
         <Card>
           <CardHeader>
-            <CardTitle>Visão geral</CardTitle>
+            <CardTitle>{t("adm.adminPushNotificationsPanel.visaoGeral")}</CardTitle>
             <CardDescription>
               Configurado: {data.configured ? "sim" : "não"} · Dispositivos: {data.activeDevices} ·
               Usuários: {data.usersWithPush}
@@ -180,7 +183,7 @@ export function AdminPushNotificationsPanel() {
                 </li>
               ))}
               {data.recentDeliveries.length === 0 ? (
-                <li className="text-muted-foreground">Nenhuma entrega registrada.</li>
+                <li className="text-muted-foreground">{t("adm.adminPushNotificationsPanel.nenhumaEntregaRegistrada")}</li>
               ) : null}
             </ul>
           </CardContent>
@@ -191,13 +194,13 @@ export function AdminPushNotificationsPanel() {
         <CardHeader>
           <CardTitle>Envio por papel</CardTitle>
           <CardDescription>
-            Marketing exige consentimento do usuário. Não envie para &quot;todos&quot; sem necessidade.
+            {t("adm.adminPushNotificationsPanel.marketingExigeConsentimentoDoUsuario")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <FieldLabel htmlFor="role">Público (role)</FieldLabel>
+              <FieldLabel htmlFor="role">{t("adm.adminPushNotificationsPanel.publicoRole")}</FieldLabel>
               <select
                 id="role"
                 className="mt-1 w-full rounded-md border px-3 py-2 text-sm"
@@ -220,18 +223,18 @@ export function AdminPushNotificationsPanel() {
                 onChange={(e) => setCategory(e.target.value)}
               >
                 <option value="admin">Administrativo</option>
-                <option value="orders">Pedidos</option>
+                <option value="orders">{t("adm.adminPushNotificationsPanel.pedidos")}</option>
                 <option value="messages">Mensagens</option>
                 <option value="appointments">Agenda</option>
                 <option value="social">Social</option>
                 <option value="support">Suporte</option>
                 <option value="marketing">Marketing</option>
-                <option value="security">Segurança</option>
+                <option value="security">{t("adm.adminPushNotificationsPanel.seguranca")}</option>
               </select>
             </div>
           </div>
           <div>
-            <FieldLabel htmlFor="title">Título</FieldLabel>
+            <FieldLabel htmlFor="title">{t("adm.adminPushNotificationsPanel.titulo")}</FieldLabel>
             <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} />
           </div>
           <div>
@@ -243,7 +246,7 @@ export function AdminPushNotificationsPanel() {
             <Input id="url" value={url} onChange={(e) => setUrl(e.target.value)} maxLength={400} />
           </div>
           <div>
-            <FieldLabel htmlFor="confirm">Confirmação (digite ENVIAR)</FieldLabel>
+            <FieldLabel htmlFor="confirm">{t("adm.adminPushNotificationsPanel.confirmacaoDigiteEnviar")}</FieldLabel>
             <Input
               id="confirm"
               value={confirmText}
@@ -253,10 +256,10 @@ export function AdminPushNotificationsPanel() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" disabled={busy} onClick={() => void runEstimate()}>
-              Estimar público
+              {t("adm.adminPushNotificationsPanel.estimarPublico")}
             </Button>
             <Button type="button" disabled={busy} onClick={() => void sendBroadcast()}>
-              Confirmar e enviar
+              {t("adm.adminPushNotificationsPanel.confirmarEEnviar")}
             </Button>
           </div>
           {estimate ? (

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { ErpNotificationCenter } from "@/components/features/admin/erp/erp-notification-center";
 import { ErpAssistantDrawer } from "@/components/features/admin/erp/erp-assistant-drawer";
@@ -16,6 +18,7 @@ type Props = {
 };
 
 export function AdminShellHeader({ onMenuToggle }: Props) {
+  const { t } = useTranslation();
   const { data: session } = useAuthSession();
   const [q, setQ] = useState("");
 
@@ -27,7 +30,7 @@ export function AdminShellHeader({ onMenuToggle }: Props) {
         size="icon"
         className="lg:hidden"
         onClick={onMenuToggle}
-        aria-label="Abrir menu"
+        aria-label={t("adm.adminShellHeader.abrirMenu")}
       >
         <Menu className="h-5 w-5" strokeWidth={2} />
       </Button>
@@ -45,7 +48,7 @@ export function AdminShellHeader({ onMenuToggle }: Props) {
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Buscar usuários…"
+            placeholder={t("adm.adminShellHeader.buscarUsuarios")}
             className="rounded-[var(--radius-input)] border-ecopet-gray/15 pl-9"
             aria-label="Busca global"
           />

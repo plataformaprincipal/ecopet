@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +14,7 @@ type Lookup = {
 };
 
 export function AdminRewardsPanel() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState("");
   const [points, setPoints] = useState("0");
@@ -71,17 +74,17 @@ export function AdminRewardsPanel() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-6">
       <h1 className="text-2xl font-semibold">EccoPontos — Admin</h1>
-      <p className="text-sm text-muted-foreground">Consulta de saldo, histórico, reversões e ajuste manual com motivo obrigatório. O saldo nunca é editado fora do ledger.</p>
+      <p className="text-sm text-muted-foreground">{t("adm.adminRewardsPanel.consultaDeSaldoHistoricoReversoes")}</p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e-mail do tutor" aria-label="E-mail" />
+        <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("adm.adminRewardsPanel.eMailDoTutor")} aria-label={t("adm.adminRewardsPanel.eMail")} />
         <Button onClick={() => void lookup()} disabled={busy}>Consultar</Button>
       </div>
       {message ? <p className="text-sm" role="status">{message}</p> : null}
 
       {data?.policy ? (
         <section className="rounded-xl border p-4 text-sm">
-          <h2 className="font-medium">Política</h2>
+          <h2 className="font-medium">{t("adm.adminRewardsPanel.politica")}</h2>
           <p>Ativo: {data.policy.enabled ? "sim" : "não"} · {data.policy.pointsPerBrl} ponto(s)/R$ · indicação: {data.policy.referralEnabled ? "ativa" : "DISABLED"} · validade: {data.policy.expirationDays ?? "none"}</p>
         </section>
       ) : null}
@@ -96,11 +99,11 @@ export function AdminRewardsPanel() {
           <section className="space-y-2 rounded-xl border p-4">
             <h2 className="font-medium">Ajuste manual</h2>
             <Input type="number" value={points} onChange={(e) => setPoints(e.target.value)} aria-label="Pontos" />
-            <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Motivo (obrigatório)" aria-label="Motivo" />
-            <Button onClick={() => void adjust()} disabled={busy || reason.trim().length < 8}>Lançar ADJUSTMENT</Button>
+            <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("adm.adminRewardsPanel.motivoObrigatorio")} aria-label="Motivo" />
+            <Button onClick={() => void adjust()} disabled={busy || reason.trim().length < 8}>{t("adm.adminRewardsPanel.lancarAdjustment")}</Button>
           </section>
           <section>
-            <h2 className="mb-2 font-medium">Histórico</h2>
+            <h2 className="mb-2 font-medium">{t("adm.adminRewardsPanel.historico")}</h2>
             <ul className="space-y-1 text-sm">
               {(data.transactions ?? []).map((tx) => (
                 <li key={tx.id}>

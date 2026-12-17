@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -27,6 +29,7 @@ const AI_ADMIN_NAV = [
 ] as const;
 
 export function AdminAiShell({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   return (
@@ -34,9 +37,9 @@ export function AdminAiShell({ children }: { children: React.ReactNode }) {
       <div className="border-b bg-white px-6 py-4 dark:bg-card">
         <h1 className="font-display text-xl font-bold">Plataforma AI-First</h1>
         <p className="text-sm text-muted-foreground">
-          Infraestrutura desacoplada — pronta para OpenAI, Claude e Gemini.
+          {t("adm.adminAiShell.infraestruturaDesacopladaProntaParaOpenai")}
         </p>
-        <nav className="mt-4 flex flex-wrap gap-1" aria-label="Navegação IA">
+        <nav className="mt-4 flex flex-wrap gap-1" aria-label={t("adm.adminAiShell.navegacaoIa")}>
           {AI_ADMIN_NAV.map((item) => {
             const active =
               "exact" in item && item.exact
