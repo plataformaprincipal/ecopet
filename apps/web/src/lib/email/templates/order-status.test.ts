@@ -47,3 +47,29 @@ test("financeiros ignoram opt-out e rótulos são em PT-BR", () => {
   assert.equal(isFinancialOrderEmail("SHIPPED"), false);
   assert.equal(orderStatusLabelPt("PREPARING"), "em preparação");
 });
+
+const localeBase = {
+    appUrl: "https://eccopet.com",
+    name: "Ana",
+    orderNumber: 42,
+    orderUrl: "https://eccopet.com/dashboard/client/orders/o1",
+    total: 100,
+  } as const;
+
+test("e-mail usa o idioma do cliente: uses the customer's language for subject, greeting and labels", () => {
+    const en = renderOrderStatusEmail({ ...localeBase, kind: "PAYMENT_APPROVED", locale: "en" });
+    assert.match(en.subject, /Payment confirmed for order #42/);
+    assert.match(en.text, /Hi Ana,/);
+    assert.match(en.html, /Total paid/);
+
+    const es = renderOrderStatusEmail({ ...localeBase, kind: "REFUNDED", locale: "es", refundAmount: 50 });
+    assert.match(es.subject, /Reembolso del pedido #42 procesado/);
+    assert.match(es.text, /¡Hola, Ana!/);
+    assert.match(es.html, /Importe reembolsado/);
+  });
+
+test("e-mail mantém PT-BR por padrão: keeps Portuguese as the default", () => {
+    const pt = renderOrderStatusEmail({ ...localeBase, kind: "SHIPPED", trackingCode: "BR123" });
+    assert.match(pt.subject, /Pedido #42 enviado/);
+    assert.match(pt.text, /Rastreio: BR123/);
+  });

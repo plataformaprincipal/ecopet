@@ -22,7 +22,7 @@ const CHIPS = [
 type Pet = { id: string; name: string };
 
 export function HomeAiComposer({ userName }: { userName: string }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const firstName = userName.split(" ")[0] || "tutor";
   const [pets, setPets] = useState<Pet[]>([]);
   const [petId, setPetId] = useState("");
@@ -63,6 +63,7 @@ export function HomeAiComposer({ userName }: { userName: string }) {
           conversationId,
           pagePath: "/cliente",
           module: "home-ai",
+          locale,
         }),
       });
       if (res.status === 401) {

@@ -315,7 +315,7 @@ export function SpecialistFollowUpChat({
   runtime?: CapabilityRuntime;
   petName?: string;
 }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const followPrompt = (runtime?.followUpPrompt ?? t("aic2.workbenchResults.querConversarComigoSobreA")).replaceAll(
     "{petName}",
     petName
@@ -344,7 +344,7 @@ export function SpecialistFollowUpChat({
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: payload }),
+      body: JSON.stringify({ message: payload, locale }),
     });
     const data = await res.json();
     setBusy(false);

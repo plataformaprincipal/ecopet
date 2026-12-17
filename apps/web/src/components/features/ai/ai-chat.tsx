@@ -16,7 +16,7 @@ type Props = {
 };
 
 export function AIChat({ className, defaultAgentId }: Props) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [agents, setAgents] = useState<AIAgentOption[]>([]);
   const [agentId, setAgentId] = useState(defaultAgentId ?? "");
   const [messages, setMessages] = useState<AIConversationMessage[]>([]);
@@ -55,7 +55,7 @@ export function AIChat({ className, defaultAgentId }: Props) {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, agentId: agentId || undefined }),
+        body: JSON.stringify({ message: text, agentId: agentId || undefined, locale }),
       });
       const body = await res.json();
 

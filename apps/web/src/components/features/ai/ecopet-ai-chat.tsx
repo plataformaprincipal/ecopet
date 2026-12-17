@@ -22,8 +22,9 @@ type Props = {
   onConversationId?: (id: string) => void;
 };
 
-export function EcoPetAIChat({ locale = "pt-BR", petId, conversationId, onConversationId }: Props) {
-  const { t } = useTranslation();
+export function EcoPetAIChat({ locale: localeProp, petId, conversationId, onConversationId }: Props) {
+  const { t, locale: uiLocale } = useTranslation();
+  const locale = localeProp ?? uiLocale;
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
