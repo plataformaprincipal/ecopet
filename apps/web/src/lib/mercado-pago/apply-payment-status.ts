@@ -3,8 +3,7 @@ import "server-only";
 import { OrderStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createInternalNotification } from "@/lib/notifications/internal";
-import { emailOrderEvent } from "@/lib/mail/event-dispatch";
-import { getUserEmailLocale } from "@/lib/email/templates";
+import { sendOrderStatusEmail } from "@/lib/mail/order-status-email";
 import { writeAuditLog } from "@/lib/audit-log";
 import {
   isRefundedStatus,
@@ -449,20 +448,30 @@ export async function applyInternalPaymentStatus(params: {
           data: { orderId: payment.order.id },
         });
       }
-      const user = await prisma.user.findUnique({
-        where: { id: payment.order.userId },
-        select: { email: true, name: true, preferences: true },
-      });
-      if (user?.email) {
-        void emailOrderEvent("ORDER_CONFIRMED", user.email, payment.order.orderNumber, {
-          name: user.name,
-          locale: getUserEmailLocale(user.preferences),
-        }).catch(() => undefined);
-      }
+      void sendOrderStatusEmail({ orderId: payment.orderId, kind: "PAYMENT_APPROVED" });
     }
   } catch {
     /* ignore */
   }
+
+  // E-mail ao cliente em cada mudança financeira (idempotente por assunto).
+  if (params.internalStatus === "REJECTED" || params.internalStatus === "ERROR") {
+    void sendOrderStatusEmail({ orderId: payment.orderId, kind: "PAYMENT_FAILED" });
+  } else if (
+    (params.internalStatus === "CANCELLED" || params.internalStatus === "EXPIRED") &&
+    payment.order.status !== OrderStatus.PAID &&
+    payment.order.status !== OrderStatus.CANCELLED
+  ) {
+    void sendOrderStatusEmail({ orderId: payment.orderId, kind: "CANCELLED", wasPaid: false });
+  } else if (params.internalStatus === "REFUNDED") {
+    void sendOrderStatusEmail({
+      orderId: payment.orderId,
+      kind: "REFUNDED",
+      refundAmount: Math.max(0, payment.amount - (payment.refundedAmount || 0)) || payment.amount,
+    });
+  }
+  // PARTIALLY_REFUNDED: o valor exato é conhecido em executePaymentRefund (refunds.ts),
+  // que envia o e-mail. Aqui não há valor confiável para o parcial.
 
   if (isTerminalApproved(params.internalStatus)) {
     void import("@/lib/commerce-chat/events")

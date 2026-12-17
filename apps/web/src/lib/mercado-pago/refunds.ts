@@ -11,6 +11,7 @@ import {
 } from "@/lib/mercado-pago/client";
 import { writeAuditLog } from "@/lib/audit-log";
 import { createInternalNotification } from "@/lib/notifications/internal";
+import { sendOrderStatusEmail } from "@/lib/mail/order-status-email";
 import { proportionalApplicationFee } from "@/lib/finance/split-capability";
 import { getUsablePartnerMpAccessToken } from "@/lib/mercado-pago/partner-oauth";
 
@@ -396,6 +397,12 @@ export async function executePaymentRefund(input: ExecuteRefundInput): Promise<{
     } catch {
       /* ignore */
     }
+
+    void sendOrderStatusEmail({
+      orderId: payment.orderId,
+      kind: fullyRefunded ? "REFUNDED" : "PARTIALLY_REFUNDED",
+      refundAmount: amount,
+    });
 
     try {
       const { claimTransactionalEvent } = await import(
