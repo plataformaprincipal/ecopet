@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import type { CountryCode } from "libphonenumber-js";
@@ -51,6 +53,7 @@ export function InternationalPhoneField({
   error,
   className,
 }: InternationalPhoneFieldProps) {
+  const { t } = useTranslation();
   const listboxId = useId();
   const searchId = useId();
   const dddId = `${id}-ddd`;
@@ -174,7 +177,7 @@ export function InternationalPhoneField({
             <div
               id={listboxId}
               role="listbox"
-              aria-label="Selecionar país"
+              aria-label={t("fnd.internationalPhoneField.selecionarPais")}
               className="absolute z-50 mt-1 w-full min-w-[16rem] rounded-lg border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-ecopet-dark-card sm:min-w-[18rem]"
             >
               <div className="relative mb-2">
@@ -185,16 +188,16 @@ export function InternationalPhoneField({
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar país ou DDI"
+                  placeholder={t("fnd.internationalPhoneField.buscarPaisOuDdi")}
                   className="h-9 pl-8 pr-8"
-                  aria-label="Buscar país"
+                  aria-label={t("fnd.internationalPhoneField.buscarPais")}
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                    aria-label="Limpar busca"
+                    aria-label={t("fnd.internationalPhoneField.limparBusca")}
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -210,11 +213,11 @@ export function InternationalPhoneField({
 
               <div className="max-h-52 space-y-0.5 overflow-y-auto">
                 {!search && (
-                  <p className="mb-1 px-2 text-xs font-medium text-muted-foreground">Todos os países</p>
+                  <p className="mb-1 px-2 text-xs font-medium text-muted-foreground">{t("fnd.internationalPhoneField.todosOsPaises")}</p>
                 )}
                 {(search ? filteredCountries : getAllPhoneCountries()).map(renderCountryButton)}
                 {search && filteredCountries.length === 0 && (
-                  <p className="px-2 py-3 text-sm text-muted-foreground">Nenhum país encontrado.</p>
+                  <p className="px-2 py-3 text-sm text-muted-foreground">{t("fnd.internationalPhoneField.nenhumPaisEncontrado")}</p>
                 )}
               </div>
             </div>
@@ -248,7 +251,7 @@ export function InternationalPhoneField({
               ))}
             </select>
             <p id={`${dddId}-hint`} className="sr-only">
-              Selecione o DDD da sua região.
+              {t("fnd.internationalPhoneField.selecioneODddDaSua")}
             </p>
           </div>
         )}
@@ -285,7 +288,7 @@ export function InternationalPhoneField({
         </div>
       </div>
 
-      <ul id={examplesId} className="mt-2 space-y-0.5 text-xs text-muted-foreground" aria-label="Exemplos de telefone">
+      <ul id={examplesId} className="mt-2 space-y-0.5 text-xs text-muted-foreground" aria-label={t("fnd.internationalPhoneField.exemplosDeTelefone")}>
         {PHONE_EXAMPLES.map((example) => (
           <li key={example}>{example}</li>
         ))}

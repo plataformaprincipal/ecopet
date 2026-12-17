@@ -4750,5 +4750,542 @@
     "postComposer": {
       "falhaNoUpload": "Error al subir"
     }
+  },
+  "fnd": {
+    "profileForm": {
+      "carregandoPerfil": "Cargando perfil...",
+      "meuPerfil": "Mi perfil",
+      "eMailDeLogin": "Correo de acceso:",
+      "naoEditavelNestaEtapa": "(no editable en este paso)",
+      "statusDeVerificacao": "Estado de verificación:",
+      "cpfJaCadastradoNaoPode": "CPF ya registrado. No se puede cambiar en este paso.",
+      "voltarAoDashboard": "Volver al panel",
+      "encerrarSessaoNesteDispositivo": "Cerrar sesión en este dispositivo",
+      "dataDeNascimento": "Fecha de nacimiento",
+      "razaoSocial": "Razón social",
+      "eMailComercial": "Correo comercial",
+      "responsavel": "Responsable",
+      "descricaoDoNegocio": "Descripción del negocio",
+      "horarioDeFuncionamento": "Horario de atención",
+      "logoDaLoja": "Logo de la tienda",
+      "nomeDaOng": "Nombre de la ONG",
+      "eMailInstitucional": "Correo institucional",
+      "descricao": "Descripción",
+      "areaDeAtuacao": "Área de actuación"
+    },
+    "clientPetDetailPanel": {
+      "carregando": "Cargando...",
+      "especie": "Especie:",
+      "raca": "Raza:",
+      "voltar": "Volver",
+      "historicoDeSaude": "Historial de salud"
+    },
+    "adminAuditLogsPanel": {
+      "carregandoHistorico": "Cargando historial...",
+      "voltar": "Volver",
+      "nenhumRegistroDeAuditoriaEncontrado": "No se encontraron registros de auditoría."
+    },
+    "clientPetsPanel": {
+      "cadastrarPet": "Registrar mascota",
+      "cao": "Perro",
+      "carregandoPets": "Cargando mascotas...",
+      "voltar": "Volver",
+      "nenhumPetCadastradoAinda": "Aún no hay mascotas registradas.",
+      "ver": "Ver",
+      "raca": "Raza"
+    },
+    "clientPetFormsPanel": {
+      "cao": "Perro",
+      "cancelar": "Cancelar",
+      "adicionar": "Añadir",
+      "voltarAoPet": "Volver a la mascota",
+      "raca": "Raza",
+      "nomeTitulo": "Nombre / título",
+      "arquivoDoDocumento": "Archivo del documento"
+    },
+    "partnerServicesPanel": {
+      "precoSobConsulta": "Precio a consultar",
+      "especieAtendida": "Especie atendida",
+      "ativoVisivelPublicamente": "Activo (visible públicamente)",
+      "preco": "Precio:",
+      "duracao": "Duración:",
+      "carregando": "Cargando...",
+      "criarServico": "Crear servicio",
+      "nenhumServicoCadastrado": "Aún no hay servicios.",
+      "ver": "Ver",
+      "descricaoCurta": "Descripción corta",
+      "descricaoCompleta": "Descripción completa *",
+      "preco2": "Precio *",
+      "duracaoMinutos": "Duración (minutos) *",
+      "portesAtendidosSeparadosPorVirgula": "Tamaños atendidos (separados por comas)",
+      "idadeMinimaAnos": "Edad mínima (años)",
+      "idadeMaximaAnos": "Edad máxima (años)",
+      "requisitosPrevios": "Requisitos previos",
+      "documentosNecessarios": "Documentos necesarios",
+      "preparacaoDoPet": "Preparación de la mascota",
+      "politicaDeCancelamento": "Política de cancelación",
+      "localDeAtendimento": "Lugar de atención",
+      "tagsSeparadasPorVirgula": "Etiquetas (separadas por comas)",
+      "observacoes": "Observaciones",
+      "imagemDoServico": "Imagen del servicio"
+    },
+    "partnerAppointmentsPanel": {
+      "carregando": "Cargando...",
+      "pet": "Mascota:",
+      "servico": "Servicio:",
+      "confirmar": "Confirmar",
+      "cancelar": "Cancelar",
+      "naoCompareceu": "No se presentó",
+      "voltar": "Volver",
+      "nenhumAgendamentoEncontrado": "No se encontraron citas.",
+      "ver": "Ver"
+    },
+    "publicContactForm": {
+      "eMail": "Correo electrónico"
+    },
+    "internationalPhoneField": {
+      "todosOsPaises": "Todos los países",
+      "nenhumPaisEncontrado": "No se encontró ningún país.",
+      "selecioneODddDaSua": "Selecciona el código de área.",
+      "selecionarPais": "Seleccionar país",
+      "buscarPaisOuDdi": "Buscar país o prefijo",
+      "buscarPais": "Buscar país",
+      "limparBusca": "Borrar búsqueda",
+      "exemplosDeTelefone": "Ejemplos de teléfono"
+    },
+    "clientAppointmentsPanel": {
+      "carregando": "Cargando...",
+      "tentarNovamente": "Intentar de nuevo",
+      "cadastreSeuPetParaAgendar": "Registra tu mascota para reservar este servicio.",
+      "cadastrarPet": "Registrar mascota",
+      "pet": "Mascota *",
+      "selecioneOPet": "Selecciona la mascota",
+      "modalidadeDeAtendimento": "Modalidad de atención *",
+      "endereco": "Dirección *",
+      "pontoDeReferencia": "Punto de referencia",
+      "entregaDoPetNoLocal": "Llevar la mascota al lugar",
+      "endereco2": "Dirección:",
+      "horarioDeChegada": "Hora de llegada:",
+      "chegueComAlgunsMinutosDe": "Llega unos minutos antes. Trae la cartilla de vacunación de tu mascota si hace falta.",
+      "horarioDisponivel": "Horario disponible *",
+      "carregandoHorarios": "Cargando horarios...",
+      "naoFoiPossivelCarregarOs": "No se pudieron cargar los horarios.",
+      "nenhumHorarioDisponivelParaEsta": "No hay horarios disponibles en esta fecha. Elige otro día.",
+      "observacoes": "Observaciones",
+      "pet2": "Mascota:",
+      "servico": "Servicio:",
+      "detalhes": "Detalles:",
+      "parceiro": "Socio:",
+      "cancelarAgendamento": "Cancelar cita",
+      "voltar": "Volver",
+      "buscarServicos": "Buscar servicios",
+      "ver": "Ver",
+      "digiteOEnderecoParaTele": "Escribe la dirección para la recogida",
+      "proximoAoMercadoPortaoAzul": "Cerca del mercado, portón azul...",
+      "dataDoAgendamento": "Fecha de la cita *",
+      "informacoesAdicionaisSobreOPet": "Información adicional sobre la mascota o el servicio",
+      "calendario": "Calendario"
+    },
+    "clientServiceDetailPanel": {
+      "carregando": "Cargando...",
+      "tentarNovamente": "Intentar de nuevo",
+      "voltar": "Volver",
+      "precoR": "Precio: R$"
+    },
+    "adminAccountsPanel": {
+      "carregandoSolicitacoes": "Cargando solicitudes...",
+      "visaoGeral": "Resumen general",
+      "parceiros": "Socios",
+      "voltarAoPainel": "Volver al panel",
+      "parceirosPendentes": "Socios pendientes",
+      "razaoSocial": "Razón social:",
+      "eMail": "Correo:",
+      "responsavel": "Responsable:",
+      "motivoObrigatorioParaRejeicao": "Motivo (obligatorio para rechazar)"
+    },
+    "clientServicesList": {
+      "carregando": "Cargando...",
+      "nenhumServicoDisponivelNaSua": "No hay servicios disponibles en tu zona.",
+      "precoR": "Precio: R$",
+      "detalhes": "Detalles"
+    },
+    "partnerAvailabilityPanel": {
+      "carregando": "Cargando...",
+      "nenhumaDisponibilidadeConfigurada": "Sin disponibilidad configurada.",
+      "voltar": "Volver"
+    },
+    "rolePanel": {
+      "ola": "Hola,",
+      "usuario": "Usuario:",
+      "eMail": "Correo:",
+      "perfil": "Perfil:",
+      "statusDaConta": "Estado de la cuenta:",
+      "parceiro": "Socio:",
+      "osModulosDestePainelSerao": "Los módulos de este panel llegarán pronto.",
+      "meuPerfil": "Mi perfil",
+      "servicos": "Servicios",
+      "produtos": "Productos",
+      "pedidos": "Pedidos",
+      "carrinho": "Carrito",
+      "avaliacoes": "Valoraciones",
+      "configuracoes": "Configuración"
+    },
+    "skeletonCard": {
+      "carregando": "Cargando"
+    },
+    "publicHero": {
+      "criarConta": "Crear cuenta"
+    },
+    "publicProfileGate": {
+      "entrar": "Entrar",
+      "criarConta": "Crear cuenta",
+      "suaContaEccopet": "Tu cuenta EccoPet",
+      "crieUmaContaGratuitaPara": "Crea una cuenta gratis para usar Mi Mascota, pedidos, citas y una experiencia personalizada.",
+      "prontoParaComecar": "¿Listo para empezar?",
+      "cadastreSeEmMinutosE": "Regístrate en minutos y desbloquea Mi Mascota, el marketplace completo y un seguimiento personalizado."
+    },
+    "publicMeuPetPreview": {
+      "criarPerfilDoMeuPet": "Crear el perfil de mi mascota",
+      "paraCadastrarPetsESalvar": "Para registrar mascotas y guardar datos reales necesitas una cuenta EccoPet. En esta vista pública no se guarda nada.",
+      "meuPet": "Mi Mascota",
+      "organizeAVidaDoSeu": "Organiza la vida de tu mascota en un solo lugar. Mira lo que puedes hacer antes de crear una cuenta.",
+      "comecePeloPerfilDoSeu": "Empieza por el perfil de tu mascota",
+      "crieSuaContaGratuitaE": "Crea tu cuenta gratis y registra tu primera mascota en pocos pasos."
+    },
+    "registrationForm": {
+      "dataDeNascimento": "Fecha de nacimiento",
+      "quantidadeDePets": "Cantidad de mascotas",
+      "ufDoCrmv": "Estado del CRMV",
+      "valorMedioDaConsultaR": "Precio medio de la consulta (R$)",
+      "responsavelTecnico": "Responsable técnico",
+      "crmvDoResponsavel": "CRMV del responsable",
+      "horarioDeFuncionamento": "Horario de atención",
+      "servicosOferecidos": "Servicios ofrecidos",
+      "responsavel": "Responsable",
+      "categoriasDeProdutos": "Categorías de productos",
+      "politicaDeEntrega": "Política de entrega",
+      "politicaDeTroca": "Política de cambios",
+      "dadosBancariosPix": "Datos bancarios / Pix",
+      "tipoDeDocumento": "Tipo de documento",
+      "precoInicialR": "Precio inicial (R$)",
+      "areaDeAtendimento": "Zona de atención",
+      "tipoDeServico": "Tipo de servicio",
+      "nomeFantasiaNomePublicoDa": "Nombre público de la ONG",
+      "capacidadeDeAnimais": "Capacidad de animales",
+      "tipoDeAtuacao": "Tipo de actuación",
+      "enderecoProfissional": "Dirección profesional",
+      "vendeProdutos": "Vende productos",
+      "ofereceServicos": "Ofrece servicios",
+      "segSabManhaETarde": "Lun–Sáb, mañana y tarde",
+      "zonaSulSaoPauloSp": "Zona Sur, São Paulo/SP",
+      "atendimentoEmDomicilio": "Atención a domicilio",
+      "enderecoBase": "Dirección base",
+      "aceitaDoacoes": "Acepta donaciones"
+    },
+    "settingsHub": {
+      "seguranca": "Seguridad",
+      "emPreparacao": "Próximamente",
+      "o2faAindaNaoEsta": "La verificación en dos pasos aún no está disponible. Esta opción se activará cuando esté lista.",
+      "sessao": "Sesión",
+      "encerreSuaSessaoNesteDispositivo": "Cierra sesión en este dispositivo.",
+      "integracoes": "Integraciones",
+      "conexoesComRedesExternasAinda": "Las conexiones con otras redes llegarán pronto. Estos botones aún no conectan nada.",
+      "seusDados": "Tus datos",
+      "autenticacaoEmDoisFatores2fa": "Verificación en dos pasos (2FA)",
+      "sessoesAtivas": "Sesiones activas",
+      "dispositivosConfiaveis": "Dispositivos de confianza",
+      "historicoDeAcessos": "Historial de accesos",
+      "visibilidadeDoPerfil": "Visibilidad del perfil",
+      "permissoesDeDados": "Permisos de datos"
+    },
+    "newConversationModal": {
+      "novaConversa": "Nueva conversación",
+      "clienteParceiro": "Cliente ↔ Socio",
+      "idDoParticipante": "ID del participante",
+      "cancelar": "Cancelar"
+    },
+    "conversationView": {
+      "atualizacaoAutomaticaACada5s": "Se actualiza cada 5 s",
+      "voltar": "Volver"
+    },
+    "messageReportModal": {
+      "denunciaEnviadaNossaEquipeIra": "Denuncia enviada. Nuestro equipo la revisará.",
+      "cancelar": "Cancelar",
+      "enviar": "Enviar",
+      "descricaoOpcional": "Descripción (opcional)"
+    },
+    "messagesHub": {
+      "carregandoConversas": "Cargando conversaciones...",
+      "tentarNovamente": "Intentar de nuevo",
+      "suasConversasApareceraoAqui": "Tus conversaciones aparecerán aquí.",
+      "abrirSuporte": "Abrir soporte",
+      "selecioneUmaConversaParaComecar": "Selecciona una conversación para empezar",
+      "novaConversa": "Nueva conversación",
+      "buscarConversas": "Buscar conversaciones..."
+    },
+    "supportHub": {
+      "novoChamado": "Nueva solicitud",
+      "carregando": "Cargando...",
+      "nenhumChamadoEncontrado": "No se encontraron solicitudes.",
+      "novoChamadoDeSuporte": "Nueva solicitud de soporte",
+      "carregandoTicket": "Cargando solicitud...",
+      "emAnalise": "En revisión",
+      "aguardandoUsuario": "Esperando al usuario",
+      "fechar": "Cerrar",
+      "fecharChamado": "Cerrar solicitud",
+      "abrirConversaDoChamado": "Abrir conversación de la solicitud",
+      "enviar": "Enviar",
+      "adicionarNotaInternaNaoAparece": "Añadir nota interna (no la ve el usuario)",
+      "buscarPorAssunto": "Buscar por asunto...",
+      "descrevaSeuProblema": "Describe tu problema..."
+    },
+    "messageComposer": {
+      "digiteSuaMensagem": "Escribe tu mensaje...",
+      "enviarMensagem": "Enviar mensaje"
+    },
+    "conversationItem": {
+      "semMensagensAinda": "Aún no hay mensajes"
+    },
+    "messageList": {
+      "carregandoMensagens": "Cargando mensajes...",
+      "nenhumaMensagemAindaEnvieA": "Aún no hay mensajes. ¡Envía el primero!"
+    },
+    "messageAttachmentUploader": {
+      "removerAnexo": "Quitar adjunto"
+    },
+    "appointmentsList": {
+      "facaLoginParaVerSeus": "Inicia sesión para ver tus citas.",
+      "voceAindaNaoRealizouAgendamentos": "Aún no tienes citas.",
+      "detalhes": "Detalles",
+      "cancelar": "Cancelar",
+      "detalhesDoAgendamento": "Detalles de la cita",
+      "servico": "Servicio",
+      "pet": "Mascota",
+      "dataEHora": "Fecha y hora",
+      "observacoes": "Observaciones",
+      "novaData": "Nueva fecha",
+      "novoHorario": "Nuevo horario",
+      "selecione": "Selecciona...",
+      "voltar": "Volver",
+      "fechar": "Cerrar"
+    },
+    "appointmentBookingForm": {
+      "entreNaSuaContaPara": "Inicia sesión para reservar servicios para tus mascotas.",
+      "fazerLogin": "Iniciar sesión",
+      "dadosDoTutor": "Datos del tutor",
+      "atualizeSeuTelefoneNoPerfil": "Actualiza tu teléfono en el perfil",
+      "antesDeAgendar": "antes de reservar.",
+      "eMail": "Correo electrónico",
+      "pet": "Mascota",
+      "voceAindaNaoTemPets": "Aún no tienes mascotas registradas.",
+      "cadastrarPet": "Registrar mascota",
+      "selecioneOPet": "Selecciona la mascota",
+      "selecione": "Selecciona...",
+      "especie": "Especie:",
+      "raca": "Raza:",
+      "servico": "Servicio",
+      "selecioneOServico": "Selecciona el servicio...",
+      "formaDeAtendimento": "Tipo de atención",
+      "horario": "Horario",
+      "observacoes": "Observaciones",
+      "carregando": "Cargando",
+      "instrucoesEspeciaisSintomasPreferencias": "Instrucciones especiales, síntomas, preferencias..."
+    },
+    "agendaDashboard": {
+      "banhoTosaConsultasVacinasE": "Baño, peluquería, consultas, vacunas y más. Elige mascota, servicio, fecha y hora.",
+      "novoAgendamento": "Nueva cita"
+    },
+    "orderTrackingPanel": {
+      "carregandoPedidos": "Cargando pedidos...",
+      "nenhumPedidoEncontrado": "No se encontraron pedidos.",
+      "pedido": "Pedido #",
+      "retiradaNoLocal": "Retiro en tienda",
+      "previsao": "Previsión:",
+      "historico": "Historial"
+    },
+    "healthPlanComparison": {
+      "comparacaoDePlanos": "Comparación de planes",
+      "precosOficiaisDoPfoA": "Precios oficiales del socio. EccoPet no ofrece cobertura propia. Carencias, red y uso dependen del proveedor autorizado.",
+      "carencia": "Carencia"
+    },
+    "protectionWorkspace": {
+      "aEccopetIntermediariaNaoAssume": "EccoPet solo te conecta con aseguradoras y no asume riesgos. Solo se pueden abrir siniestros con una póliza activa de una aseguradora o corredora.",
+      "nenhumaAdesaoContratacaoPermanecePartner": "Sin póliza activa. Contratar requiere una aseguradora asociada.",
+      "exclusoes": "Exclusiones:",
+      "abrirSinistro": "Abrir siniestro",
+      "descricaoDoSinistro": "Descripción del siniestro"
+    },
+    "entertainmentWaitlist": {
+      "registrarInteresseSemCobranca": "Registrar interés (sin cargo)"
+    },
+    "healthCaseWorkspace": {
+      "abrirCasoClinico": "Abrir caso clínico",
+      "aIaOrganizaDadosLaudo": "La IA organiza la información. Los informes y certificados finales requieren un veterinario colegiado (CRMV). La teleconsulta necesita un profesional registrado.",
+      "pet": "Mascota",
+      "selecione": "Selecciona",
+      "abrirCaso": "Abrir caso",
+      "nenhumVeterinarioComCrmvCadastrado": "Aún no hay veterinarios con CRMV registrados, así que las citas y la teleconsulta no están disponibles.",
+      "enviarExame": "Subir examen",
+      "verHealthProfileDoPet": "Ver perfil de salud de la mascota",
+      "sintomasExamesJaFeitosDuvidas": "Síntomas, exámenes realizados, dudas"
+    },
+    "partnerQuoteComposer": {
+      "enviarOrcamento": "Enviar presupuesto",
+      "novoOrcamento": "Nuevo presupuesto",
+      "cancelar": "Cancelar",
+      "enviar": "Enviar",
+      "descricao": "Descripción",
+      "precoUnitario": "Precio unitario",
+      "frete": "Envío",
+      "observacoes": "Observaciones"
+    },
+    "commerceQuoteCard": {
+      "frete": "Envío:",
+      "total": "Total:"
+    },
+    "catalogOfferGrid": {
+      "pet": "Mascota",
+      "selecione": "Selecciona"
+    },
+    "brailleMode": {
+      "modoBrailleAtivadoInterfaceOtimizada": "Modo braille activado: interfaz optimizada para lectores de pantalla y líneas braille."
+    },
+    "accessibleFormDemo": {
+      "formularioDeExemplo": "Formulario de ejemplo",
+      "todosOsCamposMarcadosCom": "Los campos con * son obligatorios. Este formulario es solo de demostración.",
+      "campoDeTextoSimplesCom": "Campo de texto simple con ejemplo.",
+      "eMail": "Correo electrónico *",
+      "idadeDoPetAnos": "Edad de la mascota (años)",
+      "campoNumericoComValorMinimo": "Campo numérico con mínimo y máximo.",
+      "senhaDeExemplo": "Contraseña de ejemplo",
+      "campoDeSenhaNaoSera": "Campo de contraseña. No se guardará.",
+      "exemploDeCheckbox": "Ejemplo de casilla.",
+      "preferenciaDeContato": "Preferencia de contacto *",
+      "especieDoPet": "Especie de la mascota",
+      "selecione": "Selecciona...",
+      "cao": "Perro",
+      "enviarDemonstracao": "Enviar demostración",
+      "formularioEnviadoComSucessoDemonstracao": "Formulario enviado (solo demostración, no se guardó nada).",
+      "digiteSeuNome": "Escribe tu nombre",
+      "seuEmailCom": "tu@correo.com",
+      "minimo8Caracteres": "Mínimo 8 caracteres",
+      "escrevaSuaMensagemAqui": "Escribe tu mensaje aquí..."
+    },
+    "appointmentCalendar": {
+      "mesAnterior": "Mes anterior",
+      "proximoMes": "Mes siguiente",
+      "calendarioDeAgendamento": "Calendario de citas"
+    },
+    "accessibilityToolbarLazy": {
+      "carregandoAcessibilidade": "Cargando accesibilidad"
+    },
+    "bubisChat": {
+      "assistenteVeterinariaVirtualDaEccopet": "Asistente veterinaria virtual de EccoPet",
+      "onlineTriagemVeterinariaPorInteligencia": "● En línea · Triaje veterinario con IA",
+      "olaEuSouABubis": "Hola, soy Bubis, la asistente veterinaria virtual de EccoPet. Haré unas preguntas rápidas para entender qué le pasa a",
+      "selecionarPet": "Seleccionar mascota",
+      "cadastrarPet": "Registrar mascota",
+      "osSinaisInformadosPodemExigir": "Estas señales pueden requerir atención veterinaria inmediata.",
+      "falarComVeterinario": "Hablar con un veterinario",
+      "continuarComBubis": "Continuar con Bubis",
+      "agendaDoParceiroIndicaAberto": "El socio atiende hoy",
+      "verAtendimento": "Ver atención",
+      "gerarClassificacaoDeUrgencia": "Ver nivel de urgencia",
+      "pet": "Mascota",
+      "descrevaOQueEstaAcontecendo": "Describe lo que está pasando ahora…",
+      "mensagemParaABubis": "Mensaje para Bubis",
+      "enviar": "Enviar"
+    },
+    "aiAgentSelector": {
+      "selecioneUmAgente": "Selecciona un agente"
+    },
+    "aiInput": {
+      "enviar": "Enviar"
+    },
+    "ecopetAiChat": {
+      "envieUmaMensagemParaComecar": "Envía un mensaje para empezar.",
+      "cancelar": "Cancelar",
+      "enviar": "Enviar"
+    },
+    "aiErrorState": {
+      "tentarNovamente": "Intentar de nuevo"
+    },
+    "aiTokenCounter": {
+      "total": "Total:"
+    },
+    "aiConversationList": {
+      "nenhumaConversaRegistrada": "Aún no hay conversaciones."
+    },
+    "aiComposerAssistant": {
+      "iaIndisponivel": "IA no disponible",
+      "revisarSugestaoDaIa": "Revisar sugerencia de la IA"
+    },
+    "aiHistory": {
+      "carregandoHistorico": "Cargando historial…"
+    },
+    "aiChat": {
+      "carregandoAssistente": "Cargando asistente…"
+    },
+    "aiModelSelector": {
+      "selecioneUmModelo": "Selecciona un modelo"
+    },
+    "partnerRegisterForm": {
+      "codigoDoBanco": "Código del banco"
+    },
+    "partnerLogoUpload": {
+      "logotipoDaMarcaOuNegocio": "Logo de la marca o negocio",
+      "opcionalJpgPngWebpOu": "Opcional. JPG, PNG, WEBP o SVG hasta",
+      "remover": "Quitar",
+      "ajusteZoomEPosicaoO": "Ajusta el zoom y la posición. El resultado será cuadrado (",
+      "cancelar": "Cancelar",
+      "areaDeUploadDoLogotipo": "Zona para subir el logo",
+      "preVisualizacaoDoRecorteQuadrado": "Vista previa del recorte cuadrado",
+      "imagemParaRecorte": "Imagen para recortar",
+      "zoomDaImagem": "Zoom de la imagen"
+    },
+    "publicAdoptionGallery": {
+      "limparFiltros": "Borrar filtros",
+      "nomeDoAnimal": "Nombre del animal",
+      "exJoaoPessoa": "Ej.: João Pessoa",
+      "filtrosDeAdocao": "Filtros de adopción",
+      "fecharFiltros": "Cerrar filtros",
+      "fechar": "Cerrar"
+    },
+    "publicEccopetPage": {
+      "inteligenciaParaCuidarMelhorDo": "Inteligencia para cuidar mejor de tu mascota",
+      "consulteProdutosServicosAdocoesE": "Consulta productos, servicios y adopciones, y organiza la rutina de tu mascota hablando con EccoPet AI, con transparencia y responsabilidad."
+    },
+    "publicSocialPage": {
+      "emAlta": "En tendencia",
+      "nenhumaHashtagAinda": "Aún no hay hashtags.",
+      "facaParteDaComunidade": "Únete a la comunidad",
+      "publiqueSigaTutoresECompartilhe": "Publica, sigue a otros tutores y comparte momentos de tu mascota.",
+      "criarContaGratis": "Crear cuenta gratis",
+      "comunidadePet": "Comunidad pet",
+      "historiasReaisAdocoesEDicas": "Historias reales, adopciones y consejos. Explora la comunidad de EccoPet.",
+      "tendencias": "Tendencias",
+      "categoriasDoFeed": "Categorías del feed",
+      "aComunidadeEstaCrescendo": "La comunidad está creciendo",
+      "aindaNaoHaPostsPublicos": "Aún no hay publicaciones públicas. Sé el primero en compartir la historia de tu mascota."
+    },
+    "publicExplorePage": {
+      "descubraPetsEventosParceirosE": "Descubre mascotas, eventos, socios y contenido.",
+      "buscarProdutosServicosLojas": "Buscar productos, servicios, tiendas...",
+      "buscarNoEcossistemaEccopet": "Buscar en EccoPet",
+      "nenhumResultadoEncontrado": "No se encontraron resultados",
+      "naoHaItensPublicosPara": "No hay resultados para los filtros elegidos. Prueba otra búsqueda o explora el marketplace."
+    },
+    "publicHomePage": {
+      "oQueVoceEncontraNo": "Lo que encuentras en EccoPet",
+      "tudoOQueSeuPet": "Todo lo que tu mascota necesita, en un solo lugar",
+      "prontoParaEntrarNoEcossistema": "¿Listo para unirte a EccoPet?",
+      "exploreGratuitamenteOuCrieSua": "Explora gratis o crea tu cuenta para desbloquear Mi Mascota, pedidos y citas."
+    },
+    "publicMarketplacePage": {
+      "verCarrinho": "Ver carrito",
+      "catalogoPublicoDeProdutosDa": "Productos de EccoPet y de socios aprobados. Inicia sesión para comprar.",
+      "buscarProdutos": "Buscar productos...",
+      "buscarProdutosNoMarketplace": "Buscar productos en el marketplace"
+    }
   }
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +17,7 @@ type Enrollment = {
 };
 
 export function ProtectionWorkspace() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<Enrollment[]>([]);
   const [msg, setMsg] = useState("");
 
@@ -46,10 +49,10 @@ export function ProtectionWorkspace() {
   return (
     <section className="space-y-4" data-testid="protection-workspace">
       <p className="text-sm text-muted-foreground">
-        A EccoPet intermediária não assume risco. Prêmio não é receita integral. Sinistro só com adesão ACTIVE de seguradora/corretora.
+        {t("fnd.protectionWorkspace.aEccopetIntermediariaNaoAssume")}
       </p>
       {msg ? <p className="text-sm">{msg}</p> : null}
-      {rows.length === 0 ? <p className="text-sm text-muted-foreground">Nenhuma adesão. Contratação permanece PARTNER_REQUIRED.</p> : null}
+      {rows.length === 0 ? <p className="text-sm text-muted-foreground">{t("fnd.protectionWorkspace.nenhumaAdesaoContratacaoPermanecePartner")}</p> : null}
       {rows.map((row) => (
         <Card key={row.id}>
           <CardHeader>
@@ -60,7 +63,7 @@ export function ProtectionWorkspace() {
           <CardContent className="space-y-2 text-sm">
             <p>{(row.amountCents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} / mês (referência PFO)</p>
             <p>Cobertura: {row.coverageJson?.note}</p>
-            <p>Exclusões: {row.exclusionsJson?.note}</p>
+            <p>{t("fnd.protectionWorkspace.exclusoes")} {row.exclusionsJson?.note}</p>
             <form
               className="flex flex-col gap-2"
               onSubmit={(e) => {
@@ -69,9 +72,9 @@ export function ProtectionWorkspace() {
                 void claim(row.id, description);
               }}
             >
-              <textarea name="desc" className="rounded-md border bg-background p-2" rows={2} placeholder="Descrição do sinistro" />
+              <textarea name="desc" className="rounded-md border bg-background p-2" rows={2} placeholder={t("fnd.protectionWorkspace.descricaoDoSinistro")} />
               <Button type="submit" variant="outline" disabled={row.status !== "ACTIVE"}>
-                Abrir sinistro
+                {t("fnd.protectionWorkspace.abrirSinistro")}
               </Button>
             </form>
             <ul>

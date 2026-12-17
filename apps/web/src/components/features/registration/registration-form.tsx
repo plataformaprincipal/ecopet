@@ -436,13 +436,13 @@ export function RegistrationForm() {
                   </div>
                   <div>
                     <Label htmlFor="birthDate" required>
-                      Data de nascimento
+                      {t("fnd.registrationForm.dataDeNascimento")}
                     </Label>
                     <Input id="birthDate" type="date" max={todayIsoDate()} className="mt-1" value={String(values.birthDate ?? "")} onChange={(e) => set("birthDate", e.target.value)} onBlur={() => validateField("birthDate")} />
                     <FieldError message={errors.birthDate} />
                   </div>
                   <div>
-                    <Label htmlFor="petCount">Quantidade de pets</Label>
+                    <Label htmlFor="petCount">{t("fnd.registrationForm.quantidadeDePets")}</Label>
                     <Input id="petCount" type="number" min={0} className="mt-1" value={String(values.petCount ?? 0)} onChange={(e) => set("petCount", e.target.value)} />
                   </div>
                 </div>
@@ -478,7 +478,7 @@ export function RegistrationForm() {
                   </div>
                   <div>
                     <Label htmlFor="crmvState" required>
-                      UF do CRMV
+                      {t("fnd.registrationForm.ufDoCrmv")}
                     </Label>
                     <SelectField
                       id="crmvState"
@@ -495,7 +495,7 @@ export function RegistrationForm() {
                     <FieldError message={errors.specialty} />
                   </div>
                   <div>
-                    <Label htmlFor="averageConsultationPrice">Valor médio da consulta (R$)</Label>
+                    <Label htmlFor="averageConsultationPrice">{t("fnd.registrationForm.valorMedioDaConsultaR")}</Label>
                     <Input id="averageConsultationPrice" type="number" min={0} step="0.01" className="mt-1" value={String(values.averageConsultationPrice ?? "")} onChange={(e) => set("averageConsultationPrice", e.target.value)} />
                   </div>
                 </div>
@@ -503,7 +503,7 @@ export function RegistrationForm() {
                   address={address}
                   onChange={setAddress}
                   errors={errors}
-                  title="Endereço profissional"
+                  title={t("fnd.registrationForm.enderecoProfissional")}
                   idPrefix="vet-addr"
                 />
                 <YesNoToggle label="Atendimento presencial" value={Boolean(values.inPersonAvailable)} onChange={(v) => set("inPersonAvailable", v)} />
@@ -524,21 +524,21 @@ export function RegistrationForm() {
                   </div>
                   <div>
                     <Label htmlFor="technicalResponsible" required>
-                      Responsável técnico
+                      {t("fnd.registrationForm.responsavelTecnico")}
                     </Label>
                     <Input id="technicalResponsible" className="mt-1" value={String(values.technicalResponsible ?? "")} onChange={(e) => set("technicalResponsible", e.target.value)} />
                     <FieldError message={errors.technicalResponsible} />
                   </div>
                   <div>
                     <Label htmlFor="responsibleCrmv" required>
-                      CRMV do responsável
+                      {t("fnd.registrationForm.crmvDoResponsavel")}
                     </Label>
                     <Input id="responsibleCrmv" className="mt-1" value={String(values.responsibleCrmv ?? "")} onChange={(e) => set("responsibleCrmv", e.target.value)} />
                     <FieldError message={errors.responsibleCrmv} />
                   </div>
                   <div>
                     <Label htmlFor="hours" required>
-                      Horário de funcionamento
+                      {t("fnd.registrationForm.horarioDeFuncionamento")}
                     </Label>
                     <Input id="hours" className="mt-1" value={String(values.hours ?? "")} onChange={(e) => set("hours", e.target.value)} placeholder="Seg-Sex 8h-18h" />
                     <FieldError message={errors.hours} />
@@ -546,7 +546,7 @@ export function RegistrationForm() {
                 </div>
                 <RegistrationAddressField address={address} onChange={setAddress} errors={errors} />
                 <div>
-                  <Label required>Serviços oferecidos</Label>
+                  <Label required>{t("fnd.registrationForm.servicosOferecidos")}</Label>
                   <MultiCheckbox
                     options={CLINIC_SERVICES}
                     selected={(values.services as string[]) ?? []}
@@ -571,22 +571,22 @@ export function RegistrationForm() {
                   </div>
                   <div>
                     <Label htmlFor="responsible" required>
-                      Responsável
+                      {t("fnd.registrationForm.responsavel")}
                     </Label>
                     <Input id="responsible" className="mt-1" value={String(values.responsible ?? "")} onChange={(e) => set("responsible", e.target.value)} />
                     <FieldError message={errors.responsible} />
                   </div>
                   <div className="sm:col-span-2">
                     <Label htmlFor="hours" required>
-                      Horário de funcionamento
+                      {t("fnd.registrationForm.horarioDeFuncionamento")}
                     </Label>
                     <Input id="hours" className="mt-1" value={String(values.hours ?? "")} onChange={(e) => set("hours", e.target.value)} />
                     <FieldError message={errors.hours} />
                   </div>
                 </div>
                 <RegistrationAddressField address={address} onChange={setAddress} errors={errors} />
-                <YesNoToggle label="Vende produtos" value={Boolean(values.sellsProducts)} onChange={(v) => set("sellsProducts", v)} />
-                <YesNoToggle label="Oferece serviços" value={Boolean(values.offersServices)} onChange={(v) => set("offersServices", v)} />
+                <YesNoToggle label={t("fnd.registrationForm.vendeProdutos")} value={Boolean(values.sellsProducts)} onChange={(v) => set("sellsProducts", v)} />
+                <YesNoToggle label={t("fnd.registrationForm.ofereceServicos")} value={Boolean(values.offersServices)} onChange={(v) => set("offersServices", v)} />
                 <div>
                   <Label required>Categorias atendidas</Label>
                   <MultiCheckbox
@@ -612,7 +612,7 @@ export function RegistrationForm() {
                   </div>
                   <div>
                     <Label htmlFor="responsible" required>
-                      Responsável
+                      {t("fnd.registrationForm.responsavel")}
                     </Label>
                     <Input id="responsible" className="mt-1" value={String(values.responsible ?? "")} onChange={(e) => set("responsible", e.target.value)} />
                     <FieldError message={errors.responsible} />
@@ -620,7 +620,7 @@ export function RegistrationForm() {
                 </div>
                 <RegistrationAddressField address={address} onChange={setAddress} errors={errors} />
                 <div>
-                  <Label required>Categorias de produtos</Label>
+                  <Label required>{t("fnd.registrationForm.categoriasDeProdutos")}</Label>
                   <MultiCheckbox
                     options={PETSHOP_CATEGORIES}
                     selected={(values.productCategories as string[]) ?? []}
@@ -630,7 +630,7 @@ export function RegistrationForm() {
                 </div>
                 <div>
                   <Label htmlFor="deliveryPolicy" required>
-                    Política de entrega
+                    {t("fnd.registrationForm.politicaDeEntrega")}
                   </Label>
                   <textarea
                     id="deliveryPolicy"
@@ -643,7 +643,7 @@ export function RegistrationForm() {
                 </div>
                 <div>
                   <Label htmlFor="exchangePolicy" required>
-                    Política de troca
+                    {t("fnd.registrationForm.politicaDeTroca")}
                   </Label>
                   <textarea
                     id="exchangePolicy"
@@ -655,7 +655,7 @@ export function RegistrationForm() {
                   <FieldError message={errors.exchangePolicy} />
                 </div>
                 <div className="rounded-xl border border-ecopet-gray/10 bg-ecopet-gray/5 p-4 space-y-3">
-                  <p className="text-sm font-semibold">Dados bancários / Pix</p>
+                  <p className="text-sm font-semibold">{t("fnd.registrationForm.dadosBancariosPix")}</p>
                   <div>
                     <Label htmlFor="pixKey" required>
                       Chave Pix
@@ -683,7 +683,7 @@ export function RegistrationForm() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <Label htmlFor="documentType" required>
-                      Tipo de documento
+                      {t("fnd.registrationForm.tipoDeDocumento")}
                     </Label>
                     <SelectField
                       id="documentType"
@@ -714,26 +714,26 @@ export function RegistrationForm() {
                     <FieldError message={errors.documentNumber} />
                   </div>
                   <div>
-                    <Label htmlFor="startingPrice">Preço inicial (R$)</Label>
+                    <Label htmlFor="startingPrice">{t("fnd.registrationForm.precoInicialR")}</Label>
                     <Input id="startingPrice" type="number" min={0} step="0.01" className="mt-1" value={String(values.startingPrice ?? "")} onChange={(e) => set("startingPrice", e.target.value)} />
                   </div>
                   <div>
                     <Label htmlFor="availability" required>
                       Disponibilidade
                     </Label>
-                    <Input id="availability" className="mt-1" value={String(values.availability ?? "")} onChange={(e) => set("availability", e.target.value)} placeholder="Seg-Sáb, manhã e tarde" />
+                    <Input id="availability" className="mt-1" value={String(values.availability ?? "")} onChange={(e) => set("availability", e.target.value)} placeholder={t("fnd.registrationForm.segSabManhaETarde")} />
                     <FieldError message={errors.availability} />
                   </div>
                 </div>
                 <div>
                   <Label htmlFor="serviceArea" required>
-                    Área de atendimento
+                    {t("fnd.registrationForm.areaDeAtendimento")}
                   </Label>
-                  <Input id="serviceArea" className="mt-1" value={String(values.serviceArea ?? "")} onChange={(e) => set("serviceArea", e.target.value)} placeholder="Zona Sul — São Paulo/SP" />
+                  <Input id="serviceArea" className="mt-1" value={String(values.serviceArea ?? "")} onChange={(e) => set("serviceArea", e.target.value)} placeholder={t("fnd.registrationForm.zonaSulSaoPauloSp")} />
                   <FieldError message={errors.serviceArea} />
                 </div>
                 <div>
-                  <Label required>Tipo de serviço</Label>
+                  <Label required>{t("fnd.registrationForm.tipoDeServico")}</Label>
                   <MultiCheckbox
                     options={SERVICE_TYPES}
                     selected={(values.serviceTypes as string[]) ?? []}
@@ -741,8 +741,8 @@ export function RegistrationForm() {
                     error={errors.serviceTypes}
                   />
                 </div>
-                <YesNoToggle label="Atendimento em domicílio" value={Boolean(values.homeService)} onChange={(v) => set("homeService", v)} />
-                <RegistrationAddressField address={address} onChange={setAddress} errors={errors} title="Endereço base" idPrefix="sp-addr" />
+                <YesNoToggle label={t("fnd.registrationForm.atendimentoEmDomicilio")} value={Boolean(values.homeService)} onChange={(v) => set("homeService", v)} />
+                <RegistrationAddressField address={address} onChange={setAddress} errors={errors} title={t("fnd.registrationForm.enderecoBase")} idPrefix="sp-addr" />
                 <DocumentUpload documents={(values.documents as { name: string }[]) ?? []} onChange={(d) => set("documents", d)} />
               </>
             )}
@@ -752,7 +752,7 @@ export function RegistrationForm() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <Label htmlFor="documentType" required>
-                      Tipo de documento
+                      {t("fnd.registrationForm.tipoDeDocumento")}
                     </Label>
                     <SelectField
                       id="documentType"
@@ -788,7 +788,7 @@ export function RegistrationForm() {
                   {values.documentType === "CNPJ" && (
                     <div className="sm:col-span-2">
                       <Label htmlFor="ongTradeName" required>
-                        Nome fantasia / nome público da ONG
+                        {t("fnd.registrationForm.nomeFantasiaNomePublicoDa")}
                       </Label>
                       <Input
                         id="ongTradeName"
@@ -802,19 +802,19 @@ export function RegistrationForm() {
                   )}
                   <div>
                     <Label htmlFor="responsible" required>
-                      Responsável
+                      {t("fnd.registrationForm.responsavel")}
                     </Label>
                     <Input id="responsible" className="mt-1" value={String(values.responsible ?? "")} onChange={(e) => set("responsible", e.target.value)} />
                     <FieldError message={errors.responsible} />
                   </div>
                   <div>
-                    <Label htmlFor="animalCapacity">Capacidade de animais</Label>
+                    <Label htmlFor="animalCapacity">{t("fnd.registrationForm.capacidadeDeAnimais")}</Label>
                     <Input id="animalCapacity" type="number" min={0} className="mt-1" value={String(values.animalCapacity ?? 0)} onChange={(e) => set("animalCapacity", e.target.value)} />
                   </div>
                 </div>
                 <RegistrationAddressField address={address} onChange={setAddress} errors={errors} />
                 <div>
-                  <Label required>Tipo de atuação</Label>
+                  <Label required>{t("fnd.registrationForm.tipoDeAtuacao")}</Label>
                   <MultiCheckbox
                     options={ONG_ACTION_TYPES}
                     selected={(values.actionTypes as string[]) ?? []}
@@ -822,7 +822,7 @@ export function RegistrationForm() {
                     error={errors.actionTypes}
                   />
                 </div>
-                <YesNoToggle label="Aceita doações" value={Boolean(values.acceptsDonations)} onChange={(v) => set("acceptsDonations", v)} />
+                <YesNoToggle label={t("fnd.registrationForm.aceitaDoacoes")} value={Boolean(values.acceptsDonations)} onChange={(v) => set("acceptsDonations", v)} />
                 <DocumentUpload documents={(values.documents as { name: string }[]) ?? []} onChange={(d) => set("documents", d)} />
               </>
             )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -128,6 +130,7 @@ function TextArea({
 }
 
 export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashboardPath?: string }) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -258,7 +261,7 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
   }
 
   if (loading) {
-    return <Card className="mx-auto max-w-2xl"><CardContent className="p-8 text-center text-sm text-gray-600">Carregando perfil...</CardContent></Card>;
+    return <Card className="mx-auto max-w-2xl"><CardContent className="p-8 text-center text-sm text-gray-600">{t("fnd.profileForm.carregandoPerfil")}</CardContent></Card>;
   }
 
   if (!profile) {
@@ -271,15 +274,15 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
-        <CardTitle>Meu perfil</CardTitle>
+        <CardTitle>{t("fnd.profileForm.meuPerfil")}</CardTitle>
         <CardDescription>
-          E-mail de login: <strong>{profile.email}</strong> (não editável nesta etapa)
+          {t("fnd.profileForm.eMailDeLogin")} <strong>{profile.email}</strong> {t("fnd.profileForm.naoEditavelNestaEtapa")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {verificationStatus && (
           <p className="mb-4 rounded-lg bg-gray-100 px-3 py-2 text-sm">
-            Status de verificação: <strong>{verificationLabels[verificationStatus] ?? verificationStatus}</strong>
+            {t("fnd.profileForm.statusDeVerificacao")} <strong>{verificationLabels[verificationStatus] ?? verificationStatus}</strong>
           </p>
         )}
 
@@ -307,9 +310,9 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
                 required={!profile.cpf}
               />
               {profile.cpf && (
-                <p className="text-xs text-muted-foreground">CPF já cadastrado — não pode ser alterado nesta etapa.</p>
+                <p className="text-xs text-muted-foreground">{t("fnd.profileForm.cpfJaCadastradoNaoPode")}</p>
               )}
-              <Field label="Data de nascimento" id="birthDate" type="date" value={form.birthDate ?? ""} onChange={(v) => setField("birthDate", v)} required />
+              <Field label={t("fnd.profileForm.dataDeNascimento")} id="birthDate" type="date" value={form.birthDate ?? ""} onChange={(v) => setField("birthDate", v)} required />
               <AddressByCepField
                 idPrefix="profile"
                 title=""
@@ -350,7 +353,7 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
           {profile.role === "PARTNER" && (
             <>
               <Field label="Nome fantasia" id="businessName" value={form.businessName ?? ""} onChange={(v) => setField("businessName", v)} required />
-              <Field label="Razão social" id="legalName" value={form.legalName ?? ""} onChange={(v) => setField("legalName", v)} required />
+              <Field label={t("fnd.profileForm.razaoSocial")} id="legalName" value={form.legalName ?? ""} onChange={(v) => setField("legalName", v)} required />
               <Field label="CNPJ" id="cnpj" value={form.cnpj ?? ""} onChange={(v) => setField("cnpj", v)} required />
               <Field label="Categoria" id="category" value={form.category ?? ""} onChange={(v) => setField("category", v)} required />
               <InternationalPhoneField
@@ -364,8 +367,8 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
                 required
                 error={fieldErrors.phone}
               />
-              <Field label="E-mail comercial" id="commercialEmail" type="email" value={form.commercialEmail ?? ""} onChange={(v) => setField("commercialEmail", v)} required />
-              <Field label="Responsável" id="responsibleName" value={form.responsibleName ?? ""} onChange={(v) => setField("responsibleName", v)} required />
+              <Field label={t("fnd.profileForm.eMailComercial")} id="commercialEmail" type="email" value={form.commercialEmail ?? ""} onChange={(v) => setField("commercialEmail", v)} required />
+              <Field label={t("fnd.profileForm.responsavel")} id="responsibleName" value={form.responsibleName ?? ""} onChange={(v) => setField("responsibleName", v)} required />
               <AddressByCepField
                 idPrefix="partner-profile"
                 title=""
@@ -392,11 +395,11 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
                 }
                 errors={fieldErrors}
               />
-              <TextArea label="Descrição do negócio" id="description" value={form.description ?? ""} onChange={(v) => setField("description", v)} />
-              <Field label="Horário de funcionamento" id="businessHours" value={form.businessHours ?? ""} onChange={(v) => setField("businessHours", v)} />
+              <TextArea label={t("fnd.profileForm.descricaoDoNegocio")} id="description" value={form.description ?? ""} onChange={(v) => setField("description", v)} />
+              <Field label={t("fnd.profileForm.horarioDeFuncionamento")} id="businessHours" value={form.businessHours ?? ""} onChange={(v) => setField("businessHours", v)} />
               <FileUploadField
                 purpose="partner_logo"
-                label="Logo da loja"
+                label={t("fnd.profileForm.logoDaLoja")}
                 value={form.avatarUrl}
                 onChange={(url) => setField("avatarUrl", url)}
                 accept="image/jpeg,image/png,image/webp"
@@ -407,9 +410,9 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
 
           {profile.role === "ONG" && (
             <>
-              <Field label="Nome da ONG" id="ongName" value={form.ongName ?? ""} onChange={(v) => setField("ongName", v)} required />
+              <Field label={t("fnd.profileForm.nomeDaOng")} id="ongName" value={form.ongName ?? ""} onChange={(v) => setField("ongName", v)} required />
               <Field label="CNPJ" id="cnpj" value={form.cnpj ?? ""} onChange={(v) => setField("cnpj", v)} required />
-              <Field label="Responsável" id="responsibleName" value={form.responsibleName ?? ""} onChange={(v) => setField("responsibleName", v)} required />
+              <Field label={t("fnd.profileForm.responsavel")} id="responsibleName" value={form.responsibleName ?? ""} onChange={(v) => setField("responsibleName", v)} required />
               <InternationalPhoneField
                 id="phone"
                 value={form.phone ?? ""}
@@ -421,7 +424,7 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
                 required
                 error={fieldErrors.phone}
               />
-              <Field label="E-mail institucional" id="institutionalEmail" type="email" value={form.institutionalEmail ?? ""} onChange={(v) => setField("institutionalEmail", v)} required />
+              <Field label={t("fnd.profileForm.eMailInstitucional")} id="institutionalEmail" type="email" value={form.institutionalEmail ?? ""} onChange={(v) => setField("institutionalEmail", v)} required />
               <AddressByCepField
                 idPrefix="ong-profile"
                 title=""
@@ -448,8 +451,8 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
                 }
                 errors={fieldErrors}
               />
-              <TextArea label="Descrição" id="description" value={form.description ?? ""} onChange={(v) => setField("description", v)} />
-              <Field label="Área de atuação" id="focusArea" value={form.focusArea ?? ""} onChange={(v) => setField("focusArea", v)} />
+              <TextArea label={t("fnd.profileForm.descricao")} id="description" value={form.description ?? ""} onChange={(v) => setField("description", v)} />
+              <Field label={t("fnd.profileForm.areaDeAtuacao")} id="focusArea" value={form.focusArea ?? ""} onChange={(v) => setField("focusArea", v)} />
             </>
           )}
 
@@ -461,12 +464,12 @@ export function FoundationProfileForm({ dashboardPath = "/dashboard" }: { dashbo
               {saving ? "Salvando..." : "Salvar alterações"}
             </Button>
             <Button type="button" variant="outline" asChild>
-              <Link href={dashboardPath}>Voltar ao dashboard</Link>
+              <Link href={dashboardPath}>{t("fnd.profileForm.voltarAoDashboard")}</Link>
             </Button>
           </div>
 
           <div className="mt-6 border-t border-gray-200 pt-4">
-            <p className="mb-2 text-sm text-gray-600">Encerrar sessão neste dispositivo</p>
+            <p className="mb-2 text-sm text-gray-600">{t("fnd.profileForm.encerrarSessaoNesteDispositivo")}</p>
             <LogoutButton />
           </div>
         </form>

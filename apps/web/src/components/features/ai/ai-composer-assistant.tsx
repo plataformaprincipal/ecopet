@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { EcoPetAIButton } from "@/components/features/ai/ecopet-ai-button";
 import {
@@ -24,6 +26,7 @@ export function AIComposerAssistant({
   onSuggestion,
   label = "Sugerir com IA",
 }: Props) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +75,7 @@ export function AIComposerAssistant({
   if (unavailable) {
     return (
       <AiUnavailableBanner
-        title="IA indisponível"
+        title={t("fnd.aiComposerAssistant.iaIndisponivel")}
         message={unavailableMessage ?? undefined}
       />
     );
@@ -88,7 +91,7 @@ export function AIComposerAssistant({
       )}
       {suggestion && (
         <AIReviewConfirm
-          title="Revisar sugestão da IA"
+          title={t("fnd.aiComposerAssistant.revisarSugestaoDaIa")}
           summary={suggestion}
           confirmLabel="Revisar e confirmar"
           cancelLabel="Descartar"

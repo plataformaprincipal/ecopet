@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -36,6 +38,7 @@ export function CatalogOfferGrid(props: {
   subtitle: string;
   partner?: boolean;
 }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [items, setItems] = useState<CatalogOffer[]>([]);
   const [pets, setPets] = useState<Array<{ id: string; name: string }>>([]);
@@ -121,9 +124,9 @@ export function CatalogOfferGrid(props: {
       </div>
       {pets.length > 0 ? (
         <label className="block text-sm">
-          Pet
+          {t("fnd.catalogOfferGrid.pet")}
           <select className="mt-1 w-full max-w-sm rounded-md border bg-background p-2" value={petId} onChange={(e) => setPetId(e.target.value)}>
-            <option value="">Selecione</option>
+            <option value="">{t("fnd.catalogOfferGrid.selecione")}</option>
             {pets.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}

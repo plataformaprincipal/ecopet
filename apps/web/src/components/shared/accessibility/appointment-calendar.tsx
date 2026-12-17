@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,6 +51,7 @@ export function AppointmentCalendar({
   markedDates = [],
   hint,
 }: AppointmentCalendarProps) {
+  const { t } = useTranslation();
   const [tomorrow] = useState(() => startOfTomorrow());
   const [today] = useState(() => startOfToday());
   const initial = value ? new Date(value + "T12:00:00") : mode === "browse" ? today : tomorrow;
@@ -104,13 +107,13 @@ export function AppointmentCalendar({
       </p>
       <div className="rounded-lg border p-3" aria-describedby={hintId}>
         <div className="mb-3 flex items-center justify-between">
-          <Button type="button" variant="ghost" size="icon" onClick={prevMonth} aria-label="Mês anterior">
+          <Button type="button" variant="ghost" size="icon" onClick={prevMonth} aria-label={t("fnd.appointmentCalendar.mesAnterior")}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <span className="text-sm font-semibold">
             {MONTHS[viewMonth]} {viewYear}
           </span>
-          <Button type="button" variant="ghost" size="icon" onClick={nextMonth} aria-label="Próximo mês">
+          <Button type="button" variant="ghost" size="icon" onClick={nextMonth} aria-label={t("fnd.appointmentCalendar.proximoMes")}>
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
@@ -121,7 +124,7 @@ export function AppointmentCalendar({
             </div>
           ))}
         </div>
-        <div className="mt-1 grid grid-cols-7 gap-1" role="grid" aria-label="Calendário de agendamento">
+        <div className="mt-1 grid grid-cols-7 gap-1" role="grid" aria-label={t("fnd.appointmentCalendar.calendarioDeAgendamento")}>
           {cells.map((cell, i) =>
             cell.day == null ? (
               <div key={`empty-${i}`} role="gridcell" aria-hidden />

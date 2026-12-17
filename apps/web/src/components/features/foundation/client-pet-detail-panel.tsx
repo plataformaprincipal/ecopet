@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -7,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function ClientPetDetailPanel() {
+  const { t } = useTranslation();
   const params = useParams();
   const petId = String(params.petId);
   const [pet, setPet] = useState<Record<string, unknown> | null>(null);
@@ -22,7 +25,7 @@ export function ClientPetDetailPanel() {
   }, [petId]);
 
   if (error) return <p className="text-red-600">{error}</p>;
-  if (!pet) return <p>Carregando...</p>;
+  if (!pet) return <p>{t("fnd.clientPetDetailPanel.carregando")}</p>;
 
   const vaccinations = (pet.vaccinations as unknown[]) ?? [];
   const allergies = (pet.allergies as unknown[]) ?? [];
@@ -35,19 +38,19 @@ export function ClientPetDetailPanel() {
       <Card>
         <CardHeader><CardTitle>{String(pet.name)}</CardTitle></CardHeader>
         <CardContent className="text-sm space-y-1">
-          <p>Espécie: {String(pet.species)}</p>
-          {pet.breed ? <p>Raça: {String(pet.breed)}</p> : null}
+          <p>{t("fnd.clientPetDetailPanel.especie")} {String(pet.species)}</p>
+          {pet.breed ? <p>{t("fnd.clientPetDetailPanel.raca")} {String(pet.breed)}</p> : null}
           {pet.weight ? <p>Peso: {String(pet.weight)} kg</p> : null}
         </CardContent>
       </Card>
       <Section title="Vacinas" empty="Nenhuma vacina registrada" count={vaccinations.length} href={`/dashboard/client/pets/${petId}/vaccines`} />
       <Section title="Alergias" empty="Nenhuma alergia registrada" count={allergies.length} href={`/dashboard/client/pets/${petId}/health`} />
-      <Section title="Histórico de saúde" empty="Nenhum registro de saúde" count={records.length} href={`/dashboard/client/pets/${petId}/health`} />
+      <Section title={t("fnd.clientPetDetailPanel.historicoDeSaude")} empty="Nenhum registro de saúde" count={records.length} href={`/dashboard/client/pets/${petId}/health`} />
       <Section title="Lembretes" empty="Nenhum lembrete registrado" count={reminders.length} href={`/dashboard/client/pets/${petId}/reminders`} />
       <Section title="Documentos" empty="Nenhum documento registrado" count={documents.length} href={`/dashboard/client/pets/${petId}/documents`} />
       <div className="flex gap-2">
         <Button asChild size="sm"><Link href={`/dashboard/client/pets/${petId}/edit`}>Editar</Link></Button>
-        <Button asChild variant="outline"><Link href="/dashboard/client/pets">Voltar</Link></Button>
+        <Button asChild variant="outline"><Link href="/dashboard/client/pets">{t("fnd.clientPetDetailPanel.voltar")}</Link></Button>
       </div>
     </div>
   );

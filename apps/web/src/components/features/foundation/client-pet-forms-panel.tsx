@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -17,6 +19,7 @@ const RESOURCE_LABELS: Record<string, string> = {
 };
 
 export function ClientPetEditPanel() {
+  const { t } = useTranslation();
   const params = useParams();
   const petId = String(params.petId);
   const [form, setForm] = useState({ name: "", species: "DOG", breed: "", weight: "" });
@@ -54,20 +57,21 @@ export function ClientPetEditPanel() {
         <form onSubmit={handleSave} className="space-y-3">
           <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
           <select className="w-full rounded border px-3 py-2" value={form.species} onChange={(e) => setForm({ ...form, species: e.target.value })}>
-            <option value="DOG">Cão</option><option value="CAT">Gato</option><option value="OTHER">Outro</option>
+            <option value="DOG">{t("fnd.clientPetFormsPanel.cao")}</option><option value="CAT">Gato</option><option value="OTHER">Outro</option>
           </select>
-          <Input placeholder="Raça" value={form.breed} onChange={(e) => setForm({ ...form, breed: e.target.value })} />
+          <Input placeholder={t("fnd.clientPetFormsPanel.raca")} value={form.breed} onChange={(e) => setForm({ ...form, breed: e.target.value })} />
           <Input type="number" step="0.1" min="0" placeholder="Peso" value={form.weight} onChange={(e) => setForm({ ...form, weight: e.target.value })} />
           {error && <p className="text-sm text-red-600">{error}</p>}
           <Button type="submit" disabled={saving}>{saving ? "Salvando..." : "Salvar"}</Button>
         </form>
-        <Button asChild variant="outline"><Link href={`/dashboard/client/pets/${petId}`}>Cancelar</Link></Button>
+        <Button asChild variant="outline"><Link href={`/dashboard/client/pets/${petId}`}>{t("fnd.clientPetFormsPanel.cancelar")}</Link></Button>
       </CardContent>
     </Card>
   );
 }
 
 export function ClientPetResourcePanel({ resource }: { resource: "vaccination" | "allergy" | "health" | "reminder" | "document" }) {
+  const { t } = useTranslation();
   const params = useParams();
   const petId = String(params.petId);
   const [items, setItems] = useState<unknown[]>([]);
@@ -140,14 +144,14 @@ export function ClientPetResourcePanel({ resource }: { resource: "vaccination" |
       <Card>
         <CardContent className="space-y-3 p-4">
           <form onSubmit={handleCreate} className="space-y-3">
-            <Input placeholder="Nome / título" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+            <Input placeholder={t("fnd.clientPetFormsPanel.nomeTitulo")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
             {(resource === "vaccination" || resource === "health") && (
               <Input type="date" value={form.appliedAt} onChange={(e) => setForm({ ...form, appliedAt: e.target.value })} />
             )}
             {resource === "document" && (
               <FileUploadField
                 purpose="pet_document"
-                label="Arquivo do documento"
+                label={t("fnd.clientPetFormsPanel.arquivoDoDocumento")}
                 value={docMeta.url}
                 onChange={(url, meta) => setDocMeta({ url, mimeType: meta?.mimeType, sizeBytes: meta?.sizeBytes })}
                 accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -158,11 +162,11 @@ export function ClientPetResourcePanel({ resource }: { resource: "vaccination" |
               <Input type="datetime-local" value={form.dueAt} onChange={(e) => setForm({ ...form, dueAt: e.target.value })} />
             )}
             {error && <p className="text-sm text-red-600">{error}</p>}
-            <Button type="submit" disabled={saving}>Adicionar {RESOURCE_LABELS[resource]}</Button>
+            <Button type="submit" disabled={saving}>{t("fnd.clientPetFormsPanel.adicionar")} {RESOURCE_LABELS[resource]}</Button>
           </form>
         </CardContent>
       </Card>
-      <Button asChild variant="outline"><Link href={`/dashboard/client/pets/${petId}`}>Voltar ao pet</Link></Button>
+      <Button asChild variant="outline"><Link href={`/dashboard/client/pets/${petId}`}>{t("fnd.clientPetFormsPanel.voltarAoPet")}</Link></Button>
     </div>
   );
 }

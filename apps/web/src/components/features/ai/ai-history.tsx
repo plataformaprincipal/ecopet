@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { AIConversationList, type AIConversationItem } from "@/components/features/ai/ai-conversation-list";
 import { AIErrorState } from "@/components/features/ai/ai-error-state";
@@ -11,6 +13,7 @@ type Props = {
 };
 
 export function AIHistory({ className, onSelect }: Props) {
+  const { t } = useTranslation();
   const [items, setItems] = useState<AIConversationItem[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -46,7 +49,7 @@ export function AIHistory({ className, onSelect }: Props) {
     void load();
   }, [load]);
 
-  if (loading) return <p className="p-4 text-sm text-muted-foreground">Carregando histórico…</p>;
+  if (loading) return <p className="p-4 text-sm text-muted-foreground">{t("fnd.aiHistory.carregandoHistorico")}</p>;
   if (error) return <AIErrorState message={error} onRetry={load} className={className} />;
 
   return (

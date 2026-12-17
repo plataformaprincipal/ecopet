@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +21,7 @@ export function AIInput({
   placeholder = "Digite sua mensagem…",
   className,
 }: Props) {
+  const { t } = useTranslation();
   const [value, setValue] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -51,7 +54,7 @@ export function AIInput({
           }
         }}
       />
-      <Button type="submit" size="icon" disabled={disabled || sending || !value.trim()} aria-label="Enviar">
+      <Button type="submit" size="icon" disabled={disabled || sending || !value.trim()} aria-label={t("fnd.aiInput.enviar")}>
         <Send className="h-4 w-4" />
       </Button>
     </form>

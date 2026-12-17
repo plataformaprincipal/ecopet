@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { CalendarPlus, ListChecks } from "lucide-react";
 import { AppHeader } from "@/components/layouts/app-header";
@@ -12,6 +14,7 @@ import { cn } from "@/lib/utils";
 type AgendaTab = "book" | "list";
 
 export function AgendaDashboard() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<AgendaTab>("book");
   const [listKey, setListKey] = useState(0);
 
@@ -26,7 +29,7 @@ export function AgendaDashboard() {
             Agendamento EccoPet
           </h1>
           <p className="mt-2 text-sm text-ecopet-gray dark:text-white/70">
-            Banho, tosa, consultas, vacinas e mais — escolha pet, serviço, data e horário.
+            {t("fnd.agendaDashboard.banhoTosaConsultasVacinasE")}
           </p>
         </div>
 
@@ -39,7 +42,7 @@ export function AgendaDashboard() {
             className={cn("rounded-[var(--radius-button)] gap-2", tab === "book" && "shadow-[var(--shadow-xs)]")}
           >
             <CalendarPlus className="h-4 w-4" strokeWidth={2} />
-            Novo agendamento
+            {t("fnd.agendaDashboard.novoAgendamento")}
           </Button>
           <Button
             type="button"

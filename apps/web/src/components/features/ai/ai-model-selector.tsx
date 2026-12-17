@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { cn } from "@/lib/utils";
 
 export type AIModelOption = {
@@ -18,6 +20,7 @@ type Props = {
 };
 
 export function AIModelSelector({ models, value, onChange, disabled, className }: Props) {
+  const { t } = useTranslation();
   return (
     <select
       value={value}
@@ -29,7 +32,7 @@ export function AIModelSelector({ models, value, onChange, disabled, className }
       )}
       aria-label="Selecione um modelo"
     >
-      <option value="">Selecione um modelo</option>
+      <option value="">{t("fnd.aiModelSelector.selecioneUmModelo")}</option>
       {models.map((m) => (
         <option key={m.id} value={m.id} disabled={m.enabled === false}>
           {m.label} ({m.provider})

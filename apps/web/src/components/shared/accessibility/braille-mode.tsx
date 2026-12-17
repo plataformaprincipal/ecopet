@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect } from "react";
 import { useAccessibilityStore } from "@/store/accessibility-store";
 
@@ -38,6 +40,7 @@ function cleanupEnhancements(root: HTMLElement) {
 }
 
 export function BrailleMode() {
+  const { t } = useTranslation();
   const enabled = useAccessibilityStore((s) => s.brailleEnabled);
 
   useEffect(() => {
@@ -57,7 +60,7 @@ export function BrailleMode() {
       role="status"
       aria-live="polite"
     >
-      Modo Braille ativado: interface otimizada para leitores de tela e linhas Braille.
+      {t("fnd.brailleMode.modoBrailleAtivadoInterfaceOtimizada")}
     </div>
   );
 }

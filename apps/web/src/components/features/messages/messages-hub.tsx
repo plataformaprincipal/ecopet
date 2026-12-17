@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,6 +16,7 @@ import { messagesApi } from "@/lib/messages/client-api";
 import { cn } from "@/lib/utils";
 
 export function MessagesHub({ initialConversationId }: { initialConversationId?: string }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedId, setSelectedId] = useState(initialConversationId ?? "");
@@ -88,14 +91,14 @@ export function MessagesHub({ initialConversationId }: { initialConversationId?:
               <Button size="icon" variant="ghost" onClick={() => void refresh()} aria-label="Atualizar">
                 <RefreshCw className="h-4 w-4" />
               </Button>
-              <Button size="icon" variant="outline" onClick={() => setNewOpen(true)} aria-label="Nova conversa">
+              <Button size="icon" variant="outline" onClick={() => setNewOpen(true)} aria-label={t("fnd.messagesHub.novaConversa")}>
                 <MessageSquarePlus className="h-4 w-4" />
               </Button>
             </div>
           </div>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input className="pl-9" placeholder="Buscar conversas..." value={q} onChange={(e) => setQ(e.target.value)} />
+            <Input className="pl-9" placeholder={t("fnd.messagesHub.buscarConversas")} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
             {["", "DIRECT", "CLIENT_PARTNER", "CLIENT_ONG"].map((t) => (
@@ -115,20 +118,20 @@ export function MessagesHub({ initialConversationId }: { initialConversationId?:
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          {listLoading && <p className="p-4 text-sm text-muted-foreground" data-testid="conversations-loading">Carregando conversas...</p>}
+          {listLoading && <p className="p-4 text-sm text-muted-foreground" data-testid="conversations-loading">{t("fnd.messagesHub.carregandoConversas")}</p>}
           {(error || bootstrapError) && (
             <div className="flex flex-col gap-2 p-4 text-sm text-red-600">
               <span className="flex items-center gap-2">
                 <AlertCircle className="h-4 w-4" /> {bootstrapError || error}
               </span>
               <Button size="sm" variant="outline" onClick={() => void refresh()}>
-                Tentar novamente
+                {t("fnd.messagesHub.tentarNovamente")}
               </Button>
             </div>
           )}
           {!listLoading && !error && !bootstrapError && filtered.length === 0 && (
             <div className="p-6 text-center text-sm text-[var(--ep-fg-muted)]">
-              <p>Suas conversas aparecerão aqui.</p>
+              <p>{t("fnd.messagesHub.suasConversasApareceraoAqui")}</p>
               <Button className="mt-3" onClick={() => setNewOpen(true)}>Iniciar conversa</Button>
             </div>
           )}
@@ -143,7 +146,7 @@ export function MessagesHub({ initialConversationId }: { initialConversationId?:
         </div>
 
         <div className="border-t border-ecopet-gray/10 p-3 text-center text-xs dark:border-white/10">
-          <Link href="/dashboard/support" className="text-ecopet-green hover:underline">Abrir suporte</Link>
+          <Link href="/dashboard/support" className="text-ecopet-green hover:underline">{t("fnd.messagesHub.abrirSuporte")}</Link>
         </div>
       </aside>
 
@@ -152,7 +155,7 @@ export function MessagesHub({ initialConversationId }: { initialConversationId?:
           <ConversationView conversationId={selectedId} onBack={() => { setSelectedId(""); router.push("/dashboard/messages"); }} />
         ) : (
           <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-            Selecione uma conversa para começar
+            {t("fnd.messagesHub.selecioneUmaConversaParaComecar")}
           </div>
         )}
       </main>

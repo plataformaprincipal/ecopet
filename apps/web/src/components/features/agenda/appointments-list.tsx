@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Calendar, Clock, Loader2, PawPrint, X, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,7 @@ import { todayIsoDate } from "@/lib/appointments/validation";
 import { ApiRequestError } from "@/lib/api-errors";
 
 export function AppointmentsList() {
+  const { t } = useTranslation();
   const { token } = useCurrentUser();
   const [tab, setTab] = useState<AppointmentStatus>("SCHEDULED");
   const [items, setItems] = useState<AppointmentRecord[]>([]);
@@ -104,7 +107,7 @@ export function AppointmentsList() {
     return (
       <Card className="card-premium">
         <CardContent className="p-6 text-center text-sm text-ecopet-gray">
-          Faça login para ver seus agendamentos.
+          {t("fnd.appointmentsList.facaLoginParaVerSeus")}
         </CardContent>
       </Card>
     );
@@ -142,7 +145,7 @@ export function AppointmentsList() {
       ) : items.length === 0 ? (
         <Card className="card-premium">
           <CardContent className="p-8 text-center text-sm text-ecopet-gray">
-            Você ainda não realizou agendamentos.
+            {t("fnd.appointmentsList.voceAindaNaoRealizouAgendamentos")}
           </CardContent>
         </Card>
       ) : (
@@ -168,7 +171,7 @@ export function AppointmentsList() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" size="sm" variant="outline" onClick={() => setDetail(item)}>
-                    Detalhes
+                    {t("fnd.appointmentsList.detalhes")}
                   </Button>
                   {item.status === "SCHEDULED" && (
                     <>
@@ -192,7 +195,7 @@ export function AppointmentsList() {
                         disabled={actionLoading}
                         onClick={() => handleCancel(item.id)}
                       >
-                        Cancelar
+                        {t("fnd.appointmentsList.cancelar")}
                       </Button>
                     </>
                   )}
@@ -209,20 +212,20 @@ export function AppointmentsList() {
             <CardContent className="space-y-4 p-6">
               <div className="flex items-start justify-between gap-2">
                 <h2 id="appointment-detail-title" className="font-display text-lg font-bold">
-                  Detalhes do agendamento
+                  {t("fnd.appointmentsList.detalhesDoAgendamento")}
                 </h2>
-                <Button type="button" size="icon" variant="ghost" onClick={() => setDetail(null)} aria-label="Fechar">
+                <Button type="button" size="icon" variant="ghost" onClick={() => setDetail(null)} aria-label={t("fnd.appointmentsList.fechar")}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>
               <dl className="grid gap-2 text-sm">
-                <div><dt className="text-ecopet-gray">Serviço</dt><dd className="font-medium">{SERVICE_LABELS[detail.serviceType]}</dd></div>
-                <div><dt className="text-ecopet-gray">Pet</dt><dd>{detail.pet.name}</dd></div>
-                <div><dt className="text-ecopet-gray">Data e hora</dt><dd>{formatAppointmentDateTime(detail.scheduledDate, detail.scheduledTime)}</dd></div>
+                <div><dt className="text-ecopet-gray">{t("fnd.appointmentsList.servico")}</dt><dd className="font-medium">{SERVICE_LABELS[detail.serviceType]}</dd></div>
+                <div><dt className="text-ecopet-gray">{t("fnd.appointmentsList.pet")}</dt><dd>{detail.pet.name}</dd></div>
+                <div><dt className="text-ecopet-gray">{t("fnd.appointmentsList.dataEHora")}</dt><dd>{formatAppointmentDateTime(detail.scheduledDate, detail.scheduledTime)}</dd></div>
                 <div><dt className="text-ecopet-gray">Atendimento</dt><dd>{ATTENDANCE_LABELS[detail.attendanceMode]}</dd></div>
                 <div><dt className="text-ecopet-gray">Tutor</dt><dd>{detail.tutor.name} · {detail.tutor.phone ?? "—"}</dd></div>
                 {detail.observations && (
-                  <div><dt className="text-ecopet-gray">Observações</dt><dd>{detail.observations}</dd></div>
+                  <div><dt className="text-ecopet-gray">{t("fnd.appointmentsList.observacoes")}</dt><dd>{detail.observations}</dd></div>
                 )}
                 {detail.cancelReason && tab === "CANCELLED" && (
                   <div><dt className="text-ecopet-gray">Motivo</dt><dd>{detail.cancelReason}</dd></div>
@@ -239,13 +242,13 @@ export function AppointmentsList() {
             <CardContent className="space-y-4 p-6">
               <h2 id="reschedule-title" className="font-display text-lg font-bold">Reagendar</h2>
               <div>
-                <label htmlFor="reschedule-date" className="mb-1 block text-sm font-medium">Nova data</label>
+                <label htmlFor="reschedule-date" className="mb-1 block text-sm font-medium">{t("fnd.appointmentsList.novaData")}</label>
                 <Input id="reschedule-date" type="date" min={todayIsoDate()} value={rescheduleDate} onChange={(e) => setRescheduleDate(e.target.value)} />
               </div>
               <div>
-                <label htmlFor="reschedule-time" className="mb-1 block text-sm font-medium">Novo horário</label>
+                <label htmlFor="reschedule-time" className="mb-1 block text-sm font-medium">{t("fnd.appointmentsList.novoHorario")}</label>
                 <select id="reschedule-time" className="flex h-11 w-full rounded-xl border px-4 text-sm" value={rescheduleTime} onChange={(e) => setRescheduleTime(e.target.value)}>
-                  <option value="">Selecione...</option>
+                  <option value="">{t("fnd.appointmentsList.selecione")}</option>
                   {timeSlots.map((t) => (
                     <option key={t} value={t}>{t}</option>
                   ))}
@@ -256,7 +259,7 @@ export function AppointmentsList() {
                   {actionLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clock className="h-4 w-4" />}
                   Confirmar
                 </Button>
-                <Button type="button" variant="outline" onClick={() => setRescheduleId(null)}>Voltar</Button>
+                <Button type="button" variant="outline" onClick={() => setRescheduleId(null)}>{t("fnd.appointmentsList.voltar")}</Button>
               </div>
             </CardContent>
           </Card>

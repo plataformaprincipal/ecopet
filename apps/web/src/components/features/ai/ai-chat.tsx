@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { AIConversation, type AIConversationMessage } from "@/components/features/ai/ai-conversation";
 import { AIInput } from "@/components/features/ai/ai-input";
@@ -14,6 +16,7 @@ type Props = {
 };
 
 export function AIChat({ className, defaultAgentId }: Props) {
+  const { t } = useTranslation();
   const [agents, setAgents] = useState<AIAgentOption[]>([]);
   const [agentId, setAgentId] = useState(defaultAgentId ?? "");
   const [messages, setMessages] = useState<AIConversationMessage[]>([]);
@@ -85,7 +88,7 @@ export function AIChat({ className, defaultAgentId }: Props) {
   );
 
   if (loading) {
-    return <p className="p-4 text-sm text-muted-foreground">Carregando assistente…</p>;
+    return <p className="p-4 text-sm text-muted-foreground">{t("fnd.aiChat.carregandoAssistente")}</p>;
   }
 
   return (

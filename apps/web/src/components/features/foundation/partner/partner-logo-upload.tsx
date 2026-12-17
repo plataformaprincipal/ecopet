@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Camera, RotateCcw, Trash2, Upload, ZoomIn, ZoomOut } from "lucide-react";
@@ -81,6 +83,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "partner-logo" }: PartnerLogoUploadProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [cropOpen, setCropOpen] = useState(false);
@@ -185,10 +188,10 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
     <div className="space-y-3">
       <div>
         <label htmlFor={fieldId} className="text-sm font-medium">
-          Logotipo da Marca ou Negócio
+          {t("fnd.partnerLogoUpload.logotipoDaMarcaOuNegocio")}
         </label>
         <p id={hintId} className="mt-1 text-xs text-muted-foreground">
-          Opcional. JPG, PNG, WEBP ou SVG até {formatFileSize(PARTNER_LOGO_MAX_BYTES)}. Recorte quadrado com zoom.
+          {t("fnd.partnerLogoUpload.opcionalJpgPngWebpOu")} {formatFileSize(PARTNER_LOGO_MAX_BYTES)}. Recorte quadrado com zoom.
         </p>
       </div>
 
@@ -200,7 +203,7 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
         role="group"
-        aria-label="Área de upload do logotipo"
+        aria-label={t("fnd.partnerLogoUpload.areaDeUploadDoLogotipo")}
       >
         <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border bg-white shadow-sm">
           <Image
@@ -235,7 +238,7 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
                 </Button>
                 <Button type="button" size="sm" variant="ghost" onClick={removeLogo}>
                   <Trash2 className="mr-1.5 h-4 w-4" aria-hidden />
-                  Remover
+                  {t("fnd.partnerLogoUpload.remover")}
                 </Button>
               </>
             )}
@@ -262,7 +265,7 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
           <DialogHeader>
             <DialogTitle>Recortar logotipo</DialogTitle>
             <p id="crop-dialog-desc" className="text-sm text-muted-foreground">
-              Ajuste zoom e posição. O resultado será quadrado ({OUTPUT_SIZE}×{OUTPUT_SIZE}px).
+              {t("fnd.partnerLogoUpload.ajusteZoomEPosicaoO")}{OUTPUT_SIZE}×{OUTPUT_SIZE}px).
             </p>
           </DialogHeader>
 
@@ -284,12 +287,12 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
                 onPointerUp={() => setDragging(false)}
                 onPointerLeave={() => setDragging(false)}
                 role="img"
-                aria-label="Pré-visualização do recorte quadrado"
+                aria-label={t("fnd.partnerLogoUpload.preVisualizacaoDoRecorteQuadrado")}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={cropSrc}
-                  alt="Imagem para recorte"
+                  alt={t("fnd.partnerLogoUpload.imagemParaRecorte")}
                   className="pointer-events-none absolute left-1/2 top-1/2 max-w-none select-none"
                   style={{
                     transform: `translate(calc(-50% + ${offset.x}px), calc(-50% + ${offset.y}px)) scale(${zoom})`,
@@ -309,7 +312,7 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
                   step={0.05}
                   value={zoom}
                   onChange={(e) => setZoom(Number(e.target.value))}
-                  aria-label="Zoom da imagem"
+                  aria-label={t("fnd.partnerLogoUpload.zoomDaImagem")}
                   className="w-full"
                 />
                 <ZoomIn className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -324,7 +327,7 @@ export function PartnerLogoUpload({ value, onChange, businessName, fieldId = "pa
 
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button type="button" variant="outline" onClick={() => setCropOpen(false)}>
-              Cancelar
+              {t("fnd.partnerLogoUpload.cancelar")}
             </Button>
             <Button type="button" onClick={() => void applyCrop()} disabled={processing}>
               {processing ? "Processando..." : "Aplicar recorte"}

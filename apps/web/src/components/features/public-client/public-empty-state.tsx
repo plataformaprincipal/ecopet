@@ -1,3 +1,4 @@
+import type React from "react";
 "use client";
 
 import type { LucideIcon } from "lucide-react";
@@ -7,8 +8,8 @@ import Link from "next/link";
 
 type PublicEmptyStateProps = {
   icon: LucideIcon;
-  title: string;
-  description: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
   actionLabel?: string;
   actionHref?: string;
   className?: string;

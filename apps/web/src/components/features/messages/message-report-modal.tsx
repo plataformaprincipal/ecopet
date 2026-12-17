@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +16,7 @@ export function MessageReportModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const [reason, setReason] = useState("");
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,14 +40,14 @@ export function MessageReportModal({
       <div className="w-full max-w-md rounded-2xl border border-ecopet-gray/12 bg-white p-6 dark:border-white/10 dark:bg-zinc-900/95">
         <h2 className="font-bold text-ecopet-dark dark:text-white">Denunciar mensagem</h2>
         {done ? (
-          <p className="mt-4 text-sm text-green-700">Denúncia enviada. Nossa equipe irá revisar.</p>
+          <p className="mt-4 text-sm text-green-700">{t("fnd.messageReportModal.denunciaEnviadaNossaEquipeIra")}</p>
         ) : (
           <form onSubmit={submit} className="mt-4 space-y-3">
             <Input placeholder="Motivo" value={reason} onChange={(e) => setReason(e.target.value)} required />
-            <Input placeholder="Descrição (opcional)" value={description} onChange={(e) => setDescription(e.target.value)} />
+            <Input placeholder={t("fnd.messageReportModal.descricaoOpcional")} value={description} onChange={(e) => setDescription(e.target.value)} />
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
-              <Button type="submit" disabled={loading}>Enviar</Button>
+              <Button type="button" variant="outline" onClick={onClose}>{t("fnd.messageReportModal.cancelar")}</Button>
+              <Button type="submit" disabled={loading}>{t("fnd.messageReportModal.enviar")}</Button>
             </div>
           </form>
         )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -57,6 +59,7 @@ export function ClientAppointmentsPanel({
   appointmentId?: string;
   serviceId?: string;
 }) {
+  const { t } = useTranslation();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [appointment, setAppointment] = useState<Appointment | null>(null);
   const [pets, setPets] = useState<Pet[]>([]);
@@ -219,14 +222,14 @@ export function ClientAppointmentsPanel({
     else setError(data.error?.message ?? "Erro ao cancelar.");
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("fnd.clientAppointmentsPanel.carregando")}</p>;
 
   if (mode !== "new" && mode !== "detail" && error && appointments.length === 0) {
     return (
       <div className="space-y-3 text-sm">
         <p className="text-red-600">{error}</p>
         <Button size="sm" variant="outline" onClick={() => window.location.reload()}>
-          Tentar novamente
+          {t("fnd.clientAppointmentsPanel.tentarNovamente")}
         </Button>
       </div>
     );
@@ -248,9 +251,9 @@ export function ClientAppointmentsPanel({
 
           {pets.length === 0 ? (
             <div className="rounded border border-dashed px-4 py-6 text-center text-sm">
-              <p className="text-muted-foreground">Cadastre seu pet para agendar este serviço.</p>
+              <p className="text-muted-foreground">{t("fnd.clientAppointmentsPanel.cadastreSeuPetParaAgendar")}</p>
               <Button asChild className="mt-3" size="sm">
-                <Link href="/dashboard/client/pets/new">Cadastrar pet</Link>
+                <Link href="/dashboard/client/pets/new">{t("fnd.clientAppointmentsPanel.cadastrarPet")}</Link>
               </Button>
             </div>
           ) : (
@@ -262,7 +265,7 @@ export function ClientAppointmentsPanel({
             >
               <div>
                 <label htmlFor="appointment-pet" className="mb-1 block text-sm font-medium">
-                  Pet *
+                  {t("fnd.clientAppointmentsPanel.pet")}
                 </label>
                 <select
                   id="appointment-pet"
@@ -271,7 +274,7 @@ export function ClientAppointmentsPanel({
                   onChange={(e) => setPetId(e.target.value)}
                   required
                 >
-                  <option value="">Selecione o pet</option>
+                  <option value="">{t("fnd.clientAppointmentsPanel.selecioneOPet")}</option>
                   {pets.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
@@ -281,7 +284,7 @@ export function ClientAppointmentsPanel({
               </div>
 
               <fieldset>
-                <legend className="mb-2 text-sm font-medium">Modalidade de atendimento *</legend>
+                <legend className="mb-2 text-sm font-medium">{t("fnd.clientAppointmentsPanel.modalidadeDeAtendimento")}</legend>
                 <div className="flex flex-col gap-2 sm:flex-row" role="radiogroup">
                   {(["TELEBUSCA", "TUTOR_DELIVERY"] as const).map((modeKey) => (
                     <label
@@ -307,12 +310,12 @@ export function ClientAppointmentsPanel({
                   <p className="text-sm font-medium">Dados para tele-busca</p>
                   <div>
                     <label htmlFor="pickup-address" className="mb-1 block text-sm font-medium">
-                      Endereço *
+                      {t("fnd.clientAppointmentsPanel.endereco")}
                     </label>
                     <Input
                       id="pickup-address"
                       type="text"
-                      placeholder="Digite o endereço para tele-busca"
+                      placeholder={t("fnd.clientAppointmentsPanel.digiteOEnderecoParaTele")}
                       value={pickupAddress}
                       onChange={(e) => setPickupAddress(e.target.value)}
                       required
@@ -332,12 +335,12 @@ export function ClientAppointmentsPanel({
                   </div>
                   <div>
                     <label htmlFor="pickup-reference" className="mb-1 block text-sm font-medium">
-                      Ponto de referência
+                      {t("fnd.clientAppointmentsPanel.pontoDeReferencia")}
                     </label>
                     <Input
                       id="pickup-reference"
                       type="text"
-                      placeholder="Próximo ao mercado, portão azul..."
+                      placeholder={t("fnd.clientAppointmentsPanel.proximoAoMercadoPortaoAzul")}
                       value={pickupReference}
                       onChange={(e) => setPickupReference(e.target.value)}
                     />
@@ -360,29 +363,28 @@ export function ClientAppointmentsPanel({
 
               {attendanceMode === "TUTOR_DELIVERY" && partnerProfile && (
                 <div className="space-y-2 rounded border bg-muted/20 p-3 text-sm">
-                  <p className="font-medium">Entrega do pet no local</p>
+                  <p className="font-medium">{t("fnd.clientAppointmentsPanel.entregaDoPetNoLocal")}</p>
                   <p>
                     <strong>Unidade:</strong> {partnerProfile.businessName}
                   </p>
                   <p>
-                    <strong>Endereço:</strong> {partnerProfile.address}, {partnerProfile.city}/
+                    <strong>{t("fnd.clientAppointmentsPanel.endereco2")}</strong> {partnerProfile.address}, {partnerProfile.city}/
                     {partnerProfile.state}
                   </p>
                   {partnerProfile.businessHours && (
                     <p>
-                      <strong>Horário de chegada:</strong> {partnerProfile.businessHours}
+                      <strong>{t("fnd.clientAppointmentsPanel.horarioDeChegada")}</strong> {partnerProfile.businessHours}
                     </p>
                   )}
                   <p className="text-muted-foreground">
-                    Chegue com alguns minutos de antecedência. Traga a carteira de vacinação do pet, se
-                    aplicável.
+                    {t("fnd.clientAppointmentsPanel.chegueComAlgunsMinutosDe")}
                   </p>
                 </div>
               )}
 
               <AppointmentCalendar
                 id="appointment-date"
-                label="Data do agendamento *"
+                label={t("fnd.clientAppointmentsPanel.dataDoAgendamento")}
                 value={selectedDate}
                 onChange={setSelectedDate}
                 disabledWeekdays={[0]}
@@ -391,25 +393,25 @@ export function ClientAppointmentsPanel({
               {selectedDate && (
                 <div>
                   <span id="appointment-slots-label" className="mb-1 block text-sm font-medium">
-                    Horário disponível *
+                    {t("fnd.clientAppointmentsPanel.horarioDisponivel")}
                   </span>
                   {loadingSlots ? (
-                    <p className="text-sm text-muted-foreground">Carregando horários...</p>
+                    <p className="text-sm text-muted-foreground">{t("fnd.clientAppointmentsPanel.carregandoHorarios")}</p>
                   ) : slotsError ? (
                     <div className="space-y-2 text-sm">
-                      <p className="text-red-600">Não foi possível carregar os horários.</p>
+                      <p className="text-red-600">{t("fnd.clientAppointmentsPanel.naoFoiPossivelCarregarOs")}</p>
                       <Button
                         type="button"
                         size="sm"
                         variant="outline"
                         onClick={() => setSlotsTick((n) => n + 1)}
                       >
-                        Tentar novamente
+                        {t("fnd.clientAppointmentsPanel.tentarNovamente")}
                       </Button>
                     </div>
                   ) : slots.length === 0 ? (
                     <p className="text-sm text-amber-700" role="status">
-                      Nenhum horário disponível para esta data. Escolha outro dia.
+                      {t("fnd.clientAppointmentsPanel.nenhumHorarioDisponivelParaEsta")}
                     </p>
                   ) : (
                     <div
@@ -447,13 +449,13 @@ export function ClientAppointmentsPanel({
 
               <div>
                 <label htmlFor="appointment-notes" className="mb-1 block text-sm font-medium">
-                  Observações
+                  {t("fnd.clientAppointmentsPanel.observacoes")}
                 </label>
                 <textarea
                   id="appointment-notes"
                   className="w-full rounded border px-3 py-2 text-sm"
                   rows={2}
-                  placeholder="Informações adicionais sobre o pet ou o serviço"
+                  placeholder={t("fnd.clientAppointmentsPanel.informacoesAdicionaisSobreOPet")}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
@@ -482,10 +484,10 @@ export function ClientAppointmentsPanel({
             <strong>Status:</strong> {STATUS_LABELS[appointment.status] ?? appointment.status}
           </p>
           <p>
-            <strong>Pet:</strong> {appointment.pet?.name}
+            <strong>{t("fnd.clientAppointmentsPanel.pet2")}</strong> {appointment.pet?.name}
           </p>
           <p>
-            <strong>Serviço:</strong> {appointment.service?.name}
+            <strong>{t("fnd.clientAppointmentsPanel.servico")}</strong> {appointment.service?.name}
           </p>
           <p>
             <strong>Data:</strong> {new Date(appointment.scheduledAt).toLocaleString("pt-BR")}
@@ -499,22 +501,22 @@ export function ClientAppointmentsPanel({
           )}
           {appointment.observations && (
             <p className="whitespace-pre-wrap">
-              <strong>Detalhes:</strong> {appointment.observations}
+              <strong>{t("fnd.clientAppointmentsPanel.detalhes")}</strong> {appointment.observations}
             </p>
           )}
           {appointment.partner?.partnerProfile?.businessName && (
             <p>
-              <strong>Parceiro:</strong> {appointment.partner.partnerProfile.businessName}
+              <strong>{t("fnd.clientAppointmentsPanel.parceiro")}</strong> {appointment.partner.partnerProfile.businessName}
             </p>
           )}
           {appointment.status !== "CANCELLED" && appointment.status !== "COMPLETED" && (
             <Button size="sm" variant="outline" onClick={handleCancel}>
-              Cancelar agendamento
+              {t("fnd.clientAppointmentsPanel.cancelarAgendamento")}
             </Button>
           )}
           {error && <p className="text-sm text-red-600">{error}</p>}
           <Button asChild variant="ghost">
-            <Link href="/dashboard/client/appointments">Voltar</Link>
+            <Link href="/dashboard/client/appointments">{t("fnd.clientAppointmentsPanel.voltar")}</Link>
           </Button>
         </CardContent>
       </Card>
@@ -524,11 +526,11 @@ export function ClientAppointmentsPanel({
   return (
     <div className="space-y-4">
       <Button asChild>
-        <Link href="/servicos">Buscar serviços</Link>
+        <Link href="/servicos">{t("fnd.clientAppointmentsPanel.buscarServicos")}</Link>
       </Button>
       <AppointmentCalendar
         id="appointments-month"
-        label="Calendário"
+        label={t("fnd.clientAppointmentsPanel.calendario")}
         mode="browse"
         value={listDay}
         markedDates={appointments.map((a) => a.scheduledAt.slice(0, 10))}
@@ -554,7 +556,7 @@ export function ClientAppointmentsPanel({
                 </p>
               </div>
               <Button asChild size="sm" variant="outline">
-                <Link href={`/dashboard/client/appointments/${a.id}`}>Ver</Link>
+                <Link href={`/dashboard/client/appointments/${a.id}`}>{t("fnd.clientAppointmentsPanel.ver")}</Link>
               </Button>
             </CardContent>
           </Card>

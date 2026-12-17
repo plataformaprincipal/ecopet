@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Loader2, CalendarCheck } from "lucide-react";
@@ -23,6 +25,7 @@ interface AppointmentBookingFormProps {
 }
 
 export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProps) {
+  const { t } = useTranslation();
   const { user, token, loading: userLoading } = useCurrentUser();
   const [pets, setPets] = useState<PetSummary[]>([]);
   const [timeSlots, setTimeSlots] = useState<string[]>([]);
@@ -112,7 +115,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
   if (userLoading) {
     return (
       <div className="flex justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-ecopet-green" aria-label="Carregando" />
+        <Loader2 className="h-8 w-8 animate-spin text-ecopet-green" aria-label={t("fnd.appointmentBookingForm.carregando")} />
       </div>
     );
   }
@@ -121,9 +124,9 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
     return (
       <Card className="card-premium">
         <CardContent className="space-y-4 p-6 text-center">
-          <p className="text-sm text-ecopet-gray">Entre na sua conta para agendar serviços para seus pets.</p>
+          <p className="text-sm text-ecopet-gray">{t("fnd.appointmentBookingForm.entreNaSuaContaPara")}</p>
           <Button asChild>
-            <Link href="/login">Fazer login</Link>
+            <Link href="/login">{t("fnd.appointmentBookingForm.fazerLogin")}</Link>
           </Button>
         </CardContent>
       </Card>
@@ -146,7 +149,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
 
       <Card className="card-premium">
         <CardHeader>
-          <CardTitle className="text-base">Dados do tutor</CardTitle>
+          <CardTitle className="text-base">{t("fnd.appointmentBookingForm.dadosDoTutor")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -168,12 +171,12 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
             <Input id="tutor-phone" value={user.phone ?? ""} readOnly className="bg-ecopet-gray/5" aria-readonly />
             {!user.phone && (
               <p className="mt-1 text-xs text-amber-600">
-                <Link href="/perfil" className="underline">Atualize seu telefone no perfil</Link> antes de agendar.
+                <Link href="/perfil" className="underline">{t("fnd.appointmentBookingForm.atualizeSeuTelefoneNoPerfil")}</Link> {t("fnd.appointmentBookingForm.antesDeAgendar")}
               </p>
             )}
           </div>
           <div>
-            <label htmlFor="tutor-email" className="mb-1 block text-sm font-medium">E-mail</label>
+            <label htmlFor="tutor-email" className="mb-1 block text-sm font-medium">{t("fnd.appointmentBookingForm.eMail")}</label>
             <Input id="tutor-email" type="email" value={user.email} readOnly className="bg-ecopet-gray/5" aria-readonly />
           </div>
         </CardContent>
@@ -181,20 +184,20 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
 
       <Card className="card-premium">
         <CardHeader>
-          <CardTitle className="text-base">Pet</CardTitle>
+          <CardTitle className="text-base">{t("fnd.appointmentBookingForm.pet")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {pets.length === 0 ? (
             <div className="rounded-xl border border-dashed p-4 text-center text-sm text-ecopet-gray">
-              <p>Você ainda não tem pets cadastrados.</p>
+              <p>{t("fnd.appointmentBookingForm.voceAindaNaoTemPets")}</p>
               <Button asChild className="mt-3" size="sm">
-                <Link href="/meu-pet">Cadastrar pet</Link>
+                <Link href="/meu-pet">{t("fnd.appointmentBookingForm.cadastrarPet")}</Link>
               </Button>
             </div>
           ) : (
             <>
               <div>
-                <label htmlFor="pet-select" className="mb-1 block text-sm font-medium">Selecione o pet</label>
+                <label htmlFor="pet-select" className="mb-1 block text-sm font-medium">{t("fnd.appointmentBookingForm.selecioneOPet")}</label>
                 <select
                   id="pet-select"
                   className="flex h-11 w-full rounded-xl border border-ecopet-gray/20 bg-white px-4 text-sm dark:bg-white/5"
@@ -203,7 +206,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
                   required
                   aria-invalid={!!errors.petId}
                 >
-                  <option value="">Selecione...</option>
+                  <option value="">{t("fnd.appointmentBookingForm.selecione")}</option>
                   {pets.map((p) => (
                     <option key={p.id} value={p.id}>{p.name}</option>
                   ))}
@@ -213,8 +216,8 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
               {selectedPet && (
                 <div className="grid gap-3 rounded-xl bg-ecopet-gray/5 p-4 text-sm sm:grid-cols-2 dark:bg-white/5">
                   <p><span className="text-ecopet-gray">Nome:</span> {selectedPet.name}</p>
-                  <p><span className="text-ecopet-gray">Espécie:</span> {SPECIES_LABELS[selectedPet.species] ?? selectedPet.species}</p>
-                  <p><span className="text-ecopet-gray">Raça:</span> {selectedPet.breed ?? "—"}</p>
+                  <p><span className="text-ecopet-gray">{t("fnd.appointmentBookingForm.especie")}</span> {SPECIES_LABELS[selectedPet.species] ?? selectedPet.species}</p>
+                  <p><span className="text-ecopet-gray">{t("fnd.appointmentBookingForm.raca")}</span> {selectedPet.breed ?? "—"}</p>
                   <p><span className="text-ecopet-gray">Idade:</span> {selectedPet.age ?? "—"}</p>
                 </div>
               )}
@@ -229,7 +232,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="service-type" className="mb-1 block text-sm font-medium">Serviço</label>
+            <label htmlFor="service-type" className="mb-1 block text-sm font-medium">{t("fnd.appointmentBookingForm.servico")}</label>
             <select
               id="service-type"
               className="flex h-11 w-full rounded-xl border px-4 text-sm"
@@ -237,7 +240,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
               onChange={(e) => setServiceType(e.target.value as AppointmentServiceType)}
               required
             >
-              <option value="">Selecione o serviço...</option>
+              <option value="">{t("fnd.appointmentBookingForm.selecioneOServico")}</option>
               {(Object.keys(SERVICE_LABELS) as AppointmentServiceType[]).map((key) => (
                 <option key={key} value={key}>{SERVICE_LABELS[key]}</option>
               ))}
@@ -246,7 +249,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
           </div>
 
           <div className="sm:col-span-2">
-            <span className="mb-2 block text-sm font-medium">Forma de atendimento</span>
+            <span className="mb-2 block text-sm font-medium">{t("fnd.appointmentBookingForm.formaDeAtendimento")}</span>
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               {(Object.keys(ATTENDANCE_LABELS) as AppointmentAttendanceMode[]).map((mode) => (
                 <label key={mode} className="flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-3 text-sm has-[:checked]:border-ecopet-green has-[:checked]:bg-ecopet-green/5">
@@ -280,7 +283,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
           </div>
 
           <div>
-            <label htmlFor="scheduled-time" className="mb-1 block text-sm font-medium">Horário</label>
+            <label htmlFor="scheduled-time" className="mb-1 block text-sm font-medium">{t("fnd.appointmentBookingForm.horario")}</label>
             <select
               id="scheduled-time"
               className="flex h-11 w-full rounded-xl border px-4 text-sm"
@@ -288,7 +291,7 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
               onChange={(e) => setScheduledTime(e.target.value)}
               required
             >
-              <option value="">Selecione...</option>
+              <option value="">{t("fnd.appointmentBookingForm.selecione")}</option>
               {timeSlots.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
@@ -297,11 +300,11 @@ export function AppointmentBookingForm({ onSuccess }: AppointmentBookingFormProp
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="observations" className="mb-1 block text-sm font-medium">Observações</label>
+            <label htmlFor="observations" className="mb-1 block text-sm font-medium">{t("fnd.appointmentBookingForm.observacoes")}</label>
             <textarea
               id="observations"
               className="flex min-h-[96px] w-full rounded-xl border px-4 py-3 text-sm"
-              placeholder="Instruções especiais, sintomas, preferências..."
+              placeholder={t("fnd.appointmentBookingForm.instrucoesEspeciaisSintomasPreferencias")}
               value={observations}
               onChange={(e) => setObservations(e.target.value)}
             />

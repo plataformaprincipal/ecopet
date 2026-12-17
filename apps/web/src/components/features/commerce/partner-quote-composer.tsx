@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +14,7 @@ export function PartnerQuoteComposer({
   conversationId: string;
   onCreated: () => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [description, setDescription] = useState("Serviço personalizado");
   const [quantity, setQuantity] = useState(1);
@@ -26,7 +29,7 @@ export function PartnerQuoteComposer({
     return (
       <div className="border-t border-ecopet-gray/10 px-3 py-2">
         <Button size="sm" variant="outline" onClick={() => setOpen(true)} data-testid="open-quote-builder">
-          Enviar orçamento
+          {t("fnd.partnerQuoteComposer.enviarOrcamento")}
         </Button>
       </div>
     );
@@ -56,22 +59,22 @@ export function PartnerQuoteComposer({
 
   return (
     <div className="space-y-2 border-t border-ecopet-gray/10 px-3 py-3 text-sm" data-testid="quote-builder">
-      <p className="font-medium">Novo orçamento</p>
-      <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descrição" />
+      <p className="font-medium">{t("fnd.partnerQuoteComposer.novoOrcamento")}</p>
+      <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t("fnd.partnerQuoteComposer.descricao")} />
       <div className="grid grid-cols-3 gap-2">
         <Input type="number" min={1} value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} />
-        <Input value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} placeholder="Preço unitário" />
-        <Input value={shipping} onChange={(e) => setShipping(e.target.value)} placeholder="Frete" />
+        <Input value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} placeholder={t("fnd.partnerQuoteComposer.precoUnitario")} />
+        <Input value={shipping} onChange={(e) => setShipping(e.target.value)} placeholder={t("fnd.partnerQuoteComposer.frete")} />
       </div>
       <Input value={discount} onChange={(e) => setDiscount(e.target.value)} placeholder="Desconto" />
-      <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Observações" />
+      <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("fnd.partnerQuoteComposer.observacoes")} />
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
       <div className="flex gap-2">
         <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-          Cancelar
+          {t("fnd.partnerQuoteComposer.cancelar")}
         </Button>
         <Button size="sm" disabled={busy} onClick={() => void submit()} data-testid="send-quote">
-          Enviar
+          {t("fnd.partnerQuoteComposer.enviar")}
         </Button>
       </div>
     </div>

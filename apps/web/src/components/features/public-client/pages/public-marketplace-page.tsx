@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { PublicPageHeader } from "../public-page-header";
 import { PublicSearchBar } from "../public-search-bar";
@@ -13,6 +15,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export function PublicMarketplacePage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<PublicMarketplaceItem[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -52,10 +55,10 @@ export function PublicMarketplacePage() {
     <div className="space-y-6">
       <PublicPageHeader
         title="Marketplace"
-        description="Catálogo público de produtos da plataforma e de parceiros aprovados. Entre para finalizar compras."
+        description={t("fnd.publicMarketplacePage.catalogoPublicoDeProdutosDa")}
         actions={
           <Button asChild variant="outline" size="sm">
-            <Link href="/carrinho">Ver carrinho</Link>
+            <Link href="/carrinho">{t("fnd.publicMarketplacePage.verCarrinho")}</Link>
           </Button>
         }
       />
@@ -63,8 +66,8 @@ export function PublicMarketplacePage() {
       <PublicSearchBar
         value={q}
         onChange={setQ}
-        placeholder="Buscar produtos..."
-        aria-label="Buscar produtos no marketplace"
+        placeholder={t("fnd.publicMarketplacePage.buscarProdutos")}
+        aria-label={t("fnd.publicMarketplacePage.buscarProdutosNoMarketplace")}
       />
 
       <PublicMarketplaceFilters

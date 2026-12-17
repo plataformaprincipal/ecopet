@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { Calendar, ClipboardList, Heart, PawPrint, Syringe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,18 +38,17 @@ export function PublicMeuPetPreview() {
   return (
     <div className="space-y-10 animate-fade-in">
       <PublicPageHeader
-        title="Meu Pet"
-        description="Organize a vida do seu pet em um módulo dedicado. Antes de criar conta, conheça o que você poderá fazer."
+        title={<T k="fnd.publicMeuPetPreview.meuPet" />}
+        description={<T k="fnd.publicMeuPetPreview.organizeAVidaDoSeu" />}
         actions={
           <Button asChild size="sm" className="rounded-[var(--radius-button)]">
-            <Link href={signupUrl("/meu-pet")}>Criar perfil do meu pet</Link>
+            <Link href={signupUrl("/meu-pet")}><T k="fnd.publicMeuPetPreview.criarPerfilDoMeuPet" /></Link>
           </Button>
         }
       />
 
       <div className="rounded-[var(--radius-lg)] border border-dashed border-ecopet-green/30 bg-ecopet-green/[0.06] p-4 text-sm text-ecopet-green-800 dark:border-ecopet-green/25 dark:bg-ecopet-green/10 dark:text-ecopet-cream">
-        Para cadastrar pets e salvar dados reais, é necessário criar uma conta EccoPet. Nenhum dado
-        é armazenado nesta visualização pública.
+        <T k="fnd.publicMeuPetPreview.paraCadastrarPetsESalvar" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -69,8 +69,8 @@ export function PublicMeuPetPreview() {
       </div>
 
       <PublicCTASection
-        title="Comece pelo perfil do seu pet"
-        description="Crie sua conta gratuita e cadastre seu primeiro pet em poucos passos."
+        title={<T k="fnd.publicMeuPetPreview.comecePeloPerfilDoSeu" />}
+        description={<T k="fnd.publicMeuPetPreview.crieSuaContaGratuitaE" />}
         primaryLabel="Criar perfil do meu pet"
         primaryHref={signupUrl("/meu-pet")}
         secondaryLabel="Entrar"

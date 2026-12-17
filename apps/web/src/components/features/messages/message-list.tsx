@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useFoundationSession } from "@/hooks/use-foundation-session";
 import type { ChatMessage, CommerceQuote } from "@/lib/messages/client-api";
 import { MessageBubble } from "@/components/features/messages/message-bubble";
@@ -26,14 +28,15 @@ export function MessageList({
   onReport: (messageId: string) => void;
   onBlock: (userId: string) => void;
 }) {
+  const { t } = useTranslation();
   const { user } = useFoundationSession();
   if (loading && messages.length === 0) {
-    return <p className="flex-1 p-4 text-sm text-muted-foreground">Carregando mensagens...</p>;
+    return <p className="flex-1 p-4 text-sm text-muted-foreground">{t("fnd.messageList.carregandoMensagens")}</p>;
   }
   if (!loading && messages.length === 0) {
     return (
       <div className="flex flex-1 items-center justify-center p-6 text-sm text-muted-foreground">
-        Nenhuma mensagem ainda. Envie a primeira!
+        {t("fnd.messageList.nenhumaMensagemAindaEnvieA")}
       </div>
     );
   }

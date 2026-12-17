@@ -91,7 +91,7 @@ export function PublicContactForm() {
           </div>
           <div>
             <label htmlFor="contact-email" className="mb-1 block text-sm font-medium">
-              E-mail
+              {t("fnd.publicContactForm.eMail")}
             </label>
             <Input
               id="contact-email"

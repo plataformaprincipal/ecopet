@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { cn } from "@/lib/utils";
 
 export type AIAgentOption = {
@@ -17,6 +19,7 @@ type Props = {
 };
 
 export function AIAgentSelector({ agents, value, onChange, disabled, className }: Props) {
+  const { t } = useTranslation();
   return (
     <select
       value={value}
@@ -28,7 +31,7 @@ export function AIAgentSelector({ agents, value, onChange, disabled, className }
       )}
       aria-label="Selecione um agente"
     >
-      <option value="">Selecione um agente</option>
+      <option value="">{t("fnd.aiAgentSelector.selecioneUmAgente")}</option>
       {agents.map((a) => (
         <option key={a.id} value={a.id}>
           {a.name}

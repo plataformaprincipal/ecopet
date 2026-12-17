@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,6 +28,7 @@ export function MessageComposer({
   onSend: (content: string, attachments?: OutgoingAttachment[]) => Promise<void> | void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   const [pending, setPending] = useState<PendingAttachment | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -92,7 +95,7 @@ export function MessageComposer({
           className="min-h-[44px] flex-1 rounded-2xl"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Digite sua mensagem..."
+          placeholder={t("fnd.messageComposer.digiteSuaMensagem")}
           disabled={disabled || uploading}
           maxLength={4000}
         />
@@ -101,7 +104,7 @@ export function MessageComposer({
           size="icon"
           className="h-11 w-11 shrink-0 rounded-2xl"
           disabled={disabled || uploading || (!text.trim() && !pending)}
-          aria-label="Enviar mensagem"
+          aria-label={t("fnd.messageComposer.enviarMensagem")}
         >
           <Send className="h-4 w-4" />
         </Button>
