@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { PIX_WAIT_MS } from "@/lib/checkout/payment-wait";
 
@@ -54,15 +56,16 @@ export function PaymentCountdown({
 }
 
 export function BoletoDueStatus({ dueAt }: { dueAt: string | Date | null | undefined }) {
+  const { t } = useTranslation();
   const due = dueAt ? new Date(dueAt) : null;
   const expired = due ? due.getTime() <= Date.now() : false;
   if (!due) {
-    return <p className="text-sm">Status: pendente. O vencimento será informado no boleto.</p>;
+    return <p className="text-sm">{t("mkt.paymentWaitUi.statusPendenteOVencimentoSera")}</p>;
   }
   if (expired) {
     return (
       <p className="text-sm font-medium text-red-600" role="status">
-        Boleto inválido/expirado. Vencimento: {due.toLocaleString("pt-BR")}
+        {t("mkt.paymentWaitUi.boletoInvalidoExpiradoVencimento")} {due.toLocaleString("pt-BR")}
       </p>
     );
   }

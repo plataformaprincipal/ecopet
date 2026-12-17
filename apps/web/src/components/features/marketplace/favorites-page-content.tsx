@@ -34,7 +34,7 @@ export function FavoritesPageContent() {
         return;
       }
       if (!res.ok || json.success === false) {
-        throw new Error(json.error?.message ?? "Não foi possível carregar os favoritos.");
+        throw new Error(json.error?.message ?? t("mkt2.favoritesPageContent.naoFoiPossivelCarregarOs"));
       }
       const data = json.data ?? {};
       const nextProducts = Array.isArray(data.products) ? data.products : [];
@@ -45,7 +45,7 @@ export function FavoritesPageContent() {
       setPartners(nextPartners);
       setState(nextProducts.length + nextServices.length + nextPartners.length === 0 ? "empty" : "success");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Não foi possível carregar os favoritos.");
+      setError(e instanceof Error ? e.message : t("mkt2.favoritesPageContent.naoFoiPossivelCarregarOs"));
       setState("error");
     }
   }, []);
@@ -64,20 +64,20 @@ export function FavoritesPageContent() {
       });
       await load();
     } catch {
-      setError("Não foi possível atualizar o favorito.");
+      setError(t("mkt2.favoritesPageContent.naoFoiPossivelAtualizarO"));
     }
   }
 
   if (state === "loading") {
-    return <p className="py-12 text-center text-sm text-[var(--ep-fg-muted)]">Carregando favoritos...</p>;
+    return <p className="py-12 text-center text-sm text-[var(--ep-fg-muted)]">{t("mkt.favoritesPageContent.carregandoFavoritos")}</p>;
   }
 
   if (state === "error") {
     return (
       <div className="rounded-2xl border border-dashed px-4 py-10 text-center">
-        <p className="text-sm text-red-600">{error || "Não foi possível carregar os favoritos."}</p>
+        <p className="text-sm text-red-600">{error || t("mkt2.favoritesPageContent.naoFoiPossivelCarregarOs")}</p>
         <Button className="mt-4" variant="outline" onClick={() => void load()}>
-          Tentar novamente
+          {t("mkt.favoritesPageContent.tentarNovamente")}
         </Button>
       </div>
     );
@@ -87,8 +87,8 @@ export function FavoritesPageContent() {
     return (
       <EmptyState
         icon={Heart}
-        title="Você ainda não adicionou favoritos."
-        description="Salve produtos e serviços para encontrá-los rapidamente depois."
+        title={t("mkt.favoritesPageContent.voceAindaNaoAdicionouFavoritos")}
+        description={t("mkt.favoritesPageContent.salveProdutosEServicosPara")}
         actionLabel="Explorar marketplace"
         href="/marketplace"
       />
@@ -115,7 +115,7 @@ export function FavoritesPageContent() {
                 </Link>
                 <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">R$ {Number(p.price).toFixed(2)}</p>
                 <Button className="mt-3" size="sm" variant="outline" onClick={() => void remove({ productId: p.id })}>
-                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> Remover
+                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> {t("mkt.favoritesPageContent.remover")}
                 </Button>
               </article>
             ))}
@@ -135,7 +135,7 @@ export function FavoritesPageContent() {
                 </Link>
                 <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">R$ {Number(s.price).toFixed(2)}</p>
                 <Button className="mt-3" size="sm" variant="outline" onClick={() => void remove({ serviceId: s.id })}>
-                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> Remover
+                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> {t("mkt.favoritesPageContent.remover")}
                 </Button>
               </article>
             ))}
@@ -154,10 +154,10 @@ export function FavoritesPageContent() {
                   {p.name}
                 </Link>
                 <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">
-                  {[p.city, p.state].filter(Boolean).join(" / ") || "Parceiro"}
+                  {[p.city, p.state].filter(Boolean).join(" / ") || t("mkt2.favoritesPageContent.parceiro")}
                 </p>
                 <Button className="mt-3" size="sm" variant="outline" onClick={() => void remove({ partnerId: p.id })}>
-                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> Remover
+                  <Heart className="mr-1 h-4 w-4 fill-ecopet-green text-ecopet-green" /> {t("mkt.favoritesPageContent.remover")}
                 </Button>
               </article>
             ))}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +25,7 @@ type Service = {
 };
 
 export function PublicServicesList({ detailBase = "/servicos" }: { detailBase?: string }) {
+  const { t } = useTranslation();
   const [services, setServices] = useState<Service[]>([]);
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
@@ -42,18 +45,18 @@ export function PublicServicesList({ detailBase = "/servicos" }: { detailBase?: 
       .finally(() => setLoading(false));
   }, [q]);
 
-  if (loading) return <p className="text-sm text-muted-foreground">Carregando serviços...</p>;
+  if (loading) return <p className="text-sm text-muted-foreground">{t("mkt.publicServicesList.carregandoServicos")}</p>;
 
   return (
     <div className="space-y-4">
-      <Input placeholder="Buscar serviços..." value={q} onChange={(e) => setQ(e.target.value)} />
+      <Input placeholder={t("mkt.publicServicesList.buscarServicos")} value={q} onChange={(e) => setQ(e.target.value)} />
       {services.length === 0 ? (
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhum serviço disponível na sua região.
+          {t("mkt.publicServicesList.nenhumServicoDisponivelNaSua")}
         </p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">{total} serviço(s) encontrado(s)</p>
+          <p className="text-sm text-muted-foreground">{t("mkt3.servicesFound", { count: String(total) })}</p>
           {services.map((s) => {
             const catalogKey = s.extraDetails?.catalogKey;
             const alt = resolveServiceAlt(s.name, catalogKey, s.shortDescription, s.extraDetails);
@@ -78,7 +81,7 @@ export function PublicServicesList({ detailBase = "/servicos" }: { detailBase?: 
                     )}
                   </div>
                   <Button asChild size="sm" variant="outline">
-                    <Link href={`${detailBase}/${s.id}`}>Ver</Link>
+                    <Link href={`${detailBase}/${s.id}`}>{t("mkt.publicServicesList.ver")}</Link>
                   </Button>
                 </CardContent>
               </Card>

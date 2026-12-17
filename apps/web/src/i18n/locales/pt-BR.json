@@ -3385,5 +3385,438 @@
     "confirmBody": "Usar {count} EccoPontos em {name}?",
     "confirm": "Confirmar",
     "cancel": "Cancelar"
+  },
+  "consent": {
+    "title": "Privacidade e cookies",
+    "text": "Usamos cookies essenciais para o EccoPet funcionar. Analytics e publicidade só com o seu consentimento (LGPD).",
+    "policy": "Política de cookies",
+    "analytics": "Estatísticas de uso",
+    "adStorage": "Cookies de anúncios",
+    "adUserData": "Dados para anúncios",
+    "adPersonalization": "Anúncios personalizados",
+    "acceptAll": "Aceitar todos",
+    "necessaryOnly": "Apenas essenciais",
+    "save": "Salvar preferências",
+    "customize": "Personalizar"
+  },
+  "mkt": {
+    "saude": {
+      "title": "Saúde EccoPet",
+      "subtitle": "Planos, consultas e emergência para o seu pet.",
+      "planEyebrow": "EccoPet Saúde",
+      "planTitle": "Plano de Saúde Pet",
+      "planText": "Prevenção e acompanhamento do seu pet. Não é seguro.",
+      "planCta": "Conhecer planos",
+      "teleEyebrow": "Teleconsulta",
+      "teleTitle": "Teleconsulta e laudos",
+      "teleText": "Consulta on-line com veterinário, prontuário e documentos assinados (CRMV).",
+      "teleCta": "Abrir teleconsulta",
+      "emergencyEyebrow": "Emergência",
+      "emergencyTitle": "Emergência veterinária",
+      "emergencyText": "Triagem imediata com a Bubis e busca de atendimento veterinário perto de você.",
+      "emergencyCta": "Preciso de ajuda agora",
+      "chipConsult": "Consulta",
+      "chipVaccine": "Vacinação",
+      "chipCheckup": "Check-up",
+      "chipNutrition": "Nutrição",
+      "chipExams": "Exames",
+      "chipReports": "Laudos",
+      "chipTele": "Teleatendimento",
+      "chipInsurance": "Seguro",
+      "chipEntertainment": "Entretenimento"
+    },
+    "publicProductsList": {
+      "carregandoProdutos": "Carregando produtos...",
+      "nenhumProdutoDisponivel": "Nenhum produto disponível.",
+      "verDetalhes": "Ver detalhes",
+      "carrinho": "Carrinho",
+      "irAoCarrinho": "Ir ao carrinho",
+      "buscarProdutos": "Buscar produtos..."
+    },
+    "publicServicesList": {
+      "carregandoServicos": "Carregando serviços...",
+      "nenhumServicoDisponivelNaSua": "Nenhum serviço disponível na sua região.",
+      "ver": "Ver",
+      "buscarServicos": "Buscar serviços..."
+    },
+    "searchPanel": {
+      "buscaAvancada": "Busca avançada",
+      "buscarNoMarketplace": "Buscar no Marketplace",
+      "historico": "Histórico",
+      "filtrosAtivos": "Filtros ativos",
+      "limparTudo": "Limpar tudo",
+      "todas": "Todas",
+      "precoMin": "Preço mín.",
+      "precoMax": "Preço máx.",
+      "avaliacaoMinima": "Avaliação mínima",
+      "especie": "Espécie",
+      "cao": "Cão",
+      "ordenarPor": "Ordenar por",
+      "aplicarFiltros": "Aplicar filtros",
+      "buscarRacaoBanhoVeterinario": "Buscar ração, banho, veterinário..."
+    },
+    "cartPanel": {
+      "carregando": "Carregando...",
+      "adicionarAoCarrinho": "Adicionar ao carrinho",
+      "voltar": "Voltar",
+      "quantidade": "Quantidade",
+      "diminuirQuantidade": "Diminuir quantidade",
+      "aumentarQuantidade": "Aumentar quantidade"
+    },
+    "mercadoPagoCheckout": {
+      "carregandoCheckoutSeguro": "Carregando checkout seguro…",
+      "voltar": "Voltar",
+      "cancelar": "Cancelar",
+      "pixExpiradoNenhumaCobrancaFoi": "Pix expirado. Nenhuma cobrança foi confirmada.",
+      "expiracao": "Expiração:",
+      "copiarCodigoPix": "Copiar código Pix",
+      "aguardandoPagamentoOPedidoSo": "Aguardando pagamento. O pedido só será marcado como pago após confirmação do Mercado Pago.",
+      "linhaDigitavel": "Linha digitável",
+      "copiarLinhaDigitavel": "Copiar linha digitável",
+      "codigoDeBarras": "Código de barras:",
+      "abrirBoleto": "Abrir boleto",
+      "continuar": "Continuar",
+      "numeroDoCartao": "Número do cartão",
+      "nomeNoCartao": "Nome no cartão",
+      "mes": "Mês",
+      "cpfDoTitular": "CPF do titular",
+      "1xDeR": "1x de R$",
+      "parcelasTemporariamenteIndisponiveis": "Parcelas temporariamente indisponíveis.",
+      "tentarNovamente": "Tentar novamente",
+      "opcoesOficiaisDoMercadoPago": "Opções de parcelamento do Mercado Pago.",
+      "pagamentoProcessadoComSegurancaPelo": "Pagamento processado com segurança pelo Mercado Pago. A EccoPet não guarda os dados do seu cartão.",
+      "pixAprovacaoRapida": "Pix — aprovação rápida.",
+      "oBoletoPermaneceEmAguardando": "O boleto permanece em “Aguardando compensação”. O pedido não é marcado como pago na emissão.",
+      "cpfDoPagador": "CPF do pagador",
+      "metodoDePagamentoOnline": "Método de pagamento online"
+    },
+    "checkoutPanel": {
+      "carrinhoVazio": "Seu carrinho está vazio.",
+      "verProdutos": "Ver produtos",
+      "haItensNoCarrinhoQue": "Há itens no carrinho que precisam de correção antes do pagamento.",
+      "voltarAoCarrinho": "Voltar ao carrinho",
+      "seuPedido": "Seu pedido",
+      "resumoDoPedido": "Resumo do pedido",
+      "editarCarrinho": "Editar carrinho",
+      "limparCarrinho": "Limpar carrinho",
+      "pagamentoConcluido": "Pagamento concluído:",
+      "dadosDeEntrega": "Dados de entrega",
+      "observacoes": "Observações",
+      "continuarPagamentosPendentes": "Continuar pagamentos pendentes",
+      "total": "TOTAL",
+      "continuarPagamento": "Continuar pagamento",
+      "desejaRemoverTodosOsItens": "Deseja remover todos os itens do carrinho?",
+      "cancelar": "Cancelar",
+      "frete": "Frete",
+      "cobrancaMensalAnualRecorrente": "Cobrança mensal/anual recorrente",
+      "totalGeral": "Total geral",
+      "freteDescontoETotalSao": "Frete, desconto e total são confirmados no pagamento. O pedido só fica pago após a confirmação do Mercado Pago.",
+      "pagamentoProcessadoComSegurancaPelo": "Pagamento processado com segurança pelo Mercado Pago.",
+      "preparandoPedido": "Preparando pedido…",
+      "pontoDeReferenciaHorarioPreferido": "Ponto de referência, horário preferido..."
+    },
+    "checkoutSteps": {
+      "pedidoConfirmado": "Pedido confirmado!",
+      "pedido": "Pedido #",
+      "receberEmEnderecoAlternativo": "Receber em endereço alternativo",
+      "localDeRetirada": "Local de retirada",
+      "horario": "Horário:",
+      "responsavel": "Responsável:",
+      "modalidadeDoServico": "Modalidade do serviço",
+      "presencialLocalDoParceiro": "Presencial (local do parceiro)",
+      "domiciliarSeuEndereco": "Domiciliar (seu endereço)",
+      "onlineLinkChatVideo": "Online (link/chat/vídeo)",
+      "pagamentoRealSeraAtivadoNa": "Os pagamentos aqui são apenas de teste.",
+      "saldoInsuficienteDisponivel": "Saldo insuficiente. Disponível:",
+      "enderecoDeCobrancaDiferenteDo": "Endereço de cobrança diferente do de entrega",
+      "reviseSeusDadosEConfirme": "Revise seus dados e confirme. Reembolsos PIX/dinheiro/transferência convertem automaticamente para Saldo EccoPet.",
+      "voltar": "Voltar",
+      "continuar": "Continuar",
+      "freteRetirada": "Frete/retirada",
+      "total": "Total",
+      "eMail": "E-mail",
+      "enderecoDeEntrega": "Endereço de entrega",
+      "enderecoAlternativo": "Endereço alternativo",
+      "nomeDoTerceiro": "Nome do terceiro",
+      "observacoesDeEntregaAgendamento": "Observações de entrega/agendamento",
+      "enderecoDeCobranca": "Endereço de cobrança",
+      "cupomDeDesconto": "Cupom de desconto"
+    },
+    "paymentWaitUi": {
+      "statusPendenteOVencimentoSera": "Status: pendente. O vencimento será informado no boleto.",
+      "boletoInvalidoExpiradoVencimento": "Boleto inválido/expirado. Vencimento:"
+    },
+    "productDetailContent": {
+      "produtoNaoEncontrado": "Produto não encontrado.",
+      "voltarAosProdutos": "Voltar aos produtos",
+      "esgotado": "Esgotado",
+      "especie": "Espécie:",
+      "freteGratis": "Frete grátis",
+      "entregaEm": "Entrega em ~",
+      "adicionarAoCarrinho": "Adicionar ao carrinho",
+      "compraProtegidaEccopetVerifiqueCompatibilidade": "Compra protegida EccoPet. Verifique compatibilidade com seu pet antes de medicamentos ou suplementos.",
+      "especificacoes": "Especificações",
+      "avaliacoes": "Avaliações (",
+      "aindaSemAvaliacoes": "Ainda sem avaliações.",
+      "produtosRelacionados": "Produtos relacionados",
+      "quantidade": "Quantidade",
+      "diminuirQuantidade": "Diminuir quantidade",
+      "aumentarQuantidade": "Aumentar quantidade",
+      "solicitarOrcamento": "Solicitar orçamento"
+    },
+    "serviceDetailContent": {
+      "servicoNaoEncontrado": "Serviço não encontrado.",
+      "voltarAosServicos": "Voltar aos serviços",
+      "emergencia": "Emergência",
+      "referenciaComercialOEstabelecimentoE": "Preço de referência definido pelo prestador. Cirurgias e exames complexos exigem orçamento; não é um preço final garantido.",
+      "aPartirDoPrecoInformado": "A partir do preço informado pelo prestador.",
+      "domicilio": "Domicílio",
+      "datasDisponiveis": "Datas disponíveis",
+      "solicitarOrcamentoPersonalizado": "Solicitar orçamento personalizado",
+      "avaliacoes": "Avaliações",
+      "semAvaliacoesAinda": "Sem avaliações ainda.",
+      "servicosRelacionados": "Serviços relacionados",
+      "solicitarOrcamento": "Solicitar orçamento"
+    },
+    "publicServiceDetail": {
+      "carregando": "Carregando...",
+      "tentarNovamente": "Tentar novamente",
+      "voltar": "Voltar",
+      "duracao": "Duração:",
+      "facaLoginParaAgendarVisitantes": "Faça login para agendar. Visitantes podem visualizar serviços sem cadastro."
+    },
+    "partnerProfileContent": {
+      "parceiroNaoEncontrado": "Parceiro não encontrado.",
+      "gestao": "Gestão",
+      "conclusao": "Conclusão",
+      "horario": "Horário:",
+      "visaoGeral": "Visão geral",
+      "produtos": "Produtos (",
+      "servicos": "Serviços (",
+      "portfolio": "Portfólio",
+      "avaliacoes": "Avaliações",
+      "metricas": "Métricas",
+      "politicas": "Políticas",
+      "produtosEmDestaque": "Produtos em destaque",
+      "servicosPopulares": "Serviços populares",
+      "servicoPersonalizadoViaChat": "Serviço personalizado via chat",
+      "descrevaSuaNecessidadeRecebaOrcamento": "Descreva sua necessidade, receba orçamento e compre dentro do prazo.",
+      "solicitarServicoPersonalizado": "Solicitar serviço personalizado",
+      "metricasEInsights": "Métricas e Insights",
+      "abrirPainelCompleto": "Abrir painel completo",
+      "areasAtendidas": "Áreas atendidas",
+      "vendasServicos": "Vendas/serviços",
+      "semProdutos": "Sem produtos",
+      "esteParceiroAindaNaoCadastrou": "Este parceiro ainda não cadastrou produtos.",
+      "semServicos": "Sem serviços",
+      "esteParceiroAindaNaoCadastrou2": "Este parceiro ainda não cadastrou serviços.",
+      "portfolioVazio": "Portfólio vazio",
+      "fotosECasesSeraoExibidos": "Fotos e cases serão exibidos aqui.",
+      "semAvaliacoes": "Sem avaliações",
+      "esteParceiroAindaNaoRecebeu": "Este parceiro ainda não recebeu avaliações."
+    },
+    "favoritesPageContent": {
+      "carregandoFavoritos": "Carregando favoritos...",
+      "tentarNovamente": "Tentar novamente",
+      "remover": "Remover",
+      "voceAindaNaoAdicionouFavoritos": "Você ainda não adicionou favoritos.",
+      "salveProdutosEServicosPara": "Salve produtos e serviços para encontrá-los rapidamente depois."
+    },
+    "searchPageContent": {
+      "criterio": "Critério",
+      "nenhumResultado": "Nenhum resultado",
+      "tenteOutrosTermosOuAjuste": "Tente outros termos ou ajuste os filtros."
+    },
+    "eccopetSaudeBeneficios": {
+      "eccopetSaude": "EccoPet Saúde",
+      "meusBeneficios": "Meus benefícios",
+      "periodoComercialRegistradoNoHealth": "Período do plano registrado no perfil de saúde do seu pet. Não é seguro e não há cobrança recorrente automática.",
+      "cadastreUmPetParaVer": "Cadastre um pet para ver benefícios.",
+      "nenhumPlanoEccopetSaudeRegistrado": "Nenhum plano EccoPet Saúde registrado para este pet.",
+      "redeDisponivel": "Rede disponível",
+      "historico": "Histórico",
+      "emergencia": "Emergência"
+    },
+    "eccopetSaudePage": {
+      "saudeDoSeuPetEm": "Saúde do seu pet em um só lugar.",
+      "prevencaoAcompanhamentoEAcessoA": "Prevenção, acompanhamento e acesso a uma rede de cuidados integrada à EccoPet. Não é um produto de seguro e não há cobrança recorrente automática.",
+      "compraPagaAindaNaoEsta": "Os planos pagos ainda não estão disponíveis.",
+      "sau006Sau007E": "Enquanto os planos estão em beta, o acesso é registrado por 30 dias com renovação manual, sem cobrança recorrente.",
+      "selecionarPet": "Selecionar pet",
+      "emergenciaComBubis": "Emergência com Bubis",
+      "meusBeneficiosHistorico": "Meus benefícios / histórico",
+      "redeDisponivel": "Rede disponível",
+      "pet": "Pet"
+    },
+    "customServiceForm": {
+      "solicitacaoEnviada": "Solicitação enviada!",
+      "suaDemandaFoiEnviadaPara": "Sua demanda foi enviada para parceiros verificados. Você receberá propostas em breve.",
+      "statusDaSolicitacao": "Status da solicitação",
+      "statusAtualAguardandoRespostasDos": "Status atual — aguardando respostas dos parceiros",
+      "novaSolicitacao": "Nova solicitação",
+      "solicitarServicoPersonalizado": "Solicitar serviço personalizado",
+      "descrevaSuaNecessidadeSobMedida": "Descreva sua necessidade sob medida. Parceiros enviarão propostas personalizadas.",
+      "nomeDoPet": "Nome do pet",
+      "especie": "Espécie",
+      "cao": "Cão",
+      "medio": "Médio",
+      "urgencia": "Urgência",
+      "media": "Média",
+      "emergencia": "Emergência",
+      "descricaoDetalhada": "Descrição detalhada *",
+      "localizacao": "Localização",
+      "horarioDesejado": "Horário desejado",
+      "orcamentoEstimadoR": "Orçamento estimado (R$)",
+      "aceitarReceberPropostasDeParceiros": "Aceitar receber propostas de parceiros",
+      "observacoes": "Observações",
+      "enviarSolicitacao": "Enviar solicitação",
+      "descrevaComDetalhesOQue": "Descreva com detalhes o que precisa...",
+      "informacoesAdicionais": "Informações adicionais"
+    }
+  },
+  "brand": {
+    "tagline": "Tecnologia para uma vida pet melhor"
+  },
+  "mkt2": {
+    "cartPanel": {
+      "adicionadoAoCarrinho": "Adicionado ao carrinho.",
+      "erro": "Erro"
+    },
+    "checkoutPanel": {
+      "naoFoiPossivelCarregarA": "Não foi possível carregar a configuração do Mercado Pago.",
+      "naoFoiPossivelAtualizarA": "Não foi possível atualizar a quantidade.",
+      "naoFoiPossivelRemoverO": "Não foi possível remover o item.",
+      "facaLoginComUmE": "Faça login com um e-mail válido para pagar online.",
+      "naoFoiPossivelCriarO": "Não foi possível criar o pedido. Tente novamente.",
+      "configuracaoDoMercadoPagoIndisponivel": "O Mercado Pago está indisponível no momento."
+    },
+    "checkoutSteps": {
+      "cupomInvalido": "Cupom inválido.",
+      "informeUmTelefoneParaFinalizar": "Informe um telefone para finalizar o pedido.",
+      "erroAoConfirmarPedido": "Não foi possível confirmar o pedido"
+    },
+    "eccopetSaudeBeneficios": {
+      "naoFoiPossivelCarregarOs": "Não foi possível carregar os benefícios."
+    },
+    "eccopetSaudePage": {
+      "selecioneUmPet": "Selecione um pet.",
+      "naoFoiPossivelAtivar": "Não foi possível ativar."
+    },
+    "favoritesPageContent": {
+      "naoFoiPossivelCarregarOs": "Não foi possível carregar os favoritos.",
+      "naoFoiPossivelAtualizarO": "Não foi possível atualizar o favorito.",
+      "parceiro": "Parceiro"
+    },
+    "mercadoPagoCheckout": {
+      "configuracaoIndisponivel": "Configuração indisponível",
+      "pedidoIndisponivelParaPagamento": "Este pedido não pode ser pago agora.",
+      "falhaNoPagamento": "O pagamento falhou",
+      "aguardeOCalculoDasParcelas": "Aguarde o cálculo das parcelas.",
+      "calculeAsParcelasAntesDe": "Calcule as parcelas antes de pagar.",
+      "selecioneUmaParcelaValida": "Selecione uma parcela válida.",
+      "sdkMercadoPagoNaoCarregado": "O Mercado Pago não carregou. Recarregue a página.",
+      "bandeiraDoCartaoNaoIdentificada": "Bandeira do cartão não reconhecida",
+      "dadosDoCartaoInvalidos": "Dados do cartão inválidos.",
+      "informeNomeSobrenomeECpf": "Informe nome, sobrenome e CPF do pagador para emitir o boleto.",
+      "oPagamentoNaoFoiCriado": "O pagamento não foi criado. Nenhuma cobrança foi realizada.",
+      "checkoutOnlineIndisponivel": "Checkout online indisponível.",
+      "pixAprovacaoRapida": "Pix — aprovação rápida",
+      "boletoBancario": "Boleto bancário",
+      "cartaoDeCredito": "Cartão de crédito",
+      "cartao": "Cartão",
+      "aguardandoCompensacao": "Aguardando compensação",
+      "pagamentoRecusado": "Pagamento recusado pelo emissor do cartão."
+    },
+    "partnerProfileContent": {
+      "todas": "Todas"
+    },
+    "publicProductsList": {
+      "produtoAdicionadoAoCarrinho": "Produto adicionado ao carrinho.",
+      "facaLoginParaAdicionarAo": "Faça login para adicionar ao carrinho."
+    },
+    "publicServiceDetail": {
+      "servicoNaoEncontrado": "Serviço não encontrado.",
+      "naoFoiPossivelCarregarO": "Não foi possível carregar o serviço."
+    },
+    "searchPageContent": {
+      "produto": "Produto",
+      "servico": "Serviço",
+      "buscaNoMarketplace": "Busca no Marketplace"
+    },
+    "searchPanel": {
+      "todos": "Todos",
+      "produtos": "Produtos",
+      "servicos": "Serviços"
+    }
+  },
+  "mkt3": {
+    "pay": {
+      "cardLabel": "Cartão",
+      "cardTitle": "Cartão",
+      "cardHint": "Cartão de crédito, processado com segurança pelo Mercado Pago.",
+      "pixHint": "QR Code válido por 5 minutos.",
+      "boletoHint": "Confirmado quando o banco compensar o pagamento.",
+      "pix": "Pix",
+      "boleto": "Boleto"
+    },
+    "steps": {
+      "identification": "Identificação",
+      "address": "Endereço",
+      "delivery": "Entrega/Retirada",
+      "payment": "Pagamento",
+      "review": "Revisão",
+      "confirmation": "Confirmação",
+      "card": "Cartão de crédito",
+      "wallet": "Saldo EccoPet",
+      "free": "Grátis",
+      "confirmOrder": "Confirmar pedido",
+      "processing": "Processando...",
+      "deliveryLabel": "Entrega:",
+      "paymentLabel": "Pagamento:"
+    },
+    "custom": {
+      "awaiting": "Aguardando propostas",
+      "proposals": "Proposta recebida",
+      "negotiating": "Em negociação",
+      "hired": "Contratado",
+      "completed": "Concluído"
+    },
+    "cat": {
+      "all": "Todas as categorias",
+      "accessories": "Acessórios",
+      "food": "Rações",
+      "hygiene": "Higiene",
+      "toys": "Brinquedos",
+      "health": "Saúde"
+    },
+    "ptype": {
+      "petshop": "Pet Shop",
+      "clinic": "Clínica Veterinária",
+      "vet": "Veterinário",
+      "provider": "Prestador de serviço",
+      "ong": "ONG",
+      "seller": "Vendedor",
+      "store": "Loja parceira"
+    },
+    "partner": {
+      "chat": "Conversar com o parceiro"
+    },
+    "reviewsCount": "{count} avaliações",
+    "quoteFor": "Solicito orçamento para {name}",
+    "urgentFee": "Taxa de urgência: {fee}. Cobrada só em atendimento de emergência, não por marcar urgência.",
+    "servicesFound": "{count} serviço(s) encontrado(s)",
+    "periodActive": "Período ativo",
+    "periodEnded": "Período encerrado",
+    "recurring": "Cobrança recorrente",
+    "yes": "sim",
+    "no": "não",
+    "betaAccess": "Acesso beta de {days} dias registrado. Sem cobrança recorrente.",
+    "field": {
+      "ai": "IA EccoPet",
+      "price": "Preço",
+      "rating": "Avaliação",
+      "location": "Localização",
+      "type": "Tipo"
+    }
   }
 }

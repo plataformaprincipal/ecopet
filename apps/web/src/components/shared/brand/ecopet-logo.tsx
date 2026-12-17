@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useOptionalTranslation } from "@/providers/i18n-provider";
 import { BrandMark, type BrandMarkTone } from "./brand-mark";
 
 /** Mantido para OG/PWA/legacy — favicon SVG é preferido na fundação */
@@ -62,6 +63,8 @@ function Wordmark({
   compact?: boolean;
   showTagline?: boolean;
 }) {
+  const i18n = useOptionalTranslation();
+  const tagline = i18n ? i18n.t("brand.tagline") : "Tecnologia para uma vida pet melhor";
   /** White pure only on dark/green brand surfaces — never grayish cream */
   const onDarkSurface = variant === "dark" || variant === "full" || variant === "vertical";
   return (
@@ -82,7 +85,7 @@ function Wordmark({
             onDarkSurface ? "text-white/80" : "text-ecopet-gray dark:text-white/70"
           )}
         >
-          Tecnologia para uma vida pet melhor
+          {tagline}
         </span>
       )}
     </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+import type { TranslationKey } from "@/lib/i18n/types";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,8 +31,8 @@ import { avatarAlt } from "@/lib/accessibility/image-alt";
 import { cn } from "@/lib/utils";
 
 const TYPE_LABELS: Record<string, string> = {
-  petshop: "Pet Shop", clinic: "Clínica Veterinária", veterinarian: "Veterinário",
-  provider: "Prestador de Serviço", ong: "ONG", seller: "Seller", store: "Loja Parceira",
+  petshop: "mkt3.ptype.petshop", clinic: "mkt3.ptype.clinic", veterinarian: "mkt3.ptype.vet",
+  provider: "mkt3.ptype.provider", ong: "mkt3.ptype.ong", seller: "mkt3.ptype.seller", store: "mkt3.ptype.store",
 };
 
 interface PartnerProfileContentProps {
@@ -39,6 +42,7 @@ interface PartnerProfileContentProps {
 }
 
 export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileContentProps) {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const defaultTab = searchParams.get("tab") ?? "overview";
   const { toggleFavoritePartner, isFavoritePartner, addQuoteToCart } = useMarketplaceStore();
@@ -64,7 +68,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
   }, [id]);
 
   if (loading) return <div className="animate-pulse space-y-4"><div className="h-48 rounded-2xl bg-ecopet-gray/10" /><div className="h-32 rounded-2xl bg-ecopet-gray/10" /></div>;
-  if (!partner) return <p className="text-ecopet-gray">Parceiro não encontrado.</p>;
+  if (!partner) return <p className="text-ecopet-gray">{t("mkt.partnerProfileContent.parceiroNaoEncontrado")}</p>;
 
   const fav = isFavoritePartner(partner.id);
   const filteredReviews = reviewFilter > 0 ? reviews.filter((r) => r.rating >= reviewFilter) : reviews;
@@ -73,7 +77,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
   const isOpen = partner.isOpen ?? true;
 
   if (tabOnly) {
-    return renderTabContent(tabOnly, { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart });
+    return renderTabContent(tabOnly, { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart, t });
   }
 
   return (
@@ -97,7 +101,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
                   {isOpen ? "Aberto" : "Fechado"}
                 </Badge>
               </div>
-              <p className="text-sm text-ecopet-gray">{TYPE_LABELS[partner.type]}</p>
+              <p className="text-sm text-ecopet-gray">{TYPE_LABELS[partner.type] ? t(TYPE_LABELS[partner.type] as TranslationKey) : partner.type}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -106,64 +110,64 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
               participantUserId={partner.id}
               contextType="GENERAL"
               label="Conversar"
-              ariaLabel="Conversar com parceiro"
+              ariaLabel={t("mkt3.partner.chat")}
             />
             <Button size="sm" variant={fav ? "default" : "outline"} onClick={() => toggleFavoritePartner(partner.id)}>
               <Heart className={cn("h-4 w-4", fav && "fill-white")} /> Seguir
             </Button>
             <Button size="sm" variant="outline" asChild><Link href={`/marketplace/personalizados?partner=${partner.id}`}><Sparkles className="h-4 w-4" /> Contratar</Link></Button>
             {expanded && (
-              <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?manage=1`}><Settings className="h-4 w-4" /> Gestão</Link></Button>
+              <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?manage=1`}><Settings className="h-4 w-4" /> {t("mkt.partnerProfileContent.gestao")}</Link></Button>
             )}
           </div>
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatPill label="Nota" value={`${partner.rating}★`} />
-          <StatPill label="Vendas/serviços" value={partner.salesCount.toLocaleString()} />
+          <StatPill label={t("mkt.partnerProfileContent.vendasServicos")} value={partner.salesCount.toLocaleString()} />
           <StatPill label="Qualidade" value={`${qualityIndex}%`} icon={Shield} />
           <StatPill label="Resposta" value={partner.responseTime} icon={Clock} />
         </div>
 
         <div className="mt-3 flex flex-wrap gap-4 text-sm text-ecopet-gray">
           <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> {partner.location} · {partner.distanceKm} km</span>
-          <span>{partner.reviewCount} avaliações</span>
-          <span>Conclusão {partner.completionRate ?? 96}%</span>
+          <span>{t("mkt3.reviewsCount", { count: String(partner.reviewCount) })}</span>
+          <span>{t("mkt.partnerProfileContent.conclusao")} {partner.completionRate ?? 96}%</span>
         </div>
 
         <p className="mt-3 text-sm text-ecopet-gray">{partner.description}</p>
         <div className="mt-2 flex flex-wrap gap-1">
           {partner.categories.map((c) => <Badge key={c} variant="default">{c}</Badge>)}
         </div>
-        <p className="mt-2 text-xs text-ecopet-gray">Horário: {partner.hours}</p>
+        <p className="mt-2 text-xs text-ecopet-gray">{t("mkt.partnerProfileContent.horario")} {partner.hours}</p>
       </div>
 
       <Tabs defaultValue={defaultTab === "products" || defaultTab === "services" ? defaultTab : "overview"} className="mt-8">
         <TabsList className="flex h-auto w-full flex-wrap">
-          <TabsTrigger value="overview">Visão geral</TabsTrigger>
-          <TabsTrigger value="products">Produtos ({products.length})</TabsTrigger>
-          <TabsTrigger value="services">Serviços ({services.length})</TabsTrigger>
+          <TabsTrigger value="overview">{t("mkt.partnerProfileContent.visaoGeral")}</TabsTrigger>
+          <TabsTrigger value="products">{t("mkt.partnerProfileContent.produtos")}{products.length})</TabsTrigger>
+          <TabsTrigger value="services">{t("mkt.partnerProfileContent.servicos")}{services.length})</TabsTrigger>
           <TabsTrigger value="custom">Personalizados</TabsTrigger>
-          <TabsTrigger value="portfolio">Portfólio</TabsTrigger>
-          <TabsTrigger value="reviews">Avaliações</TabsTrigger>
+          <TabsTrigger value="portfolio">{t("mkt.partnerProfileContent.portfolio")}</TabsTrigger>
+          <TabsTrigger value="reviews">{t("mkt.partnerProfileContent.avaliacoes")}</TabsTrigger>
           {expanded && <TabsTrigger value="quality">Qualidade</TabsTrigger>}
           {expanded && <TabsTrigger value="chat">Chat</TabsTrigger>}
-          {expanded && <TabsTrigger value="metrics">Métricas</TabsTrigger>}
+          {expanded && <TabsTrigger value="metrics">{t("mkt.partnerProfileContent.metricas")}</TabsTrigger>}
           <TabsTrigger value="about">Sobre</TabsTrigger>
-          <TabsTrigger value="policies">Políticas</TabsTrigger>
+          <TabsTrigger value="policies">{t("mkt.partnerProfileContent.politicas")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-6">
           <div className="grid gap-4 lg:grid-cols-2">
             {products.slice(0, 2).length > 0 && (
               <div>
-                <h3 className="mb-3 flex items-center gap-2 font-semibold"><Package className="h-4 w-4" /> Produtos em destaque</h3>
+                <h3 className="mb-3 flex items-center gap-2 font-semibold"><Package className="h-4 w-4" /> {t("mkt.partnerProfileContent.produtosEmDestaque")}</h3>
                 <div className="grid gap-3 sm:grid-cols-2">{products.slice(0, 2).map((p) => <ProductCard key={p.id} product={p} compact />)}</div>
               </div>
             )}
             {services.slice(0, 2).length > 0 && (
               <div>
-                <h3 className="mb-3 flex items-center gap-2 font-semibold"><Wrench className="h-4 w-4" /> Serviços populares</h3>
+                <h3 className="mb-3 flex items-center gap-2 font-semibold"><Wrench className="h-4 w-4" /> {t("mkt.partnerProfileContent.servicosPopulares")}</h3>
                 <div className="grid gap-3">{services.slice(0, 2).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
               </div>
             )}
@@ -172,7 +176,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
 
         <TabsContent value="products" className="mt-6">
           {products.length === 0 ? (
-            <EmptyState icon={Package} title="Sem produtos" description="Este parceiro ainda não cadastrou produtos." />
+            <EmptyState icon={Package} title={t("mkt.partnerProfileContent.semProdutos")} description={t("mkt.partnerProfileContent.esteParceiroAindaNaoCadastrou")} />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {products.map((p) => <ProductCard key={p.id} product={p} />)}
@@ -182,7 +186,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
 
         <TabsContent value="services" className="mt-6">
           {services.length === 0 ? (
-            <EmptyState icon={Package} title="Sem serviços" description="Este parceiro ainda não cadastrou serviços." />
+            <EmptyState icon={Package} title={t("mkt.partnerProfileContent.semServicos")} description={t("mkt.partnerProfileContent.esteParceiroAindaNaoCadastrou2")} />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => <ServiceCard key={s.id} service={s} />)}
@@ -192,10 +196,10 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
 
         <TabsContent value="custom" className="mt-6 space-y-4">
           <div className="rounded-[16px] border border-ecopet-yellow/30 bg-ecopet-yellow/5 p-4">
-            <p className="font-semibold">Serviço personalizado via chat</p>
-            <p className="mt-1 text-sm text-ecopet-gray">Descreva sua necessidade, receba orçamento e compre dentro do prazo.</p>
+            <p className="font-semibold">{t("mkt.partnerProfileContent.servicoPersonalizadoViaChat")}</p>
+            <p className="mt-1 text-sm text-ecopet-gray">{t("mkt.partnerProfileContent.descrevaSuaNecessidadeRecebaOrcamento")}</p>
             <Button className="mt-3" size="sm" asChild>
-              <Link href={`/marketplace/chat?partner=${partner.id}&type=custom_quote`}>Solicitar serviço personalizado</Link>
+              <Link href={`/marketplace/chat?partner=${partner.id}&type=custom_quote`}>{t("mkt.partnerProfileContent.solicitarServicoPersonalizado")}</Link>
             </Button>
           </div>
           {partnerQuotes.map((q) => (
@@ -204,11 +208,11 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
         </TabsContent>
 
         <TabsContent value="portfolio" className="mt-6">
-          {renderTabContent("portfolio", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart })}
+          {renderTabContent("portfolio", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart, t })}
         </TabsContent>
 
         <TabsContent value="reviews" className="mt-6">
-          {renderTabContent("reviews", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart })}
+          {renderTabContent("reviews", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart, t })}
         </TabsContent>
 
         {expanded && (
@@ -223,18 +227,18 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
           <TabsContent value="metrics" className="mt-6">
             <div className="rounded-[16px] border border-ecopet-green/20 p-6 text-center">
               <BarChart3 className="mx-auto h-10 w-10 text-ecopet-green" />
-              <p className="mt-2 font-semibold">Métricas e Insights</p>
-              <Button className="mt-3" asChild><Link href="/insights?scope=partner">Abrir painel completo</Link></Button>
+              <p className="mt-2 font-semibold">{t("mkt.partnerProfileContent.metricasEInsights")}</p>
+              <Button className="mt-3" asChild><Link href="/insights?scope=partner">{t("mkt.partnerProfileContent.abrirPainelCompleto")}</Link></Button>
             </div>
           </TabsContent>
         )}
 
         <TabsContent value="about" className="mt-6">
-          {renderTabContent("about", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart })}
+          {renderTabContent("about", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart, t })}
         </TabsContent>
 
         <TabsContent value="policies" className="mt-6">
-          {renderTabContent("policies", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart })}
+          {renderTabContent("policies", { partner, products, services, reviews, filteredReviews, reviewFilter, setReviewFilter, partnerQuotes, addQuoteToCart, t })}
         </TabsContent>
       </Tabs>
     </div>
@@ -242,6 +246,7 @@ export function PartnerProfileContent({ id, expanded, tabOnly }: PartnerProfileC
 }
 
 function StatPill({ label, value, icon: Icon }: { label: string; value: string; icon?: typeof Shield }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-xl border border-ecopet-gray/10 bg-ecopet-gray/5 px-3 py-2 text-center dark:bg-white/5">
       {Icon && <Icon className="mx-auto h-4 w-4 text-ecopet-green" />}
@@ -263,14 +268,15 @@ function renderTabContent(
     setReviewFilter: (n: number) => void;
     partnerQuotes: CustomQuote[];
     addQuoteToCart: (id: string) => void;
+    t: ReturnType<typeof useTranslation>["t"];
   }
 ) {
-  const { partner, reviews, filteredReviews, reviewFilter, setReviewFilter } = ctx;
+  const { partner, reviews, filteredReviews, reviewFilter, setReviewFilter, t } = ctx;
 
   switch (tab) {
     case "portfolio":
       return partner.portfolio.length === 0 ? (
-        <EmptyState icon={Package} title="Portfólio vazio" description="Fotos e cases serão exibidos aqui." />
+        <EmptyState icon={Package} title={t("mkt.partnerProfileContent.portfolioVazio")} description={t("mkt.partnerProfileContent.fotosECasesSeraoExibidos")} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {partner.portfolio.map((item) => (
@@ -289,12 +295,12 @@ function renderTabContent(
           <div className="mb-4 flex gap-2">
             {[0, 5, 4, 3].map((n) => (
               <button key={n} type="button" onClick={() => setReviewFilter(n)} className={cn("rounded-full px-3 py-1 text-xs font-semibold", reviewFilter === n ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}>
-                {n === 0 ? "Todas" : `${n}★+`}
+                {n === 0 ? t("mkt2.partnerProfileContent.todas") : `${n}★+`}
               </button>
             ))}
           </div>
           {filteredReviews.length === 0 ? (
-            <EmptyState icon={Star} title="Sem avaliações" description="Este parceiro ainda não recebeu avaliações." />
+            <EmptyState icon={Star} title={t("mkt.partnerProfileContent.semAvaliacoes")} description={t("mkt.partnerProfileContent.esteParceiroAindaNaoRecebeu")} />
           ) : (
             <div className="space-y-4">
               {filteredReviews.map((r) => (
@@ -318,7 +324,7 @@ function renderTabContent(
       return (
         <div className="prose prose-sm max-w-none dark:prose-invert">
           <p>{partner.description}</p>
-          <h3 className="mt-4 font-semibold">Áreas atendidas</h3>
+          <h3 className="mt-4 font-semibold">{t("mkt.partnerProfileContent.areasAtendidas")}</h3>
           <p>{partner.categories.join(", ")}</p>
         </div>
       );

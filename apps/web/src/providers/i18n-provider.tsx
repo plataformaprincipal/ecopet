@@ -100,3 +100,8 @@ export function useTranslation() {
   if (!ctx) throw new Error("useTranslation must be used within I18nProvider");
   return ctx;
 }
+
+/** Como useTranslation, mas retorna null fora do I18nProvider (ex.: global-error). */
+export function useOptionalTranslation() {
+  return useContext(I18nContext);
+}

@@ -92,7 +92,7 @@ export function SearchPanel() {
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ecopet-gray/10 bg-white px-4 py-4 dark:bg-card">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-5 w-5 text-ecopet-green" />
-            <h2 className="font-display text-lg font-bold">Busca avançada</h2>
+            <h2 className="font-display text-lg font-bold">{t("mkt.searchPanel.buscaAvancada")}</h2>
           </div>
           <Button size="icon" variant="ghost" onClick={() => setSearchPanelOpen(false)}>
             <X className="h-5 w-5" />
@@ -101,10 +101,10 @@ export function SearchPanel() {
 
         <div className="space-y-6 p-4">
           <div>
-            <label className="text-sm font-medium">Buscar no Marketplace</label>
+            <label className="text-sm font-medium">{t("mkt.searchPanel.buscarNoMarketplace")}</label>
             <div className="mt-2 flex gap-2">
               <Input
-                placeholder="Buscar ração, banho, veterinário..."
+                placeholder={t("mkt.searchPanel.buscarRacaoBanhoVeterinario")}
                 value={filters.query}
                 onChange={(e) => setFilters({ query: e.target.value })}
                 onKeyDown={(e) => e.key === "Enter" && handleSearch()}
@@ -117,7 +117,7 @@ export function SearchPanel() {
 
           {searchHistory.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase text-ecopet-gray">Histórico</p>
+              <p className="mb-2 text-xs font-semibold uppercase text-ecopet-gray">{t("mkt.searchPanel.historico")}</p>
               <div className="flex flex-wrap gap-2">
                 {searchHistory.map((h) => (
                   <button
@@ -136,9 +136,9 @@ export function SearchPanel() {
           {activeTags.length > 0 && (
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase text-ecopet-gray">Filtros ativos</p>
+                <p className="text-xs font-semibold uppercase text-ecopet-gray">{t("mkt.searchPanel.filtrosAtivos")}</p>
                 <button type="button" className="text-xs text-ecopet-green" onClick={resetFilters}>
-                  Limpar tudo
+                  {t("mkt.searchPanel.limparTudo")}
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -153,9 +153,9 @@ export function SearchPanel() {
             <label className="text-sm font-medium">Tipo</label>
             <div className="mt-2 flex flex-wrap gap-2">
               {[
-                { v: "", l: "Todos" },
-                { v: "product", l: "Produtos" },
-                { v: "service", l: "Serviços" },
+                { v: "", l: t("mkt2.searchPanel.todos") },
+                { v: "product", l: t("mkt2.searchPanel.produtos") },
+                { v: "service", l: t("mkt2.searchPanel.servicos") },
                 { v: "custom", l: "Personalizado" },
               ].map(({ v, l }) => (
                 <button
@@ -195,7 +195,7 @@ export function SearchPanel() {
                 });
               }}
             >
-              <option value="">Todas</option>
+              <option value="">{t("mkt.searchPanel.todas")}</option>
               {CATEGORY_OPTIONS.map((c) => (
                 <option
                   key={`${c.source}-${c.slug}`}
@@ -209,7 +209,7 @@ export function SearchPanel() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium">Preço mín.</label>
+              <label className="text-sm font-medium">{t("mkt.searchPanel.precoMin")}</label>
               <Input
                 type="number"
                 min={0}
@@ -218,7 +218,7 @@ export function SearchPanel() {
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Preço máx.</label>
+              <label className="text-sm font-medium">{t("mkt.searchPanel.precoMax")}</label>
               <Input
                 type="number"
                 min={0}
@@ -229,7 +229,7 @@ export function SearchPanel() {
           </div>
 
           <div>
-            <label className="text-sm font-medium">Avaliação mínima</label>
+            <label className="text-sm font-medium">{t("mkt.searchPanel.avaliacaoMinima")}</label>
             <select
               className="mt-2 flex h-11 w-full rounded-xl border px-4 text-sm"
               value={filters.minRating}
@@ -261,21 +261,21 @@ export function SearchPanel() {
           </div>
 
           <div>
-            <label className="text-sm font-medium">Espécie</label>
+            <label className="text-sm font-medium">{t("mkt.searchPanel.especie")}</label>
             <select
               className="mt-2 flex h-11 w-full rounded-xl border px-4 text-sm"
               value={filters.species}
               onChange={(e) => setFilters({ species: e.target.value })}
             >
-              <option value="">Todas</option>
-              <option value="dog">Cão</option>
+              <option value="">{t("mkt.searchPanel.todas")}</option>
+              <option value="dog">{t("mkt.searchPanel.cao")}</option>
               <option value="cat">Gato</option>
               <option value="bird">Ave</option>
             </select>
           </div>
 
           <div>
-            <label className="text-sm font-medium">Ordenar por</label>
+            <label className="text-sm font-medium">{t("mkt.searchPanel.ordenarPor")}</label>
             <select
               className="mt-2 flex h-11 w-full rounded-xl border px-4 text-sm"
               value={filters.sort}
@@ -288,7 +288,7 @@ export function SearchPanel() {
           </div>
 
           <Button className="w-full" size="lg" onClick={handleSearch}>
-            Aplicar filtros
+            {t("mkt.searchPanel.aplicarFiltros")}
           </Button>
         </div>
       </aside>
