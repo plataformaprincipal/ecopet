@@ -19,6 +19,14 @@ import {
   type PublicGuestTopic,
 } from "@/lib/ai/public-guest-intent";
 import {
+  assessGuestHealth,
+  guestEmergencyReply,
+  guestHealthFallbackReply,
+  guestHealthFooter,
+  guestHealthSystemLines,
+  resolveReplyLocale,
+} from "@/lib/ai/public-guest-health";
+import {
   readAdoptions,
   readPublicProducts,
   readPublicServices,
@@ -58,8 +66,9 @@ export async function runPublicGuestChat(input: {
   lat?: number;
   lng?: number;
 }): Promise<PublicGuestChatResult> {
-  const locale: AiLocale = normalizeLocale(input.locale);
   const message = sanitizeGuestMessage(input.message, guestMaxMessageChars());
+  // Responde no idioma da mensagem (PT-BR por padrão), não no idioma da interface.
+  const locale: AiLocale = message ? resolveReplyLocale(message, input.locale) : normalizeLocale(input.locale);
 
   if (!message) {
     return {
@@ -70,7 +79,22 @@ export async function runPublicGuestChat(input: {
     };
   }
 
-  const intent = classifyGuestIntent(message);
+  // Saúde vem antes do filtro de dados privados: "meu cachorro está vomitando"
+  // é uma pergunta de saúde, não um pedido de dados da conta.
+  const health = assessGuestHealth(message);
+  if (health.kind === "emergency") {
+    return {
+      reply: `${guestEmergencyReply(locale)}\n\n—\n${AI_SAFETY_DISCLAIMER[locale]}`,
+      available: true,
+      requiresSignIn: false,
+      topics: ["services"],
+    };
+  }
+  const isHealth = health.kind === "symptom";
+
+  const intent: ReturnType<typeof classifyGuestIntent> = isHealth
+    ? { kind: "public", topics: ["services"] }
+    : classifyGuestIntent(message);
   if (intent.kind === "private") {
     return {
       reply: guestSignInMessage(locale),
@@ -89,8 +113,8 @@ export async function runPublicGuestChat(input: {
     };
     console.warn("[public-guest-chat] fallback", diag);
     return {
-      reply: guestUnavailableMessage(locale),
-      available: false,
+      reply: isHealth ? guestHealthFallbackReply(locale) : guestUnavailableMessage(locale),
+      available: isHealth,
       requiresSignIn: false,
       topics: intent.topics,
       _diag: diag,
@@ -121,6 +145,9 @@ export async function runPublicGuestChat(input: {
       max_tokens: Math.min(GUEST_MAX_OUTPUT_TOKENS, AI_CONFIG.maxOutputTokens),
       messages: [
         { role: "system", content: buildGuestSystemPrompt(locale) },
+        ...(isHealth
+          ? [{ role: "system" as const, content: guestHealthSystemLines(locale).join("\n") }]
+          : []),
         ...(contextBlock ? [{ role: "system" as const, content: contextBlock }] : []),
         ...(input.pagePath
           ? [{ role: "system" as const, content: `Página atual do visitante: ${input.pagePath}` }]
@@ -138,8 +165,8 @@ export async function runPublicGuestChat(input: {
       };
       console.warn("[public-guest-chat] fallback", diag);
       return {
-        reply: guestUnavailableMessage(locale),
-        available: false,
+        reply: isHealth ? guestHealthFallbackReply(locale) : guestUnavailableMessage(locale),
+        available: isHealth,
         requiresSignIn: false,
         topics: intent.topics,
         _diag: diag,
@@ -157,7 +184,8 @@ export async function runPublicGuestChat(input: {
     }
 
     const disclaimer = AI_SAFETY_DISCLAIMER[locale];
-    const reply = raw.includes(disclaimer.slice(0, 40)) ? raw : `${raw}\n\n—\n${disclaimer}`;
+    const body = isHealth ? `${raw}\n\n${guestHealthFooter(locale)}` : raw;
+    const reply = body.includes(disclaimer.slice(0, 40)) ? body : `${body}\n\n—\n${disclaimer}`;
 
     return { reply, available: true, requiresSignIn: false, topics: intent.topics };
   } catch (error) {
@@ -171,8 +199,8 @@ export async function runPublicGuestChat(input: {
     };
     console.warn("[public-guest-chat] fallback", diag);
     return {
-      reply: guestUnavailableMessage(locale),
-      available: false,
+      reply: isHealth ? guestHealthFallbackReply(locale) : guestUnavailableMessage(locale),
+      available: isHealth,
       requiresSignIn: false,
       topics: intent.topics,
       _diag: diag,
