@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -122,6 +124,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </I18nProvider>
           </AccessibilityProvider>
         </ThemeProvider>
+        {/* Vercel Web Analytics e Speed Insights: sem cookies, dados agregados. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
