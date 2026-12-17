@@ -4141,5 +4141,614 @@
       "years": "{n} years old",
       "underOne": "under 1 year old"
     }
+  },
+  "cli": {
+    "homeAiComposer": {
+      "ola": "Hi,",
+      "pergunteQualquerCoisaSobreSeu": "Ask anything about your pet",
+      "tentarNovamente": "Try again",
+      "especialistasParaSeuPet": "Specialists for your pet",
+      "pet": "Pet",
+      "anexeDentroDoEspecialistaDe": "Attach files inside the tests or photo specialist",
+      "pergunteQualquerCoisaSobreSeu2": "Ask anything about your pet...",
+      "enviar": "Send"
+    },
+    "clientSidebar": {
+      "areaDoCliente": "Customer area",
+      "ola": "Hi,",
+      "mais": "More",
+      "maisFuncionalidadesDoCliente": "More customer features"
+    },
+    "clientReviewsPanel": {
+      "carregando": "Loading...",
+      "tentarNovamente": "Try again",
+      "voceAindaNaoAvaliouProdutos": "You haven't reviewed any products or services yet."
+    },
+    "clientSettingsPanels": {
+      "contrasteFonteLibrasEOutras": "Contrast, font size, sign language and other preferences are in the accessibility bar and in detailed settings.",
+      "abrirConfiguracoesDeAcessibilidade": "Open accessibility settings",
+      "escolhaOIdiomaDaInterface": "Choose the EccoPet interface language."
+    },
+    "clientShell": {
+      "ola": "Hi,"
+    },
+    "storiesBar": {
+      "seuStory": "Your story"
+    },
+    "socialSubNav": {
+      "navegacaoSocial": "Social navigation"
+    },
+    "reelsStoriesContent": {
+      "adocao": "Adoption",
+      "voltarAoFeed": "Back to feed"
+    },
+    "profilePageContent": {
+      "perfilNaoEncontrado": "Profile not found",
+      "nenhumPostAinda": "No posts yet",
+      "perfil": "Profile"
+    },
+    "storyComposer": {
+      "seuStory": "Your story",
+      "adicionarMidia": "Add media",
+      "cancelar": "Cancel",
+      "fechar": "Close",
+      "preVisualizacao": "Preview"
+    },
+    "explorePageContent": {
+      "buscarPetsHashtagsServicos": "Search pets, hashtags, services..."
+    },
+    "storyViewer": {
+      "carregando": "Loading…",
+      "fechar": "Close"
+    },
+    "postDetailContent": {
+      "voltarAoFeed": "Back to feed",
+      "publicacaoNaoEncontrada": "Post not found",
+      "publicacao": "Post"
+    },
+    "feedPostCard": {
+      "com": "with",
+      "maisAcoes": "More actions",
+      "salvar": "Save"
+    },
+    "trendsSavedContent": {
+      "tendenciasEccopet": "EccoPet trends",
+      "hashtagsETemasEmAlta": "Trending hashtags and topics in the pet community",
+      "carregando": "Loading...",
+      "nenhumPostSalvo": "No saved posts",
+      "salvePostsDoFeedPara": "Save posts from the feed to see them here",
+      "tendencias": "Trends"
+    },
+    "petForm": {
+      "cadastroDoPet": "Pet profile",
+      "especie": "Species *",
+      "raca": "Breed *",
+      "selecione": "Select",
+      "femea": "Female",
+      "dataDeNascimento": "Date of birth",
+      "nao": "No",
+      "numeroDoMicrochip": "Microchip number",
+      "historicoDeResgate": "Rescue history",
+      "restricaoAlimentar": "Dietary restriction",
+      "observacoesGerais": "General notes",
+      "cancelar": "Cancel",
+      "fotoDoPet": "Pet photo"
+    },
+    "weightChart": {
+      "nenhumRegistroDePesoAinda": "No weight records yet."
+    },
+    "petDetailView": {
+      "adocao": "Adoption",
+      "futuramenteAnalisaraSintomasVacinasAtrasadas": "Coming soon: it will look at symptoms, overdue vaccines, medical history, weight and diet.",
+      "saude": "Health",
+      "medicacoes": "Medications",
+      "historico": "History",
+      "restricaoAlimentar": "Dietary restriction:",
+      "observacoes": "Notes:",
+      "petEncontrado": "Pet found",
+      "prontuarioDigital": "Digital medical record",
+      "nenhumRegistroMedico": "No medical records.",
+      "evolucaoDePeso": "Weight over time",
+      "video": "Video",
+      "disponivelParaAdocao": "Available for adoption",
+      "removerDaAdocao": "Remove from adoption",
+      "linhaDoTempo": "Timeline",
+      "paginaPublicaQrCode": "Public page / QR code",
+      "novoRegistroMedico": "New medical record",
+      "titulo": "Title",
+      "veterinario": "Veterinarian",
+      "clinica": "Clinic",
+      "observacoes2": "Notes",
+      "dataAplicacao": "Date given",
+      "proximaDose": "Next dose",
+      "novaMedicacao": "New medication",
+      "frequencia": "Frequency",
+      "observacao": "Note",
+      "adicionarMidia": "Add media",
+      "urlDaMidia": "Media URL",
+      "taxaDeAdocaoR": "Adoption fee (R$)"
+    },
+    "myPetDashboard": {
+      "carregando": "Loading...",
+      "facaLoginParaGerenciarSeus": "Sign in to manage your pets.",
+      "entrar": "Sign in",
+      "voceAindaNaoCadastrouPets": "You haven't added any pets yet.",
+      "cadastrarPet": "Add pet",
+      "novoPet": "New pet",
+      "selecioneUmPet": "Select a pet."
+    },
+    "vaccinationBooklet": {
+      "estesAlertasSaoLembretesDe": "These alerts are record reminders. They don't replace veterinary advice.",
+      "aplicadaEm": "Given on",
+      "veterinario": "Veterinarian:",
+      "proximaDose": "Next dose:"
+    },
+    "seusDadosPanel": {
+      "seusDados": "Your details",
+      "salvarDados": "Save details",
+      "seuPerfilExigeConfirmacaoPor": "Your profile requires email confirmation in addition to your current password.",
+      "informeApenasASenhaAtual": "Enter only your current password and the new password.",
+      "devCodigo": "Dev: code =",
+      "eMail": "Email",
+      "endereco": "Address",
+      "senhaAtualObrigatoriaParaSalvar": "Current password (required to save)",
+      "codigoDoEMail": "Email code",
+      "novaSenha": "New password",
+      "confirmarNovaSenha": "Confirm new password"
+    },
+    "smartProfileHub": {
+      "perfil": "Profile"
+    },
+    "ngoModules": {
+      "impactoSocialTransparencia": "Social impact & transparency",
+      "areaSocial": "Social area",
+      "feedCampanhasAdocoesEEventos": "Feed, campaigns, adoptions and events",
+      "areaOperacional": "Operations",
+      "voluntariosAgendaEProcessos": "Volunteers, schedule and processes",
+      "areaDeResgate": "Rescue",
+      "animaisResgatadosTriagemEAdocao": "Rescued animals, screening and adoption",
+      "iaDeRiscoEAdocao": "Risk and adoption AI",
+      "areaDeDoacoes": "Donations",
+      "arrecadacaoMetasETransparencia": "Fundraising, goals and transparency"
+    },
+    "partnerModules": {
+      "fluxoDeCaixaDreVisual": "Cash flow, income statement and projections",
+      "graficosComparativosERelatoriosInteligentes": "Charts, comparisons and smart reports",
+      "satisfacao": "Satisfaction (★)",
+      "painelContabil": "Accounting",
+      "painelJuridico": "Legal",
+      "painelDeMarketing": "Marketing",
+      "campanhasTrafegoEIaDe": "Campaigns, traffic and content AI",
+      "iaDeMarketing": "Marketing AI",
+      "gestaoOperacionalEProdutividade": "Operations and productivity",
+      "painelDeEstoque": "Inventory",
+      "produtosValidadeEIaDe": "Products, expiry dates and forecasting AI",
+      "iaDeEstoque": "Inventory AI",
+      "painelDeAgenda": "Schedule",
+      "integracoesApisEMonitoramento": "Integrations, APIs and monitoring",
+      "painelDeInovacao": "Innovation",
+      "agropetLinhaDeNegocio": "AGROPET business line"
+    },
+    "clientModules": {
+      "abrirProntuario": "Open medical record",
+      "cadastrarPet": "Add pet",
+      "novoPet": "New pet",
+      "vidaDigitalDoPet": "Your pet's digital life",
+      "areaSocial": "Social area",
+      "feedStoriesComunidadesEInteracoes": "Feed, stories, communities and interactions",
+      "centralDosPets": "Pet hub",
+      "saudeRotinaEIaPor": "Health, routine and AI for each pet",
+      "insightsHabitosEBemEstar": "Insights, habits and wellbeing",
+      "iaEccopetRecomendacoesPersonalizadas": "EccoPet AI: personalized recommendations",
+      "meusPedidos": "My orders",
+      "acompanhamentoDeEntregaERetirada": "Delivery and pickup tracking",
+      "servicosContratados": "Booked services",
+      "configuracoes": "Settings",
+      "meusOrcamentos": "My quotes"
+    },
+    "petosDashboard": {
+      "tentarNovamente": "Try again",
+      "saudeAmpRotina": "Health & routine",
+      "financeiroAmpRecomendacoes": "Spending & recommendations",
+      "pedidosRecentes": "Recent orders",
+      "petOs": "Pet OS",
+      "oSistemaOperacionalDaVida": "Everything about your pet's life in one place.",
+      "saudeRotinaFinancasIotE": "Your pet's health, routine, spending, devices and AI in one place.",
+      "resumoDoDia": "Today's summary",
+      "gastosDoMes": "This month's spending",
+      "proximosCompromissos": "Upcoming appointments",
+      "pesoDoPet": "Pet weight",
+      "produtosRecomendados": "Recommended products"
+    },
+    "clientAssistantChat": {
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "oAssistenteInteligenteEstaraDisponivel": "The assistant will be available once the AI provider is connected."
+    },
+    "clientExplorePage": {
+      "parceirosAprovados": "Approved partners",
+      "verLoja": "View store",
+      "servicos": "Services",
+      "produtos": "Products",
+      "ver": "View",
+      "parceirosServicosProdutosEOngs": "Verified partners, services, products and NGOs. Save products to favorites and start conversations.",
+      "buscarNoEcossistema": "Search EccoPet...",
+      "nenhumResultado": "No results",
+      "ajusteOsFiltrosOuTente": "Adjust the filters or try another search."
+    },
+    "clientAssistentePage": {
+      "pergunteSobreSaudeRotinaProdutos": "Ask about health, routine, products, services, purchases, schedule, spending and documents."
+    },
+    "clientFinanceiroPage": {
+      "tentarNovamente": "Try again",
+      "orcamentoMensal": "Monthly budget",
+      "salvarOrcamento": "Save budget",
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "gastosOrcamentoEPrevisoes": "Spending, budget and forecasts.",
+      "gastosDoMes": "This month's spending",
+      "previsaoProximoMes": "Next month forecast",
+      "orcamentoRestante": "Budget left",
+      "semMovimentacaoFinanceira": "No transactions",
+      "suasComprasConsultasEServicos": "Your purchases, appointments and services will show up here.",
+      "porPet": "By pet"
+    },
+    "clientProfileManagementPage": {
+      "minhasAvaliacoes": "My reviews",
+      "nomeContatoEIdentificacaoEndereco": "Name, contact and ID. Your address is in the same form, just below.",
+      "preferenciasPrivacidadeENotificacoes": "Preferences, privacy and notifications",
+      "abreAsConfiguracoesDaConta": "Opens account settings. Language and accessibility are in the top bar.",
+      "seguranca": "Security",
+      "alterarSenhaNenhumSegredoE": "Change password. No secrets are shown.",
+      "configuracoesCompletas": "All settings",
+      "perfilEGestao": "Profile and account",
+      "dadosPessoaisPedidosPreferenciasE": "Personal details, orders, preferences and account settings."
+    },
+    "clientIotPage": {
+      "tentarNovamente": "Try again",
+      "ultimasLeituras": "Latest readings",
+      "dispositivosConectadosDosSeusPets": "Your pets' connected devices.",
+      "coleirasGpsComedourosCamerasBalancas": "Collars, GPS, feeders, cameras, scales, sensors and more.",
+      "nenhumDispositivoConectado": "No connected devices",
+      "quandoVoceVincularDispositivosIot": "When you link devices to your pets, they'll show up here with status, battery and alerts."
+    },
+    "clientHealthPage": {
+      "nenhumRegistro": "No records.",
+      "tentarNovamente": "Try again",
+      "registroDedicadoDeCirurgiasE": "A dedicated record for surgeries and illnesses is coming soon.",
+      "saude": "Health",
+      "centralDeSaudeDosSeus": "Your pets' health hub.",
+      "nenhumPetCadastrado": "No pets added",
+      "cadastreUmPetParaAcompanhar": "Add a pet to track vaccines, medications, tests and appointments.",
+      "vacinasMedicamentosExamesConsultasE": "Vaccines, medications, tests, appointments and medical history.",
+      "historicoClinico": "Medical history",
+      "cirurgiasEDoencas": "Surgeries and illnesses"
+    },
+    "clientMarketplacePage": {
+      "carrinho": "Cart (",
+      "verProduto": "View product",
+      "carrinho2": "Cart",
+      "produtosDeParceirosAprovadosCarrinho": "Products from approved partners. Cart and orders are linked to your account.",
+      "buscarProdutos": "Search products..."
+    },
+    "clientRelatoriosPage": {
+      "relatorios": "Reports",
+      "resumosExportaveisEmPdfE": "Summaries you can export as PDF and CSV."
+    },
+    "clientIaPage": {
+      "abrirAssistente": "Open assistant",
+      "statusDoProvedor": "Provider status",
+      "provedorDeIaConfiguradoE": "AI provider set up and ready.",
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "memoriaDoTutor": "Your memory",
+      "contextoDosPets": "Pet context",
+      "cadastreUmPetParaHabilitar": "Add a pet so the assistant can remember context.",
+      "historicoDeConversas": "Chat history",
+      "inteligenciaArtificial": "Artificial intelligence",
+      "assistenteMemoriaEContextoDos": "Assistant, memory and context for your pets.",
+      "memoriaVazia": "Memory is empty",
+      "converseComOAssistentePara": "Chat with the assistant to build up preferences, habits and context.",
+      "preferencias": "Preferences",
+      "ultimasPerguntas": "Latest questions",
+      "habitos": "Habits",
+      "restricoes": "Restrictions"
+    },
+    "clientDashboardHome": {
+      "naoFoiPossivelCarregarO": "Couldn't load the dashboard summary.",
+      "tentarNovamente": "Try again",
+      "comeceCadastrandoUmPetEm": "Start by adding a pet in",
+      "paraLiberarTodoOPainel": "to unlock the full dashboard.",
+      "resumoDoDia": "Today's summary",
+      "gastosDoMes": "This month's spending",
+      "proximasConsultas": "Upcoming appointments",
+      "produtosRecomendados": "Recommended products",
+      "servicosRecomendados": "Recommended services"
+    },
+    "clientAgendaPage": {
+      "tentarNovamente": "Try again",
+      "novoAgendamento": "New booking",
+      "seusAgendamentosEccopet": "Your EccoPet bookings.",
+      "consultasBanhoTosaVacinasE": "Vet visits, bathing, grooming, vaccines and other booked services.",
+      "nenhumAgendamento": "No bookings",
+      "agendeBanhoTosaConsultasOu": "Book bathing, grooming, vet visits or vaccines with verified partners.",
+      "proximos": "Upcoming",
+      "historico": "History"
+    },
+    "clientDocumentsPage": {
+      "tentarNovamente": "Try again",
+      "pet": "Pet",
+      "abrir": "Open",
+      "documentosDosSeusPets": "Your pets' documents.",
+      "carteiraDeVacinacaoExamesReceitas": "Vaccination card, tests, prescriptions, reports and receipts.",
+      "nenhumDocumento": "No documents",
+      "osDocumentosAdicionadosAosSeus": "Documents added to your pets will show up here."
+    },
+    "clientMetasPage": {
+      "criarMeta": "Create goal",
+      "objetivosDeSaudeRotinaE": "Health, routine and savings goals.",
+      "nenhumaMeta": "No goals",
+      "crieMetasOuAguardeSugestoes": "Create goals or wait for suggestions based on your data.",
+      "suasMetas": "Your goals",
+      "sugestoesInteligentes": "Smart suggestions"
+    },
+    "clientAnalyticsPage": {
+      "atividadesDoPet": "Pet activity",
+      "indicadoresEEvolucaoDosSeus": "Your pets' stats and progress.",
+      "semDadosAnaliticos": "No data yet",
+      "cadastrePetsRegistrePesoE": "Add pets, log weight and make purchases to see stats.",
+      "evolucaoDePeso": "Weight over time",
+      "consultasPorPeriodo": "Appointments by period",
+      "servicosMaisUsados": "Most used services"
+    },
+    "clientGamificacaoPage": {
+      "nivel": "Level",
+      "missoes": "Missions",
+      "conquistasEBadges": "Achievements and badges",
+      "gamificacao": "Rewards",
+      "missoesConquistasNiveisEDesafios": "Missions, achievements, levels and challenges."
+    },
+    "clientBemEstarPage": {
+      "indiceDeBemEstar": "Wellbeing score",
+      "indiceHolisticoDeSaudeE": "Overall health and routine score.",
+      "cadastreUmPet": "Add a pet",
+      "oIndiceDeBemEstar": "The wellbeing score is calculated from your pets' real data.",
+      "saudeVacinasPesoRotinaAlimentacao": "Health, vaccines, weight, routine, diet, activity and sleep."
+    },
+    "clientRoutinePage": {
+      "tentarNovamente": "Try again",
+      "proximasConsultasEServicos": "Upcoming appointments and services",
+      "rotinaInteligenteDoSeuPet": "Your pet's daily routine.",
+      "nenhumPetCadastrado": "No pets added",
+      "cadastreUmPetParaOrganizar": "Add a pet to organize meals, walks, baths, medications and more.",
+      "alimentacaoPasseioBanhoEscovacaoMedicamentos": "Meals, walks, baths, brushing, medications, training, sleep, appointments and vaccines.",
+      "semRotinaCadastrada": "No routine yet",
+      "crieLembretesDeCuidadosNas": "Create care reminders on each pet's page to build the routine."
+    },
+    "clientConfiguracoesPage": {
+      "configuracoes": "Settings",
+      "notificacoesPrivacidadeSegurancaEDados": "Notifications, privacy, security and account data. Language and accessibility are in the top bar."
+    },
+    "clientCasaInteligentePage": {
+      "verDispositivosIot": "View devices",
+      "integracaoPendente": "Integration pending",
+      "cenariosDeAutomacao": "Automation scenarios",
+      "aguardandoIntegracao": "Waiting for integration",
+      "integracaoFuturaComAlexaGoogle": "Alexa, Google Home, Apple Home and SmartThings support is planned."
+    },
+    "clientAutomacoesPage": {
+      "tentarNovamente": "Try again",
+      "acao": "Action",
+      "automacoes": "Automations",
+      "vacinasMedicamentosConsultasRecompraAlertas": "Vaccines, medications, appointments, reorders, health and spending alerts.",
+      "nenhumaAutomacaoAtiva": "No active automations",
+      "crieLembretesDeRotinaE": "Create routine and health reminders for your pets to set up automations."
+    },
+    "clientChart": {
+      "semDadosNoPeriodo": "No data for this period."
+    },
+    "hubLeftSidebar": {
+      "verPerfil": "View profile",
+      "cadastreSeuPrimeiroPetEm": "Add your first pet in My Pet.",
+      "atalhosRapidos": "Shortcuts",
+      "campanhaEmDestaque": "Featured campaign",
+      "ajudeOngsParceirasAEncontrar": "Help partner NGOs find homes for rescued animals.",
+      "conhecerAdocoes": "See adoptions",
+      "navegacaoDaRedeSocial": "Social network navigation",
+      "adicionarPet": "Add pet"
+    },
+    "hubFeed": {
+      "comunidadePet": "Pet community",
+      "compartilheMomentosDescubraHistoriasE": "Share moments, discover stories and connect.",
+      "tentarNovamente": "Try again",
+      "filtrosDoFeed": "Feed filters",
+      "nenhumaPublicacaoAinda": "No posts yet",
+      "sejaOPrimeiroACompartilhar": "Be the first to share a moment with your pet."
+    },
+    "hubChatDrawer": {
+      "inicieAConversaEnviandoUma": "Send a message to start the conversation.",
+      "fecharConversa": "Close conversation"
+    },
+    "storiesRail": {
+      "adicionarStory": "Add story"
+    },
+    "suggestedProfilesPanel": {
+      "ongsEmDestaque": "Featured NGOs"
+    },
+    "adminSocialModerationPanel": {
+      "carregando": "Loading...",
+      "nenhumItem": "No items.",
+      "remover": "Remove"
+    },
+    "adminSocialReportsPanel": {
+      "carregandoDenuncias": "Loading reports...",
+      "nenhumaDenuncia": "No reports.",
+      "abrir": "Open",
+      "verPublicacao": "View post",
+      "emAnalise": "Under review",
+      "denuncia": "Report",
+      "detalhes": "Details:"
+    },
+    "replyComposer": {
+      "suaResposta": "Your reply..."
+    },
+    "commentItem": {
+      "comentarioRemovido": "Comment removed"
+    },
+    "socialSearch": {
+      "nenhumResultado": "No results."
+    },
+    "publicProfilePage": {
+      "editarPerfil": "Edit profile"
+    },
+    "reportCommentModal": {
+      "denunciarComentario": "Report comment",
+      "confirmarDenuncia": "Confirm report"
+    },
+    "savedPostsPanel": {
+      "carregando": "Loading...",
+      "nenhumSalvo": "Nothing saved",
+      "salvePublicacoesParaVerAqui": "Save posts to see them here."
+    }
+  },
+  "cli2": {
+    "homeAiComposer": {
+      "seuPet": "your pet",
+      "entreNaSuaContaPara": "Sign in to chat.",
+      "naoFoiPossivelResponderAgora": "Couldn't reply right now.",
+      "erroNaConversa": "Something went wrong in the chat.",
+      "naoRecebemosUmaRespostaTente": "We didn't get a reply. Please try again."
+    },
+    "clientReviewsPanel": {
+      "naoFoiPossivelCarregarAs": "Couldn't load reviews.",
+      "produto": "Product",
+      "servico": "Service"
+    },
+    "storyComposer": {
+      "adicioneUmaImagemOuVideo": "Add a photo or video.",
+      "naoFoiPossivelPublicarO": "Couldn't post the story."
+    },
+    "storyViewer": {
+      "storyIndisponivel": "Story unavailable.",
+      "naoFoiPossivelAbrirO": "Couldn't open the story."
+    },
+    "feedPostCard": {
+      "enviarNoChat": "Send in chat"
+    },
+    "petForm": {
+      "salvarPet": "Save pet"
+    },
+    "petDetailView": {
+      "disponivelParaAdocao": "Available for adoption",
+      "naoDisponivel": "Not available"
+    },
+    "vaccinationBooklet": {
+      "idadeNaoInformada": "Age not provided",
+      "cadernetaDeVacinas": "Vaccination card"
+    },
+    "seusDadosPanel": {
+      "erroAoSalvar": "Couldn't save",
+      "codigoEnviadoParaSeuE": "Code sent to your email",
+      "erroAoEnviarCodigo": "Couldn't send the code",
+      "enviarCodigo": "Send code",
+      "maiuscula": "Uppercase letter",
+      "minuscula": "Lowercase letter",
+      "numero": "Number"
+    },
+    "ngoModules": {
+      "adocao": "Adoption"
+    },
+    "partnerModules": {
+      "abrirAgro": "Open Agro",
+      "sensoresEDispositivos": "Sensors and devices",
+      "robos": "Robots",
+      "automacaoDeCampo": "Field automation",
+      "monitoramentoAereo": "Aerial monitoring",
+      "producao": "Production",
+      "gestaoProdutiva": "Production management",
+      "pecuaria": "Livestock",
+      "rebanhoESaude": "Herd and health",
+      "recomendacoesMl": "ML recommendations",
+      "produtosRurais": "Farm products"
+    },
+    "clientModules": {
+      "verFeed": "View feed",
+      "meuPet": "My Pet",
+      "abrirConfiguracoes": "Open settings",
+      "verTodos": "View all"
+    },
+    "petosDashboard": {
+      "erroAoCarregarPetOs": "Couldn't load Pet OS",
+      "nenhumPet": "No pets"
+    },
+    "clientAssistantChat": {
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "erroAoComunicarComO": "Couldn't reach the assistant."
+    },
+    "clientExplorePage": {
+      "removidoDosFavoritos": "Removed from favorites.",
+      "erroAoFavoritar": "Couldn't add to favorites.",
+      "petShops2": "Pet shops",
+      "banhoETosa": "Bathing and grooming",
+      "veterinarios": "Vets",
+      "adocao": "Adoption",
+      "produtos2": "Products",
+      "servicos": "Services",
+      "removerFavorito": "Remove favorite"
+    },
+    "clientFinanceiroPage": {
+      "erroAoCarregar": "Couldn't load",
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "semResposta": "No reply.",
+      "quantoGasteiEsteMes": "How much did I spend this month?",
+      "qualPetGeraMaisCusto": "Which pet costs the most?",
+      "qualPrevisaoDoProximoMes": "What's the forecast for next month?"
+    },
+    "clientHealthPage": {
+      "erroAoCarregarSaude": "Couldn't load health data"
+    },
+    "clientMarketplacePage": {
+      "produtoAdicionadoAoCarrinho": "Product added to cart.",
+      "erroAoAdicionarAoCarrinho": "Couldn't add to cart.",
+      "catalogo": "Catalog",
+      "nenhumFavorito": "No favorites",
+      "nenhumProduto": "No products",
+      "favoriteProdutosNoCatalogoPara": "Save products in the catalog to see them here.",
+      "naoHaProdutosDisponiveisCom": "No products match the current filters.",
+      "verCatalogo": "View catalog",
+      "parceiroEccopet": "EccoPet partner"
+    },
+    "clientIaPage": {
+      "semResumoAinda": "No summary yet"
+    },
+    "clientDashboardHome": {
+      "nenhumPet": "No pets"
+    },
+    "clientAnalyticsPage": {
+      "erro": "Error"
+    },
+    "clientAutomacoesPage": {
+      "erroAoCarregarAutomacoes": "Couldn't load automations"
+    },
+    "hubTrending": {
+      "mostrarMais": "Show more"
+    },
+    "hubFeed": {
+      "erroAoCarregarOFeed": "Couldn't load the feed.",
+      "carregando": "Loading...",
+      "carregarMais": "Load more"
+    },
+    "adminSocialModerationPanel": {
+      "moderacaoAdmin": "Admin moderation"
+    },
+    "postMediaGrid": {
+      "video": "Video"
+    },
+    "adminSocialReportsPanel": {
+      "todas": "All"
+    },
+    "blockUserButton": {
+      "bloquearEsteUsuario": "Block this user?"
+    },
+    "postComposer": {
+      "falhaNoUpload": "Upload failed"
+    }
   }
 }

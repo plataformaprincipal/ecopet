@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Heart, Package, ShoppingCart, Trash2 } from "lucide-react";
@@ -20,6 +22,7 @@ function formatPrice(v: number) {
 }
 
 export function ClientMarketplacePage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<PublicMarketplaceItem[]>([]);
   const [favorites, setFavorites] = useState<PublicMarketplaceItem[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
@@ -79,11 +82,11 @@ export function ClientMarketplacePage() {
     });
     const json = await res.json();
     if (json.success) {
-      setFeedback("Produto adicionado ao carrinho.");
+      setFeedback(t("cli2.clientMarketplacePage.produtoAdicionadoAoCarrinho"));
       setFeedbackType("success");
       setCartCount((c) => c + 1);
     } else {
-      setFeedback(json.error?.message ?? "Erro ao adicionar ao carrinho.");
+      setFeedback(json.error?.message ?? t("cli2.clientMarketplacePage.erroAoAdicionarAoCarrinho"));
       setFeedbackType("error");
     }
   }
@@ -109,12 +112,12 @@ export function ClientMarketplacePage() {
     <div className="space-y-6">
       <ClientPageHeader
         title="Marketplace"
-        description="Produtos de parceiros aprovados. Carrinho e pedidos vinculados à sua conta."
+        description={t("cli.clientMarketplacePage.produtosDeParceirosAprovadosCarrinho")}
         actions={
           <Button asChild size="sm" className="gap-2">
             <Link href="/carrinho">
               <ShoppingCart className="h-4 w-4" />
-              Carrinho ({cartCount})
+              {t("cli.clientMarketplacePage.carrinho")}{cartCount})
             </Link>
           </Button>
         }
@@ -132,14 +135,14 @@ export function ClientMarketplacePage() {
                 : "bg-white text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400"
             }`}
           >
-            {key === "all" ? "Catálogo" : `Salvos (${favorites.length})`}
+            {key === "all" ? t("cli2.clientMarketplacePage.catalogo") : `Salvos (${favorites.length})`}
           </button>
         ))}
       </div>
 
       {tab === "all" && (
         <>
-          <PublicSearchBar value={q} onChange={setQ} placeholder="Buscar produtos..." />
+          <PublicSearchBar value={q} onChange={setQ} placeholder={t("cli.clientMarketplacePage.buscarProdutos")} />
           <PublicMarketplaceFilters
             category={category}
             onCategoryChange={setCategory}
@@ -160,13 +163,13 @@ export function ClientMarketplacePage() {
       ) : displayProducts.length === 0 ? (
         <ClientEmptyState
           icon={Package}
-          title={tab === "favorites" ? "Nenhum favorito" : "Nenhum produto"}
+          title={tab === "favorites" ? t("cli2.clientMarketplacePage.nenhumFavorito") : t("cli2.clientMarketplacePage.nenhumProduto")}
           description={
             tab === "favorites"
-              ? "Favorite produtos no catálogo para vê-los aqui."
-              : "Não há produtos disponíveis com os filtros atuais."
+              ? t("cli2.clientMarketplacePage.favoriteProdutosNoCatalogoPara")
+              : t("cli2.clientMarketplacePage.naoHaProdutosDisponiveisCom")
           }
-          actionLabel={tab === "favorites" ? "Ver catálogo" : undefined}
+          actionLabel={tab === "favorites" ? t("cli2.clientMarketplacePage.verCatalogo") : undefined}
           onAction={tab === "favorites" ? () => setTab("all") : undefined}
         />
       ) : (
@@ -193,15 +196,15 @@ export function ClientMarketplacePage() {
                   <h3 className="font-medium">{product.name}</h3>
                   <p className="text-lg font-semibold">{formatPrice(product.price)}</p>
                   <p className="text-xs text-zinc-500">
-                    {product.seller?.partnerProfile?.businessName ?? "Parceiro EccoPet"}
+                    {product.seller?.partnerProfile?.businessName ?? t("cli2.clientMarketplacePage.parceiroEccopet")}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button asChild size="sm" variant="outline">
-                      <Link href={`/marketplace/produto/${product.id}`}>Ver produto</Link>
+                      <Link href={`/marketplace/produto/${product.id}`}>{t("cli.clientMarketplacePage.verProduto")}</Link>
                     </Button>
                     <Button size="sm" onClick={() => addToCart(product.id)}>
                       <ShoppingCart className="mr-1 h-4 w-4" />
-                      Carrinho
+                      {t("cli.clientMarketplacePage.carrinho2")}
                     </Button>
                     <Button
                       size="sm"

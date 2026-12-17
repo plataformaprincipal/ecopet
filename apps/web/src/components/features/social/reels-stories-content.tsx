@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +36,7 @@ export function ReelsPageContent() {
 }
 
 export function StoriesPageContent() {
+  const { t } = useTranslation();
   const stories = useSocialStore((s) => s.stories);
   const loadStories = useSocialStore((s) => s.loadStories);
 
@@ -59,7 +62,7 @@ export function StoriesPageContent() {
                   <span className="text-sm font-semibold">{story.profile.name}</span>
                 </div>
                 {story.isAdoption && (
-                  <span className="absolute left-3 top-3 rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">Adoção</span>
+                  <span className="absolute left-3 top-3 rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">{t("cli.reelsStoriesContent.adocao")}</span>
                 )}
                 {story.isSponsored && (
                   <span className="absolute left-3 top-3 rounded-full bg-ecopet-yellow px-2 py-0.5 text-[10px] font-bold text-ecopet-dark">Patrocinado</span>
@@ -73,7 +76,7 @@ export function StoriesPageContent() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-ecopet-gray">
-          <Link href="/feed" className="text-ecopet-green hover:underline">Voltar ao feed</Link>
+          <Link href="/feed" className="text-ecopet-green hover:underline">{t("cli.reelsStoriesContent.voltarAoFeed")}</Link>
         </p>
       </main>
     </>

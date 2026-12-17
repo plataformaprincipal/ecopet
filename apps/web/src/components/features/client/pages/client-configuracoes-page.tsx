@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { Bell, Download, Settings, ShieldCheck } from "lucide-react";
 import { ClientPageHeader } from "../client-page-header";
@@ -12,11 +14,12 @@ const LINKS = [
 ];
 
 export function ClientConfiguracoesPage() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
       <ClientPageHeader
-        title="Configurações"
-        description="Notificações, privacidade, segurança e dados da conta. Idioma e acessibilidade ficam no topo e na barra global."
+        title={t("cli.clientConfiguracoesPage.configuracoes")}
+        description={t("cli.clientConfiguracoesPage.notificacoesPrivacidadeSegurancaEDados")}
       />
 
       <div className="grid gap-3 sm:grid-cols-2">

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,6 +53,7 @@ function SectionForm({
 }
 
 export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
+  const { t } = useTranslation();
   const api = petsApi(token);
   const [loading, setLoading] = useState(false);
   const [medical, setMedical] = useState({ type: "CONSULTATION", title: "", veterinarianName: "", clinicName: "", content: "", recordDate: "" });
@@ -92,7 +95,7 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-display text-2xl font-bold">{pet.name}</h1>
                 {pet.isLost && <Badge variant="destructive">Perdido</Badge>}
-                {pet.availableForAdoption && <Badge className="bg-ecopet-yellow text-ecopet-dark">Adoção</Badge>}
+                {pet.availableForAdoption && <Badge className="bg-ecopet-yellow text-ecopet-dark">{t("cli.petDetailView.adocao")}</Badge>}
               </div>
               <p className="text-sm text-ecopet-gray">
                 {pet.breed} · {SPECIES_LABELS[pet.species]} · {pet.age ?? computeAgeFromBirthDate(pet.birthDate)}
@@ -104,7 +107,7 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               </div>
             </div>
             {publicUrl && (
-              <Button size="icon" variant="outline" asChild title="Página pública / QR Code">
+              <Button size="icon" variant="outline" asChild title={t("cli.petDetailView.paginaPublicaQrCode")}>
                 <Link href={publicUrl} target="_blank"><QrCode className="h-5 w-5" /></Link>
               </Button>
             )}
@@ -131,7 +134,7 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
             <h2 className="font-semibold">EccoPet AI</h2>
           </div>
           <p className="text-sm text-ecopet-gray">
-            Futuramente analisará sintomas, vacinas atrasadas, histórico médico, peso e alimentação.
+            {t("cli.petDetailView.futuramenteAnalisaraSintomasVacinasAtrasadas")}
           </p>
           <ul className="mt-2 space-y-1 text-xs text-ecopet-gray">
             {(pet.aiProfile?.capabilities ?? ["symptoms", "vaccines", "medical_history", "weight", "feeding"]).map((c) => (
@@ -144,13 +147,13 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
       <Tabs defaultValue="dados">
         <TabsList className="mb-4 flex h-auto w-full flex-wrap">
           <TabsTrigger value="dados">Dados Gerais</TabsTrigger>
-          <TabsTrigger value="saude">Saúde</TabsTrigger>
+          <TabsTrigger value="saude">{t("cli.petDetailView.saude")}</TabsTrigger>
           <TabsTrigger value="vacinas">Vacinas</TabsTrigger>
-          <TabsTrigger value="medicacoes">Medicações</TabsTrigger>
+          <TabsTrigger value="medicacoes">{t("cli.petDetailView.medicacoes")}</TabsTrigger>
           <TabsTrigger value="peso">Peso</TabsTrigger>
           <TabsTrigger value="fotos">Fotos</TabsTrigger>
-          <TabsTrigger value="adocao">Adoção</TabsTrigger>
-          <TabsTrigger value="historico">Histórico</TabsTrigger>
+          <TabsTrigger value="adocao">{t("cli.petDetailView.adocao")}</TabsTrigger>
+          <TabsTrigger value="historico">{t("cli.petDetailView.historico")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="dados" className="space-y-4">
@@ -169,9 +172,9 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               {pet.temperament && <div className="sm:col-span-2"><span className="text-ecopet-gray">Temperamento:</span> {pet.temperament}</div>}
               {pet.rescueHistory && <div className="sm:col-span-2"><span className="text-ecopet-gray">Resgate:</span> {pet.rescueHistory}</div>}
               {pet.specialNeeds && <div className="sm:col-span-2"><span className="text-ecopet-gray">Necessidades:</span> {pet.specialNeeds}</div>}
-              {pet.dietaryRestriction && <div className="sm:col-span-2"><span className="text-ecopet-gray">Restrição alimentar:</span> {pet.dietaryRestriction}</div>}
+              {pet.dietaryRestriction && <div className="sm:col-span-2"><span className="text-ecopet-gray">{t("cli.petDetailView.restricaoAlimentar")}</span> {pet.dietaryRestriction}</div>}
               {pet.allergiesText && <div className="sm:col-span-2"><span className="text-ecopet-gray">Alergias:</span> {pet.allergiesText}</div>}
-              {pet.notes && <div className="sm:col-span-2"><span className="text-ecopet-gray">Observações:</span> {pet.notes}</div>}
+              {pet.notes && <div className="sm:col-span-2"><span className="text-ecopet-gray">{t("cli.petDetailView.observacoes")}</span> {pet.notes}</div>}
             </CardContent>
           </Card>
           <div className="flex flex-wrap gap-2">
@@ -181,7 +184,7 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               </Button>
             ) : (
               <Button size="sm" onClick={() => run(() => api.markFound(pet.id))}>
-                <CheckCircle2 className="mr-1 h-4 w-4" /> Pet Encontrado
+                <CheckCircle2 className="mr-1 h-4 w-4" /> {t("cli.petDetailView.petEncontrado")}
               </Button>
             )}
           </div>
@@ -197,9 +200,9 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
 
         <TabsContent value="saude">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Stethoscope className="h-4 w-4" /> Prontuário Digital</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Stethoscope className="h-4 w-4" /> {t("cli.petDetailView.prontuarioDigital")}</CardTitle></CardHeader>
             <CardContent className="space-y-3">
-              {pet.medicalRecords.length === 0 && <p className="text-sm text-ecopet-gray">Nenhum registro médico.</p>}
+              {pet.medicalRecords.length === 0 && <p className="text-sm text-ecopet-gray">{t("cli.petDetailView.nenhumRegistroMedico")}</p>}
               {pet.medicalRecords.map((r) => (
                 <div key={r.id} className="rounded-xl border border-ecopet-gray/10 p-3 text-sm">
                   <div className="flex justify-between gap-2">
@@ -212,15 +215,15 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               ))}
             </CardContent>
           </Card>
-          <SectionForm title="Novo registro médico" loading={loading} onSubmit={() => run(() => api.addMedicalRecord(pet.id, medical))}>
+          <SectionForm title={t("cli.petDetailView.novoRegistroMedico")} loading={loading} onSubmit={() => run(() => api.addMedicalRecord(pet.id, medical))}>
             <select className="flex h-11 w-full rounded-xl border px-3 text-sm" value={medical.type} onChange={(e) => setMedical({ ...medical, type: e.target.value })}>
               {Object.entries(MEDICAL_TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
-            <Input placeholder="Título" value={medical.title} onChange={(e) => setMedical({ ...medical, title: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.titulo")} value={medical.title} onChange={(e) => setMedical({ ...medical, title: e.target.value })} />
             <Input type="date" value={medical.recordDate} onChange={(e) => setMedical({ ...medical, recordDate: e.target.value })} />
-            <Input placeholder="Veterinário" value={medical.veterinarianName} onChange={(e) => setMedical({ ...medical, veterinarianName: e.target.value })} />
-            <Input placeholder="Clínica" value={medical.clinicName} onChange={(e) => setMedical({ ...medical, clinicName: e.target.value })} />
-            <Input placeholder="Observações" value={medical.content} onChange={(e) => setMedical({ ...medical, content: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.veterinario")} value={medical.veterinarianName} onChange={(e) => setMedical({ ...medical, veterinarianName: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.clinica")} value={medical.clinicName} onChange={(e) => setMedical({ ...medical, clinicName: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.observacoes2")} value={medical.content} onChange={(e) => setMedical({ ...medical, content: e.target.value })} />
             <Input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" onChange={(e) => {
               const file = e.target.files?.[0];
               if (!file) return;
@@ -247,15 +250,15 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
             </select>
             <Input placeholder="Fabricante" value={vaccine.manufacturer} onChange={(e) => setVaccine({ ...vaccine, manufacturer: e.target.value })} />
             <Input placeholder="Lote" value={vaccine.batch} onChange={(e) => setVaccine({ ...vaccine, batch: e.target.value })} />
-            <Input type="date" placeholder="Data aplicação" value={vaccine.date} onChange={(e) => setVaccine({ ...vaccine, date: e.target.value })} />
-            <Input type="date" placeholder="Próxima dose" value={vaccine.nextDue} onChange={(e) => setVaccine({ ...vaccine, nextDue: e.target.value })} />
-            <Input placeholder="Veterinário" value={vaccine.veterinarian} onChange={(e) => setVaccine({ ...vaccine, veterinarian: e.target.value })} />
+            <Input type="date" placeholder={t("cli.petDetailView.dataAplicacao")} value={vaccine.date} onChange={(e) => setVaccine({ ...vaccine, date: e.target.value })} />
+            <Input type="date" placeholder={t("cli.petDetailView.proximaDose")} value={vaccine.nextDue} onChange={(e) => setVaccine({ ...vaccine, nextDue: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.veterinario")} value={vaccine.veterinarian} onChange={(e) => setVaccine({ ...vaccine, veterinarian: e.target.value })} />
           </SectionForm>
         </TabsContent>
 
         <TabsContent value="medicacoes">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Pill className="h-4 w-4" /> Medicações</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Pill className="h-4 w-4" /> {t("cli.petDetailView.medicacoes")}</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {pet.medications.map((m) => (
                 <div key={m.id} className="text-sm border-b border-ecopet-gray/10 pb-2">
@@ -272,26 +275,26 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               )}
             </CardContent>
           </Card>
-          <SectionForm title="Nova medicação" loading={loading} onSubmit={() => run(() => api.addMedication(pet.id, medication))}>
+          <SectionForm title={t("cli.petDetailView.novaMedicacao")} loading={loading} onSubmit={() => run(() => api.addMedication(pet.id, medication))}>
             <Input placeholder="Medicamento" value={medication.name} onChange={(e) => setMedication({ ...medication, name: e.target.value })} />
             <Input placeholder="Dosagem" value={medication.dosage} onChange={(e) => setMedication({ ...medication, dosage: e.target.value })} />
-            <Input placeholder="Frequência" value={medication.frequency} onChange={(e) => setMedication({ ...medication, frequency: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.frequencia")} value={medication.frequency} onChange={(e) => setMedication({ ...medication, frequency: e.target.value })} />
             <Input type="date" value={medication.startDate} onChange={(e) => setMedication({ ...medication, startDate: e.target.value })} />
             <Input type="date" value={medication.endDate} onChange={(e) => setMedication({ ...medication, endDate: e.target.value })} />
-            <Input placeholder="Observações" value={medication.notes} onChange={(e) => setMedication({ ...medication, notes: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.observacoes2")} value={medication.notes} onChange={(e) => setMedication({ ...medication, notes: e.target.value })} />
           </SectionForm>
         </TabsContent>
 
         <TabsContent value="peso">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Scale className="h-4 w-4" /> Evolução de peso</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Scale className="h-4 w-4" /> {t("cli.petDetailView.evolucaoDePeso")}</CardTitle></CardHeader>
             <CardContent>
               <WeightChart records={pet.weightRecords} />
             </CardContent>
           </Card>
           <SectionForm title="Registrar peso" loading={loading} onSubmit={() => run(() => api.addWeight(pet.id, { weight: Number(weight.weight), notes: weight.notes }))}>
             <Input type="number" step="0.1" placeholder="Peso (kg)" value={weight.weight} onChange={(e) => setWeight({ ...weight, weight: e.target.value })} />
-            <Input placeholder="Observação" value={weight.notes} onChange={(e) => setWeight({ ...weight, notes: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.observacao")} value={weight.notes} onChange={(e) => setWeight({ ...weight, notes: e.target.value })} />
           </SectionForm>
         </TabsContent>
 
@@ -315,12 +318,12 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
               </div>
             </CardContent>
           </Card>
-          <SectionForm title="Adicionar mídia" loading={loading} onSubmit={() => run(() => api.addMedia(pet.id, media))}>
+          <SectionForm title={t("cli.petDetailView.adicionarMidia")} loading={loading} onSubmit={() => run(() => api.addMedia(pet.id, media))}>
             <select className="flex h-11 w-full rounded-xl border px-3 text-sm" value={media.type} onChange={(e) => setMedia({ ...media, type: e.target.value as "photo" | "video" })}>
               <option value="photo">Foto</option>
-              <option value="video">Vídeo</option>
+              <option value="video">{t("cli.petDetailView.video")}</option>
             </select>
-            <Input placeholder="URL da mídia" value={media.url} onChange={(e) => setMedia({ ...media, url: e.target.value })} />
+            <Input placeholder={t("cli.petDetailView.urlDaMidia")} value={media.url} onChange={(e) => setMedia({ ...media, url: e.target.value })} />
             <Input placeholder="Legenda" value={media.caption} onChange={(e) => setMedia({ ...media, caption: e.target.value })} />
           </SectionForm>
         </TabsContent>
@@ -329,19 +332,19 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
           <Card>
             <CardContent className="space-y-3 p-4">
               <p className="text-sm text-ecopet-gray">
-                Status: {pet.availableForAdoption ? "Disponível para adoção" : "Não disponível"}
+                Status: {pet.availableForAdoption ? t("cli2.petDetailView.disponivelParaAdocao") : t("cli2.petDetailView.naoDisponivel")}
               </p>
               <Input placeholder="Motivo" value={adoption.adoptionReason} onChange={(e) => setAdoption({ ...adoption, adoptionReason: e.target.value })} />
               <Input placeholder="Requisitos" value={adoption.adoptionRequirements} onChange={(e) => setAdoption({ ...adoption, adoptionRequirements: e.target.value })} />
               <Input placeholder="Cidade" value={adoption.adoptionCity} onChange={(e) => setAdoption({ ...adoption, adoptionCity: e.target.value })} />
-              <Input type="number" placeholder="Taxa de adoção (R$)" value={adoption.adoptionFee} onChange={(e) => setAdoption({ ...adoption, adoptionFee: e.target.value })} />
+              <Input type="number" placeholder={t("cli.petDetailView.taxaDeAdocaoR")} value={adoption.adoptionFee} onChange={(e) => setAdoption({ ...adoption, adoptionFee: e.target.value })} />
               <div className="flex gap-2">
                 <Button size="sm" disabled={loading} onClick={() => run(() => api.setAdoption(pet.id, { ...adoption, availableForAdoption: true, adoptionFee: adoption.adoptionFee ? Number(adoption.adoptionFee) : undefined }))}>
-                  <PawPrint className="mr-1 h-4 w-4" /> Disponível para adoção
+                  <PawPrint className="mr-1 h-4 w-4" /> {t("cli.petDetailView.disponivelParaAdocao")}
                 </Button>
                 {pet.availableForAdoption && (
                   <Button size="sm" variant="outline" disabled={loading} onClick={() => run(() => api.setAdoption(pet.id, { availableForAdoption: false }))}>
-                    Remover da adoção
+                    {t("cli.petDetailView.removerDaAdocao")}
                   </Button>
                 )}
               </div>
@@ -351,7 +354,7 @@ export function PetDetailView({ pet, token, onRefresh }: PetDetailViewProps) {
 
         <TabsContent value="historico">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><History className="h-4 w-4" /> Linha do tempo</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><History className="h-4 w-4" /> {t("cli.petDetailView.linhaDoTempo")}</CardTitle></CardHeader>
             <CardContent className="space-y-4">
               {pet.events.map((ev) => (
                 <div key={ev.id} className="relative border-l-2 border-ecopet-green/30 pl-4">

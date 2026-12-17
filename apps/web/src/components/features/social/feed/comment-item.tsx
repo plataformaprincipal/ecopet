@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ReplyComposer } from "./reply-composer";
@@ -14,6 +16,7 @@ export function CommentItem({
   postId: string;
   onReply: () => void;
 }) {
+  const { t } = useTranslation();
   const [showReply, setShowReply] = useState(false);
   const removed = comment.status === "REMOVED" || comment.deletedAt;
 
@@ -27,7 +30,7 @@ export function CommentItem({
         <div className="flex-1">
           <p className="text-sm font-medium">{comment.author.name}</p>
           {removed ? (
-            <p className="text-sm italic text-muted-foreground">Comentário removido</p>
+            <p className="text-sm italic text-muted-foreground">{t("cli.commentItem.comentarioRemovido")}</p>
           ) : (
             <>
               <p className="text-sm">{comment.content}</p>

@@ -68,9 +68,10 @@ export function PersonaDashboard() {
 }
 
 export function FinancialDashboard() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="Painel Financeiro" description="Fluxo de caixa, DRE visual e projeções">
+      <ProfileSection title="Painel Financeiro" description={t("cli.partnerModules.fluxoDeCaixaDreVisual")}>
         <ProfileList items={PARTNER_FINANCIAL} />
       </ProfileSection>
       <AnalyticsChartMock title="Receita vs Despesas" data={PARTNER_SALES_CHART} valuePrefix="R$ " />
@@ -79,12 +80,13 @@ export function FinancialDashboard() {
 }
 
 export function BIAnalyticsPanel() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="BI & Analytics" description="Gráficos, comparativos e relatórios inteligentes">
+      <ProfileSection title="BI & Analytics" description={t("cli.partnerModules.graficosComparativosERelatoriosInteligentes")}>
         <div className="grid gap-4 lg:grid-cols-3">
           <AnalyticsChartMock title="Clientes ativos" data={PARTNER_BI_CHARTS.clients} />
-          <AnalyticsChartMock title="Satisfação (★)" data={PARTNER_BI_CHARTS.satisfaction} />
+          <AnalyticsChartMock title={t("cli.partnerModules.satisfacao")} data={PARTNER_BI_CHARTS.satisfaction} />
           <AnalyticsChartMock title="Churn (%)" data={PARTNER_BI_CHARTS.churn} />
         </div>
       </ProfileSection>
@@ -93,20 +95,23 @@ export function BIAnalyticsPanel() {
 }
 
 export function AccountingPanel() {
-  return <ProfileSection title="Painel Contábil"><ProfileList items={PARTNER_ACCOUNTING} /></ProfileSection>;
+  const { t } = useTranslation();
+  return <ProfileSection title={t("cli.partnerModules.painelContabil")}><ProfileList items={PARTNER_ACCOUNTING} /></ProfileSection>;
 }
 
 export function LegalDashboard() {
-  return <ProfileSection title="Painel Jurídico" description="Contratos, LGPD e compliance"><ProfileList items={PARTNER_LEGAL} /></ProfileSection>;
+  const { t } = useTranslation();
+  return <ProfileSection title={t("cli.partnerModules.painelJuridico")} description="Contratos, LGPD e compliance"><ProfileList items={PARTNER_LEGAL} /></ProfileSection>;
 }
 
 export function MarketingDashboard() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="Painel de Marketing" description="Campanhas, tráfego e IA de conteúdo">
+      <ProfileSection title={t("cli.partnerModules.painelDeMarketing")} description={t("cli.partnerModules.campanhasTrafegoEIaDe")}>
         <ProfileList items={PARTNER_MARKETING} />
       </ProfileSection>
-      <AIInsightsPanel insights={PARTNER_AI_INSIGHTS.filter(i => i.tag === "Marketing" || i.tag === "Pricing")} title="IA de Marketing" />
+      <AIInsightsPanel insights={PARTNER_AI_INSIGHTS.filter(i => i.tag === "Marketing" || i.tag === "Pricing")} title={t("cli.partnerModules.iaDeMarketing")} />
     </div>
   );
 }
@@ -114,19 +119,20 @@ export function MarketingDashboard() {
 export function AdminPanel() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Painel Administrativo" description="Gestão operacional e produtividade">
+    <ProfileSection title="Painel Administrativo" description={t("cli.partnerModules.gestaoOperacionalEProdutividade")}>
       <EmptyState icon={BarChart3} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
     </ProfileSection>
   );
 }
 
 export function StockDashboard() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="Painel de Estoque" description="Produtos, validade e IA de previsão">
+      <ProfileSection title={t("cli.partnerModules.painelDeEstoque")} description={t("cli.partnerModules.produtosValidadeEIaDe")}>
         <ProfileList items={PARTNER_STOCK} />
       </ProfileSection>
-      <AIInsightsPanel insights={PARTNER_AI_INSIGHTS.filter(i => i.tag === "Estoque")} title="IA de Estoque" />
+      <AIInsightsPanel insights={PARTNER_AI_INSIGHTS.filter(i => i.tag === "Estoque")} title={t("cli.partnerModules.iaDeEstoque")} />
     </div>
   );
 }
@@ -134,7 +140,7 @@ export function StockDashboard() {
 export function AgendaPanel() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Painel de Agenda">
+    <ProfileSection title={t("cli.partnerModules.painelDeAgenda")}>
       <EmptyState icon={BarChart3} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
     </ProfileSection>
   );
@@ -147,7 +153,7 @@ export function RHPanel() {
 export function TIPanel() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Painel TI" description="Integrações, APIs e monitoramento">
+    <ProfileSection title="Painel TI" description={t("cli.partnerModules.integracoesApisEMonitoramento")}>
       <EmptyState icon={BarChart3} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
     </ProfileSection>
   );
@@ -156,7 +162,7 @@ export function TIPanel() {
 export function InnovationPanel() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Painel de Inovação" description="Ideias, roadmap e IA experimental">
+    <ProfileSection title={t("cli.partnerModules.painelDeInovacao")} description="Ideias, roadmap e IA experimental">
       <EmptyState icon={BarChart3} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
     </ProfileSection>
   );
@@ -214,19 +220,20 @@ export function PartnerAssessoriaModule() {
 }
 
 export function AgropetModule() {
+  const { t } = useTranslation();
   return (
-    <ProfileSection title="AGROPET — Linha de Negócio" description="Agro inteligente integrado ao ecossistema parceiro" action={{ label: "Abrir Agro", href: "/agro" }}>
+    <ProfileSection title={t("cli.partnerModules.agropetLinhaDeNegocio")} description="Agro inteligente integrado ao ecossistema parceiro" action={{ label: t("cli2.partnerModules.abrirAgro"), href: "/agro" }}>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[
           { label: "Agro Inteligente", href: "/agro", desc: "Dashboard central" },
-          { label: "IoT Rural", href: "/agro/iot", desc: "Sensores e dispositivos" },
-          { label: "Robôs", href: "/agro/robos", desc: "Automação de campo" },
-          { label: "Drones", href: "/agro/drones", desc: "Monitoramento aéreo" },
-          { label: "Produção", href: "/agro/producao", desc: "Gestão produtiva" },
-          { label: "Pecuária", href: "/agro/rebanho", desc: "Rebanho e saúde" },
+          { label: "IoT Rural", href: "/agro/iot", desc: t("cli2.partnerModules.sensoresEDispositivos") },
+          { label: t("cli2.partnerModules.robos"), href: "/agro/robos", desc: t("cli2.partnerModules.automacaoDeCampo") },
+          { label: "Drones", href: "/agro/drones", desc: t("cli2.partnerModules.monitoramentoAereo") },
+          { label: t("cli2.partnerModules.producao"), href: "/agro/producao", desc: t("cli2.partnerModules.gestaoProdutiva") },
+          { label: t("cli2.partnerModules.pecuaria"), href: "/agro/rebanho", desc: t("cli2.partnerModules.rebanhoESaude") },
           { label: "Analytics", href: "/agro/analises", desc: "BI agro" },
-          { label: "IA Agro", href: "/agro/ia", desc: "Recomendações ML" },
-          { label: "Marketplace Agro", href: "/agro/marketplace", desc: "Produtos rurais" },
+          { label: "IA Agro", href: "/agro/ia", desc: t("cli2.partnerModules.recomendacoesMl") },
+          { label: "Marketplace Agro", href: "/agro/marketplace", desc: t("cli2.partnerModules.produtosRurais") },
         ].map((item) => (
           <Link key={item.label} href={item.href} className="rounded-[16px] border border-ecopet-green/20 bg-ecopet-green/5 p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
             <p className="font-semibold text-ecopet-green">{item.label}</p>

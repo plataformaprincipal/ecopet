@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Battery, Cpu, MapPin, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export function ClientIotPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ClientIotPanel | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -47,10 +50,10 @@ export function ClientIotPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="IoT" description="Dispositivos conectados dos seus pets." />
+        <ClientPageHeader title="IoT" description={t("cli.clientIotPage.dispositivosConectadosDosSeusPets")} />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientIotPage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -61,7 +64,7 @@ export function ClientIotPage() {
     <div className="space-y-6">
       <ClientPageHeader
         title="IoT"
-        description="Coleiras, GPS, comedouros, câmeras, balanças, sensores e mais."
+        description={t("cli.clientIotPage.coleirasGpsComedourosCamerasBalancas")}
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -73,8 +76,8 @@ export function ClientIotPage() {
       {data.devices.length === 0 ? (
         <ClientEmptyState
           icon={Cpu}
-          title="Nenhum dispositivo conectado"
-          description="Quando você vincular dispositivos IoT aos seus pets, eles aparecerão aqui com status, bateria e alertas."
+          title={t("cli.clientIotPage.nenhumDispositivoConectado")}
+          description={t("cli.clientIotPage.quandoVoceVincularDispositivosIot")}
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -113,7 +116,7 @@ export function ClientIotPage() {
 
               {d.recentReadings.length > 0 && (
                 <div className="mt-3">
-                  <p className="text-xs font-medium text-zinc-500">Últimas leituras</p>
+                  <p className="text-xs font-medium text-zinc-500">{t("cli.clientIotPage.ultimasLeituras")}</p>
                   <ul className="mt-1 space-y-1">
                     {d.recentReadings.slice(0, 3).map((r, i) => (
                       <li key={`${r.metricKey}-${i}`} className="flex justify-between text-xs">

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useRef, useState } from "react";
 import { X, Send, Paperclip, Smile, Loader2 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -19,6 +21,7 @@ export function HubChatDrawer({
   conversation: ConversationItem | null;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
   const conversationId = conversation?.id ?? null;
   const { messages, refresh, setMessages } = useMessagesPolling(conversationId);
@@ -105,14 +108,14 @@ export function HubChatDrawer({
             <p className="truncate font-semibold text-zinc-900 dark:text-white">{name}</p>
             <p className="text-xs text-emerald-500">online</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Fechar conversa" className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-white/10">
+          <button type="button" onClick={onClose} aria-label={t("cli.hubChatDrawer.fecharConversa")} className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-white/10">
             <X className="h-5 w-5" aria-hidden />
           </button>
         </header>
 
         <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto bg-zinc-50 p-4 dark:bg-background/40">
           {messages.length === 0 ? (
-            <p className="py-10 text-center text-sm text-zinc-500">Inicie a conversa enviando uma mensagem.</p>
+            <p className="py-10 text-center text-sm text-zinc-500">{t("cli.hubChatDrawer.inicieAConversaEnviandoUma")}</p>
           ) : (
             messages.map((m) => {
               const mine = m.senderId === user?.id;

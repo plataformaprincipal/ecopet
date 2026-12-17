@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -48,6 +50,7 @@ type PetOsDashboardProps = {
 };
 
 export function PetOsDashboard({ userName }: PetOsDashboardProps) {
+  const { t } = useTranslation();
   const [data, setData] = useState<PetOsOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -58,7 +61,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
     try {
       const res = await fetch("/api/client/petos/overview", { credentials: "include", cache: "no-store" });
       const json = await res.json();
-      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? "Erro ao carregar Pet OS");
+      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? t("cli2.petosDashboard.erroAoCarregarPetOs"));
       setData(json.data.overview as PetOsOverview);
     } catch (e) {
       setError((e as Error).message);
@@ -76,11 +79,11 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Pet OS" description="O sistema operacional da vida do seu pet." />
+        <ClientPageHeader title={t("cli.petosDashboard.petOs")} description={t("cli.petosDashboard.oSistemaOperacionalDaVida")} />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300" role="alert">
           {error}
           <Button variant="outline" size="sm" className="ml-3" onClick={load}>
-            Tentar novamente
+            {t("cli.petosDashboard.tentarNovamente")}
           </Button>
         </div>
       </div>
@@ -99,7 +102,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
     <div className="space-y-8">
       <ClientPageHeader
         title={`Pet OS · Olá, ${firstName}`}
-        description="Saúde, rotina, finanças, IoT e IA do seu pet em um só lugar."
+        description={t("cli.petosDashboard.saudeRotinaFinancasIotE")}
         actions={
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="outline">
@@ -114,16 +117,16 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
 
       {/* Resumo do dia */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <PetOsCard title="Resumo do dia" icon={Sparkles} accent="emerald">
+        <PetOsCard title={t("cli.petosDashboard.resumoDoDia")} icon={Sparkles} accent="emerald">
           <PetOsMetric
             value={`${data.today.remindersToday + data.today.appointmentsToday}`}
             hint={`${data.today.remindersToday} lembretes · ${data.today.appointmentsToday} agendamentos hoje`}
           />
         </PetOsCard>
         <PetOsCard title="Pets ativos" icon={PawPrint} accent="violet" href="/cliente/meu-pet">
-          <PetOsMetric value={data.petsCount} hint={data.pets.map((p) => p.name).join(", ") || "Nenhum pet"} />
+          <PetOsMetric value={data.petsCount} hint={data.pets.map((p) => p.name).join(", ") || t("cli2.petosDashboard.nenhumPet")} />
         </PetOsCard>
-        <PetOsCard title="Gastos do mês" icon={TrendingDown} accent="rose" href="/dashboard/client/orders">
+        <PetOsCard title={t("cli.petosDashboard.gastosDoMes")} icon={TrendingDown} accent="rose" href="/dashboard/client/orders">
           <PetOsMetric value={brl(data.finance.spentThisMonth)} hint="Pedidos no marketplace" />
         </PetOsCard>
         <PetOsCard title="Economia gerada" icon={PiggyBank} accent="emerald">
@@ -133,9 +136,9 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
 
       {/* Saúde e rotina */}
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Saúde &amp; rotina</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{t("cli.petosDashboard.saudeAmpRotina")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <PetOsCard title="Próximos compromissos" icon={CalendarClock} accent="sky" href="/agenda">
+          <PetOsCard title={t("cli.petosDashboard.proximosCompromissos")} icon={CalendarClock} accent="sky" href="/agenda">
             {data.upcomingAppointments.length === 0 ? (
               <PetOsEmpty message="Nenhum agendamento próximo." />
             ) : (
@@ -180,7 +183,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
             )}
           </PetOsCard>
 
-          <PetOsCard title="Peso do pet" icon={Scale} accent="violet">
+          <PetOsCard title={t("cli.petosDashboard.pesoDoPet")} icon={Scale} accent="violet">
             {!data.weight ? (
               <PetOsEmpty message="Nenhum registro de peso ainda." />
             ) : (
@@ -283,7 +286,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
 
       {/* Financeiro & recomendações */}
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Financeiro &amp; recomendações</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{t("cli.petosDashboard.financeiroAmpRecomendacoes")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <PetOsCard title="Carteira" icon={Wallet} accent="emerald">
             <PetOsMetric value={brl(data.finance.walletBalance)} hint="Saldo disponível" />
@@ -300,7 +303,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
             )}
           </PetOsCard>
 
-          <PetOsCard title="Produtos recomendados" icon={ShoppingBag} accent="sky" href="/cliente/marketplace">
+          <PetOsCard title={t("cli.petosDashboard.produtosRecomendados")} icon={ShoppingBag} accent="sky" href="/cliente/marketplace">
             {data.recommendations.products.length === 0 ? (
               <PetOsEmpty message="Sem recomendações no momento." />
             ) : (
@@ -319,7 +322,7 @@ export function PetOsDashboard({ userName }: PetOsDashboardProps) {
 
       {/* Pedidos recentes */}
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Pedidos recentes</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{t("cli.petosDashboard.pedidosRecentes")}</h2>
         {data.finance.recentOrders.length === 0 ? (
           <PetOsEmpty message="Nenhum pedido ainda." />
         ) : (

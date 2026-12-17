@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +17,7 @@ import type { ExploreSection } from "@/lib/social/types";
 import { AiSuggestionsBlock } from "@/components/features/social/ai-blocks";
 
 export function ExplorePageContent() {
+  const { t } = useTranslation();
   const [sections, setSections] = useState<ExploreSection[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -30,7 +33,7 @@ export function ExplorePageContent() {
       <main className="mx-auto max-w-4xl flex-1 p-4 lg:p-6">
         <div className="relative mb-6">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ecopet-gray" />
-          <Input placeholder="Buscar pets, hashtags, serviços..." className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input placeholder={t("cli.explorePageContent.buscarPetsHashtagsServicos")} className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
 
         <div className="mb-6">

@@ -1,11 +1,14 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 type Post = { id: string; content: string; status: string; author: { name: string } };
 
 export function AdminSocialModerationPanel({ type }: { type: "posts" | "comments" }) {
+  const { t } = useTranslation();
   const [items, setItems] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -29,13 +32,13 @@ export function AdminSocialModerationPanel({ type }: { type: "posts" | "comments
       method: "PATCH",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, reason: "Moderação admin" }),
+      body: JSON.stringify({ action, reason: t("cli2.adminSocialModerationPanel.moderacaoAdmin") }),
     });
     load();
   }
 
-  if (loading) return <p>Carregando...</p>;
-  if (!items.length) return <p className="text-muted-foreground">Nenhum item.</p>;
+  if (loading) return <p>{t("cli.adminSocialModerationPanel.carregando")}</p>;
+  if (!items.length) return <p className="text-muted-foreground">{t("cli.adminSocialModerationPanel.nenhumItem")}</p>;
 
   return (
     <div className="space-y-3">
@@ -52,7 +55,7 @@ export function AdminSocialModerationPanel({ type }: { type: "posts" | "comments
               Restaurar
             </Button>
             <Button size="sm" variant="destructive" onClick={() => moderate(item.id, "REMOVE")}>
-              Remover
+              {t("cli.adminSocialModerationPanel.remover")}
             </Button>
           </div>
         </div>

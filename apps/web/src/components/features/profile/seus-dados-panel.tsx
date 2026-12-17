@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +20,7 @@ import { AddressFormWithMaps } from "@/components/maps/address-form-with-maps";
 import { EMPTY_ADDRESS, type AddressByCepValue } from "@/lib/address/types";
 
 export function SeusDadosPanel() {
+  const { t } = useTranslation();
   const { user, token } = useCurrentUser();
   const [currentPassword, setCurrentPassword] = useState("");
   const [name, setName] = useState("");
@@ -61,7 +64,7 @@ export function SeusDadosPanel() {
       setMsg("Dados atualizados com sucesso");
       setCurrentPassword("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erro ao salvar");
+      setError(e instanceof Error ? e.message : t("cli2.seusDadosPanel.erroAoSalvar"));
     } finally {
       setLoading(false);
     }
@@ -73,9 +76,9 @@ export function SeusDadosPanel() {
       const res = await requestPasswordChangeCode(currentPassword);
       setCodeSent(true);
       setDevCode(res.devCode);
-      setMsg("Código enviado para seu e-mail");
+      setMsg(t("cli2.seusDadosPanel.codigoEnviadoParaSeuE"));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erro ao enviar código");
+      setError(e instanceof Error ? e.message : t("cli2.seusDadosPanel.erroAoEnviarCodigo"));
     }
   }
 
@@ -107,21 +110,21 @@ export function SeusDadosPanel() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Seus Dados</CardTitle>
+          <CardTitle>{t("cli.seusDadosPanel.seusDados")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Input placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} />
-          <Input placeholder="E-mail" value={email} disabled className="bg-ecopet-gray/5" />
+          <Input placeholder={t("cli.seusDadosPanel.eMail")} value={email} disabled className="bg-ecopet-gray/5" />
           <Input placeholder="Telefone" value={phone} onChange={(e) => setPhone(e.target.value)} />
           <AddressFormWithMaps
             value={address}
             onChange={setAddress}
-            title="Endereço"
+            title={t("cli.seusDadosPanel.endereco")}
             idPrefix="profile"
             variant="compact"
           />
-          <Input placeholder="Senha atual (obrigatória para salvar)" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
-          <Button onClick={handleSaveProfile} disabled={loading || !currentPassword}>Salvar dados</Button>
+          <Input placeholder={t("cli.seusDadosPanel.senhaAtualObrigatoriaParaSalvar")} type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
+          <Button onClick={handleSaveProfile} disabled={loading || !currentPassword}>{t("cli.seusDadosPanel.salvarDados")}</Button>
         </CardContent>
       </Card>
 
@@ -129,25 +132,25 @@ export function SeusDadosPanel() {
         <CardHeader>
           <CardTitle>Alterar senha</CardTitle>
           {requiresEmailCode && (
-            <p className="text-xs text-ecopet-gray">Seu perfil exige confirmação por e-mail além da senha atual.</p>
+            <p className="text-xs text-ecopet-gray">{t("cli.seusDadosPanel.seuPerfilExigeConfirmacaoPor")}</p>
           )}
         </CardHeader>
         <CardContent className="space-y-4">
           {!requiresEmailCode && (
-            <p className="text-xs text-ecopet-gray">Informe apenas a senha atual e a nova senha.</p>
+            <p className="text-xs text-ecopet-gray">{t("cli.seusDadosPanel.informeApenasASenhaAtual")}</p>
           )}
           <Input placeholder="Senha atual" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
           {requiresEmailCode && (
             <div className="flex gap-2">
-              <Input placeholder="Código do e-mail" value={emailCode} onChange={(e) => setEmailCode(e.target.value)} />
+              <Input placeholder={t("cli.seusDadosPanel.codigoDoEMail")} value={emailCode} onChange={(e) => setEmailCode(e.target.value)} />
               <Button type="button" variant="outline" onClick={handleRequestCode} disabled={!currentPassword}>
-                {codeSent ? "Reenviar" : "Enviar código"}
+                {codeSent ? "Reenviar" : t("cli2.seusDadosPanel.enviarCodigo")}
               </Button>
             </div>
           )}
-          {devCode && <p className="text-xs text-ecopet-yellow">Dev: código = {devCode}</p>}
+          {devCode && <p className="text-xs text-ecopet-yellow">{t("cli.seusDadosPanel.devCodigo")} {devCode}</p>}
           <Input
-            placeholder="Nova senha"
+            placeholder={t("cli.seusDadosPanel.novaSenha")}
             type="password"
             value={newPassword}
             onChange={async (e) => {
@@ -155,14 +158,14 @@ export function SeusDadosPanel() {
               if (e.target.value) setStrength(await checkPasswordStrength(e.target.value));
             }}
           />
-          <Input placeholder="Confirmar nova senha" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+          <Input placeholder={t("cli.seusDadosPanel.confirmarNovaSenha")} type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
           {strength && (
             <ul className="space-y-1">
               {[
                 { ok: strength.length, label: "12+ caracteres" },
-                { ok: strength.uppercase, label: "Maiúscula" },
-                { ok: strength.lowercase, label: "Minúscula" },
-                { ok: strength.number, label: "Número" },
+                { ok: strength.uppercase, label: t("cli2.seusDadosPanel.maiuscula") },
+                { ok: strength.lowercase, label: t("cli2.seusDadosPanel.minuscula") },
+                { ok: strength.number, label: t("cli2.seusDadosPanel.numero") },
                 { ok: strength.special, label: "Especial" },
               ].map((r) => (
                 <li key={r.label} className="flex items-center gap-2 text-xs">

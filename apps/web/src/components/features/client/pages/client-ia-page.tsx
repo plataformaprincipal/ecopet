@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Brain, History, Sparkles, Target } from "lucide-react";
@@ -10,6 +12,7 @@ import { ClientEmptyState } from "../client-empty-state";
 import type { ClientAiMemoryPanel } from "@/lib/client/client-ai-memory";
 
 export function ClientIaPage() {
+  const { t } = useTranslation();
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [memory, setMemory] = useState<ClientAiMemoryPanel | null>(null);
   const [loading, setLoading] = useState(true);
@@ -39,11 +42,11 @@ export function ClientIaPage() {
   return (
     <div className="space-y-6">
       <ClientPageHeader
-        title="Inteligência Artificial"
-        description="Assistente, memória e contexto dos seus pets."
+        title={t("cli.clientIaPage.inteligenciaArtificial")}
+        description={t("cli.clientIaPage.assistenteMemoriaEContextoDos")}
         actions={
           <Button asChild size="sm">
-            <Link href="/cliente/assistente">Abrir assistente</Link>
+            <Link href="/cliente/assistente">{t("cli.clientIaPage.abrirAssistente")}</Link>
           </Button>
         }
       />
@@ -51,35 +54,35 @@ export function ClientIaPage() {
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-emerald-600" aria-hidden />
-          <h2 className="font-semibold">Status do provedor</h2>
+          <h2 className="font-semibold">{t("cli.clientIaPage.statusDoProvedor")}</h2>
         </div>
         {configured ? (
-          <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">Provedor de IA configurado e pronto.</p>
+          <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">{t("cli.clientIaPage.provedorDeIaConfiguradoE")}</p>
         ) : (
-          <p className="mt-2 text-sm text-amber-700 dark:text-amber-400">IA ainda não configurada.</p>
+          <p className="mt-2 text-sm text-amber-700 dark:text-amber-400">{t("cli.clientIaPage.iaAindaNaoConfigurada")}</p>
         )}
       </section>
 
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
         <div className="mb-3 flex items-center gap-2">
           <Brain className="h-5 w-5 text-violet-600" aria-hidden />
-          <h2 className="font-semibold">Memória do tutor</h2>
+          <h2 className="font-semibold">{t("cli.clientIaPage.memoriaDoTutor")}</h2>
         </div>
         {!memory || (!memory.user.summary && memory.user.lastQuestions.length === 0) ? (
           <ClientEmptyState
             icon={History}
-            title="Memória vazia"
-            description="Converse com o assistente para construir preferências, hábitos e contexto."
+            title={t("cli.clientIaPage.memoriaVazia")}
+            description={t("cli.clientIaPage.converseComOAssistentePara")}
             actionLabel="Abrir assistente"
             actionHref="/cliente/assistente"
           />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            <MemoryBlock title="Preferências" items={Object.keys(memory.user.preferences)} empty="Nenhuma preferência registrada." />
-            <MemoryBlock title="Últimas perguntas" items={memory.user.lastQuestions} />
-            <MemoryBlock title="Hábitos" items={memory.user.habits} empty="Nenhum hábito registrado." />
+            <MemoryBlock title={t("cli.clientIaPage.preferencias")} items={Object.keys(memory.user.preferences)} empty="Nenhuma preferência registrada." />
+            <MemoryBlock title={t("cli.clientIaPage.ultimasPerguntas")} items={memory.user.lastQuestions} />
+            <MemoryBlock title={t("cli.clientIaPage.habitos")} items={memory.user.habits} empty="Nenhum hábito registrado." />
             <MemoryBlock title="Objetivos" items={memory.user.goals} empty="Nenhum objetivo registrado." />
-            <MemoryBlock title="Restrições" items={memory.user.restrictions} empty="Nenhuma restrição registrada." />
+            <MemoryBlock title={t("cli.clientIaPage.restricoes")} items={memory.user.restrictions} empty="Nenhuma restrição registrada." />
           </div>
         )}
       </section>
@@ -87,17 +90,17 @@ export function ClientIaPage() {
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
         <div className="mb-3 flex items-center gap-2">
           <Target className="h-5 w-5 text-sky-600" aria-hidden />
-          <h2 className="font-semibold">Contexto dos pets</h2>
+          <h2 className="font-semibold">{t("cli.clientIaPage.contextoDosPets")}</h2>
         </div>
         {!memory || memory.pets.length === 0 ? (
-          <p className="text-sm text-zinc-500">Cadastre um pet para habilitar memória contextual.</p>
+          <p className="text-sm text-zinc-500">{t("cli.clientIaPage.cadastreUmPetParaHabilitar")}</p>
         ) : (
           <ul className="space-y-2">
             {memory.pets.map((p) => (
               <li key={p.petId} className="rounded-xl border border-zinc-100 px-3 py-2 text-sm dark:border-white/5">
                 <p className="font-medium">{p.petName}</p>
                 <p className="text-zinc-500">
-                  {p.memory.summary || "Sem resumo ainda"}
+                  {p.memory.summary || t("cli2.clientIaPage.semResumoAinda")}
                   {p.memory.lastQuestions.length > 0 ? ` · ${p.memory.lastQuestions.length} interações` : ""}
                 </p>
               </li>
@@ -108,7 +111,7 @@ export function ClientIaPage() {
 
       {memory && memory.conversations.length > 0 ? (
         <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-          <h2 className="mb-3 font-semibold">Histórico de conversas</h2>
+          <h2 className="mb-3 font-semibold">{t("cli.clientIaPage.historicoDeConversas")}</h2>
           <ul className="space-y-2">
             {memory.conversations.slice(0, 8).map((c) => (
               <li key={c.id} className="flex items-center justify-between text-sm">

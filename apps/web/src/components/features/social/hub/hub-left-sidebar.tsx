@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -46,12 +48,13 @@ const SHORTCUTS: NavLink[] = [
 ];
 
 export function HubLeftSidebar({ className }: { className?: string }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const { user } = useCurrentUser();
   const pets = user?.pets ?? [];
 
   return (
-    <aside className={cn("space-y-4", className)} aria-label="Navegação da rede social">
+    <aside className={cn("space-y-4", className)} aria-label={t("cli.hubLeftSidebar.navegacaoDaRedeSocial")}>
       {user ? (
         <div className="rounded-[20px] border border-zinc-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-card">
           <div className="flex items-center gap-3">
@@ -61,7 +64,7 @@ export function HubLeftSidebar({ className }: { className?: string }) {
             <div className="min-w-0">
               <p className="truncate font-semibold text-zinc-900 dark:text-white">{user.name}</p>
               <Link href="/perfil" className="text-xs text-ecopet-green hover:underline">
-                Ver perfil
+                {t("cli.hubLeftSidebar.verPerfil")}
               </Link>
             </div>
           </div>
@@ -96,12 +99,12 @@ export function HubLeftSidebar({ className }: { className?: string }) {
       <div className="rounded-[20px] border border-zinc-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-card">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">Meus pets</h3>
-          <Link href="/meu-pet" className="text-ecopet-green" aria-label="Adicionar pet">
+          <Link href="/meu-pet" className="text-ecopet-green" aria-label={t("cli.hubLeftSidebar.adicionarPet")}>
             <Plus className="h-4 w-4" aria-hidden />
           </Link>
         </div>
         {pets.length === 0 ? (
-          <p className="text-xs text-zinc-500">Cadastre seu primeiro pet em Meu Pet.</p>
+          <p className="text-xs text-zinc-500">{t("cli.hubLeftSidebar.cadastreSeuPrimeiroPetEm")}</p>
         ) : (
           <ul className="space-y-2">
             {pets.slice(0, 4).map((pet) => (
@@ -120,7 +123,7 @@ export function HubLeftSidebar({ className }: { className?: string }) {
       </div>
 
       <div className="rounded-[20px] border border-zinc-200/80 bg-white p-2 shadow-sm dark:border-white/10 dark:bg-card">
-        <h3 className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">Atalhos rápidos</h3>
+        <h3 className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">{t("cli.hubLeftSidebar.atalhosRapidos")}</h3>
         <ul>
           {SHORTCUTS.map((item) => (
             <li key={item.label}>
@@ -138,13 +141,13 @@ export function HubLeftSidebar({ className }: { className?: string }) {
 
       <div className="overflow-hidden rounded-[20px] bg-gradient-to-br from-ecopet-green to-emerald-700 p-4 text-white">
         <Heart className="h-6 w-6 text-ecopet-yellow" aria-hidden />
-        <h3 className="mt-2 text-sm font-semibold">Campanha em destaque</h3>
-        <p className="mt-1 text-xs text-white/85">Ajude ONGs parceiras a encontrar lares para animais resgatados.</p>
+        <h3 className="mt-2 text-sm font-semibold">{t("cli.hubLeftSidebar.campanhaEmDestaque")}</h3>
+        <p className="mt-1 text-xs text-white/85">{t("cli.hubLeftSidebar.ajudeOngsParceirasAEncontrar")}</p>
         <Link
           href="/adocao"
           className="mt-3 inline-block rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ecopet-dark hover:bg-ecopet-cream"
         >
-          Conhecer adoções
+          {t("cli.hubLeftSidebar.conhecerAdocoes")}
         </Link>
       </div>
     </aside>

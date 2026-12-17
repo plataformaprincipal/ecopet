@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useSearchParams } from "next/navigation";
 import { useState, useMemo, useEffect } from "react";
 import { AppHeader } from "@/components/layouts/app-header";
@@ -23,6 +25,7 @@ function renderModule(category: ProfileCategory, moduleId: string) {
 }
 
 export function SmartProfileHub() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const { user, loading } = useCurrentUser();
 
@@ -45,7 +48,7 @@ export function SmartProfileHub() {
 
   return (
     <>
-      <AppHeader title="Perfil" />
+      <AppHeader title={t("cli.smartProfileHub.perfil")} />
       <main className="mx-auto max-w-7xl flex-1 p-4 lg:p-6">
         {loading ? (
           <ProfileLoadingSkeleton />

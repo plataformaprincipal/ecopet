@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
@@ -15,6 +17,7 @@ function fmt(iso: string | null | undefined) {
 }
 
 export function ClientAutomacoesPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ClientAutomationsPanel | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -25,7 +28,7 @@ export function ClientAutomacoesPage() {
     try {
       const res = await fetch("/api/client/automations", { credentials: "include", cache: "no-store" });
       const json = await res.json();
-      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? "Erro ao carregar automações");
+      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? t("cli2.clientAutomacoesPage.erroAoCarregarAutomacoes"));
       setData(json.data.automations as ClientAutomationsPanel);
     } catch (e) {
       setError((e as Error).message);
@@ -42,10 +45,10 @@ export function ClientAutomacoesPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Automações" description="Lembretes e regras inteligentes." />
+        <ClientPageHeader title={t("cli.clientAutomacoesPage.automacoes")} description="Lembretes e regras inteligentes." />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientAutomacoesPage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -55,8 +58,8 @@ export function ClientAutomacoesPage() {
   return (
     <div className="space-y-6">
       <ClientPageHeader
-        title="Automações"
-        description="Vacinas, medicamentos, consultas, recompra, alertas de saúde e gastos."
+        title={t("cli.clientAutomacoesPage.automacoes")}
+        description={t("cli.clientAutomacoesPage.vacinasMedicamentosConsultasRecompraAlertas")}
         actions={
           <Button asChild size="sm" variant="outline">
             <Link href="/cliente/casa-inteligente">Casa inteligente</Link>
@@ -67,8 +70,8 @@ export function ClientAutomacoesPage() {
       {data.automations.length === 0 ? (
         <ClientEmptyState
           icon={Zap}
-          title="Nenhuma automação ativa"
-          description="Crie lembretes de rotina e saúde nos seus pets para gerar automações inteligentes."
+          title={t("cli.clientAutomacoesPage.nenhumaAutomacaoAtiva")}
+          description={t("cli.clientAutomacoesPage.crieLembretesDeRotinaE")}
           actionLabel="Ver rotina"
           actionHref="/cliente/rotina"
         />
@@ -80,7 +83,7 @@ export function ClientAutomacoesPage() {
                 <th className="px-4 py-3">Nome</th>
                 <th className="px-4 py-3">Categoria</th>
                 <th className="px-4 py-3">Gatilho</th>
-                <th className="px-4 py-3">Ação</th>
+                <th className="px-4 py-3">{t("cli.clientAutomacoesPage.acao")}</th>
                 <th className="px-4 py-3">Quando</th>
               </tr>
             </thead>

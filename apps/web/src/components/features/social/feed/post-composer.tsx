@@ -77,7 +77,7 @@ export function PostComposer({ onPublished }: { onPublished?: () => void }) {
         },
       ]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha no upload");
+      setError(err instanceof Error ? err.message : t("cli2.postComposer.falhaNoUpload"));
     }
   }
 

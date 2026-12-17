@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   Activity,
@@ -33,13 +35,14 @@ function Section({
   empty: boolean;
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
       <div className="mb-3 flex items-center gap-2">
         <Icon className="h-5 w-5 text-emerald-600" aria-hidden />
         <h2 className="font-semibold text-zinc-900 dark:text-white">{title}</h2>
       </div>
-      {empty ? <p className="text-sm text-zinc-500">Nenhum registro.</p> : children}
+      {empty ? <p className="text-sm text-zinc-500">{t("cli.clientHealthPage.nenhumRegistro")}</p> : children}
     </section>
   );
 }
@@ -61,6 +64,7 @@ function Row({ primary, secondary, badge }: { primary: string; secondary?: strin
 }
 
 export function ClientHealthPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<HealthCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -71,7 +75,7 @@ export function ClientHealthPage() {
     try {
       const res = await fetch("/api/client/health", { credentials: "include", cache: "no-store" });
       const json = await res.json();
-      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? "Erro ao carregar saúde");
+      if (!res.ok || json.success === false) throw new Error(json.error?.message ?? t("cli2.clientHealthPage.erroAoCarregarSaude"));
       setData(json.data.health as HealthCenter);
     } catch (e) {
       setError((e as Error).message);
@@ -88,10 +92,10 @@ export function ClientHealthPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Saúde" description="Central de saúde dos seus pets." />
+        <ClientPageHeader title={t("cli.clientHealthPage.saude")} description={t("cli.clientHealthPage.centralDeSaudeDosSeus")} />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientHealthPage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -101,11 +105,11 @@ export function ClientHealthPage() {
   if (data.petsCount === 0) {
     return (
       <div className="space-y-6">
-        <ClientPageHeader title="Saúde" description="Central de saúde dos seus pets." />
+        <ClientPageHeader title={t("cli.clientHealthPage.saude")} description={t("cli.clientHealthPage.centralDeSaudeDosSeus")} />
         <ClientEmptyState
           icon={HeartPulse}
-          title="Nenhum pet cadastrado"
-          description="Cadastre um pet para acompanhar vacinas, medicamentos, exames e consultas."
+          title={t("cli.clientHealthPage.nenhumPetCadastrado")}
+          description={t("cli.clientHealthPage.cadastreUmPetParaAcompanhar")}
           actionLabel="Cadastrar pet"
           actionHref="/cliente/pets"
         />
@@ -115,7 +119,7 @@ export function ClientHealthPage() {
 
   return (
     <div className="space-y-6">
-      <ClientPageHeader title="Saúde" description="Vacinas, medicamentos, exames, consultas e histórico clínico." />
+      <ClientPageHeader title={t("cli.clientHealthPage.saude")} description={t("cli.clientHealthPage.vacinasMedicamentosExamesConsultasE")} />
 
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {[
@@ -182,7 +186,7 @@ export function ClientHealthPage() {
           </ul>
         </Section>
 
-        <Section title="Histórico clínico" icon={Activity} empty={data.records.length === 0}>
+        <Section title={t("cli.clientHealthPage.historicoClinico")} icon={Activity} empty={data.records.length === 0}>
           <ul>
             {data.records.map((r) => (
               <Row key={r.id} primary={r.title} secondary={`${r.petName} · ${fmt(r.recordDate)}`} badge={r.type} />
@@ -190,9 +194,9 @@ export function ClientHealthPage() {
           </ul>
         </Section>
 
-        <Section title="Cirurgias e doenças" icon={HeartPulse} empty={false}>
+        <Section title={t("cli.clientHealthPage.cirurgiasEDoencas")} icon={HeartPulse} empty={false}>
           <p className="text-sm text-zinc-500">
-            Registro dedicado de cirurgias e doenças estará disponível em breve.
+            {t("cli.clientHealthPage.registroDedicadoDeCirurgiasE")}
           </p>
         </Section>
       </div>

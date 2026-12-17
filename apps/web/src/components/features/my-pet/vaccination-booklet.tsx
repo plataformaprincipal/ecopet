@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useMemo } from "react";
 import { AlertTriangle, CheckCircle2, Clock, Syringe } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -69,6 +71,7 @@ export function VaccinationBooklet({
   pet: VaccinationBookletPet;
   vaccinations: VaccinationRecord[];
 }) {
+  const { t } = useTranslation();
   const { s } = useSimpleLanguage();
   const sorted = useMemo(
     () =>
@@ -105,12 +108,12 @@ export function VaccinationBooklet({
     computeAgeFromBirthDate(
       pet.birthDate instanceof Date ? pet.birthDate.toISOString() : pet.birthDate ?? undefined
     ) ||
-    "Idade não informada";
+    t("cli2.vaccinationBooklet.idadeNaoInformada");
 
   return (
     <section
       className="overflow-hidden rounded-3xl border border-ecopet-green/20 bg-gradient-to-b from-ecopet-green/5 to-transparent dark:from-ecopet-green/10"
-      aria-label={s("Caderneta de Vacinas")}
+      aria-label={s(t("cli2.vaccinationBooklet.cadernetaDeVacinas"))}
     >
       <header className="flex flex-wrap items-center gap-4 border-b border-ecopet-green/15 px-5 py-4">
         <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-white/5">
@@ -124,7 +127,7 @@ export function VaccinationBooklet({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ecopet-green">{s("Caderneta de Vacinas")}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ecopet-green">{s(t("cli2.vaccinationBooklet.cadernetaDeVacinas"))}</p>
           <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-white">{pet.name}</h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {pet.species}
@@ -153,7 +156,7 @@ export function VaccinationBooklet({
             </p>
           ))}
           <p className="text-xs text-zinc-500">
-            Estes alertas são lembretes de registro — não substituem orientação veterinária.
+            {t("cli.vaccinationBooklet.estesAlertasSaoLembretesDe")}
           </p>
         </div>
       ) : null}
@@ -176,7 +179,7 @@ export function VaccinationBooklet({
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <h4 className="font-semibold text-zinc-900 dark:text-white">{v.name}</h4>
-                        <p className="text-xs text-zinc-500">Aplicada em {formatDate(v.date)}</p>
+                        <p className="text-xs text-zinc-500">{t("cli.vaccinationBooklet.aplicadaEm")} {formatDate(v.date)}</p>
                       </div>
                       <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium", meta.className)}>
                         {status === "EM_DIA" ? <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> : null}
@@ -187,7 +190,7 @@ export function VaccinationBooklet({
                     <dl className="mt-3 grid gap-1 text-xs text-zinc-500 sm:grid-cols-2">
                       {v.veterinarian ? (
                         <div>
-                          <dt className="inline font-medium text-zinc-600 dark:text-zinc-300">Veterinário: </dt>
+                          <dt className="inline font-medium text-zinc-600 dark:text-zinc-300">{t("cli.vaccinationBooklet.veterinario")} </dt>
                           <dd className="inline">{v.veterinarian}</dd>
                         </div>
                       ) : null}
@@ -198,7 +201,7 @@ export function VaccinationBooklet({
                         </div>
                       ) : null}
                       <div>
-                        <dt className="inline font-medium text-zinc-600 dark:text-zinc-300">Próxima dose: </dt>
+                        <dt className="inline font-medium text-zinc-600 dark:text-zinc-300">{t("cli.vaccinationBooklet.proximaDose")} </dt>
                         <dd className="inline">{formatDate(v.nextDue)}</dd>
                       </div>
                       {v.notes ? (

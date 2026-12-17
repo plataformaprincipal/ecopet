@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -38,6 +40,7 @@ interface FeedPostCardProps {
 }
 
 export function FeedPostCard({ post, showCommentsDefault = false }: FeedPostCardProps) {
+  const { t } = useTranslation();
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -82,7 +85,7 @@ export function FeedPostCard({ post, showCommentsDefault = false }: FeedPostCard
               )}
             </div>
             <div className="flex items-center gap-2 text-xs text-ecopet-gray">
-              {post.pet && <span>com {post.pet.name}</span>}
+              {post.pet && <span>{t("cli.feedPostCard.com")} {post.pet.name}</span>}
               {post.location && (
                 <span className="flex items-center gap-0.5">
                   <MapPin className="h-3 w-3" /> {post.location}
@@ -102,7 +105,7 @@ export function FeedPostCard({ post, showCommentsDefault = false }: FeedPostCard
                 type="button"
                 className="rounded-lg p-2 hover:bg-ecopet-gray/10"
                 onClick={() => setMenuOpen(!menuOpen)}
-                aria-label="Mais ações"
+                aria-label={t("cli.feedPostCard.maisAcoes")}
               >
                 <MoreHorizontal className="h-5 w-5 text-ecopet-gray" />
               </button>
@@ -111,7 +114,7 @@ export function FeedPostCard({ post, showCommentsDefault = false }: FeedPostCard
                   {[
                     { icon: Repeat2, label: "Repostar" },
                     { icon: Link2, label: "Copiar link" },
-                    { icon: Send, label: "Enviar no chat" },
+                    { icon: Send, label: t("cli2.feedPostCard.enviarNoChat") },
                     { icon: VolumeX, label: "Silenciar" },
                     { icon: Ban, label: "Bloquear" },
                     { icon: Flag, label: "Denunciar" },
@@ -312,7 +315,7 @@ export function FeedPostCard({ post, showCommentsDefault = false }: FeedPostCard
             type="button"
             className={cn("rounded-lg p-2 transition", isSaved ? "text-ecopet-yellow" : "hover:bg-ecopet-gray/5")}
             onClick={() => toggleSave(post.id)}
-            aria-label="Salvar"
+            aria-label={t("cli.feedPostCard.salvar")}
           >
             <Bookmark className={cn("h-5 w-5", isSaved && "fill-current")} />
           </button>

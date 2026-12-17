@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { FileDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import type { ClientReportSummary, ReportPeriod } from "@/lib/client/reports";
 type ReportsData = { weekly: ClientReportSummary; monthly: ClientReportSummary; annual: ClientReportSummary };
 
 export function ClientRelatoriosPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ReportsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState<string | null>(null);
@@ -61,7 +64,7 @@ export function ClientRelatoriosPage() {
 
   return (
     <div className="space-y-6">
-      <ClientPageHeader title="Relatórios" description="Resumos exportáveis em PDF e CSV." />
+      <ClientPageHeader title={t("cli.clientRelatoriosPage.relatorios")} description={t("cli.clientRelatoriosPage.resumosExportaveisEmPdfE")} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         {cards.map((c) => (

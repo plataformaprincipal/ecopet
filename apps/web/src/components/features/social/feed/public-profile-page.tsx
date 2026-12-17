@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -11,6 +13,7 @@ import { fetchPublicProfile, type ApiPublicProfile } from "@/lib/social/client-a
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function PublicProfilePage({ userId }: { userId: string }) {
+  const { t } = useTranslation();
   const [profile, setProfile] = useState<ApiPublicProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +61,7 @@ export function PublicProfilePage({ userId }: { userId: string }) {
           {profile.viewerState?.isSelf && (
             <div className="flex flex-col gap-2">
               <Button variant="outline" size="sm" asChild>
-                <Link href="/feed/profile/me">Editar perfil</Link>
+                <Link href="/feed/profile/me">{t("cli.publicProfilePage.editarPerfil")}</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link href="/feed/trash">Lixeira</Link>

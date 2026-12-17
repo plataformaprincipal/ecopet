@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import {
   Bell,
@@ -23,11 +25,12 @@ const QUICK_LINKS = [
 ];
 
 export function ClientProfileManagementPage() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-10 animate-fade-in">
       <ClientPageHeader
-        title="Perfil e Gestão"
-        description="Dados pessoais, pedidos, preferências e configurações da sua conta."
+        title={t("cli.clientProfileManagementPage.perfilEGestao")}
+        description={t("cli.clientProfileManagementPage.dadosPessoaisPedidosPreferenciasE")}
         actions={<LogoutButton variant="button" redirectTo="/" />}
       />
 
@@ -51,13 +54,13 @@ export function ClientProfileManagementPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-ecopet-green/10">
             <Star className="h-5 w-5 text-ecopet-green" strokeWidth={2} aria-hidden />
           </span>
-          <span className="text-sm font-medium text-ecopet-dark dark:text-white">Minhas avaliações</span>
+          <span className="text-sm font-medium text-ecopet-dark dark:text-white">{t("cli.clientProfileManagementPage.minhasAvaliacoes")}</span>
         </Link>
       </div>
 
       <section className="rounded-[var(--radius-xl)] border border-ecopet-gray/12 bg-white p-6 shadow-[var(--shadow-sm)] dark:border-white/10 dark:bg-ecopet-dark-card">
         <h2 className="font-display text-lg font-semibold text-ecopet-dark dark:text-white">Dados pessoais</h2>
-        <p className="mt-1 text-sm text-ecopet-gray dark:text-white/70">Nome, contato e identificação. Endereço fica no mesmo formulário, separado visualmente abaixo.</p>
+        <p className="mt-1 text-sm text-ecopet-gray dark:text-white/70">{t("cli.clientProfileManagementPage.nomeContatoEIdentificacaoEndereco")}</p>
         <div className="mt-6">
           <FoundationProfileForm dashboardPath="/cliente/perfil" />
         </div>
@@ -65,18 +68,18 @@ export function ClientProfileManagementPage() {
 
       <section className="grid gap-3 sm:grid-cols-2">
         <Link href="/configuracoes" className="rounded-[var(--radius-xl)] border border-ecopet-gray/12 bg-white p-4 dark:border-white/10 dark:bg-ecopet-dark-card">
-          <h3 className="font-medium">Preferências, privacidade e notificações</h3>
-          <p className="mt-1 text-sm text-zinc-500">Abre as configurações da conta. Idioma e acessibilidade globais ficam no header — não repetimos aqui.</p>
+          <h3 className="font-medium">{t("cli.clientProfileManagementPage.preferenciasPrivacidadeENotificacoes")}</h3>
+          <p className="mt-1 text-sm text-zinc-500">{t("cli.clientProfileManagementPage.abreAsConfiguracoesDaConta")}</p>
         </Link>
         <Link href="/recuperar-senha" className="rounded-[var(--radius-xl)] border border-ecopet-gray/12 bg-white p-4 dark:border-white/10 dark:bg-ecopet-dark-card">
-          <h3 className="font-medium">Segurança</h3>
-          <p className="mt-1 text-sm text-zinc-500">Alterar senha. Nenhum segredo é exibido.</p>
+          <h3 className="font-medium">{t("cli.clientProfileManagementPage.seguranca")}</h3>
+          <p className="mt-1 text-sm text-zinc-500">{t("cli.clientProfileManagementPage.alterarSenhaNenhumSegredoE")}</p>
         </Link>
       </section>
 
       <div className="flex flex-wrap gap-2">
         <Button asChild variant="outline" size="sm" className="rounded-[var(--radius-button)]">
-          <Link href="/configuracoes">Configurações completas</Link>
+          <Link href="/configuracoes">{t("cli.clientProfileManagementPage.configuracoesCompletas")}</Link>
         </Button>
         <Button asChild variant="outline" size="sm" className="rounded-[var(--radius-button)]">
           <Link href="/dashboard/messages">Mensagens</Link>

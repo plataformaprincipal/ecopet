@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -14,6 +16,7 @@ export function ReportCommentModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const [pending, setPending] = useState(false);
 
   async function submit() {
@@ -30,10 +33,10 @@ export function ReportCommentModal({
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Denunciar comentário</DialogTitle>
+          <DialogTitle>{t("cli.reportCommentModal.denunciarComentario")}</DialogTitle>
         </DialogHeader>
         <Button onClick={submit} disabled={pending}>
-          Confirmar denúncia
+          {t("cli.reportCommentModal.confirmarDenuncia")}
         </Button>
       </DialogContent>
     </Dialog>

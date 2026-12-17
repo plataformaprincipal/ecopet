@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { CalendarPlus, CalendarClock } from "lucide-react";
 import Link from "next/link";
@@ -30,6 +32,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export function ClientAgendaPage() {
+  const { t } = useTranslation();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -57,10 +60,10 @@ export function ClientAgendaPage() {
   if (error) {
     return (
       <div className="space-y-4 animate-fade-in">
-        <ClientPageHeader title="Agenda" description="Seus agendamentos EccoPet." />
+        <ClientPageHeader title="Agenda" description={t("cli.clientAgendaPage.seusAgendamentosEccopet")} />
         <div className="rounded-[var(--radius-lg)] border border-ep-danger/25 bg-ep-danger/10 p-4 text-sm text-ep-danger" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3 rounded-[var(--radius-button)]" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3 rounded-[var(--radius-button)]" onClick={load}>{t("cli.clientAgendaPage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -74,10 +77,10 @@ export function ClientAgendaPage() {
     <div className="space-y-6 animate-fade-in">
       <ClientPageHeader
         title="Agenda"
-        description="Consultas, banho, tosa, vacinas e demais serviços agendados."
+        description={t("cli.clientAgendaPage.consultasBanhoTosaVacinasE")}
         actions={
           <Button asChild size="sm" className="gap-2 rounded-[var(--radius-button)]">
-            <Link href="/agenda"><CalendarPlus className="h-4 w-4" strokeWidth={2} /> Novo agendamento</Link>
+            <Link href="/agenda"><CalendarPlus className="h-4 w-4" strokeWidth={2} /> {t("cli.clientAgendaPage.novoAgendamento")}</Link>
           </Button>
         }
       />
@@ -85,15 +88,15 @@ export function ClientAgendaPage() {
       {appointments.length === 0 ? (
         <ClientEmptyState
           icon={CalendarClock}
-          title="Nenhum agendamento"
-          description="Agende banho, tosa, consultas ou vacinas com parceiros verificados."
+          title={t("cli.clientAgendaPage.nenhumAgendamento")}
+          description={t("cli.clientAgendaPage.agendeBanhoTosaConsultasOu")}
           actionLabel="Agendar serviço"
           actionHref="/agenda"
         />
       ) : (
         <div className="space-y-6">
-          <AgendaGroup title="Próximos" items={upcoming} emptyMsg="Nenhum agendamento futuro." />
-          <AgendaGroup title="Histórico" items={past} emptyMsg="Nenhum agendamento anterior." />
+          <AgendaGroup title={t("cli.clientAgendaPage.proximos")} items={upcoming} emptyMsg="Nenhum agendamento futuro." />
+          <AgendaGroup title={t("cli.clientAgendaPage.historico")} items={past} emptyMsg="Nenhum agendamento anterior." />
         </div>
       )}
     </div>

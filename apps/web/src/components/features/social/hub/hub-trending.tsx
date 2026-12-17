@@ -109,7 +109,7 @@ export function HubTrending({ className }: { className?: string }) {
               className="w-full text-ecopet-green"
               onClick={() => setExpanded((v) => !v)}
             >
-              {expanded ? "Mostrar menos" : "Mostrar mais"}
+              {expanded ? "Mostrar menos" : t("cli2.hubTrending.mostrarMais")}
             </Button>
           ) : null}
 

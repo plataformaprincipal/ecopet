@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Star } from "lucide-react";
@@ -16,6 +18,7 @@ type ReviewItem = {
 };
 
 export function ClientReviewsPanel() {
+  const { t } = useTranslation();
   const [reviews, setReviews] = useState<ReviewItem[] | null>(null);
   const [error, setError] = useState("");
 
@@ -27,12 +30,12 @@ export function ClientReviewsPanel() {
         if (d.success) setReviews(d.data.reviews ?? []);
         else {
           setReviews([]);
-          setError(d.error?.message ?? "Não foi possível carregar as avaliações.");
+          setError(d.error?.message ?? t("cli2.clientReviewsPanel.naoFoiPossivelCarregarAs"));
         }
       })
       .catch((e) => {
         setReviews([]);
-        setError(e instanceof Error ? e.message : "Não foi possível carregar as avaliações.");
+        setError(e instanceof Error ? e.message : t("cli2.clientReviewsPanel.naoFoiPossivelCarregarAs"));
       });
   }
 
@@ -40,13 +43,13 @@ export function ClientReviewsPanel() {
     load();
   }, []);
 
-  if (reviews === null) return <p className="text-sm">Carregando...</p>;
+  if (reviews === null) return <p className="text-sm">{t("cli.clientReviewsPanel.carregando")}</p>;
   if (error && reviews.length === 0) {
     return (
       <div className="space-y-3 text-sm">
         <p className="text-red-600">{error}</p>
         <Button size="sm" variant="outline" onClick={load}>
-          Tentar novamente
+          {t("cli.clientReviewsPanel.tentarNovamente")}
         </Button>
       </div>
     );
@@ -54,7 +57,7 @@ export function ClientReviewsPanel() {
   if (reviews.length === 0) {
     return (
       <div className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-        <p>Você ainda não avaliou produtos ou serviços.</p>
+        <p>{t("cli.clientReviewsPanel.voceAindaNaoAvaliouProdutos")}</p>
         <Button asChild className="mt-3" size="sm">
           <Link href="/marketplace">Explorar marketplace</Link>
         </Button>
@@ -72,7 +75,7 @@ export function ClientReviewsPanel() {
               <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden />
             ))}
             <span className="ml-1 text-xs text-muted-foreground">
-              {r.kind === "product" ? "Produto" : "Serviço"} · {new Date(r.createdAt).toLocaleDateString("pt-BR")}
+              {r.kind === "product" ? t("cli2.clientReviewsPanel.produto") : t("cli2.clientReviewsPanel.servico")} · {new Date(r.createdAt).toLocaleDateString("pt-BR")}
             </span>
           </p>
           {r.comment ? <p className="mt-2 text-[var(--ep-fg)]">{r.comment}</p> : null}
