@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/layouts/app-header";
 import { Button } from "@/components/ui/button";
@@ -17,6 +19,7 @@ type Sub = {
 };
 
 export default function ClienteAssinaturasPage() {
+  const { t } = useTranslation();
   const [subs, setSubs] = useState<Sub[]>([]);
   const [ents, setEnts] = useState<Array<{ id: string; sku: string; status: string }>>([]);
   const [credit, setCredit] = useState(0);
@@ -56,12 +59,12 @@ export default function ClienteAssinaturasPage() {
       <AppHeader title="Minhas assinaturas" />
       <main className="mx-auto max-w-4xl flex-1 space-y-6 p-4 lg:p-8">
         <p className="text-sm text-muted-foreground">
-          Créditos internos: {(credit / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} — não sacáveis. Reembolso obrigatório não é substituído por crédito.
+          {t("etc.page.creditosInternos")} {(credit / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} — não sacáveis. Reembolso obrigatório não é substituído por crédito.
         </p>
         <div className="flex gap-3 text-sm">
           <Link href="/assinatura">Planos One</Link>
-          <Link href="/marketplace/saude">Saúde</Link>
-          <Link href="/cliente/saude">Casos clínicos</Link>
+          <Link href="/marketplace/saude">{t("etc.page.saude")}</Link>
+          <Link href="/cliente/saude">{t("etc.page.casosClinicos")}</Link>
           <Link href="/marketplace/seguro">Seguro</Link>
           <Link href="/marketplace/entretenimento">Entretenimento</Link>
           <Link href="/cliente/financeiro">Financeiro</Link>

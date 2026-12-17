@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,7 @@ import { LogoutButton } from "@/components/shared/auth/logout-button";
 
 import type { TranslationKey } from "@/lib/i18n/types";
 
-export function AppHeader({ title, titleKey }: { title?: string; titleKey?: TranslationKey }) {
+export function AppHeader({ title, titleKey }: { title?: React.ReactNode; titleKey?: TranslationKey }) {
   const { t } = useTranslation();
   const { isAuthenticated, loading } = useFoundationSession();
   const heading = titleKey ? t(titleKey) : title;

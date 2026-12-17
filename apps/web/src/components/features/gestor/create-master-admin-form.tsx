@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, XCircle, Shield, UserPlus } from "lucide-react";
@@ -11,6 +13,7 @@ import { useAppStore } from "@/store/app-store";
 import { cn } from "@/lib/utils";
 
 export function CreateMasterAdminForm() {
+  const { t } = useTranslation();
   const router = useRouter();
   const setApiToken = useAppStore((s) => s.setApiToken);
   const [form, setForm] = useState({
@@ -78,7 +81,7 @@ export function CreateMasterAdminForm() {
         <UserPlus className="mx-auto h-12 w-12 text-ecopet-green" />
         <CardTitle className="font-display text-xl">Criar Super Administrador Master</CardTitle>
         <p className="text-sm text-ecopet-gray">
-          Configure o administrador definitivo da EccoPet. O usuário temporário <strong>gestorveras</strong> será invalidado após esta etapa.
+          {t("etc.createMasterAdminForm.configureOAdministradorDefinitivoDa")} <strong>gestorveras</strong> {t("etc.createMasterAdminForm.seraInvalidadoAposEstaEtapa")}
         </p>
       </CardHeader>
       <CardContent>
@@ -86,12 +89,12 @@ export function CreateMasterAdminForm() {
           <div className="sm:col-span-2">
             <Input placeholder="Nome completo" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
           </div>
-          <Input placeholder="E-mail" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-          <Input placeholder="Usuário definitivo" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value.toLowerCase() })} required />
+          <Input placeholder={t("etc.createMasterAdminForm.eMail")} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+          <Input placeholder={t("etc.createMasterAdminForm.usuarioDefinitivo")} value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value.toLowerCase() })} required />
           <Input placeholder="Telefone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
-          <Input placeholder="Cargo / função" value={form.jobTitle} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} required />
+          <Input placeholder={t("etc.createMasterAdminForm.cargoFuncao")} value={form.jobTitle} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} required />
           <Input placeholder="Senha definitiva" type="password" value={form.password} onChange={(e) => onPasswordChange(e.target.value)} required />
-          <Input placeholder="Confirmar senha" type="password" value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} required />
+          <Input placeholder={t("etc.createMasterAdminForm.confirmarSenha")} type="password" value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} required />
 
           {strength && (
             <div className="sm:col-span-2 space-y-2">
@@ -119,7 +122,7 @@ export function CreateMasterAdminForm() {
               className="mt-1 accent-ecopet-green"
             />
             <span>
-              <Shield className="mb-1 inline h-4 w-4 text-ecopet-green" /> Confirmo que sou responsável pela segurança desta conta master e que as credenciais não serão compartilhadas.
+              <Shield className="mb-1 inline h-4 w-4 text-ecopet-green" /> {t("etc.createMasterAdminForm.confirmoQueSouResponsavelPela")}
             </span>
           </label>
 

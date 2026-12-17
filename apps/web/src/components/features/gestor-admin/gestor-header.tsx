@@ -1,9 +1,10 @@
 "use client";
 
+import type React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-type Props = { title: string; description?: string };
+type Props = { title: React.ReactNode; description?: React.ReactNode };
 
 export function GestorHeader({ title, description }: Props) {
   return (

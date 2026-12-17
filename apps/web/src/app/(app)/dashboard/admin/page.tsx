@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
 import Link from "next/link";
@@ -17,14 +18,14 @@ export default async function AdminDashboardPage() {
         <FoundationRolePanel
           user={user}
           title="Painel Administrativo"
-          description="Área de administração da plataforma EccoPet."
+          description={<T k="etc.page.areaDeAdministracaoDaPlataforma" />}
         />
         <div className="flex flex-wrap gap-3">
           <Button asChild>
             <Link href="/dashboard/admin/gestor">Gestor EccoPet (BI)</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/dashboard/admin/gestor/reports">Relatórios</Link>
+            <Link href="/dashboard/admin/gestor/reports"><T k="etc.page.relatorios" /></Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/dashboard/admin/gestor/overview">BI</Link>
@@ -36,13 +37,13 @@ export default async function AdminDashboardPage() {
             <Link href="/dashboard/admin/privacy-requests">LGPD</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/dashboard/admin/accounts">Aprovação de contas</Link>
+            <Link href="/dashboard/admin/accounts"><T k="etc.page.aprovacaoDeContas" /></Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/dashboard/admin/integrations">Integrações</Link>
+            <Link href="/dashboard/admin/integrations"><T k="etc.page.integracoes2" /></Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/dashboard/admin/audit-logs">Histórico de auditoria</Link>
+            <Link href="/dashboard/admin/audit-logs"><T k="etc.page.historicoDeAuditoria" /></Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/gestor">Console gestor (legado)</Link>

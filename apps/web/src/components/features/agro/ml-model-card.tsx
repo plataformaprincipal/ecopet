@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Brain, CheckCircle2, Loader2, FlaskConical } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ML_MODEL_LABELS } from "@/lib/agro/config";
@@ -17,6 +19,7 @@ interface MLModelCardProps {
 }
 
 export function MLModelCard({ model }: MLModelCardProps) {
+  const { t } = useTranslation();
   const cfg = statusConfig[model.status];
   const StatusIcon = cfg.icon;
 
@@ -36,7 +39,7 @@ export function MLModelCard({ model }: MLModelCardProps) {
       <div className="mt-3 flex items-center justify-between">
         <div>
           <p className="text-2xl font-bold text-ecopet-green">{model.accuracy}%</p>
-          <p className="text-[10px] text-ecopet-gray">Precisão estimada</p>
+          <p className="text-[10px] text-ecopet-gray">{t("etc.mlModelCard.precisaoEstimada")}</p>
         </div>
         <Badge variant="default">{cfg.label}</Badge>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect } from "react";
 import Link from "next/link";
 import { EcoPetLogo } from "@/components/shared/brand/ecopet-logo";
@@ -12,6 +14,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useTranslation();
   useEffect(() => {
     const correlationId =
       typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -44,7 +47,7 @@ export default function Error({
           Algo deu errado
         </h1>
         <p className="mt-2 max-w-md text-sm text-ecopet-gray">
-          Não foi possível carregar esta página. Tente novamente ou volte ao início.
+          {t("etc.error.naoFoiPossivelCarregarEsta")}
           {error.digest ? (
             <>
               {" "}
@@ -54,9 +57,9 @@ export default function Error({
         </p>
       </div>
       <div className="flex gap-3">
-        <Button onClick={reset}>Tentar novamente</Button>
+        <Button onClick={reset}>{t("etc.error.tentarNovamente")}</Button>
         <Link href="/">
-          <Button variant="outline">Ir ao início</Button>
+          <Button variant="outline">{t("etc.error.irAoInicio")}</Button>
         </Link>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -127,7 +128,7 @@ export default async function CheckoutSuccessPage({ params }: PageProps) {
           </p>
           {order ? (
             <p className="text-sm">
-              Pedido #{order.orderNumber} · R$ {Number(order.total).toFixed(2)}
+              <T k="etc.page.pedido3" />{order.orderNumber} · R$ {Number(order.total).toFixed(2)}
             </p>
           ) : (
             <p className="text-xs text-muted-foreground">ID: {orderId}</p>
@@ -157,24 +158,24 @@ export default async function CheckoutSuccessPage({ params }: PageProps) {
             ))}
             {paid && hasDigital && accessLinks.length === 0 ? (
               <Button asChild>
-                <Link href="/eccopet">Usar agora</Link>
+                <Link href="/eccopet"><T k="etc.page.usarAgora" /></Link>
               </Button>
             ) : null}
             {paid && partnerItem ? (
               <Button asChild>
-                <Link href={trackHref}>Acompanhar pedido</Link>
+                <Link href={trackHref}><T k="etc.page.acompanharPedido" /></Link>
               </Button>
             ) : null}
             {confirming || pixWaiting || boletoIssued ? (
               <Button asChild variant={paid ? "outline" : "default"}>
-                <Link href={trackHref}>Acompanhar pedido</Link>
+                <Link href={trackHref}><T k="etc.page.acompanharPedido" /></Link>
               </Button>
             ) : null}
             <Button asChild variant="outline">
-              <Link href="/dashboard/client/orders">Meus pedidos</Link>
+              <Link href="/dashboard/client/orders"><T k="etc.page.meusPedidos" /></Link>
             </Button>
             <Button asChild variant="ghost">
-              <Link href="/produtos">Continuar comprando</Link>
+              <Link href="/produtos"><T k="etc.page.continuarComprando" /></Link>
             </Button>
           </div>
           <CheckoutPolicies className="border-t border-[var(--ep-border)] pt-4 text-left" />

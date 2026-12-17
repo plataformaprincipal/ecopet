@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import Image from "next/image";
 import { AccessibleFormDemo } from "@/components/shared/accessibility/accessible-form-demo";
@@ -11,20 +12,19 @@ export default function FormularioAcessivelPage() {
   return (
     <main className="mx-auto max-w-3xl space-y-8 p-6">
       <header>
-        <h1 className="text-2xl font-semibold">Formulário acessível — demonstração acadêmica</h1>
+        <h1 className="text-2xl font-semibold"><T k="etc.page.formularioAcessivelDemonstracaoAcademica" /></h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Esta página demonstra elementos de formulário variados, rótulos associados, placeholders,
-          campos obrigatórios, mensagens de ajuda com <code>aria-describedby</code> e imagem com{" "}
-          <code>alt</code> descritivo. Não grava dados no banco.
+          <T k="etc.page.estaPaginaDemonstraElementosDe" /> <code>aria-describedby</code> <T k="etc.page.eImagemCom" />{" "}
+          <code>alt</code> <T k="etc.page.descritivoNaoGravaDadosNo" />
         </p>
         <p className="mt-2 text-sm">
-          Consulte a documentação de ajuda da EccoPet para uso e acessibilidade.
+          <T k="etc.page.consulteADocumentacaoDeAjuda" />
         </p>
       </header>
 
       <section aria-labelledby="demo-image-heading">
         <h2 id="demo-image-heading" className="mb-3 text-lg font-medium">
-          Imagem com audiodescrição (alt)
+          <T k="etc.page.imagemComAudiodescricaoAlt" />
         </h2>
         <div className="relative aspect-video max-w-md overflow-hidden rounded-lg border">
           <Image
@@ -45,7 +45,7 @@ export default function FormularioAcessivelPage() {
 
       <nav className="text-sm">
         <Link href="/" className="underline">
-          Voltar ao início
+          <T k="etc.page.voltarAoInicio3" />
         </Link>
       </nav>
     </main>

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { PetshopHeader } from "@/components/features/petshop-web/petshop-header";
 import { PetshopFooter } from "@/components/features/petshop-web/petshop-footer";
 import { TutorPetProfileForm } from "@/components/features/petshop-web/tutor-pet-profile-form";
@@ -11,10 +12,9 @@ export default function PerfilTutorPetPage() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8">
-              <h1 className="petshop-section-title mb-2">Perfil do Tutor e Pet</h1>
+              <h1 className="petshop-section-title mb-2"><T k="etc.page.perfilDoTutorEPet" /></h1>
               <p className="text-muted mb-4">
-                Atualize seus dados e a identificação do pet (nome, raça e idade).
-                Campos com <span className="text-danger">*</span> são obrigatórios.
+                <T k="etc.page.atualizeSeusDadosEA" /> <span className="text-danger">*</span> <T k="etc.page.saoObrigatorios" />
               </p>
               <TutorPetProfileForm />
             </div>

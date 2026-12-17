@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
@@ -50,17 +51,17 @@ export default async function NgoFinanceiroPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-6">
-      <h1 className="text-2xl font-semibold">Financeiro da ONG</h1>
+      <h1 className="text-2xl font-semibold"><T k="etc.page.financeiroDaOng" /></h1>
       <p className="text-sm text-muted-foreground">
-        Mensalidade EccoPet R$ 0,00 · taxa de adoção/doação R$ 0,00 · {snapshot.adsCreditsRemaining} anúncios
+        <T k="etc.page.mensalidadeEccopetR000" /> {snapshot.adsCreditsRemaining} anúncios
         gratuitos restantes de {snapshot.adsCreditsPerYear} por ano.
       </p>
       {!snapshot.sellable ? <OngOnboardingChecklist snapshot={snapshot} /> : null}
 
       <section className="rounded-2xl border p-4 text-sm" data-testid="ong-mp-connection">
-        <h2 className="font-medium">Conta de pagamento</h2>
+        <h2 className="font-medium"><T k="etc.page.contaDePagamento" /></h2>
         <p className="mt-1 text-muted-foreground">
-          Verificação: <strong>{snapshot.status}</strong> · Mercado Pago: <strong>{mp.status}</strong>
+          <T k="etc.page.verificacao" /> <strong>{snapshot.status}</strong> · Mercado Pago: <strong>{mp.status}</strong>
           {mp.mpUserId ? ` · conta ${mp.mpUserId}` : ""}
         </p>
         <div className="mt-3">
@@ -77,7 +78,7 @@ export default async function NgoFinanceiroPage() {
           <p className="text-lg font-medium">R$ {(donationsAgg._sum.partnerAmount ?? 0).toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Adoções concluídas</p>
+          <p className="text-muted-foreground"><T k="etc.page.adocoesConcluidas" /></p>
           <p className="text-lg font-medium">{adoptionsCount}</p>
         </div>
         <div>
@@ -101,7 +102,7 @@ export default async function NgoFinanceiroPage() {
       </section>
 
       <section className="rounded-2xl border p-4 text-sm" data-testid="ong-bank-masked">
-        <h2 className="font-medium">Dados bancários</h2>
+        <h2 className="font-medium"><T k="etc.page.dadosBancarios" /></h2>
         <p className="mt-2 text-muted-foreground">
           Banco {bank.bankName ?? "—"} · agência {bank.agency ?? "—"} · conta {bank.accountNumber ?? "—"} · Pix{" "}
           {bank.pixKey ?? "—"}

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
@@ -12,10 +13,10 @@ export default async function PartnerProfilePage() {
   return (
     <main className="min-h-screen bg-gray-50 py-8">
       <div className="mx-auto max-w-2xl p-6">
-        <h1 className="mb-4 text-2xl font-semibold">Perfil do parceiro</h1>
+        <h1 className="mb-4 text-2xl font-semibold"><T k="etc.page.perfilDoParceiro" /></h1>
         {user.accountStatus === "PENDING" && (
           <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            Sua conta está em análise. Complete o perfil enquanto aguarda aprovação administrativa.
+            <T k="etc.page.suaContaEstaEmAnalise" />
           </p>
         )}
         <FoundationProfileForm dashboardPath="/dashboard/partner" />

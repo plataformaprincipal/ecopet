@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { LegalPageLayout } from "@/components/shared/legal/legal-page-layout";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ const SECTIONS = [
 ];
 
 export default function LegalExclusaoContaPage() {
+  const { t } = useTranslation();
   const [description, setDescription] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,20 +47,20 @@ export default function LegalExclusaoContaPage() {
 
   return (
     <div>
-      <LegalPageLayout title="Exclusão de Conta" updatedAt="15 de junho de 2026" sections={SECTIONS} />
+      <LegalPageLayout title={t("etc.page.exclusaoDeConta")} updatedAt="15 de junho de 2026" sections={SECTIONS} />
       <div className="mx-auto max-w-3xl space-y-3 px-6 pb-12">
         <Textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Motivo ou observações (opcional)"
-          aria-label="Motivo da exclusão"
+          placeholder={t("etc.page.motivoOuObservacoesOpcional")}
+          aria-label={t("etc.page.motivoDaExclusao")}
         />
         <Button type="button" onClick={submit} disabled={loading}>
           {loading ? "Enviando…" : "Solicitar exclusão"}
         </Button>
         {message && <p className="text-sm text-ecopet-green">{message}</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <p className="text-xs text-muted-foreground">É necessário estar logado. Caso contrário, use privacidade@ecopet.com.br</p>
+        <p className="text-xs text-muted-foreground">{t("etc.page.eNecessarioEstarLogadoCaso")}</p>
       </div>
     </div>
   );

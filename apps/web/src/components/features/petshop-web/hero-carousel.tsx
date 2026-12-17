@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Image from "next/image";
 
 /**
@@ -64,7 +65,7 @@ export function HeroCarousel() {
               <h2>{slide.title}</h2>
               <p>{slide.text}</p>
               <a href="/petshop-web/agendamento" className="btn btn-warning fw-semibold text-dark mt-2">
-                Agendar agora
+                <T k="etc.heroCarousel.agendarAgora" />
               </a>
             </div>
           </div>
@@ -89,7 +90,7 @@ export function HeroCarousel() {
         data-bs-slide="next"
       >
         <span className="carousel-control-next-icon" aria-hidden="true" />
-        <span className="visually-hidden">Próximo</span>
+        <span className="visually-hidden"><T k="etc.heroCarousel.proximo" /></span>
       </button>
     </div>
   );

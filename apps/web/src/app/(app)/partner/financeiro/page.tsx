@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
@@ -62,13 +63,13 @@ export default async function PartnerFinanceiroPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-6">
-      <h1 className="text-2xl font-semibold">Financeiro do parceiro</h1>
+      <h1 className="text-2xl font-semibold"><T k="etc.page.financeiroDoParceiro" /></h1>
       <p className="text-sm text-muted-foreground">
         Recebimento principal via Mercado Pago Marketplace (split na origem). Dados bancários são
         cadastrais; não substituem a conta Mercado Pago conectada.
       </p>
       <section className="rounded-2xl border p-4 text-sm" data-testid="partner-mp-connection">
-        <h2 className="font-medium">Conta de pagamento</h2>
+        <h2 className="font-medium"><T k="etc.page.contaDePagamento2" /></h2>
         <p className="mt-1 text-muted-foreground">
           Status: <strong>{mpConnection.status}</strong>
           {mpConnection.mpUserId ? ` · conta ${mpConnection.mpUserId}` : ""}
@@ -83,14 +84,14 @@ export default async function PartnerFinanceiroPage() {
         ) : (
           <div className="mt-3">
             <p className="text-xs text-muted-foreground">
-              Última sincronização: {mpConnection.connectedAt ?? "—"}
+              <T k="etc.page.ultimaSincronizacao" /> {mpConnection.connectedAt ?? "—"}
             </p>
             <PartnerMpConnectButton oauthConfigured={mpConnection.oauthConfigured} />
           </div>
         )}
       </section>
       <section className="rounded-2xl border p-4 text-sm" data-testid="partner-bank-masked">
-        <h2 className="font-medium">Dados bancários</h2>
+        <h2 className="font-medium"><T k="etc.page.dadosBancarios2" /></h2>
         <p className="mt-2 text-muted-foreground">
           Banco {bank.bankName ?? "—"} {bank.bankCode ? `(${bank.bankCode})` : ""} · agência {bank.agency ?? "—"} ·
           conta {bank.accountNumber ?? "—"} · titular {bank.accountHolder ?? "—"} · Pix {bank.pixKey ?? "—"}
@@ -99,11 +100,10 @@ export default async function PartnerFinanceiroPage() {
       <section className="rounded-2xl border p-4 text-sm" data-testid="partner-plan">
         <h2 className="font-medium">Plano</h2>
         <p className="mt-2 text-muted-foreground">
-          Plano atual: <strong>{subscription?.plan ?? "PARCEIRO MARKETPLACE"}</strong> · marketplace básico R$ 0/mês.
-          Pro é opcional.
+          Plano atual: <strong>{subscription?.plan ?? "PARCEIRO MARKETPLACE"}</strong> <T k="etc.page.marketplaceBasicoR0Mes" />
         </p>
         <Link href="/partner/planos" className="mt-3 inline-flex text-sm font-semibold text-ecopet-green hover:underline">
-          Upgrade, downgrade ou cancelar
+          <T k="etc.page.upgradeDowngradeOuCancelar" />
         </Link>
       </section>
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm" data-testid="partner-finance-snapshots">
@@ -112,11 +112,11 @@ export default async function PartnerFinanceiroPage() {
           <p className="text-lg font-medium">R$ {gmv.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Comissão EccoPet</p>
+          <p className="text-muted-foreground"><T k="etc.page.comissaoEccopet" /></p>
           <p className="text-lg font-medium">R$ {platformRevenue.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Valor do parceiro</p>
+          <p className="text-muted-foreground"><T k="etc.page.valorDoParceiro" /></p>
           <p className="text-lg font-medium">R$ {partnerEconomic.toFixed(2)}</p>
         </div>
         <div>
@@ -134,7 +134,7 @@ export default async function PartnerFinanceiroPage() {
           </p>
         </div>
         <div>
-          <p className="text-muted-foreground">Payout elegível (ledger)</p>
+          <p className="text-muted-foreground"><T k="etc.page.payoutElegivelLedger" /></p>
           <p className="text-lg font-medium">R$ {balances.asFloats.available.toFixed(2)}</p>
         </div>
         <div>
@@ -152,11 +152,11 @@ export default async function PartnerFinanceiroPage() {
           <p className="text-lg font-medium">R$ {balances.asFloats.blocked.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Disponível</p>
+          <p className="text-muted-foreground"><T k="etc.page.disponivel" /></p>
           <p className="text-lg font-medium">R$ {balances.asFloats.available.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Em processamento</p>
+          <p className="text-muted-foreground"><T k="etc.page.emProcessamento" /></p>
           <p className="text-lg font-medium">R$ {balances.asFloats.inPayout.toFixed(2)}</p>
         </div>
         <div>
@@ -164,13 +164,13 @@ export default async function PartnerFinanceiroPage() {
           <p className="text-lg font-medium">R$ {balances.asFloats.paid.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Débitos / negativo</p>
+          <p className="text-muted-foreground"><T k="etc.page.debitosNegativo" /></p>
           <p className="text-lg font-medium">R$ {balances.asFloats.negative.toFixed(2)}</p>
         </div>
       </section>
       {recentPayouts.length > 0 && (
         <section className="space-y-2 text-sm">
-          <h2 className="font-medium">Histórico de repasses</h2>
+          <h2 className="font-medium"><T k="etc.page.historicoDeRepasses" /></h2>
           <ul className="space-y-1">
             {recentPayouts.map((p) => (
               <li key={p.id}>

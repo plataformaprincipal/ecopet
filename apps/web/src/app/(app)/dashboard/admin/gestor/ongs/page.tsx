@@ -1,10 +1,11 @@
+import { T } from "@/components/shared/i18n/t";
 import { GestorSectionPanel } from "@/components/features/gestor-admin/gestor-section-panel";
 
 export default function GestorOngsPage() {
   return (
     <GestorSectionPanel
       title="ONGs"
-      description="Métricas e interações reais das organizações cadastradas."
+      description={<T k="etc.page.metricasEInteracoesReaisDas" />}
       endpoint="ongs"
       exportType="ongs"
     />

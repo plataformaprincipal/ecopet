@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 
 import { useTranslation } from "@/providers/i18n-provider";
 
@@ -34,8 +35,8 @@ function brl(cents: number | null) {
 export function CatalogOfferGrid(props: {
   family?: string;
   skus?: string[];
-  title: string;
-  subtitle: string;
+  title: React.ReactNode;
+  subtitle: React.ReactNode;
   partner?: boolean;
 }) {
   const { t } = useTranslation();

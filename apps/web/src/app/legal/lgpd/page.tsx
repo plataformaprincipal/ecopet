@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPageLayout } from "@/components/shared/legal/legal-page-layout";
@@ -38,7 +39,7 @@ export default function LegalLgpdPage() {
       <LegalPageLayout title="LGPD — Direitos do Titular" updatedAt="15 de junho de 2026" sections={SECTIONS} />
       <div className="mx-auto max-w-3xl px-6 pb-10 text-sm">
         <Link href="/legal/exclusao-de-conta" className="text-ecopet-green underline">
-          Solicitar exclusão de conta
+          <T k="etc.page.solicitarExclusaoDeConta" />
         </Link>
       </div>
     </>

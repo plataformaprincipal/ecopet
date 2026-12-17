@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Bot, Battery, MapPin, Play, Pause, Home, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ interface RobotCardProps {
 }
 
 export function RobotCard({ robot }: RobotCardProps) {
+  const { t } = useTranslation();
   const { sendRobotCommand, robotCommands } = useAgroStore();
   const lastCmd = robotCommands[robot.id];
 
@@ -35,7 +38,7 @@ export function RobotCard({ robot }: RobotCardProps) {
           {statusLabels[robot.status]}
         </Badge>
       </div>
-      <p className="mt-3 text-sm"><strong>Missão:</strong> {robot.mission}</p>
+      <p className="mt-3 text-sm"><strong>{t("etc.robotCard.missao")}</strong> {robot.mission}</p>
       <p className="mt-1 flex items-center gap-1 text-xs text-ecopet-gray"><MapPin className="h-3 w-3" /> {robot.location}</p>
       <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
         <div className="rounded-lg bg-ecopet-gray/10 p-2"><Battery className="mx-auto h-4 w-4" />{robot.battery}%</div>
@@ -45,7 +48,7 @@ export function RobotCard({ robot }: RobotCardProps) {
       {robot.alerts.length > 0 && (
         <p className="mt-2 text-xs text-amber-600">{robot.alerts.join(" · ")}</p>
       )}
-      {lastCmd && <p className="mt-2 text-xs text-ecopet-green">Último comando: {lastCmd}</p>}
+      {lastCmd && <p className="mt-2 text-xs text-ecopet-green">{t("etc.robotCard.ultimoComando")} {lastCmd}</p>}
       <div className="mt-3 flex flex-wrap gap-1">
         <Button size="sm" variant="outline" className="px-2" onClick={() => sendRobotCommand(robot.id, "Iniciar")}><Play className="h-3 w-3" /></Button>
         <Button size="sm" variant="outline" className="px-2" onClick={() => sendRobotCommand(robot.id, "Pausar")}><Pause className="h-3 w-3" /></Button>

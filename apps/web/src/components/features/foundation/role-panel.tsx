@@ -1,3 +1,4 @@
+import type React from "react";
 import { T } from "@/components/shared/i18n/t";
 import type { SafeUser } from "@/lib/auth";
 import { formatUserRole } from "@/lib/auth/format-user-role";
@@ -10,7 +11,7 @@ import { LogoutButton } from "@/components/shared/auth/logout-button";
 interface FoundationRolePanelProps {
   user: SafeUser;
   title: string;
-  description: string;
+  description: React.ReactNode;
 }
 
 export function FoundationRolePanel({ user, title, description }: FoundationRolePanelProps) {

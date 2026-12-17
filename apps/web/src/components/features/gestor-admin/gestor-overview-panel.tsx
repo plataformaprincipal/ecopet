@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { GestorHeader } from "./gestor-header";
 import { MetricGrid } from "./metric-card";
@@ -7,6 +9,7 @@ import { DataTable } from "./data-table";
 import { fetchGestorSection } from "@/lib/gestor/client-api";
 
 export function GestorOverviewPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,8 +26,8 @@ export function GestorOverviewPanel() {
   return (
     <>
       <GestorHeader
-        title="Visão executiva"
-        description="Métricas reais do PostgreSQL — sem simulação de crescimento ou receita."
+        title={t("etc.gestorOverviewPanel.visaoExecutiva")}
+        description={t("etc.gestorOverviewPanel.metricasReaisDoPostgresqlSem")}
       />
       <div className="space-y-6 p-6">
         {error && <p className="text-sm text-red-600">{error}</p>}
@@ -33,18 +36,18 @@ export function GestorOverviewPanel() {
         )}
         {usersByRole.length > 0 && (
           <section>
-            <h2 className="mb-2 text-sm font-semibold">Usuários por role</h2>
+            <h2 className="mb-2 text-sm font-semibold">{t("etc.gestorOverviewPanel.usuariosPorRole")}</h2>
             <DataTable rows={usersByRole.map((r) => ({ role: r.role, total: r.count }))} />
           </section>
         )}
         {ordersByStatus.length > 0 && (
           <section>
-            <h2 className="mb-2 text-sm font-semibold">Pedidos por status</h2>
+            <h2 className="mb-2 text-sm font-semibold">{t("etc.gestorOverviewPanel.pedidosPorStatus")}</h2>
             <DataTable rows={ordersByStatus.map((o) => ({ status: o.status, total: o.count }))} />
           </section>
         )}
         {data?.checkedAt != null && (
-          <p className="text-xs text-muted-foreground">Última verificação: {String(data.checkedAt)}</p>
+          <p className="text-xs text-muted-foreground">{t("etc.gestorOverviewPanel.ultimaVerificacao")} {String(data.checkedAt)}</p>
         )}
       </div>
     </>

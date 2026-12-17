@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,12 +21,13 @@ const INTEGRATIONS = [
 ];
 
 export function PetshopHeader() {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   return (
     <>
       <div className="petshop-promo-bar">
-        <span>🐾 Tele-busca e entrega domiciliar disponíveis · Agende online · EccoPet — Grupo Café Platine</span>
+        <span>{t("etc.petshopHeader.teleBuscaEEntregaDomiciliar")}</span>
       </div>
 
       <nav className="navbar navbar-expand-lg navbar-dark petshop-navbar sticky-top">
@@ -32,8 +35,8 @@ export function PetshopHeader() {
           <Link href="/petshop-web" className="navbar-brand d-flex align-items-center gap-2">
             <span className="fs-4">🐾</span>
             <div>
-              <span className="d-block lh-1">Pet Shop EccoPet</span>
-              <small className="opacity-75 fw-normal" style={{ fontSize: "0.65rem" }}>Grupo Café Platine</small>
+              <span className="d-block lh-1">{t("etc.petshopHeader.petShopEccopet")}</span>
+              <small className="opacity-75 fw-normal" style={{ fontSize: "0.65rem" }}>{t("etc.petshopHeader.grupoCafePlatine")}</small>
             </div>
           </Link>
 
@@ -63,7 +66,7 @@ export function PetshopHeader() {
               ))}
               <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  Integrações EccoPet
+                  {t("etc.petshopHeader.integracoesEccopet")}
                 </a>
                 <ul className="dropdown-menu">
                   {INTEGRATIONS.map((item) => (
@@ -77,7 +80,7 @@ export function PetshopHeader() {
 
             <div className="d-flex align-items-center gap-3">
               <div className="petshop-clock d-none d-lg-block" id="petshop-clock" aria-live="polite" />
-              <Link href="/login" className="btn btn-outline-light btn-sm">Entrar</Link>
+              <Link href="/login" className="btn btn-outline-light btn-sm">{t("etc.petshopHeader.entrar")}</Link>
               <Link href="/petshop-web/cadastro-cliente" className="btn btn-warning btn-sm fw-semibold text-dark">
                 Cadastre-se
               </Link>

@@ -43,8 +43,9 @@ function OrcamentosContent() {
 }
 
 export default function OrcamentosPage() {
+  const { t } = useTranslation();
   return (
-    <MarketplacePageWrapper title="Orçamentos" className="mx-auto max-w-4xl flex-1 p-4 lg:p-8">
+    <MarketplacePageWrapper title={t("etc.page.orcamentos")} className="mx-auto max-w-4xl flex-1 p-4 lg:p-8">
       <Suspense fallback={<div className="animate-pulse h-64 rounded-2xl bg-ecopet-gray/10" />}>
         <OrcamentosContent />
       </Suspense>

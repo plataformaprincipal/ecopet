@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   Wifi, WifiOff, Battery, MapPin, AlertTriangle, Plus, Loader2,
@@ -41,6 +43,7 @@ const DEVICE_TYPES = [
 ];
 
 export function IoTDashboard() {
+  const { t } = useTranslation();
   const { token, user } = useCurrentUser();
   const [devices, setDevices] = useState<IotDeviceDto[]>([]);
   const [alerts, setAlerts] = useState<{ id: string; severity: string; message: string; device?: { name: string } }[]>([]);
@@ -111,7 +114,7 @@ export function IoTDashboard() {
       <>
         <AppHeader title="IoT EccoPet" />
         <main className="mx-auto max-w-6xl flex-1 p-6 text-center text-sm text-ecopet-gray">
-          Entre na sua conta para gerenciar dispositivos IoT do pet.
+          {t("etc.iotDashboard.entreNaSuaContaPara")}
         </main>
       </>
     );
@@ -125,11 +128,11 @@ export function IoTDashboard() {
 
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="heading-2">Central IoT do Pet</h1>
+            <h1 className="heading-2">{t("etc.iotDashboard.centralIotDoPet")}</h1>
             <p className="secondary-text">Meu Pet → IoT · Monitoramento inteligente</p>
           </div>
           <Button onClick={() => setShowForm((v) => !v)} disabled={!pets.length}>
-            <Plus className="h-4 w-4" /> Adicionar dispositivo
+            <Plus className="h-4 w-4" /> {t("etc.iotDashboard.adicionarDispositivo")}
           </Button>
         </div>
 
@@ -138,9 +141,9 @@ export function IoTDashboard() {
         {showForm && (
           <Card className="card-premium">
             <CardContent className="p-4 space-y-3">
-              <h2 className="font-semibold">Cadastrar dispositivo</h2>
+              <h2 className="font-semibold">{t("etc.iotDashboard.cadastrarDispositivo")}</h2>
               <form onSubmit={handleRegister} className="grid gap-3 sm:grid-cols-2">
-                <Input placeholder="Nome do dispositivo" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                <Input placeholder={t("etc.iotDashboard.nomeDoDispositivo")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
                 <select
                   className="rounded-md border px-3 py-2 text-sm"
                   value={form.deviceType}
@@ -187,7 +190,7 @@ export function IoTDashboard() {
         ) : devices.length === 0 ? (
           <Card className="card-premium border-dashed">
             <CardContent className="p-8 text-center text-sm text-ecopet-gray">
-              Nenhum dispositivo cadastrado. Adicione uma coleira, alimentador ou sensor para começar o monitoramento.
+              {t("etc.iotDashboard.nenhumDispositivoCadastradoAdicioneUma")}
             </CardContent>
           </Card>
         ) : (

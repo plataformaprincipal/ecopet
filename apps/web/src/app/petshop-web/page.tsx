@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { PetshopHeader } from "@/components/features/petshop-web/petshop-header";
 import { PetshopFooter } from "@/components/features/petshop-web/petshop-footer";
 import { HeroCarousel } from "@/components/features/petshop-web/hero-carousel";
@@ -12,7 +13,7 @@ export default function PetshopWebHomePage() {
         {/* Destaques */}
         <section className="py-5 bg-white">
           <div className="container">
-            <h2 className="petshop-section-title mb-4">Nossos Serviços</h2>
+            <h2 className="petshop-section-title mb-4"><T k="etc.page.nossosServicos" /></h2>
             <div className="row g-4">
               {[
                 { icon: "🛁", title: "Banho & Tosa", desc: "Higiene completa com profissionais qualificados." },
@@ -58,15 +59,14 @@ export default function PetshopWebHomePage() {
               <div className="col-lg-6">
                 <h2 className="petshop-section-title mb-3">Cadastre-se e agende online</h2>
                 <p className="text-muted">
-                  Utilize nossos formulários para cadastro de tutor e pet, atualize o perfil e agende banho, tosa,
-                  tele-busca ou entrega do pet no local. Complemento e referência no endereço são opcionais.
+                  <T k="etc.page.utilizeNossosFormulariosParaCadastro" />
                 </p>
               </div>
               <div className="col-lg-6">
                 <div className="d-grid gap-2 d-sm-flex flex-wrap">
-                  <a href="/petshop-web/cadastro-cliente" className="btn btn-success btn-lg flex-fill">Cadastro Cliente</a>
-                  <a href="/petshop-web/cadastro-pet" className="btn btn-outline-success btn-lg flex-fill">Cadastro Pet</a>
-                  <a href="/petshop-web/perfil" className="btn btn-outline-success btn-lg flex-fill">Perfil</a>
+                  <a href="/petshop-web/cadastro-cliente" className="btn btn-success btn-lg flex-fill"><T k="etc.page.cadastroCliente" /></a>
+                  <a href="/petshop-web/cadastro-pet" className="btn btn-outline-success btn-lg flex-fill"><T k="etc.page.cadastroPet" /></a>
+                  <a href="/petshop-web/perfil" className="btn btn-outline-success btn-lg flex-fill"><T k="etc.page.perfil" /></a>
                   <a href="/petshop-web/agendamento" className="btn btn-warning btn-lg flex-fill text-dark fw-semibold">Agendar</a>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { AppHeader } from "@/components/layouts/app-header";
 import { CatalogOfferGrid } from "@/components/features/commerce/catalog-offer-grid";
 import { HEALTH_MARKETPLACE_GROUPS } from "@/lib/commerce-catalog/products";
@@ -11,10 +12,10 @@ export const metadata = {
 export default function MarketplaceSaudeHubPage() {
   return (
     <>
-      <AppHeader title="Marketplace Saúde" />
+      <AppHeader title={<T k="etc.page.marketplaceSaude" />} />
       <main className="mx-auto max-w-6xl flex-1 space-y-8 p-4 lg:p-8">
         <p className="text-sm text-muted-foreground">
-          Diagnóstico, laudo, prescrição e atestado definitivos exigem veterinário habilitado. A IA apenas organiza e rascunha.
+          <T k="etc.page.diagnosticoLaudoPrescricaoEAtestado" />
         </p>
         <nav className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -38,7 +39,7 @@ export default function MarketplaceSaudeHubPage() {
         </div>
         <CatalogOfferGrid
           family="HEALTH_DIGITAL"
-          title="Serviços digitais de saúde"
+          title={<T k="etc.page.servicosDigitaisDeSaude" />}
           subtitle="SKUs SAU oficiais. Itens com ato veterinário ficam PARTNER_REQUIRED até haver profissional habilitado."
         />
       </main>

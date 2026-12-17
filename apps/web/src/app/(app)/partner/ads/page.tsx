@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { AppHeader } from "@/components/layouts/app-header";
 import { CatalogOfferGrid } from "@/components/features/commerce/catalog-offer-grid";
 
@@ -8,7 +9,7 @@ export default function PartnerAdsPage() {
       <main className="mx-auto max-w-6xl flex-1 p-4 lg:p-8">
         <CatalogOfferGrid
           family="ADS"
-          title="Visibilidade e tráfego"
+          title={<T k="etc.page.visibilidadeETrafego" />}
           subtitle="Fee EccoPet separado do orçamento de mídia. Campanhas com mídia mínima ficam CATALOG_ONLY até setup real."
           partner
         />

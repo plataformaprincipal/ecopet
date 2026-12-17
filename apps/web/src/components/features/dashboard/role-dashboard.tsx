@@ -1,4 +1,7 @@
 "use client";
+import type React from "react";
+
+import { useTranslation } from "@/providers/i18n-provider";
 
 import Link from "next/link";
 import { Clock, LayoutDashboard } from "lucide-react";
@@ -8,12 +11,13 @@ import { Button } from "@/components/ui/button";
 import { useCurrentUser } from "@/hooks/use-current-user";
 
 interface RoleDashboardProps {
-  title: string;
-  description: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
   actions?: { href: string; label: string }[];
 }
 
 export function RoleDashboard({ title, description, actions = [] }: RoleDashboardProps) {
+  const { t } = useTranslation();
   const { user, loading } = useCurrentUser();
   return (
     <>
@@ -33,7 +37,7 @@ export function RoleDashboard({ title, description, actions = [] }: RoleDashboar
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm text-ecopet-gray">
-                  Olá, <strong>{user?.name}</strong> — painel configurado para sua persona na EccoPet.
+                  {t("etc.roleDashboard.ola")} <strong>{user?.name}</strong> {t("etc.roleDashboard.painelConfiguradoParaSuaPersona")}
                 </p>
                 {actions.length > 0 && (
                   <div className="flex flex-wrap gap-3">

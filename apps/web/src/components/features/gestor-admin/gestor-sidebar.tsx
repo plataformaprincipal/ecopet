@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -47,6 +49,7 @@ const NAV = [
 ];
 
 export function GestorSidebar() {
+  const { t } = useTranslation();
   const pathname = usePathname();
   return (
     <aside className="w-64 shrink-0 border-r bg-card">
@@ -54,7 +57,7 @@ export function GestorSidebar() {
         <Link href="/dashboard/admin/gestor" className="font-display text-lg font-bold text-ecopet-green">
           Gestor EccoPet
         </Link>
-        <p className="text-xs text-muted-foreground">BI e relatórios operacionais</p>
+        <p className="text-xs text-muted-foreground">{t("etc.gestorSidebar.biERelatoriosOperacionais")}</p>
       </div>
       <nav className="max-h-[calc(100vh-8rem)] overflow-y-auto p-2">
         {NAV.map((item) => {

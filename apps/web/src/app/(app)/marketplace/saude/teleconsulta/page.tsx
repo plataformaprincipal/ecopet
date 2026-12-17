@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { AppHeader } from "@/components/layouts/app-header";
 import { CatalogOfferGrid } from "@/components/features/commerce/catalog-offer-grid";
 import { HealthCaseWorkspace } from "@/components/features/commerce/health-case-workspace";
@@ -10,8 +11,7 @@ export default function TeleconsultaPage() {
       <AppHeader title="Teleconsulta + laudos" />
       <main className="mx-auto max-w-6xl flex-1 space-y-6 p-4 lg:p-8">
         <p className="text-sm text-muted-foreground">
-          Selecione o pet, pague via Mercado Pago e acompanhe o caso. Laudo/atestado final identifica CRMV e trilha de auditoria.
-          OpenAI só organiza dados e rascunhos — nunca documento profissional definitivo.
+          <T k="etc.page.selecioneOPetPagueVia" />
         </p>
         <CatalogOfferGrid
           family="TELEHEALTH"

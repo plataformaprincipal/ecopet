@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -12,15 +13,14 @@ export default async function PendingReviewPage() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
       <Card className="max-w-lg">
         <CardHeader>
-          <CardTitle>Conta em análise</CardTitle>
+          <CardTitle><T k="etc.page.contaEmAnalise" /></CardTitle>
           <CardDescription>
-            Olá, {user.name}. Sua conta ({user.role}) está aguardando aprovação da equipe EccoPet.
+            <T k="etc.page.ola" /> {user.name}. Sua conta ({user.role}) está aguardando aprovação da equipe EccoPet.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <p>
-            Enquanto isso, você pode completar seu perfil e acompanhar o status. Funcionalidades
-            comerciais ou institucionais sensíveis ficam bloqueadas até a aprovação.
+            <T k="etc.page.enquantoIssoVocePodeCompletar" />
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
@@ -31,7 +31,7 @@ export default async function PendingReviewPage() {
                     ? "/dashboard/ong/profile"
                     : "/perfil"
               }>
-                Completar perfil
+                <T k="etc.page.completarPerfil" />
               </Link>
             </Button>
             <Button asChild variant="outline">
@@ -42,7 +42,7 @@ export default async function PendingReviewPage() {
                     ? "/dashboard/ong"
                     : "/dashboard"
               }>
-                Voltar ao painel
+                <T k="etc.page.voltarAoPainel" />
               </Link>
             </Button>
           </div>

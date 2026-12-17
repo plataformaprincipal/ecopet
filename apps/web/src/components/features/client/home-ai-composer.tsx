@@ -155,7 +155,7 @@ export function HomeAiComposer({ userName }: { userName: string }) {
           placeholder={t("cli.homeAiComposer.pergunteQualquerCoisaSobreSeu2")}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          aria-label="Pergunte qualquer coisa sobre seu pet"
+          aria-label={t("etc.homeAiComposer.pergunteQualquerCoisaSobreSeu")}
         />
         <Button type="submit" loading={busy} disabled={busy || !text.trim()} aria-label={t("cli.homeAiComposer.enviar")}>
           <Send className="h-4 w-4" />

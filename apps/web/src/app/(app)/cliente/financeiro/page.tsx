@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
@@ -11,12 +12,11 @@ export default async function ClienteFinanceiroPage() {
     <main className="mx-auto max-w-4xl space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Central financeira</h1>
       <p className="text-sm text-muted-foreground">
-        Pedidos, pagamentos, reclamações e contestações. Dados de cartão e critérios de fraude não
-        são exibidos.
+        <T k="etc.page.pedidosPagamentosReclamacoesEContestacoes" />
       </p>
       <p className="text-sm">
         <a className="underline" href="/cliente/assinaturas">
-          Assinaturas e créditos
+          <T k="etc.page.assinaturasECreditos" />
         </a>
       </p>
       <FinanceiroPanel role="client" />

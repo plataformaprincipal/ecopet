@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 /**
  * Formulário de agendamento — Fase 2 Petshop Web
  * Serviços: Banho e Tosa | Modalidades: Tele-busca ou Entrega no local
@@ -16,9 +17,9 @@ export function SchedulingForm() {
         <div className="col-12">
           <fieldset>
             <legend className="form-label fs-6 mb-2">
-              Serviço desejado<Required />
+              <T k="etc.schedulingForm.servicoDesejado" /><Required />
             </legend>
-            <p className="text-muted small mb-2">Selecione um ou ambos os serviços oferecidos pelo petshop.</p>
+            <p className="text-muted small mb-2"><T k="etc.schedulingForm.selecioneUmOuAmbosOs" /></p>
             <div className="d-flex flex-wrap gap-4">
               <div className="form-check">
                 <input
@@ -46,7 +47,7 @@ export function SchedulingForm() {
               </div>
             </div>
             <div id="servicoError" className="invalid-feedback d-block" style={{ display: "none" }}>
-              Selecione ao menos um serviço (Banho ou Tosa).
+              <T k="etc.schedulingForm.selecioneAoMenosUmServico" />
             </div>
           </fieldset>
         </div>
@@ -55,7 +56,7 @@ export function SchedulingForm() {
         <div className="col-12">
           <fieldset>
             <legend className="form-label fs-6 mb-2">
-              Modalidade de agendamento<Required />
+              <T k="etc.schedulingForm.modalidadeDeAgendamento" /><Required />
             </legend>
             <div className="d-flex flex-wrap gap-3">
               <div className="form-check">
@@ -69,7 +70,7 @@ export function SchedulingForm() {
                   required
                 />
                 <label className="form-check-label" htmlFor="tipo-tele">
-                  <strong>Tele-busca</strong> — atendimento com busca do pet em domicílio
+                  <strong>Tele-busca</strong> <T k="etc.schedulingForm.atendimentoComBuscaDoPet" />
                 </label>
               </div>
               <div className="form-check">
@@ -82,7 +83,7 @@ export function SchedulingForm() {
                   required
                 />
                 <label className="form-check-label" htmlFor="tipo-entrega">
-                  <strong>Entrega no local</strong> — tutor leva o pet ao petshop
+                  <strong><T k="etc.schedulingForm.entregaNoLocal" /></strong> <T k="etc.schedulingForm.tutorLevaOPetAo" />
                 </label>
               </div>
             </div>
@@ -91,7 +92,7 @@ export function SchedulingForm() {
 
         {/* Calendário: dia e horário */}
         <div className="col-12">
-          <h2 className="h6 fw-bold text-success border-bottom pb-2">Data e horário</h2>
+          <h2 className="h6 fw-bold text-success border-bottom pb-2"><T k="etc.schedulingForm.dataEHorario" /></h2>
         </div>
         <div className="col-md-6">
           <label htmlFor="dataAgendamento" className="form-label">
@@ -108,7 +109,7 @@ export function SchedulingForm() {
         </div>
         <div className="col-md-6">
           <label htmlFor="horaAgendamento" className="form-label">
-            Horário<Required />
+            <T k="etc.schedulingForm.horario" /><Required />
           </label>
           <input
             type="time"
@@ -119,12 +120,12 @@ export function SchedulingForm() {
             max="18:00"
             required
           />
-          <small className="text-muted">Funcionamento: 08h às 18h</small>
+          <small className="text-muted"><T k="etc.schedulingForm.funcionamento08hAs18h" /></small>
         </div>
 
         <div className="col-md-6">
           <label htmlFor="nomeCliente" className="form-label">
-            Nome do cliente<Required />
+            <T k="etc.schedulingForm.nomeDoCliente" /><Required />
           </label>
           <input
             type="text"
@@ -151,7 +152,7 @@ export function SchedulingForm() {
 
         <div className="col-md-6">
           <label htmlFor="emailAgendamento" className="form-label">
-            E-mail<Required />
+            <T k="etc.schedulingForm.eMail" /><Required />
           </label>
           <input
             type="email"
@@ -164,7 +165,7 @@ export function SchedulingForm() {
         </div>
         <div className="col-md-6">
           <label htmlFor="nomePetAgendamento" className="form-label">
-            Nome do pet<Required />
+            <T k="etc.schedulingForm.nomeDoPet" /><Required />
           </label>
           <input
             type="text"
@@ -178,7 +179,7 @@ export function SchedulingForm() {
 
         <div className="col-md-6">
           <label htmlFor="numPetsAgendamento" className="form-label">
-            Quantidade de pets<Required />
+            <T k="etc.schedulingForm.quantidadeDePets" /><Required />
           </label>
           <input
             type="number"
@@ -193,14 +194,14 @@ export function SchedulingForm() {
         </div>
         <div className="col-md-6">
           <label htmlFor="portePet" className="form-label">
-            Porte do pet<Required />
+            <T k="etc.schedulingForm.porteDoPet" /><Required />
           </label>
           <select className="form-select" id="portePet" name="portePet" required defaultValue="">
             <option value="" disabled>
-              Selecione
+              <T k="etc.schedulingForm.selecione" />
             </option>
-            <option value="pequeno">Pequeno (até 10 kg)</option>
-            <option value="medio">Médio (10–25 kg)</option>
+            <option value="pequeno"><T k="etc.schedulingForm.pequenoAte10Kg" /></option>
+            <option value="medio"><T k="etc.schedulingForm.medio1025Kg" /></option>
             <option value="grande">Grande (25+ kg)</option>
           </select>
         </div>
@@ -213,7 +214,7 @@ export function SchedulingForm() {
 
         <div className="col-12">
           <label htmlFor="obsAgendamento" className="form-label">
-            Observações<Required />
+            <T k="etc.schedulingForm.observacoes" /><Required />
           </label>
           <textarea
             className="form-control"
@@ -235,14 +236,14 @@ export function SchedulingForm() {
               required
             />
             <label className="form-check-label" htmlFor="confirmaAgendamento">
-              Confirmo os dados e autorizo contato para confirmação do agendamento<Required />
+              <T k="etc.schedulingForm.confirmoOsDadosEAutorizo" /><Required />
             </label>
           </div>
         </div>
 
         <div className="col-12">
           <button type="submit" className="btn btn-primary btn-lg w-100">
-            Confirmar Agendamento
+            <T k="etc.schedulingForm.confirmarAgendamento" />
           </button>
           <div className="petshop-form-feedback" role="alert" aria-live="polite" />
         </div>

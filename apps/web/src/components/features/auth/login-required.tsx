@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Lock } from "lucide-react";
@@ -17,6 +19,7 @@ export function LoginRequired({
   description = "Entre na sua conta ou crie um cadastro para continuar.",
   feature,
 }: LoginRequiredProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const callback = encodeURIComponent(pathname);
 
@@ -32,10 +35,10 @@ export function LoginRequired({
         </p>
         <div className="mt-6 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
           <Button asChild className="flex-1 sm:flex-none">
-            <Link href={`/login?callbackUrl=${callback}`}>Entrar</Link>
+            <Link href={`/login?callbackUrl=${callback}`}>{t("etc.loginRequired.entrar")}</Link>
           </Button>
           <Button asChild variant="outline" className="flex-1 sm:flex-none">
-            <Link href="/cadastro">Criar Conta</Link>
+            <Link href="/cadastro">{t("etc.loginRequired.criarConta")}</Link>
           </Button>
         </div>
       </CardContent>

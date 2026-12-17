@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 function Required() {
   return <span className="required"> *</span>;
 }
@@ -7,7 +8,7 @@ export function PetRegistrationForm() {
     <form id="formCadastroPet" className="petshop-form" noValidate>
       <div className="row g-3">
         <div className="col-md-8">
-          <label htmlFor="nomePet" className="form-label">Nome do pet<Required /></label>
+          <label htmlFor="nomePet" className="form-label"><T k="etc.petRegistrationForm.nomeDoPet" /><Required /></label>
           <input type="text" className="form-control" id="nomePet" name="nomePet" placeholder="Ex: Luna" required />
         </div>
         <div className="col-md-4">
@@ -16,7 +17,7 @@ export function PetRegistrationForm() {
         </div>
 
         <div className="col-12">
-          <label className="form-label d-block">Espécie<Required /></label>
+          <label className="form-label d-block"><T k="etc.petRegistrationForm.especie" /><Required /></label>
           <div className="d-flex flex-wrap gap-3">
             {[
               { id: "cao", label: "Cão" },
@@ -33,7 +34,7 @@ export function PetRegistrationForm() {
         </div>
 
         <div className="col-md-6">
-          <label htmlFor="raca" className="form-label">Raça<Required /></label>
+          <label htmlFor="raca" className="form-label"><T k="etc.petRegistrationForm.raca" /><Required /></label>
           <input type="text" className="form-control" id="raca" name="raca" placeholder="Ex: Golden Retriever, SRD" required />
         </div>
         <div className="col-md-6">
@@ -50,17 +51,17 @@ export function PetRegistrationForm() {
             </div>
             <div className="form-check">
               <input className="form-check-input" type="radio" name="sexo" id="sexo-f" value="femea" required />
-              <label className="form-check-label" htmlFor="sexo-f">Fêmea</label>
+              <label className="form-check-label" htmlFor="sexo-f"><T k="etc.petRegistrationForm.femea" /></label>
             </div>
           </div>
         </div>
 
         <div className="col-md-6">
-          <label htmlFor="emailTutor" className="form-label">E-mail do tutor<Required /></label>
+          <label htmlFor="emailTutor" className="form-label"><T k="etc.petRegistrationForm.eMailDoTutor" /><Required /></label>
           <input type="email" className="form-control" id="emailTutor" name="emailTutor" placeholder="tutor@email.com" required />
         </div>
         <div className="col-md-6">
-          <label htmlFor="telefoneTutor" className="form-label">Telefone do tutor<Required /></label>
+          <label htmlFor="telefoneTutor" className="form-label"><T k="etc.petRegistrationForm.telefoneDoTutor" /><Required /></label>
           <input type="tel" className="form-control" id="telefoneTutor" name="telefoneTutor" placeholder="(83) 99999-9999" required />
         </div>
 
@@ -68,29 +69,29 @@ export function PetRegistrationForm() {
           <div className="form-check">
             <input className="form-check-input" type="checkbox" id="castrado" name="castrado" required />
             <label className="form-check-label" htmlFor="castrado">
-              Confirmo informação sobre castração (sim ou não — marque para validar cadastro)<Required />
+              <T k="etc.petRegistrationForm.confirmoInformacaoSobreCastracaoSim" /><Required />
             </label>
           </div>
           <div className="form-check mt-2">
             <input className="form-check-input" type="checkbox" id="vacinas" name="vacinas" required />
             <label className="form-check-label" htmlFor="vacinas">
-              Confirmo status das vacinas (em dia ou pendente — marque para validar)<Required />
+              <T k="etc.petRegistrationForm.confirmoStatusDasVacinasEm" /><Required />
             </label>
           </div>
         </div>
 
         <div className="col-12">
-          <label htmlFor="alergias" className="form-label">Alergias ou restrições<Required /></label>
+          <label htmlFor="alergias" className="form-label"><T k="etc.petRegistrationForm.alergiasOuRestricoes" /><Required /></label>
           <input type="text" className="form-control" id="alergias" name="alergias" placeholder="Nenhuma / descreva alergias conhecidas" required />
         </div>
 
         <div className="col-12">
-          <label htmlFor="obsPet" className="form-label">Observações sobre comportamento/saúde<Required /></label>
+          <label htmlFor="obsPet" className="form-label"><T k="etc.petRegistrationForm.observacoesSobreComportamentoSaude" /><Required /></label>
           <textarea className="form-control" id="obsPet" name="obsPet" rows={3} placeholder="Temperamento, medicamentos, cuidados especiais..." required />
         </div>
 
         <div className="col-12">
-          <button type="submit" className="btn btn-primary btn-lg w-100">Cadastrar Pet</button>
+          <button type="submit" className="btn btn-primary btn-lg w-100"><T k="etc.petRegistrationForm.cadastrarPet" /></button>
           <div className="petshop-form-feedback" role="alert" aria-live="polite" />
         </div>
       </div>

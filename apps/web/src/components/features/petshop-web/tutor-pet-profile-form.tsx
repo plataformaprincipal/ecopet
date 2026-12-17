@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 /**
  * Formulário de perfil — tutor + identificação do pet (Fase 2)
  * Reúne dados do tutor e campos de identificação do pet no mesmo perfil.
@@ -12,7 +13,7 @@ export function TutorPetProfileForm() {
       <div className="row g-3">
         {/* Seção tutor */}
         <div className="col-12">
-          <h2 className="h6 fw-bold text-success border-bottom pb-2">Perfil do tutor</h2>
+          <h2 className="h6 fw-bold text-success border-bottom pb-2"><T k="etc.tutorPetProfileForm.perfilDoTutor" /></h2>
         </div>
         <div className="col-md-6">
           <label htmlFor="perfilNome" className="form-label">
@@ -29,7 +30,7 @@ export function TutorPetProfileForm() {
         </div>
         <div className="col-md-6">
           <label htmlFor="perfilEmail" className="form-label">
-            E-mail<Required />
+            <T k="etc.tutorPetProfileForm.eMail" /><Required />
           </label>
           <input
             type="email"
@@ -43,11 +44,11 @@ export function TutorPetProfileForm() {
 
         {/* Seção pet — identificação obrigatória */}
         <div className="col-12 mt-2">
-          <h2 className="h6 fw-bold text-success border-bottom pb-2">Identificação do pet</h2>
+          <h2 className="h6 fw-bold text-success border-bottom pb-2"><T k="etc.tutorPetProfileForm.identificacaoDoPet" /></h2>
         </div>
         <div className="col-md-6">
           <label htmlFor="perfilNomePet" className="form-label">
-            Nome do pet<Required />
+            <T k="etc.tutorPetProfileForm.nomeDoPet" /><Required />
           </label>
           <input
             type="text"
@@ -60,7 +61,7 @@ export function TutorPetProfileForm() {
         </div>
         <div className="col-md-6">
           <label htmlFor="perfilRaca" className="form-label">
-            Raça<Required />
+            <T k="etc.tutorPetProfileForm.raca" /><Required />
           </label>
           <input
             type="text"
@@ -88,7 +89,7 @@ export function TutorPetProfileForm() {
           />
         </div>
         <div className="col-md-8">
-          <label className="form-label d-block">Espécie<Required /></label>
+          <label className="form-label d-block"><T k="etc.tutorPetProfileForm.especie" /><Required /></label>
           <div className="d-flex flex-wrap gap-3">
             {["Cão", "Gato", "Outro"].map((esp) => (
               <div className="form-check" key={esp}>
@@ -118,14 +119,14 @@ export function TutorPetProfileForm() {
               required
             />
             <label className="form-check-label" htmlFor="perfilAtualizado">
-              Confirmo que os dados do tutor e do pet estão corretos<Required />
+              <T k="etc.tutorPetProfileForm.confirmoQueOsDadosDo" /><Required />
             </label>
           </div>
         </div>
 
         <div className="col-12">
           <button type="submit" className="btn btn-primary btn-lg w-100">
-            Salvar perfil
+            <T k="etc.tutorPetProfileForm.salvarPerfil" />
           </button>
           <div className="petshop-form-feedback" role="alert" aria-live="polite" />
         </div>

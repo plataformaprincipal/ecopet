@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { AlertTriangle, Sparkles, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +23,7 @@ interface AlertCenterProps {
 }
 
 export function AlertCenter({ alerts, compact }: AlertCenterProps) {
+  const { t } = useTranslation();
   const { alertFilter, setAlertFilter } = useAgroStore();
   const filtered = alertFilter === "all" ? alerts : alerts.filter((a) => a.priority === alertFilter);
 
@@ -56,7 +59,7 @@ export function AlertCenter({ alerts, compact }: AlertCenterProps) {
               <p className="mt-2 flex items-start gap-1 text-xs"><Sparkles className="h-3 w-3 shrink-0 text-ecopet-yellow" /> {a.aiRecommendation}</p>
               {!compact && (
                 <>
-                  <p className="mt-1 text-xs"><strong>Ação:</strong> {a.suggestedAction}</p>
+                  <p className="mt-1 text-xs"><strong>{t("etc.alertCenter.acao")}</strong> {a.suggestedAction}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <span className="text-[10px] text-ecopet-gray">{a.source} · {a.origin}</span>
                     {a.status === "resolved" ? (

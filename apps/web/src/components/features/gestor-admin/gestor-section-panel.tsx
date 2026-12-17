@@ -1,4 +1,7 @@
 "use client";
+import type React from "react";
+
+import { useTranslation } from "@/providers/i18n-provider";
 
 import { useCallback, useEffect, useState } from "react";
 import { GestorHeader } from "./gestor-header";
@@ -9,14 +12,15 @@ import { ExportButton } from "./export-button";
 import { fetchGestorSection } from "@/lib/gestor/client-api";
 
 type Props = {
-  title: string;
-  description?: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   endpoint: string;
   exportType?: string;
   showFilters?: boolean;
 };
 
 export function GestorSectionPanel({ title, description, endpoint, exportType, showFilters = true }: Props) {
+  const { t } = useTranslation();
   const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,7 +59,7 @@ export function GestorSectionPanel({ title, description, endpoint, exportType, s
       <div className="space-y-4 p-6">
         {showFilters && <FilterBar onFilter={(p) => setFilters((f) => ({ ...f, ...p }))} />}
         {exportType && <ExportButton reportType={exportType} filters={filters} />}
-        {loading && <p className="text-sm text-muted-foreground">Carregando dados reais…</p>}
+        {loading && <p className="text-sm text-muted-foreground">{t("etc.gestorSectionPanel.carregandoDadosReais")}</p>}
         {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {!loading && !error && metrics.length > 0 && (
           <MetricGrid items={metrics.map((m) => ({ label: m.label, value: m.value }))} columns={4} />
@@ -84,7 +88,7 @@ export function GestorSectionPanel({ title, description, endpoint, exportType, s
           <p className="text-xs text-muted-foreground">{String(data.disclaimer)}</p>
         )}
         {!loading && !error && !items.length && !metrics.length && !alerts && !integrations && !observability && !healthRows.length && (
-          <p className="text-sm text-muted-foreground">Sem dados no período — exibindo zero.</p>
+          <p className="text-sm text-muted-foreground">{t("etc.gestorSectionPanel.semDadosNoPeriodoExibindo")}</p>
         )}
       </div>
     </>

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect, notFound } from "next/navigation";
@@ -79,7 +80,7 @@ export default async function CheckoutTestSuccessPage({ params }: PageProps) {
             AMBIENTE: TESTE
           </p>
           <p className="text-xs font-bold tracking-wide text-amber-800 dark:text-amber-200">
-            PAGAMENTO REAL: NÃO
+            <T k="etc.page.pagamentoRealNao" />
           </p>
           <h1 className="text-2xl font-semibold">
             {paid
@@ -91,7 +92,7 @@ export default async function CheckoutTestSuccessPage({ params }: PageProps) {
                   : "Pedido de teste registrado"}
           </h1>
           <p className="text-sm">
-            Pedido #{order.orderNumber} · R$ {Number(order.total).toFixed(2)}
+            <T k="etc.page.pedido2" />{order.orderNumber} · R$ {Number(order.total).toFixed(2)}
           </p>
           {mpOrderId ? (
             <div className="rounded border border-dashed px-3 py-2 text-sm">
@@ -100,7 +101,7 @@ export default async function CheckoutTestSuccessPage({ params }: PageProps) {
             </div>
           ) : (
             <p className="text-xs text-muted-foreground">
-              Mercado Pago Order ID ainda não persistido.
+              <T k="etc.page.mercadoPagoOrderIdAinda" />
             </p>
           )}
           {mpPaymentId ? (
@@ -115,7 +116,7 @@ export default async function CheckoutTestSuccessPage({ params }: PageProps) {
           ) : null}
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild variant="outline">
-              <Link href="/checkout-test">Nova tentativa de teste</Link>
+              <Link href="/checkout-test"><T k="etc.page.novaTentativaDeTeste" /></Link>
             </Button>
           </div>
         </CardContent>

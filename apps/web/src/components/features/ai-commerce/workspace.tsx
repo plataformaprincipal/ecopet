@@ -496,7 +496,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
           className="mt-3 w-full max-w-md rounded-[16px] border border-[var(--ep-border)] bg-[var(--ep-bg)] px-3 py-2"
           value={petId}
           onChange={(e) => setPetId(e.target.value)}
-          aria-label="Para qual pet?"
+          aria-label={t("etc.workspace.paraQualPet")}
         >
           <option value="">Selecionar</option>
           {pets.map((p) => (

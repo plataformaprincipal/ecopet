@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useOptionalTranslation } from "@/providers/i18n-provider";
@@ -63,6 +65,7 @@ function Wordmark({
   compact?: boolean;
   showTagline?: boolean;
 }) {
+  const { t } = useTranslation();
   const i18n = useOptionalTranslation();
   const tagline = i18n ? i18n.t("brand.tagline") : "Tecnologia para uma vida pet melhor";
   /** White pure only on dark/green brand surfaces — never grayish cream */
@@ -172,6 +175,7 @@ export function EcoPetLogo({
   responsive = false,
   animated = false,
 }: EcoPetLogoProps) {
+  const { t } = useTranslation();
   if (responsive) {
     const inner = (
       <>
@@ -191,7 +195,7 @@ export function EcoPetLogo({
       </>
     );
     return href ? (
-      <Link href={href} className="transition-opacity hover:opacity-90" aria-label="EccoPet — Início">
+      <Link href={href} className="transition-opacity hover:opacity-90" aria-label={t("etc.ecopetLogo.eccopetInicio")}>
         {inner}
       </Link>
     ) : (
@@ -211,7 +215,7 @@ export function EcoPetLogo({
   );
 
   return href ? (
-    <Link href={href} className="min-w-0 transition-opacity hover:opacity-90" aria-label="EccoPet — Início">
+    <Link href={href} className="min-w-0 transition-opacity hover:opacity-90" aria-label={t("etc.ecopetLogo.eccopetInicio")}>
       {content}
     </Link>
   ) : (

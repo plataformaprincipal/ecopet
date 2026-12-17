@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { EcoPetLogo } from "@/components/shared/brand/ecopet-logo";
 import { Button } from "@/components/ui/button";
@@ -8,14 +9,14 @@ export default function NotFound() {
       <EcoPetLogo variant="light" size="lg" showText />
       <div>
         <h1 className="heading-2">
-          Página não encontrada
+          <T k="etc.notFound.paginaNaoEncontrada" />
         </h1>
         <p className="body-text mt-2 max-w-md">
-          O endereço que você acessou não existe ou foi movido.
+          <T k="etc.notFound.oEnderecoQueVoceAcessou" />
         </p>
       </div>
       <Link href="/">
-        <Button>Voltar ao início</Button>
+        <Button><T k="etc.notFound.voltarAoInicio" /></Button>
       </Link>
     </div>
   );

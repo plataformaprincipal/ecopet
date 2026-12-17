@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { prisma } from "@/lib/prisma";
 import { guardPartner } from "@/lib/auth/guards";
 import { PartnerReviewReply } from "@/components/features/partner/partner-review-reply";
@@ -60,13 +61,13 @@ export default async function PartnerReviewsPage() {
 
   return (
     <main className="mx-auto max-w-3xl space-y-4 p-4 lg:p-8" data-testid="partner-reviews">
-      <h1 className="font-display text-2xl font-semibold">Avaliações</h1>
+      <h1 className="font-display text-2xl font-semibold"><T k="etc.page.avaliacoes" /></h1>
       <p className="text-sm text-muted-foreground">
-        Notas reais de clientes sobre os seus produtos e serviços. Não há ranking fictício.
+        <T k="etc.page.notasReaisDeClientesSobre" />
       </p>
       {rows.length === 0 ? (
         <p className="rounded-2xl border border-dashed p-6 text-sm text-muted-foreground">
-          Nenhuma avaliação visível ainda.
+          <T k="etc.page.nenhumaAvaliacaoVisivelAinda" />
         </p>
       ) : (
         <ul className="space-y-3">

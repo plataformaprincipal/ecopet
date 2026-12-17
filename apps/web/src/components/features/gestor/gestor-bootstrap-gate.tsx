@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import { api } from "@/lib/api";
 import { useAppStore } from "@/store/app-store";
 
 export function GestorBootstrapGate({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const router = useRouter();
   const token = useAppStore((s) => s.apiToken);
@@ -49,9 +52,9 @@ export function GestorBootstrapGate({ children }: { children: React.ReactNode })
   if (!initialized && !isBootstrapUser && !pathname.includes("/gestor/ativacao")) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center p-8 text-center">
-        <p className="font-display text-xl font-bold">Sistema não inicializado</p>
-        <p className="mt-2 text-ecopet-gray">Utilize o usuário temporário de ativação para configurar o Super Administrador Master.</p>
-        <Link href="/login" className="mt-4 text-ecopet-green underline">Ir para login</Link>
+        <p className="font-display text-xl font-bold">{t("etc.gestorBootstrapGate.sistemaNaoInicializado")}</p>
+        <p className="mt-2 text-ecopet-gray">{t("etc.gestorBootstrapGate.utilizeOUsuarioTemporarioDe")}</p>
+        <Link href="/login" className="mt-4 text-ecopet-green underline">{t("etc.gestorBootstrapGate.irParaLogin")}</Link>
       </div>
     );
   }

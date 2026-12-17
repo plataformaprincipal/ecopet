@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -13,16 +14,15 @@ export default async function SuspendedAccountPage() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
       <Card className="max-w-lg">
         <CardHeader>
-          <CardTitle>Conta suspensa</CardTitle>
-          <CardDescription>O acesso à sua conta foi temporariamente bloqueado.</CardDescription>
+          <CardTitle><T k="etc.page.contaSuspensa" /></CardTitle>
+          <CardDescription><T k="etc.page.oAcessoASuaConta" /></CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <p>
-            Se você acredita que isso é um engano, entre em contato com o suporte EccoPet pelo canal
-            oficial de atendimento.
+            <T k="etc.page.seVoceAcreditaQueIsso" />
           </p>
           <Button asChild variant="outline">
-            <Link href="/login">Voltar ao login</Link>
+            <Link href="/login"><T k="etc.page.voltarAoLogin" /></Link>
           </Button>
         </CardContent>
       </Card>

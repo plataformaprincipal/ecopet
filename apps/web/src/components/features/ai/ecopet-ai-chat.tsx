@@ -152,7 +152,7 @@ export function EcoPetAIChat({ locale = "pt-BR", petId, conversationId, onConver
         {loading ? (
           <EcoPetAIButton
             onClick={() => abortRef.current?.abort()}
-            label="Cancelar"
+            label={t("etc.ecopetAiChat.cancelar")}
             className="rounded-xl bg-muted px-3 py-2 text-sm text-foreground"
           >
             {t("fnd.ecopetAiChat.cancelar")}

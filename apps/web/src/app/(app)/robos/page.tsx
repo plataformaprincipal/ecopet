@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Bot, Play, Pause, Loader2, FileText } from "lucide-react";
 import { AppHeader } from "@/components/layouts/app-header";
@@ -11,6 +13,7 @@ import { fetchRobots, toggleRobot, runRobot, type RobotDto } from "@/lib/robots/
 import { cn } from "@/lib/utils";
 
 export default function RobotsPage() {
+  const { t } = useTranslation();
   const { user, token } = useCurrentUser();
   const [robots, setRobots] = useState<RobotDto[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,7 +61,7 @@ export default function RobotsPage() {
     return (
       <>
         <AppHeader title="Central de Robôs" />
-        <main className="mx-auto max-w-5xl flex-1 p-6 text-center text-sm">Entre para acessar automações do seu perfil.</main>
+        <main className="mx-auto max-w-5xl flex-1 p-6 text-center text-sm">{t("etc.page.entreParaAcessarAutomacoesDo")}</main>
       </>
     );
   }
@@ -68,12 +71,12 @@ export default function RobotsPage() {
       <AppHeader title="Central de Robôs" />
       <main className="mx-auto max-w-5xl flex-1 space-y-6 p-4 lg:p-6">
         <div>
-          <h1 className="heading-2">Central de Robôs</h1>
-          <p className="secondary-text">Automações estruturais do perfil {user.role?.toLowerCase()}</p>
+          <h1 className="heading-2">{t("etc.page.centralDeRobos")}</h1>
+          <p className="secondary-text">{t("etc.page.automacoesEstruturaisDoPerfil")} {user.role?.toLowerCase()}</p>
         </div>
 
         <div className="rounded-xl border bg-ecopet-gray/5 px-4 py-3 text-sm">
-          Automações estruturais ativas. {!robots.some((r) => r.aiPowered) && "IA real não configurada — robôs operam com regras programadas."}
+          {t("etc.page.automacoesEstruturaisAtivas")} {!robots.some((r) => r.aiPowered) && "IA real não configurada — robôs operam com regras programadas."}
         </div>
 
         {report && (
@@ -103,9 +106,9 @@ export default function RobotsPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs text-ecopet-gray">
                     <span>Gatilho: {robot.trigger}</span>
-                    <span>Ação: {robot.action}</span>
-                    <span>Última exec.: {robot.lastExecution ? new Date(robot.lastExecution).toLocaleString("pt-BR") : "—"}</span>
-                    <span>Próximo ciclo: {new Date(robot.nextCycle).toLocaleString("pt-BR")}</span>
+                    <span>{t("etc.page.acao")} {robot.action}</span>
+                    <span>{t("etc.page.ultimaExec")} {robot.lastExecution ? new Date(robot.lastExecution).toLocaleString("pt-BR") : "—"}</span>
+                    <span>{t("etc.page.proximoCiclo")} {new Date(robot.nextCycle).toLocaleString("pt-BR")}</span>
                   </div>
                   <div className="flex gap-2">
                     <Button size="sm" variant="outline" disabled={busy === robot.id} onClick={() => handleToggle(robot)}>

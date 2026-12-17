@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -34,6 +36,7 @@ export function FileUploadField({
   previewAlt,
   fieldId,
 }: FileUploadFieldProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -90,7 +93,7 @@ export function FileUploadField({
         </Button>
         {value && (
           <a href={value} target="_blank" rel="noreferrer" className="text-xs text-blue-600 underline">
-            Ver arquivo
+            {t("etc.fileUploadField.verArquivo")}
           </a>
         )}
         {success && !uploading && !error && (
@@ -124,7 +127,7 @@ export function FileUploadField({
         />
       )}
       <p id={hintId} className="text-xs text-muted-foreground">
-        Formatos aceitos conforme o campo. A imagem terá texto alternativo descritivo na vitrine.
+        {t("etc.fileUploadField.formatosAceitosConformeOCampo")}
       </p>
       {error && (
         <p id={errorId} className="text-xs text-red-600" role="alert">

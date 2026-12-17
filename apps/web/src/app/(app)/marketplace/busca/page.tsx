@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Scale } from "lucide-react";
@@ -10,6 +12,7 @@ import { useMarketplaceStore } from "@/store/marketplace-store";
 import { formatMpPrice } from "@/lib/marketplace/config";
 
 function SearchInner() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const compareMode = searchParams.get("compare") === "1";
   const { compareItems, compareSnapshots } = useMarketplaceStore();
@@ -36,7 +39,7 @@ function SearchInner() {
           <table className="w-full min-w-[500px] text-sm">
             <thead>
               <tr className="border-b">
-                <th className="p-3 text-left">Critério</th>
+                <th className="p-3 text-left">{t("etc.page.criterio")}</th>
                 {rows.map((r, i) => <th key={i} className="p-3 text-left">{r?.name}</th>)}
               </tr>
             </thead>
