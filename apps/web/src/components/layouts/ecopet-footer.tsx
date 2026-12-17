@@ -25,6 +25,9 @@ const ACCOUNT_LINKS: NavLink[] = [
   { href: "/perfil", labelKey: "nav.profile" },
   { href: "/termos-de-uso", labelKey: "nav.termsOfUse" },
   { href: "/politica-de-privacidade", labelKey: "nav.privacyPolicy" },
+  { href: "/legal/cliente/trocas", labelKey: "nav.exchangePolicy" },
+  { href: "/legal/cliente/cancelamento", labelKey: "nav.cancellationPolicy" },
+  { href: "/legal/cliente/reembolso", labelKey: "nav.refundPolicy" },
 ];
 
 function resolveHref(link: NavLink, isAuthenticated: boolean): string {

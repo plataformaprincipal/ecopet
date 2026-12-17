@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CheckoutPolicies } from "@/components/features/marketplace/checkout-policies";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -128,6 +129,7 @@ export function AiCheckoutPage() {
             <span>Total</span>
             <span>R$ {(cart.aiSubtotal ?? 0).toFixed(2)}</span>
           </p>
+          <CheckoutPolicies className="mt-6 border-t border-black/5 pt-4 dark:border-white/10" />
           <Link href="/carrinho" className="mt-4 inline-block text-sm text-ecopet-green hover:underline">
             Voltar ao carrinho
           </Link>

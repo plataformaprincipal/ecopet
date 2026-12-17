@@ -6,72 +6,143 @@ export const CLIENT_COMMERCE_POLICY_SECTIONS: Record<
 > = {
   trocas: {
     title: "Política de Trocas e Devoluções",
-    updatedAt: "6 de outubro de 2026",
+    updatedAt: "17 de dezembro de 2026",
     sections: [
       {
-        title: "1. Direito básico do consumidor",
+        title: "1. Seus direitos",
         paragraphs: [
-          "Produtos físicos adquiridos na EccoPet observam o Código de Defesa do Consumidor. O consumidor pode desistir da compra em compras à distância no prazo legal de 7 dias, contados do recebimento, quando aplicável.",
-          "A EccoPet não reduz direitos obrigatórios do consumidor. Políticas de parceiros só podem complementar, nunca suprimir, essas garantias.",
+          "Esta política segue o Código de Defesa do Consumidor (Lei 8.078/1990) e o Decreto 7.962/2013. Nenhuma regra da EccoPet ou de um parceiro reduz os direitos que a lei garante a você.",
         ],
       },
       {
-        title: "2. Como solicitar",
+        title: "2. Arrependimento: 7 dias após o recebimento",
         paragraphs: [
-          "Acesse Meus pedidos → Preciso de ajuda e escolha troca ou devolução. Abriremos um protocolo vinculado ao pedido.",
-          "Itens digitais, planos, módulos e EccoPet AI seguem política própria: se não houve consumo, a solicitação é analisada; se já houve uso, o caso vai para atendimento, sem estorno automático que contradiga os termos ou a legislação.",
+          "Em compras feitas pela internet, você pode desistir em até 7 dias corridos, contados do recebimento do produto ou da contratação do serviço, sem precisar dar um motivo (art. 49 do CDC).",
+          "Nesse caso devolvemos o valor integral pago, incluindo o frete de entrega. O frete da devolução também não é cobrado de você.",
+          "Pedimos que o produto volte com os acessórios e, se possível, na embalagem original. Isso agiliza a análise, mas não é condição para exercer o direito.",
+        ],
+      },
+      {
+        title: "3. Produto com defeito ou diferente do pedido",
+        paragraphs: [
+          "Você pode reclamar de defeito em até 30 dias para produtos não duráveis (como ração, petiscos, areia e itens de higiene) e em até 90 dias para produtos duráveis (como coleiras, camas, brinquedos e acessórios). Para defeito que só aparece com o uso, o prazo conta a partir de quando ele for percebido (art. 26 do CDC).",
+          "O parceiro tem até 30 dias para resolver. Se não resolver, você escolhe entre: troca por outro produto igual, devolução do dinheiro corrigido ou abatimento proporcional do preço (art. 18 do CDC).",
+          "Produto errado, incompleto, vencido ou danificado na entrega: avise em até 7 dias pelo pedido e enviamos a troca ou o reembolso sem custo para você.",
+        ],
+      },
+      {
+        title: "4. Troca por gosto, tamanho ou modelo",
+        paragraphs: [
+          "Fora dos casos acima, a troca por preferência (por exemplo, outro tamanho de coleira) depende da política do parceiro que vendeu o produto, informada na página do produto. Alimentos e itens de higiene abertos não são trocados por preferência, por segurança sanitária do seu pet.",
+        ],
+      },
+      {
+        title: "5. Serviços e itens digitais",
+        paragraphs: [
+          "Serviços (banho, tosa, consultas, hospedagem) podem ser cancelados conforme a Política de Cancelamento. Se o serviço foi prestado com falha, você pode pedir que seja refeito ou o reembolso proporcional (art. 20 do CDC).",
+          "Ferramentas da EccoPet AI e planos digitais: você pode desistir em até 7 dias da contratação. Se o conteúdo já foi usado, analisamos o caso individualmente, sempre respeitando o CDC.",
+        ],
+      },
+      {
+        title: "6. Como pedir",
+        paragraphs: [
+          "Acesse Meus pedidos, abra o pedido e toque em Preciso de ajuda. Escolha troca ou devolução e, se houver defeito, envie uma foto. Você recebe um protocolo e todas as atualizações por e-mail.",
+          "Se preferir, fale com o Suporte EccoPet pelo chat do site ou pelo WhatsApp informado no rodapé.",
+          "Quando a devolução é aprovada, enviamos as instruções de postagem ou coleta. O reembolso segue a Política de Reembolso.",
         ],
       },
     ],
   },
   cancelamento: {
     title: "Política de Cancelamento",
-    updatedAt: "6 de outubro de 2026",
+    updatedAt: "17 de dezembro de 2026",
     sections: [
       {
         title: "1. Antes do pagamento",
-        paragraphs: ["O cancelamento é imediato enquanto o pedido ainda não foi pago."],
-      },
-      {
-        title: "2. Pagamento pendente",
-        paragraphs: ["Pix e boleto pendentes podem ser cancelados quando o estado operacional permitir. Não gere uma nova cobrança no mesmo pedido."],
-      },
-      {
-        title: "3. Pagamento aprovado",
         paragraphs: [
-          "Se o parceiro ainda não enviou o produto ou não executou o serviço, você pode solicitar cancelamento pela Central de Pós-venda.",
-          "Pedido enviado ou serviço já executado não tem cancelamento automático: a análise segue esta política e o CDC.",
+          "Enquanto o pagamento não foi aprovado (por exemplo, Pix ou boleto ainda não pagos), você pode cancelar o pedido a qualquer momento em Meus pedidos. Nada é cobrado.",
+          "Pix e boleto não pagos dentro do prazo de validade expiram, e o pedido é cancelado sem cobrança.",
         ],
       },
       {
-        title: "4. Assinaturas",
+        title: "2. Depois do pagamento, antes do envio",
         paragraphs: [
-          "Cancelar a renovação mantém o acesso até o fim do período já pago, salvo regra legal ou comercial diversa informada na contratação.",
+          "Se o produto ainda não foi enviado, peça o cancelamento em Meus pedidos → Preciso de ajuda. O valor é devolvido integralmente, conforme a Política de Reembolso.",
+          "Se o parceiro recusar ou não aceitar o pedido no prazo, o pedido é cancelado e o reembolso é feito automaticamente, sem você precisar pedir.",
+        ],
+      },
+      {
+        title: "3. Depois do envio",
+        paragraphs: [
+          "Com o produto já a caminho, você pode recusar a entrega ou usar o direito de arrependimento de 7 dias após o recebimento, descrito na Política de Trocas e Devoluções.",
+        ],
+      },
+      {
+        title: "4. Serviços agendados",
+        paragraphs: [
+          "Até o parceiro aceitar o agendamento, o cancelamento tem reembolso integral. Depois do aceite, vale a regra de cancelamento do serviço, informada antes da contratação. Se o parceiro cancelar ou não comparecer, você recebe o reembolso integral.",
+        ],
+      },
+      {
+        title: "5. Planos e assinaturas",
+        paragraphs: [
+          "Você pode cancelar a renovação quando quiser, em Minha conta. O acesso continua até o fim do período já pago. Nos primeiros 7 dias após a contratação, o cancelamento dá direito ao reembolso integral.",
+        ],
+      },
+      {
+        title: "6. Confirmação",
+        paragraphs: [
+          "Todo cancelamento é confirmado por e-mail, com o número do pedido e a previsão do reembolso, quando houver.",
         ],
       },
     ],
   },
   reembolso: {
     title: "Política de Reembolso",
-    updatedAt: "6 de outubro de 2026",
+    updatedAt: "17 de dezembro de 2026",
     sections: [
       {
-        title: "1. Via transação original",
-        paragraphs: [
-          "Reembolsos são feitos pela transação original no Mercado Pago. Não utilizamos Pix manual como fluxo padrão.",
-          "São suportados reembolso total e parcial, com atualização de Payment, Order, Ledger, taxas e saldo do seller.",
+        title: "1. Quando há reembolso",
+        paragraphs: ["Você recebe o dinheiro de volta quando:"],
+        list: [
+          "cancela um pedido pago antes do envio ou um serviço dentro do prazo;",
+          "desiste da compra em até 7 dias após o recebimento (direito de arrependimento);",
+          "o produto tem defeito que não foi resolvido em 30 dias, ou chegou errado, incompleto, vencido ou danificado;",
+          "o parceiro recusa ou não aceita o pedido, ou não comparece ao serviço agendado.",
         ],
       },
       {
-        title: "2. Recusa do seller",
+        title: "2. Como o dinheiro volta",
         paragraphs: [
-          "Se o parceiro recusar um pedido já pago, o reembolso é iniciado automaticamente. O cliente não precisa abrir o pedido de devolução nesse caso.",
+          "O reembolso é feito pelo mesmo meio usado no pagamento, pelo Mercado Pago. Em caso de arrependimento, devolvemos o valor integral, incluindo o frete.",
+          "Pix: o valor volta para a conta de origem, em geral em até 2 dias úteis após a aprovação do reembolso.",
+          "Cartão de crédito: o estorno é enviado ao banco emissor e aparece na sua fatura em até 2 faturas, conforme o prazo do emissor. Compras parceladas são estornadas por inteiro, e as parcelas futuras deixam de ser cobradas.",
+          "Saldo Mercado Pago: o valor volta para o saldo, em geral no mesmo dia.",
         ],
       },
       {
-        title: "3. Chargeback",
+        title: "3. Prazos",
         paragraphs: [
-          "Contestação no cartão não é tratada como reembolso comum. Registramos o evento, notificamos, preservamos evidências e podemos bloquear payout.",
+          "Cancelamentos antes do envio e recusas do parceiro são reembolsados automaticamente. Nas devoluções, o reembolso é iniciado em até 5 dias úteis após recebermos o produto de volta ou aprovarmos a solicitação.",
+          "Você recebe um e-mail quando o reembolso é iniciado, com o valor e o meio de pagamento.",
+        ],
+      },
+      {
+        title: "4. Reembolso parcial",
+        paragraphs: [
+          "Se só parte do pedido for devolvida ou cancelada, devolvemos o valor correspondente a esses itens. O e-mail de confirmação mostra o valor exato.",
+        ],
+      },
+      {
+        title: "5. Contestação no cartão",
+        paragraphs: [
+          "Antes de contestar uma compra com o banco, fale com a gente: na maioria dos casos resolvemos mais rápido pelo próprio pedido. Contestações abertas diretamente no banco seguem o processo do emissor e podem levar mais tempo.",
+        ],
+      },
+      {
+        title: "6. Ajuda",
+        paragraphs: [
+          "Se o reembolso não aparecer dentro desses prazos, fale com o Suporte EccoPet pelo chat do site ou pelo WhatsApp do rodapé, informando o número do pedido.",
         ],
       },
     ],
