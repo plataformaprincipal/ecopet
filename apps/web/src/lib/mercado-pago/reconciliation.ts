@@ -2,6 +2,41 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 
+/** Pedido já pago ou em etapa posterior: pagamento aprovado é o esperado. */
+const ORDER_PAID_OR_LATER = new Set<string>([
+  "PAID",
+  "CONFIRMED",
+  "PREPARING",
+  "PROCESSING",
+  "READY_PICKUP",
+  "READY_FOR_PICKUP",
+  "SHIPPED",
+  "OUT_FOR_DELIVERY",
+  "DELIVERED",
+  "COMPLETED",
+  "PICKED_UP",
+  "REFUNDED",
+  "PARTIALLY_REFUNDED",
+]);
+
+/** Não duplica: só cria se não houver pendência aberta do mesmo tipo para o mesmo pedido. */
+async function createIssueOnce(data: {
+  issueType: string;
+  severity: string;
+  orderId: string;
+  paymentId?: string;
+  message: string;
+  details?: Record<string, number>;
+}): Promise<boolean> {
+  const open = await prisma.mpReconciliationIssue.findFirst({
+    where: { issueType: data.issueType, orderId: data.orderId, status: "OPEN" },
+    select: { id: true },
+  });
+  if (open) return false;
+  await prisma.mpReconciliationIssue.create({ data });
+  return true;
+}
+
 export async function runMercadoPagoReconciliation(params?: { limit?: number }) {
   const limit = params?.limit ?? 50;
   let issuesCreated = 0;
@@ -24,28 +59,28 @@ export async function runMercadoPagoReconciliation(params?: { limit?: number }) 
   for (const order of paidOrders) {
     const approved = order.payments.find((p) => p.status === "APPROVED");
     if (!approved && order.payments.length > 0) {
-      await prisma.mpReconciliationIssue.create({
-        data: {
+      if (
+        await createIssueOnce({
           issueType: "ORDER_PAID_WITHOUT_APPROVED_PAYMENT",
           severity: "high",
           orderId: order.id,
           message: "Pedido PAID sem Payment APPROVED do Mercado Pago",
-        },
-      });
-      issuesCreated += 1;
+        })
+      )
+        issuesCreated += 1;
     }
     if (approved && Math.abs(approved.amount - order.total) > 0.05) {
-      await prisma.mpReconciliationIssue.create({
-        data: {
+      if (
+        await createIssueOnce({
           issueType: "AMOUNT_MISMATCH",
           severity: "high",
           orderId: order.id,
           paymentId: approved.id,
           message: `Valor divergente: order=${order.total} payment=${approved.amount}`,
           details: { orderTotal: order.total, paymentAmount: approved.amount },
-        },
-      });
-      issuesCreated += 1;
+        })
+      )
+        issuesCreated += 1;
     }
   }
 
@@ -57,17 +92,17 @@ export async function runMercadoPagoReconciliation(params?: { limit?: number }) 
     orderBy: { updatedAt: "desc" },
   });
   for (const p of approvedPayments) {
-    if (p.order.status !== "PAID" && p.order.status !== "REFUNDED") {
-      await prisma.mpReconciliationIssue.create({
-        data: {
+    if (!ORDER_PAID_OR_LATER.has(p.order.status)) {
+      if (
+        await createIssueOnce({
           issueType: "PAYMENT_APPROVED_ORDER_NOT_PAID",
           severity: "high",
           orderId: p.orderId,
           paymentId: p.id,
           message: `Payment APPROVED com order ${p.order.status}`,
-        },
-      });
-      issuesCreated += 1;
+        })
+      )
+        issuesCreated += 1;
     }
   }
 

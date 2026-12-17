@@ -1838,7 +1838,7 @@ export const ENV_REGISTRY: EnvVarDefinition[] = [
     scopes: ["web"],
     environments: ["Production"],
     purpose: "Protege /api/cron/* (o Vercel Cron envia Authorization: Bearer CRON_SECRET)",
-    usedIn: ["apps/web/src/app/api/cron/payment-alerts/route.ts"],
+    usedIn: ["apps/web/src/app/api/cron/payment-alerts/route.ts", "apps/web/src/app/api/cron/daily-automations/route.ts"],
     example: "gere-um-valor-aleatorio-longo",
     secret: true,
   },

@@ -43,6 +43,7 @@
     "test:ai": "node --import tsx --test ../../scripts/test-foundation-ai.mjs",
     "test:ai:guest": "node --import tsx --test src/lib/ai/public-guest-health.test.ts",
     "test:order-emails": "node --import tsx --test src/lib/email/templates/order-status.test.ts",
+    "test:automations": "node --import tsx --test src/lib/automations/automations.test.ts",
     "test:alerts": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/alerts/owner-alerts.test.ts",
     "test:ai:foundation": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/ai/foundation.test.ts",
     "test:ai:assistant": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/ai/assistant.test.ts",

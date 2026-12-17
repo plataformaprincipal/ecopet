@@ -23,7 +23,9 @@ export type TransactionalEmailEvent =
   | "ORDER_DELIVERED"
   | "ORDER_REFUNDED"
   | "PAYMENT_FAILED"
-  | "OWNER_ALERT";
+  | "OWNER_ALERT"
+  | "VACCINE_REMINDER"
+  | "CART_REMINDER";
 
 export async function sendTransactionalEmail(params: {
   event: TransactionalEmailEvent;
