@@ -16,6 +16,19 @@ export function AppHeader({ title, titleKey }: { title?: string; titleKey?: Tran
   const { isAuthenticated, loading } = useFoundationSession();
   const heading = titleKey ? t(titleKey) : title;
 
+  // Visitante (ou sessão carregando): a barra pública já tem idioma, tema e
+  // login. Mostrar só o título evita o cabeçalho duplicado.
+  if (loading || !isAuthenticated) {
+    if (!heading) return null;
+    return (
+      <div className="border-b border-[var(--ep-border)] px-4 py-4 lg:px-8">
+        <h1 className="min-w-0 truncate font-display text-lg font-bold text-ecopet-dark dark:text-white lg:text-xl">
+          {heading}
+        </h1>
+      </div>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-[var(--ep-border)] bg-[var(--header)]/90 px-4 backdrop-blur-md lg:px-8">
       {heading && (

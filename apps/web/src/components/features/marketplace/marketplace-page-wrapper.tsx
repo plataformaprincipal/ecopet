@@ -14,7 +14,7 @@ export function MarketplacePageWrapper({ title, children, className }: Marketpla
     <>
       <AppHeader title={title} />
       <MarketplaceSubNav />
-      <main className={className ?? "flex-1 p-4 lg:p-8"}>{children}</main>
+      <div className={className ?? "flex-1 p-4 lg:p-8"}>{children}</div>
     </>
   );
 }
