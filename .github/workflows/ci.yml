@@ -70,6 +70,8 @@ jobs:
 
       - run: npm run test:ai:guest -w @ecopet/web
 
+      - run: npm run test:alerts -w @ecopet/web
+
       - name: Start web server
         run: |
           AUTH_TEST_EXPOSE_OTP=1 PHONE_SMS_RECOVERY_ENABLED=1 AUTH_RATE_LIMIT_RELAXED=1 AUTH_TEST_RESET_RATE_LIMIT=1 npm run start -w @ecopet/web &
