@@ -20,6 +20,7 @@ export const PUBLIC_EXACT = new Set([
   "/privacy",
   "/politica-de-privacidade",
   "/unauthorized",
+  "/contato",
   "/legal/privacidade",
   "/legal/termos",
   "/legal/cliente/termos",
@@ -37,7 +38,7 @@ export const PUBLIC_EXACT = new Set([
   "/legal/exclusao-de-conta",
 ]);
 
-export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/conta/"] as const;
+export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/conta/", "/cidades"] as const;
 
 export function isPublicMarketplacePath(pathname: string): boolean {
   if (pathname === "/marketplace") return true;

@@ -7003,5 +7003,74 @@
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagos de EccoPet con los registros y detecta diferencias.",
       "orderidOuPaymentid": "orderId o paymentId"
     }
+  },
+  "local": {
+    "interest": {
+      "iAm": "Soy",
+      "profile": {
+        "tutor": "Tutor(a) de mascota",
+        "parceiro": "Tienda, clínica o profesional",
+        "ong": "ONG o protector(a)"
+      },
+      "emailLabel": "Tu correo",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "consent": "Quiero recibir un correo cuando EccoPet llegue a {city}. Solo para eso; puedo pedir la eliminación cuando quiera.",
+      "consentRequired": "Marca la autorización para poder avisarte.",
+      "submit": "Avísame",
+      "sending": "Enviando...",
+      "done": "¡Listo! Te avisaremos cuando EccoPet llegue a {city}.",
+      "error": "No fue posible registrar ahora. Inténtalo de nuevo.",
+      "tooMany": "Demasiados intentos. Espera un poco."
+    },
+    "breadcrumb": {
+      "brasil": "Brasil"
+    },
+    "index": {
+      "title": "EccoPet en todo Brasil",
+      "subtitle": "Tiendas de mascotas, veterinarios, servicios y adopción cerca de ti, en los 26 estados y el Distrito Federal.",
+      "capital": "Capital: {city}",
+      "cities": "{count} ciudades"
+    },
+    "region": {
+      "norte": "Norte",
+      "nordeste": "Nordeste",
+      "centro-oeste": "Centro-Oeste",
+      "sudeste": "Sudeste",
+      "sul": "Sur"
+    },
+    "state": {
+      "title": "Tiendas, veterinarios y adopción en {state}",
+      "subtitle": "Elige tu ciudad para ver socios, servicios y ONG de EccoPet.",
+      "partners": "{count} socio(s)",
+      "soon": "Próximamente",
+      "missingCity": "¿No encuentras tu ciudad? Usa la búsqueda del marketplace o contáctanos."
+    },
+    "city": {
+      "title": "Tiendas, veterinarios y adopción en {city} - {uf}",
+      "subtitle": "Todo para tu mascota en {city}: productos, baño y peluquería, consultas, adopción responsable y EccoPet AI para tus dudas.",
+      "statPartners": "Socios",
+      "statServices": "Servicios",
+      "statOngs": "ONG",
+      "partnersTitle": "Socios en {city}",
+      "ongsTitle": "ONG y protectores en {city}",
+      "seeAll": "Ver todo en el marketplace",
+      "viewPartner": "Ver tienda",
+      "soonTitle": "EccoPet está llegando a {city}",
+      "soonText": "Aún no tenemos socios activos aquí. Deja tu correo y te avisaremos cuando entre la primera tienda, clínica u ONG.",
+      "partnerCtaTitle": "¿Tienes una tienda, clínica o servicio en {city}?",
+      "partnerCtaText": "Regístrate gratis y llega a los tutores de tu ciudad.",
+      "partnerCta": "Registrar mi negocio",
+      "ongCta": "Registrar mi ONG",
+      "aiTitle": "¿Una duda sobre tu mascota ahora?",
+      "aiText": "El chat de orientación de EccoPet AI funciona en cualquier ciudad, sin registro.",
+      "aiCta": "Hablar con EccoPet AI",
+      "emergency": "¿Emergencia? Mira qué hacer",
+      "adoptionCta": "Ver mascotas en adopción",
+      "otherCities": "Otras ciudades de {state}"
+    },
+    "seo": {
+      "findByCity": "Buscar por ciudad",
+      "allCities": "Ver todas las ciudades"
+    }
   }
 }

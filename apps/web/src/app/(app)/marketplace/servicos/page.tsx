@@ -1,22 +1,20 @@
-"use client";
+import type { Metadata } from "next";
+import { CityLinksSection } from "@/components/features/local/city-links-section";
+import { SITE_URL } from "@/lib/seo/site-url";
+import { ServicosClient } from "./servicos-client";
 
-import { useTranslation } from "@/providers/i18n-provider";
-
-import { Suspense } from "react";
-import { MarketplacePageWrapper } from "@/components/features/marketplace/marketplace-page-wrapper";
-import { MarketplaceCatalog } from "@/components/features/marketplace/marketplace-catalog";
-import { MarketplaceGridSkeleton } from "@/components/features/marketplace/marketplace-skeleton";
-import { ServicesExperience } from "@/components/features/marketplace/services-discovery";
+export const metadata: Metadata = {
+  title: "Serviços para pets: veterinário, banho e tosa, adestramento e mais",
+  description:
+    "Agende veterinário, banho e tosa, adestramento, hospedagem e outros serviços com parceiros verificados na sua cidade.",
+  alternates: { canonical: `${SITE_URL}/marketplace/servicos` },
+};
 
 export default function ServicosPage() {
-  const { t } = useTranslation();
   return (
-    <MarketplacePageWrapper title={t("etc.page.servicos")}>
-      <Suspense fallback={<MarketplaceGridSkeleton type="service" />}>
-        <ServicesExperience>
-          <MarketplaceCatalog defaultType="service" />
-        </ServicesExperience>
-      </Suspense>
-    </MarketplacePageWrapper>
+    <>
+      <ServicosClient />
+      <CityLinksSection />
+    </>
   );
 }

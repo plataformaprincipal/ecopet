@@ -7003,5 +7003,74 @@
       "comparaPedidosPagamentosEccopetCom": "Compares EccoPet orders/payments with records and finds discrepancies.",
       "orderidOuPaymentid": "orderId or paymentId"
     }
+  },
+  "local": {
+    "interest": {
+      "iAm": "I am",
+      "profile": {
+        "tutor": "Pet owner",
+        "parceiro": "Pet shop, clinic or professional",
+        "ong": "Shelter or rescuer"
+      },
+      "emailLabel": "Your email",
+      "emailPlaceholder": "you@example.com",
+      "consent": "Email me when EccoPet arrives in {city}. Used only for this; I can ask for deletion anytime.",
+      "consentRequired": "Tick the consent box so we can notify you.",
+      "submit": "Notify me",
+      "sending": "Sending...",
+      "done": "Done! We will let you know when EccoPet arrives in {city}.",
+      "error": "Could not save right now. Please try again.",
+      "tooMany": "Too many attempts. Please wait a bit."
+    },
+    "breadcrumb": {
+      "brasil": "Brazil"
+    },
+    "index": {
+      "title": "EccoPet across Brazil",
+      "subtitle": "Pet shops, vets, services and adoption near you, in all 26 states and the Federal District.",
+      "capital": "Capital: {city}",
+      "cities": "{count} cities"
+    },
+    "region": {
+      "norte": "North",
+      "nordeste": "Northeast",
+      "centro-oeste": "Central-West",
+      "sudeste": "Southeast",
+      "sul": "South"
+    },
+    "state": {
+      "title": "Pet shops, vets and adoption in {state}",
+      "subtitle": "Pick your city to see EccoPet partners, services and shelters.",
+      "partners": "{count} partner(s)",
+      "soon": "Coming soon",
+      "missingCity": "City not listed? Use the marketplace search or contact us."
+    },
+    "city": {
+      "title": "Pet shops, vets and adoption in {city} - {uf}",
+      "subtitle": "Everything for your pet in {city}: products, grooming, vet visits, responsible adoption and EccoPet AI for questions.",
+      "statPartners": "Partners",
+      "statServices": "Services",
+      "statOngs": "Shelters",
+      "partnersTitle": "Partners in {city}",
+      "ongsTitle": "Shelters and rescuers in {city}",
+      "seeAll": "See all in the marketplace",
+      "viewPartner": "View store",
+      "soonTitle": "EccoPet is coming to {city}",
+      "soonText": "We have no active partners here yet. Leave your email and we will tell you when the first store, clinic or shelter joins.",
+      "partnerCtaTitle": "Run a pet shop, clinic or pet service in {city}?",
+      "partnerCtaText": "Sign up for free and reach pet owners in your city.",
+      "partnerCta": "Register my business",
+      "ongCta": "Register my shelter",
+      "aiTitle": "Question about your pet right now?",
+      "aiText": "EccoPet AI guidance chat works in any city, no sign-up needed.",
+      "aiCta": "Talk to EccoPet AI",
+      "emergency": "Emergency? See what to do",
+      "adoptionCta": "See pets for adoption",
+      "otherCities": "Other cities in {state}"
+    },
+    "seo": {
+      "findByCity": "Find by city",
+      "allCities": "See all cities"
+    }
   }
 }
