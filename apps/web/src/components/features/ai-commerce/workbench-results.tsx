@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -43,14 +45,15 @@ export function UrgencyBanner({ output }: { output: Record<string, unknown> }) {
 }
 
 export function DiagnosticImpressionCard({ output }: { output: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const d = rec(output.diagnosticImpression);
   if (!d.status || d.status === "NOT_APPLICABLE") return null;
   const confidence = String(d.confidence ?? "INSUFFICIENT_DATA") as ConfidenceLevel;
   const diffs = Array.isArray(d.differentialDiagnoses) ? d.differentialDiagnoses : [];
   return (
     <section className="rounded-[18px] border border-ecopet-green/25 bg-[var(--ep-bg-elevated)] p-5 shadow-[var(--shadow-sm)]">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ecopet-green">Impressão Diagnóstica Assistida por IA</p>
-      <p className="mt-3 text-sm text-[var(--ep-fg-muted)]">Não é diagnóstico profissional emitido por médico-veterinário.</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ecopet-green">{t("aic.workbenchResults.impressaoDiagnosticaAssistidaPorIa")}</p>
+      <p className="mt-3 text-sm text-[var(--ep-fg-muted)]">{t("aic.workbenchResults.naoEDiagnosticoProfissionalEmitido")}</p>
       <h3 className="mt-3 text-xl font-semibold text-[var(--ep-fg)]">{String(d.primaryHypothesis ?? "Hipótese em avaliação")}</h3>
       <p className="mt-2 text-sm">
         {CONFIDENCE_LABELS[confidence] ?? confidence}
@@ -59,7 +62,7 @@ export function DiagnosticImpressionCard({ output }: { output: Record<string, un
       <p className="mt-3 text-sm leading-relaxed">{String(d.rationale ?? "")}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase text-ecopet-green">Compatível porque</p>
+          <p className="text-xs font-semibold uppercase text-ecopet-green">{t("aic.workbenchResults.compativelPorque")}</p>
           <ul className="mt-2 space-y-1 text-sm">
             {list(d.supportingPoints).map((x) => (
               <li key={x}>✓ {x}</li>
@@ -77,7 +80,7 @@ export function DiagnosticImpressionCard({ output }: { output: Record<string, un
       </div>
       {diffs.length > 0 && (
         <div className="mt-4">
-          <p className="text-xs font-semibold uppercase">Diagnósticos diferenciais</p>
+          <p className="text-xs font-semibold uppercase">{t("aic.workbenchResults.diagnosticosDiferenciais")}</p>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
             {diffs.map((row) => {
               const item = rec(row);
@@ -93,7 +96,7 @@ export function DiagnosticImpressionCard({ output }: { output: Record<string, un
       )}
       {list(d.differentiationSteps).length > 0 && (
         <div className="mt-4">
-          <p className="text-xs font-semibold uppercase">Para diferenciar</p>
+          <p className="text-xs font-semibold uppercase">{t("aic.workbenchResults.paraDiferenciar")}</p>
           <ul className="mt-2 list-disc pl-5 text-sm">
             {list(d.differentiationSteps).map((x) => (
               <li key={x}>{x}</li>
@@ -106,11 +109,12 @@ export function DiagnosticImpressionCard({ output }: { output: Record<string, un
 }
 
 export function EvidenceTrace({ output }: { output: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const items = Array.isArray(output.evidence) ? output.evidence : [];
   if (!items.length) return null;
   return (
     <section className="rounded-[18px] border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-5">
-      <h3 className="font-semibold">Por que a EccoPet chegou a esta conclusão?</h3>
+      <h3 className="font-semibold">{t("aic.workbenchResults.porQueAEccopetChegou")}</h3>
       <ol className="mt-3 space-y-3">
         {items.map((row, i) => {
           const e = rec(row);
@@ -118,7 +122,7 @@ export function EvidenceTrace({ output }: { output: Record<string, unknown> }) {
             <li key={`${e.statement}-${i}`} className="rounded-2xl border border-[var(--ep-border)] p-3 text-sm">
               <p className="font-medium">{String(e.statement)}</p>
               <p className="mt-1 text-[var(--ep-fg-muted)]">
-                Baseado em: {String(e.source)} · força {String(e.strength)}
+                {t("aic.workbenchResults.baseadoEm")} {String(e.source)} · força {String(e.strength)}
               </p>
             </li>
           );
@@ -129,16 +133,17 @@ export function EvidenceTrace({ output }: { output: Record<string, unknown> }) {
 }
 
 export function AIProgress({ phase }: { phase: string }) {
+  const { t } = useTranslation();
   const steps = [
-    ["IDLE", "Preencha as informações"],
+    ["IDLE", t("aic2.workbenchResults.preenchaAsInformacoes")],
     ["VALIDATING", "Validando dados…"],
     ["UPLOADING", "Enviando arquivos…"],
     ["READING_DOCUMENTS", "Lendo documentos…"],
-    ["ANALYZING", "Analisando informações…"],
-    ["STRUCTURING", "Organizando resultados…"],
-    ["GENERATING_ARTIFACTS", "Preparando seu relatório…"],
-    ["COMPLETED", "Concluído"],
-    ["FAILED", "Não concluído"],
+    ["ANALYZING", t("aic2.workbenchResults.analisandoInformacoes")],
+    ["STRUCTURING", t("aic2.workbenchResults.organizandoResultados")],
+    ["GENERATING_ARTIFACTS", t("aic2.workbenchResults.preparandoSeuRelatorio")],
+    ["COMPLETED", t("aic2.workbenchResults.concluido")],
+    ["FAILED", t("aic2.workbenchResults.naoConcluido")],
   ];
   const idx = Math.max(0, steps.findIndex(([id]) => id === phase));
   return (
@@ -166,6 +171,7 @@ export function ArtifactActions({
   output: Record<string, unknown>;
   runtime?: CapabilityRuntime;
 }) {
+  const { t } = useTranslation();
   const def = getProductDefBySku(sku);
   const artifact = rec(output.artifactStatus);
   const [busyImage, setBusyImage] = useState(false);
@@ -193,7 +199,7 @@ export function ArtifactActions({
       body: JSON.stringify({ items }),
     });
     const data = await res.json();
-    setProfileMsg(data.success ? "Adicionado ao Health Profile após sua confirmação." : data.error?.message ?? "Não foi possível salvar.");
+    setProfileMsg(data.success ? t("aic2.workbenchResults.adicionadoAoHealthProfileApos") : data.error?.message ?? t("aic2.workbenchResults.naoFoiPossivelSalvar"));
     if (data.success) analyticsService.track(AiEvents.HEALTH_PROFILE_ADDED, { screen: "eccopet_workspace", label: sku });
   }
 
@@ -217,7 +223,7 @@ export function ArtifactActions({
     <div className="space-y-3">
       {artifact.pdf === "FAILED" ? (
         <p className="text-sm text-[var(--ep-fg-muted)]" role="status">
-          Análise concluída. Não conseguimos gerar o PDF. Tentar novamente pelo botão abaixo.
+          {t("aic.workbenchResults.analiseConcluidaNaoConseguimosGerar")}
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
@@ -243,21 +249,21 @@ export function ArtifactActions({
           </Button>
         ) : null}
         <Button variant="outline" onClick={() => setProfileOpen(true)}>
-          Salvar no Health Profile
+          {t("aic.workbenchResults.salvarNoHealthProfile")}
         </Button>
       </div>
       {imageUrl ? (
         <figure className="rounded-[18px] border border-[var(--ep-border)] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageUrl} alt="Conteúdo visual gerado por IA" className="max-h-80 w-full rounded-2xl object-contain" />
-          <figcaption className="mt-2 text-xs text-[var(--ep-fg-muted)]">Conteúdo visual gerado por IA — educativo, não é evidência clínica.</figcaption>
+          <img src={imageUrl} alt={t("aic.workbenchResults.conteudoVisualGeradoPorIa2")} className="max-h-80 w-full rounded-2xl object-contain" />
+          <figcaption className="mt-2 text-xs text-[var(--ep-fg-muted)]">{t("aic.workbenchResults.conteudoVisualGeradoPorIa")}</figcaption>
         </figure>
       ) : null}
       <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
         <DialogContent>
-          <DialogTitle>O que será adicionado?</DialogTitle>
+          <DialogTitle>{t("aic.workbenchResults.oQueSeraAdicionado")}</DialogTitle>
           <p className="text-sm text-[var(--ep-fg-muted)]">
-            Inferências da IA não entram como fato clínico. Você confirma o resumo e os próximos passos como informação relatada.
+            {t("aic.workbenchResults.inferenciasDaIaNaoEntram")}
           </p>
           <ul className="mt-3 list-disc pl-5 text-sm">
             {list(output.summary).map((x) => (
@@ -268,9 +274,9 @@ export function ArtifactActions({
             ))}
           </ul>
           <div className="mt-4 flex gap-2">
-            <Button onClick={() => void addToProfile()}>Confirmar</Button>
+            <Button onClick={() => void addToProfile()}>{t("aic.workbenchResults.confirmar")}</Button>
             <Button variant="outline" onClick={() => setProfileOpen(false)}>
-              Cancelar
+              {t("aic.workbenchResults.cancelar")}
             </Button>
           </div>
           {profileMsg ? <p className="mt-2 text-sm">{profileMsg}</p> : null}
@@ -281,11 +287,12 @@ export function ArtifactActions({
 }
 
 export function NextBestActionCard({ output }: { output: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const nba = rec(output.nextBestAction);
   if (!nba.href || !nba.label) return null;
   return (
     <section className="rounded-[18px] border border-ecopet-green/30 bg-ecopet-green/5 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ecopet-green">Próximo passo</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-ecopet-green">{t("aic.workbenchResults.proximoPasso")}</p>
       <p className="mt-2 text-lg font-semibold">{String(nba.label)}</p>
       <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">{String(nba.reason ?? "")}</p>
       <Button asChild className="mt-4">
@@ -308,7 +315,8 @@ export function SpecialistFollowUpChat({
   runtime?: CapabilityRuntime;
   petName?: string;
 }) {
-  const followPrompt = (runtime?.followUpPrompt ?? "Quer conversar comigo sobre a análise de {petName}?").replaceAll(
+  const { t } = useTranslation();
+  const followPrompt = (runtime?.followUpPrompt ?? t("aic2.workbenchResults.querConversarComigoSobreA")).replaceAll(
     "{petName}",
     petName
   );
@@ -343,14 +351,14 @@ export function SpecialistFollowUpChat({
     if (data.success) {
       setMessages((m) => [...m, data.data.message]);
     } else {
-      setMessages((m) => [...m, { role: "assistant", content: data.error?.message ?? "Não foi possível responder agora." }]);
+      setMessages((m) => [...m, { role: "assistant", content: data.error?.message ?? t("aic2.workbenchResults.naoFoiPossivelResponderAgora") }]);
     }
   }
 
   return (
     <section className="rounded-[18px] border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-5">
       <h3 className="font-semibold">{followPrompt}</h3>
-      <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">O chat usa esta análise. Ele não começa do zero.</p>
+      <p className="mt-1 text-sm text-[var(--ep-fg-muted)]">{t("aic.workbenchResults.oChatUsaEstaAnalise")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {(runtime?.followUpSuggestions ?? []).map((s) => (
           <button
@@ -385,7 +393,7 @@ export function SpecialistFollowUpChat({
           aria-label="Pergunta ao especialista"
         />
         <Button type="submit" loading={busy} disabled={busy}>
-          Enviar
+          {t("aic.workbenchResults.enviar")}
         </Button>
       </form>
     </section>
@@ -405,19 +413,20 @@ export function ModuleResultBody({
     examSeries?: Array<{ name: string; points: Array<{ label: string; value: number; unit?: string }> }>;
   };
 }) {
+  const { t } = useTranslation();
   const markers = Array.isArray(output.markers) ? (output.markers as Array<Record<string, unknown>>) : [];
   return (
     <div className="space-y-4">
       {kind === "triage" && (
         <div className="rounded-[18px] border border-[var(--ep-border)] p-4 text-sm">
-          <p className="font-medium">O que fazer agora</p>
+          <p className="font-medium">{t("aic.workbenchResults.oQueFazerAgora")}</p>
           <ul className="mt-2 list-disc pl-5">{list(output.nowDo).map((x) => <li key={x}>{x}</li>)}</ul>
-          <p className="mt-3 font-medium">O que evitar</p>
+          <p className="mt-3 font-medium">{t("aic.workbenchResults.oQueEvitar")}</p>
           <ul className="mt-2 list-disc pl-5">{list(output.avoid).map((x) => <li key={x}>{x}</li>)}</ul>
-          <p className="mt-3 font-medium">Informações para levar</p>
+          <p className="mt-3 font-medium">{t("aic.workbenchResults.informacoesParaLevar")}</p>
           <ul className="mt-2 list-disc pl-5">{list(output.takeWithYou).map((x) => <li key={x}>{x}</li>)}</ul>
           <Button asChild className="mt-4">
-            <Link href="/servicos">Buscar atendimento próximo</Link>
+            <Link href="/servicos">{t("aic.workbenchResults.buscarAtendimentoProximo")}</Link>
           </Button>
         </div>
       )}
@@ -428,8 +437,8 @@ export function ModuleResultBody({
               <tr className="border-b text-left">
                 <th className="p-3">Marcador</th>
                 <th className="p-3">Atual</th>
-                <th className="p-3">Referência</th>
-                <th className="p-3">Situação</th>
+                <th className="p-3">{t("aic.workbenchResults.referencia")}</th>
+                <th className="p-3">{t("aic.workbenchResults.situacao")}</th>
               </tr>
             </thead>
             <tbody>
@@ -452,11 +461,11 @@ export function ModuleResultBody({
             <p className="text-xl font-semibold">{String(rec(output.weightMath).currentKg ?? "—")} kg</p>
           </div>
           <div className="rounded-[18px] border p-4">
-            <p className="text-xs text-[var(--ep-fg-muted)]">Variação 30d</p>
+            <p className="text-xs text-[var(--ep-fg-muted)]">{t("aic.workbenchResults.variacao30d")}</p>
             <p className="text-xl font-semibold">{String(rec(output.weightMath).delta30dPct ?? "—")}%</p>
           </div>
           <div className="rounded-[18px] border p-4">
-            <p className="text-xs text-[var(--ep-fg-muted)]">Tendência</p>
+            <p className="text-xs text-[var(--ep-fg-muted)]">{t("aic.workbenchResults.tendencia")}</p>
             <p className="text-xl font-semibold">{String(rec(output.weightMath).trend ?? "—")}</p>
           </div>
         </div>
@@ -469,18 +478,18 @@ export function ModuleResultBody({
       ))}
       {kind === "vision" && String(output.imageQuality) && (
         <p className="rounded-[18px] border border-[var(--ep-border)] p-4 text-sm">
-          Qualidade da imagem: <strong>{String(output.imageQuality)}</strong>
-          {output.newPhotoRecommended ? " — precisamos de uma imagem melhor (luz natural, aproxime, sem flash)." : ""}
+          {t("aic.workbenchResults.qualidadeDaImagem")} <strong>{String(output.imageQuality)}</strong>
+          {output.newPhotoRecommended ? t("aic2.workbenchResults.precisamosDeUmaImagemMelhor") : ""}
         </p>
       )}
       {kind === "checkup" && (
         <p className="rounded-[18px] border p-4 text-sm">
-          Estado do acompanhamento:{" "}
+          {t("aic.workbenchResults.estadoDoAcompanhamento")}{" "}
           {{
             WELL_FOLLOWED: "Bem acompanhado",
-            REVIEW_POINTS: "Pontos a revisar",
-            INCOMPLETE: "Informações incompletas",
-            ATTENTION: "Atenção recomendada",
+            REVIEW_POINTS: t("aic2.workbenchResults.pontosARevisar"),
+            INCOMPLETE: t("aic2.workbenchResults.informacoesIncompletas"),
+            ATTENTION: t("aic2.workbenchResults.atencaoRecomendada"),
           }[String(output.accompanimentStatus)] ?? String(output.accompanimentStatus ?? "")}
         </p>
       )}
@@ -492,19 +501,19 @@ export function ModuleResultBody({
       ) : null}
       {list(output.recommendations).length > 0 && (
         <section className="rounded-[18px] border p-4">
-          <h3 className="font-semibold">Recomendações</h3>
+          <h3 className="font-semibold">{t("aic.workbenchResults.recomendacoes")}</h3>
           <ul className="mt-2 list-disc pl-5 text-sm">{list(output.recommendations).map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       )}
       {list(output.nextSteps).length > 0 && (
         <section className="rounded-[18px] border p-4">
-          <h3 className="font-semibold">Próximos passos</h3>
+          <h3 className="font-semibold">{t("aic.workbenchResults.proximosPassos")}</h3>
           <ul className="mt-2 list-disc pl-5 text-sm">{list(output.nextSteps).map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       )}
       {list(output.questionsForVeterinarian).length > 0 && (
         <section className="rounded-[18px] border p-4">
-          <h3 className="font-semibold">Perguntas para o veterinário</h3>
+          <h3 className="font-semibold">{t("aic.workbenchResults.perguntasParaOVeterinario")}</h3>
           <ul className="mt-2 list-disc pl-5 text-sm">{list(output.questionsForVeterinarian).map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       )}

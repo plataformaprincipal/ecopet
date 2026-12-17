@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,6 +28,7 @@ type ProductRow = {
 };
 
 export function AdminAiProductsPage() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<ProductRow[]>([]);
   const [editing, setEditing] = useState<ProductRow | null>(null);
   const [saving, setSaving] = useState(false);
@@ -64,7 +67,7 @@ export function AdminAiProductsPage() {
     const data = await res.json();
     setSaving(false);
     if (!data.success) {
-      setMsg(data.error?.message ?? "Não foi possível salvar.");
+      setMsg(data.error?.message ?? t("aic2.adminProducts.naoFoiPossivelSalvar"));
       return;
     }
     setEditing(null);
@@ -73,9 +76,9 @@ export function AdminAiProductsPage() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-semibold">Produtos de IA</h1>
+      <h1 className="text-2xl font-semibold">{t("aic.adminProducts.produtosDeIa")}</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Alterar preço cria uma nova versão. Pedidos antigos conservam o valor cobrado.
+        {t("aic.adminProducts.alterarPrecoCriaUmaNova")}
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">
@@ -83,10 +86,10 @@ export function AdminAiProductsPage() {
             <tr>
               <th>SKU</th>
               <th>Nome</th>
-              <th>Preço</th>
+              <th>{t("aic.adminProducts.preco")}</th>
               <th>Status</th>
               <th>Vendas</th>
-              <th>Utilizações</th>
+              <th>{t("aic.adminProducts.utilizacoes")}</th>
               <th>Faturamento</th>
               <th>Custo IA</th>
               <th>Margem aprox.</th>
@@ -134,7 +137,7 @@ export function AdminAiProductsPage() {
             />
           </label>
           <label className="block text-sm">
-            Descrição curta
+            {t("aic.adminProducts.descricaoCurta")}
             <textarea
               className="mt-1 w-full rounded-lg border bg-transparent px-3 py-2"
               value={editing.shortDescription}
@@ -142,7 +145,7 @@ export function AdminAiProductsPage() {
             />
           </label>
           <label className="block text-sm">
-            Descrição
+            {t("aic.adminProducts.descricao")}
             <textarea
               className="mt-1 w-full rounded-lg border bg-transparent px-3 py-2"
               rows={4}
@@ -163,7 +166,7 @@ export function AdminAiProductsPage() {
             </select>
           </label>
           <label className="block text-sm">
-            Preço (centavos)
+            {t("aic.adminProducts.precoCentavos")}
             <input
               type="number"
               min={1}
@@ -203,10 +206,10 @@ export function AdminAiProductsPage() {
           {msg && <p className="text-sm text-red-600">{msg}</p>}
           <div className="flex gap-2">
             <Button type="submit" loading={saving}>
-              Salvar nova versão
+              {t("aic.adminProducts.salvarNovaVersao")}
             </Button>
             <Button type="button" variant="outline" onClick={() => setEditing(null)}>
-              Cancelar
+              {t("aic.adminProducts.cancelar")}
             </Button>
           </div>
         </form>
@@ -214,10 +217,10 @@ export function AdminAiProductsPage() {
 
       <div className="mt-6 flex gap-3">
         <Button asChild variant="outline">
-          <Link href="/admin/ai/executions">Execuções</Link>
+          <Link href="/admin/ai/executions">{t("aic.adminProducts.execucoes")}</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/admin/ai/commerce-metrics">Métricas</Link>
+          <Link href="/admin/ai/commerce-metrics">{t("aic.adminProducts.metricas")}</Link>
         </Button>
       </div>
     </div>

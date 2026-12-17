@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -87,7 +89,7 @@ function fromDefs(): CatalogProduct[] {
       tag: p.tag,
       category: p.category,
       shortDescription: p.shortDescription,
-      ctaLabel: "Adicionar ao carrinho",
+      ctaLabel: undefined,
       href: p.href,
       free: false,
       requiresPayment: true,
@@ -100,6 +102,7 @@ function fromDefs(): CatalogProduct[] {
 }
 
 export function EccoPetAiLanding() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<CatalogProduct[] | null>(fromDefs());
   const [query, setQuery] = useState("");
 
@@ -134,10 +137,10 @@ export function EccoPetAiLanding() {
       <header className="max-w-3xl">
         <p className="text-sm font-medium tracking-wide text-ecopet-green">EccoPet AI</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--ep-fg)] sm:text-5xl">
-          13 especialistas de IA. Um único histórico de saúde para seu pet.
+          {t("aic.landing.13EspecialistasDeIaUm")}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ep-fg-muted)]">
-          Converse com o especialista certo. Cada produto tem protocolo, resultado e relatório próprios.
+          {t("aic.landing.converseComOEspecialistaCerto")}
         </p>
       </header>
 
@@ -152,11 +155,11 @@ export function EccoPetAiLanding() {
         <input
           id="ai-search"
           className="w-full max-w-xl rounded-full border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] px-5 py-3 text-[var(--ep-fg)]"
-          placeholder="Pergunte ou busque um especialista…"
+          placeholder={t("aic.landing.pergunteOuBusqueUmEspecialista")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <Button type="submit">Abrir</Button>
+        <Button type="submit">{t("aic.landing.abrir")}</Button>
       </form>
 
       {!products && (
@@ -210,7 +213,7 @@ export function EccoPetAiLanding() {
                         href={p.href}
                         onClick={() => analyticsService.track(AiEvents.MODULE_OPEN, { screen: "eccopet_hub", label: p.sku })}
                       >
-                        {p.ctaLabel ?? "Adicionar ao carrinho"}
+                        {p.ctaLabel ?? t("aic2.landing.adicionarAoCarrinho")}
                       </Link>
                     </Button>
                   </article>

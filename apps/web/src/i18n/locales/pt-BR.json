@@ -3818,5 +3818,327 @@
       "location": "Localização",
       "type": "Tipo"
     }
+  },
+  "aic": {
+    "adminMetrics": {
+      "carregando": "Carregando…",
+      "metricasEccopetAi": "Métricas EccoPet AI",
+      "receitaPorProduto": "Receita por produto"
+    },
+    "workspaceResults": {
+      "esteResultadoFoiUtil": "Este resultado foi útil?",
+      "resultadoDeTriagem": "Resultado de triagem",
+      "mapaVisualSimplificadoNaoE": "Mapa visual simplificado. Não é um odontograma clínico oficial.",
+      "naoECertificacaoOficialNao": "Não é certificado oficial. Nunca inventamos doses.",
+      "comparacaoDeAcompanhamentoNaoE": "Comparação de acompanhamento. Não é diagnóstico clínico.",
+      "minutaAutomatizadaSemAssinaturaDe": "Rascunho automático, sem assinatura de veterinário.",
+      "resultadosAutomatizadosEOrientativosNao": "Orientação automática. Não é laudo veterinário, atestado, receita ou parecer oficial.",
+      "referencia": "Referência",
+      "situacao": "Situação",
+      "tendencia": "Tendência",
+      "nenhumProdutoDoMarketplaceEncontrado": "Nenhum produto do marketplace encontrado para as palavras da avaliação. Nada foi inventado.",
+      "produtosEccopetCompativeis": "Produtos EccoPet compatíveis",
+      "verProduto": "Ver produto",
+      "adicionarAoCarrinho": "Adicionar ao carrinho",
+      "resumoDoCaso": "Resumo do caso",
+      "historicoConsiderado": "Histórico considerado",
+      "pontosDeAtencao": "Pontos de atenção",
+      "possibilidadesAConsiderar": "Possibilidades a considerar",
+      "proximosPassos": "Próximos passos",
+      "oQueObservar": "O que observar",
+      "perguntasParaOVeterinario": "Perguntas para o veterinário",
+      "qualidadeDaImagem": "Qualidade da imagem",
+      "areaVisivel": "Área visível",
+      "alteracoesAparentes": "Alterações aparentes",
+      "sinaisDeAtencao": "Sinais de atenção",
+      "areasParaObservar": "Áreas para observar",
+      "perfilInformado": "Perfil informado",
+      "padroesIdentificados": "Padrões identificados",
+      "possiveisGatilhos": "Possíveis gatilhos",
+      "frequenciaIntensidadeRelatada": "Frequência/intensidade relatada",
+      "aplicadasProximasPendentes": "Aplicadas / próximas / pendentes",
+      "planoDeMedicamentos": "Plano de medicamentos",
+      "observacoes": "Observações",
+      "visaoGeral": "Visão geral",
+      "alimentacao": "Alimentação",
+      "prevencao": "Prevenção",
+      "pontosParaAcompanhamento": "Pontos para acompanhamento",
+      "dossie": "Dossiê",
+      "oQueAcompanhar": "O que acompanhar",
+      "sinaisDeAlarme": "Sinais de alarme",
+      "acaoRecomendada": "Ação recomendada",
+      "limitacoes": "Limitações"
+    },
+    "myServices": {
+      "carregando": "Carregando…",
+      "historicoEccopetAi": "Histórico EccoPet AI",
+      "nenhumaExecucaoAindaEscolhaUma": "Nenhuma execução ainda. Escolha uma ferramenta EccoPet AI para começar.",
+      "pet": "Pet:",
+      "usarAgora": "Usar agora",
+      "verResultado": "Ver resultado",
+      "abrirFerramenta": "Abrir ferramenta"
+    },
+    "confirmation": {
+      "aguardandoConfirmacaoAssimQueO": "Aguardando confirmação. Sua ferramenta é liberada assim que o Mercado Pago confirmar o pagamento.",
+      "pedido": "Pedido #",
+      "usarAgora": "Usar agora",
+      "verPedido": "Ver pedido",
+      "irParaMeusServicos": "Ir para meus serviços"
+    },
+    "healthProfile": {
+      "perfilDeSaude": "Perfil de saúde",
+      "ultimoEccovet": "Último EccoVet:",
+      "ultimoCheckup": "Último Checkup:",
+      "semVacinasCadastradas": "Sem vacinas cadastradas.",
+      "semMedicamentosCadastrados": "Sem medicamentos cadastrados.",
+      "semExamesCadastrados": "Sem exames cadastrados.",
+      "alimentacaoERestricoesEntramPelo": "Alimentação e restrições entram pelo EccoNutri AI e pelo cadastro do pet.",
+      "analisesOraisConfirmadasAparecemAqui": "Análises orais confirmadas aparecem aqui após você adicioná-las ao perfil.",
+      "registrosAbcConfirmadosPeloTutor": "Registros de comportamento que você confirma entram no histórico.",
+      "exporteODossieEm": "Exporte o histórico em",
+      "meusServicosDeIa": "Meus serviços de IA"
+    },
+    "workspaceForms": {
+      "respondaSoOEssencialSinais": "Responda só o essencial. Sinais graves não são minimizados.",
+      "tipoDeRelatorio": "Tipo de relatório",
+      "gerarMinutaTecnicaSemAssinatura": "Gerar rascunho técnico (sem assinatura veterinária)",
+      "envieOExameEmPdf": "Envie o exame em PDF, JPEG, PNG ou WEBP. Prefira o original nítido.",
+      "confirmeOsDadosExtraidos": "Confirme os dados extraídos",
+      "ajusteValoresIncertosAntesDa": "Corrija valores duvidosos antes da análise.",
+      "regiao": "Região",
+      "boaIluminacaoSemFiltro": "boa iluminação, sem filtro",
+      "anguloGeralEDetalhe": "foto geral e de perto",
+      "guiaDeCapturaNaoForce": "Guia de fotos. Nunca force a boca do animal.",
+      "fotoLateralSuperiorOpcionalNao": "Foto lateral/de cima opcional. Não garante precisão clínica.",
+      "fotoDoComprovanteOcrVoce": "Foto do comprovante (lemos e você confirma antes de salvar)",
+      "organizaOQueJaFoi": "Organiza o que já foi receitado. A IA nunca altera doses.",
+      "proximo": "Próximo",
+      "organizeODossieComO": "Monte o histórico com o que o pet já tem. Novas compras entram na linha do tempo.",
+      "oQueAconteceuAgora": "O que aconteceu agora?",
+      "observacoesOpcional": "Observações (opcional)",
+      "oQueVoceObservou": "O que você observou?",
+      "oQueDeveEntrarNeste": "O que deve entrar neste resumo?"
+    },
+    "adminExecutions": {
+      "execucoesDeIaComercial": "Execuções de IA paga",
+      "todosOsStatus": "Todos os status",
+      "todosOsSkus": "Todos os SKUs",
+      "duracao": "Duração",
+      "erro": "Erro",
+      "filtrarProduto": "Filtrar produto"
+    },
+    "workspace": {
+      "tentarNovamente": "Tentar novamente",
+      "gerarAnaliseDe": "Gerar análise de",
+      "fazerTriagemEmergencia": "Fazer triagem / Emergência",
+      "encontrarVeterinario": "Encontrar veterinário",
+      "ferramentaNaoEncontrada": "Ferramenta não encontrada.",
+      "paraQualPet": "Para qual pet?",
+      "carregandoPets": "Carregando pets…",
+      "cadastreUmPetParaUsar": "Cadastre um pet para usar a ferramenta.",
+      "cadastrarPet": "Cadastrar pet",
+      "adicionarAoCarrinho": "Adicionar ao carrinho"
+    },
+    "adminProducts": {
+      "produtosDeIa": "Produtos de IA",
+      "alterarPrecoCriaUmaNova": "Alterar preço cria uma nova versão. Pedidos antigos conservam o valor cobrado.",
+      "preco": "Preço",
+      "utilizacoes": "Utilizações",
+      "descricaoCurta": "Descrição curta",
+      "descricao": "Descrição",
+      "precoCentavos": "Preço (centavos)",
+      "salvarNovaVersao": "Salvar nova versão",
+      "cancelar": "Cancelar",
+      "execucoes": "Execuções",
+      "metricas": "Métricas"
+    },
+    "petTimeline": {
+      "inteligenciaESaude": "Inteligência e saúde",
+      "ver": "Ver"
+    },
+    "specialistProductShell": {
+      "pet": "Pet",
+      "medicacoes": "Medicações",
+      "condicoes": "Condições",
+      "nenhumaAnaliseDesteEspecialistaAinda": "Nenhuma análise deste especialista ainda.",
+      "abrirDadosDoPet": "Abrir dados do pet",
+      "fechar": "Fechar",
+      "fecharPainel": "Fechar painel"
+    },
+    "landing": {
+      "13EspecialistasDeIaUm": "13 especialistas de IA. Um único histórico de saúde para seu pet.",
+      "converseComOEspecialistaCerto": "Converse com o especialista certo. Cada um tem protocolo, resultado e relatório próprios.",
+      "abrir": "Abrir",
+      "pergunteOuBusqueUmEspecialista": "Pergunte ou busque um especialista…"
+    },
+    "specialistStartSurface": {
+      "priorizaRespiracaoConscienciaHemorragiaConvulsao": "Prioriza respiração, consciência, sangramento, convulsão, trauma e intoxicação. Qualquer sinal grave interrompe na hora.",
+      "envieOExameDoSeu": "Envie o exame do seu pet",
+      "pdfJpgOuPngA": "PDF, JPG ou PNG. A análise começa depois do pet selecionado.",
+      "cameraUpload": "Câmera / upload",
+      "escolhaARegiaoAbaixoSem": "Escolha a região abaixo. Não é diagnóstico definitivo.",
+      "especie": "Espécie",
+      "raca": "Raça",
+      "calculo": "Cálculo",
+      "graficoDePeso": "Gráfico de peso",
+      "mensagemParaOEspecialista": "Mensagem para o especialista",
+      "enviar": "Enviar"
+    },
+    "checkoutPage": {
+      "carregando": "Carregando…",
+      "servicosDigitaisEccopetAiMercado": "Serviços digitais EccoPet AI · Mercado Pago",
+      "servicosDigitaisEProdutosFisicos": "Serviços digitais e produtos físicos são pagos em fluxos separados. Este checkout cobra apenas as ferramentas de IA.",
+      "irParaPagamento": "Ir para pagamento",
+      "resumoDoPedido": "Resumo do pedido",
+      "pet": "Pet:",
+      "total": "Total",
+      "voltarAoCarrinho": "Voltar ao carrinho"
+    },
+    "smartWizard": {
+      "continuar": "Continuar",
+      "jaEnviei": "Já enviei",
+      "seguirSemArquivo": "Seguir sem arquivo",
+      "enviar": "Enviar",
+      "protocoloDoEspecialistaIndisponivel": "Protocolo do especialista indisponível.",
+      "voce": "Você",
+      "sinalDeAtencaoIdentificadoEm": "Sinal de atenção identificado em",
+      "escrevaAqui": "Escreva aqui",
+      "progressoDaAnamnese": "Progresso do questionário"
+    },
+    "workbenchResults": {
+      "impressaoDiagnosticaAssistidaPorIa": "Impressão diagnóstica assistida por IA",
+      "naoEDiagnosticoProfissionalEmitido": "Não é diagnóstico profissional emitido por veterinário.",
+      "compativelPorque": "Compatível porque",
+      "diagnosticosDiferenciais": "Diagnósticos diferenciais",
+      "paraDiferenciar": "Para diferenciar",
+      "porQueAEccopetChegou": "Por que a EccoPet chegou a esta conclusão?",
+      "baseadoEm": "Baseado em:",
+      "analiseConcluidaNaoConseguimosGerar": "Análise concluída, mas não conseguimos gerar o PDF. Tente de novo pelo botão abaixo.",
+      "salvarNoHealthProfile": "Salvar no perfil de saúde",
+      "conteudoVisualGeradoPorIa": "Imagem gerada por IA. Apenas educativa, não é evidência clínica.",
+      "oQueSeraAdicionado": "O que será adicionado?",
+      "inferenciasDaIaNaoEntram": "Inferências da IA não entram como fato clínico. Você confirma o resumo e os próximos passos como informação relatada.",
+      "confirmar": "Confirmar",
+      "cancelar": "Cancelar",
+      "proximoPasso": "Próximo passo",
+      "oChatUsaEstaAnalise": "O chat usa esta análise e não começa do zero.",
+      "enviar": "Enviar",
+      "oQueFazerAgora": "O que fazer agora",
+      "oQueEvitar": "O que evitar",
+      "informacoesParaLevar": "Informações para levar",
+      "buscarAtendimentoProximo": "Buscar atendimento próximo",
+      "referencia": "Referência",
+      "situacao": "Situação",
+      "variacao30d": "Variação 30d",
+      "tendencia": "Tendência",
+      "qualidadeDaImagem": "Qualidade da imagem:",
+      "estadoDoAcompanhamento": "Estado do acompanhamento:",
+      "recomendacoes": "Recomendações",
+      "proximosPassos": "Próximos passos",
+      "perguntasParaOVeterinario": "Perguntas para o veterinário",
+      "conteudoVisualGeradoPorIa2": "Imagem gerada por IA"
+    }
+  },
+  "aic2": {
+    "adminMetrics": {
+      "pedidosIa": "Pedidos de IA",
+      "ticketMedio": "Ticket médio",
+      "utilizacoes": "Utilizações",
+      "taxaDeFalha": "Taxa de falha"
+    },
+    "adminProducts": {
+      "naoFoiPossivelSalvar": "Não foi possível salvar."
+    },
+    "checkoutPage": {
+      "naoFoiPossivelIniciarO": "Não foi possível iniciar o pagamento."
+    },
+    "landing": {
+      "adicionarAoCarrinho": "Adicionar ao carrinho"
+    },
+    "myServices": {
+      "disponiveis": "Disponíveis",
+      "emAndamento": "Em andamento",
+      "concluidos": "Concluídos",
+      "historico": "Histórico"
+    },
+    "sparkline": {
+      "semSerieComparavelAinda": "Ainda não há dados suficientes para comparar."
+    },
+    "specialistProductShell": {
+      "naoRegistrado": "Não registrado",
+      "selecioneUmPet": "Selecione um pet"
+    },
+    "specialistStartSurface": {
+      "registreOPesoAtualPara": "Registre o peso atual para ver tendência."
+    },
+    "workbenchResults": {
+      "preenchaAsInformacoes": "Preencha as informações",
+      "analisandoInformacoes": "Analisando informações…",
+      "organizandoResultados": "Organizando resultados…",
+      "preparandoSeuRelatorio": "Preparando seu relatório…",
+      "concluido": "Concluído",
+      "naoConcluido": "Não concluído",
+      "adicionadoAoHealthProfileApos": "Adicionado ao perfil de saúde após sua confirmação.",
+      "naoFoiPossivelSalvar": "Não foi possível salvar.",
+      "querConversarComigoSobreA": "Quer conversar comigo sobre a análise de {petName}?",
+      "naoFoiPossivelResponderAgora": "Não foi possível responder agora.",
+      "precisamosDeUmaImagemMelhor": ". Precisamos de uma foto melhor (luz natural, mais perto, sem flash).",
+      "pontosARevisar": "Pontos a revisar",
+      "informacoesIncompletas": "Informações incompletas",
+      "atencaoRecomendada": "Atenção recomendada"
+    },
+    "workspaceForms": {
+      "quandoComecou": "Quando começou",
+      "progressao": "Progressão",
+      "frequencia": "Frequência",
+      "agua": "Água",
+      "vomitos": "Vômitos",
+      "respiracao": "Respiração",
+      "condicoesConhecidas": "Condições conhecidas",
+      "respiracaoAlterada": "Respiração alterada",
+      "conscienciaAlterada": "Consciência alterada",
+      "convulsao": "Convulsão",
+      "ingestaoDeSubstancia": "Engoliu alguma substância",
+      "vomitosPersistentes": "Vômitos persistentes",
+      "incapacidadeDeUrinar": "Incapacidade de urinar",
+      "distensao": "Barriga inchada",
+      "alimentacaoAtual": "Alimentação atual",
+      "quantidade": "Quantidade",
+      "restricoesInformadas": "Restrições informadas",
+      "duracao": "Duração",
+      "proximaDose": "Próxima dose",
+      "apresentacao": "Apresentação",
+      "horario": "Horário",
+      "inicio": "Início",
+      "alimentacao": "Alimentação",
+      "peleEPelagem": "Pele e pelagem",
+      "olhosEOuvidos": "Olhos e ouvidos",
+      "prevencao": "Prevenção"
+    },
+    "workspaceResults": {
+      "novaAnalise": "Nova análise"
+    },
+    "workspace": {
+      "naoEncontrado": "Não encontrado.",
+      "naoFoiPossivelCarregarTente": "Não foi possível carregar. Tente novamente.",
+      "aAnaliseDemorouAlemDo": "A análise demorou além do esperado.",
+      "voceAtingiuTemporariamenteOLimite": "Você atingiu temporariamente o limite desta ferramenta. Tente novamente mais tarde.",
+      "naoFoiPossivelConcluirA": "Não foi possível concluir a análise agora. Tente novamente.",
+      "naoConseguimosLerEsseArquivo": "Não conseguimos ler esse arquivo.",
+      "carregandoAFerramenta": "Carregando a ferramenta…",
+      "analise": "Análise",
+      "naoFoiPossivelSalvarNo": "Não foi possível salvar no perfil.",
+      "salvoNoPerfil": "Salvo no perfil",
+      "salvarNoPerfil": "Salvar no perfil",
+      "naoFoiPossivelCarregarSeus": "Não foi possível carregar seus pets. Tente novamente.",
+      "selecioneUmPetAntesDe": "Selecione um pet antes de continuar.",
+      "naoFoiPossivelAdicionarAo": "Não foi possível adicionar ao carrinho.",
+      "voceAtingiuTemporariamenteOLimite2": "Você atingiu temporariamente o limite desta ferramenta.",
+      "estaFerramentaEstaTemporariamenteIndisponivel": "Esta ferramenta está temporariamente indisponível."
+    },
+    "age": {
+      "years": "{n} anos",
+      "underOne": "menos de 1 ano"
+    }
   }
 }

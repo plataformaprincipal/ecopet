@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -23,11 +25,11 @@ type Pet = {
 function ageLabel(birthDate: string | null | undefined) {
   if (!birthDate) return null;
   const years = Math.floor((Date.now() - new Date(birthDate).getTime()) / (365.25 * 24 * 3600 * 1000));
-  return years > 0 ? `${years} anos` : "menos de 1 ano";
+  return years > 0 ? { years } : { years: 0 };
 }
 
-function listNames(value: unknown): string {
-  if (!Array.isArray(value) || !value.length) return "Não registrado";
+function listNames(value: unknown): string | null {
+  if (!Array.isArray(value) || !value.length) return null;
   return value
     .map((item) => {
       if (item && typeof item === "object" && "name" in item) return String((item as { name?: unknown }).name ?? "");
@@ -67,6 +69,7 @@ export function SpecialistProductShell({
   children: React.ReactNode;
   history?: Array<{ id: string; href: string; summary: string; when: string }>;
 }) {
+  const { t } = useTranslation();
   const def = getProductDefBySku(sku);
   const protocol = getSpecialistProtocol(sku);
   const experience = getSpecialistExperience(sku);
@@ -91,7 +94,7 @@ export function SpecialistProductShell({
       {pet ? (
         <aside className="rounded-[20px] border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-4">
           <p className="text-xs font-medium uppercase tracking-wide" style={{ color: experience.accentColor }}>
-            Pet
+            {t("aic.specialistProductShell.pet")}
           </p>
           <div className="mt-3 flex items-center gap-3">
             {pet.photo ? (
@@ -110,7 +113,7 @@ export function SpecialistProductShell({
           <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
             <div>
               <dt className="text-[var(--ep-fg-muted)]">Idade</dt>
-              <dd>{ageLabel(pet.birthDate) ?? "—"}</dd>
+              <dd>{(() => { const a = ageLabel(pet.birthDate); return a ? (a.years > 0 ? t("aic2.age.years", { n: String(a.years) }) : t("aic2.age.underOne")) : "—"; })()}</dd>
             </div>
             <div>
               <dt className="text-[var(--ep-fg-muted)]">Peso</dt>
@@ -118,19 +121,19 @@ export function SpecialistProductShell({
             </div>
             <div className="col-span-2">
               <dt className="text-[var(--ep-fg-muted)]">Alergias</dt>
-              <dd>{listNames(health.allergies)}</dd>
+              <dd>{listNames(health.allergies) || t("aic2.specialistProductShell.naoRegistrado")}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-[var(--ep-fg-muted)]">Medicações</dt>
-              <dd>{listNames(petContext?.medications)}</dd>
+              <dt className="text-[var(--ep-fg-muted)]">{t("aic.specialistProductShell.medicacoes")}</dt>
+              <dd>{listNames(petContext?.medications) || t("aic2.specialistProductShell.naoRegistrado")}</dd>
             </div>
             <div className="col-span-2">
               <dt className="text-[var(--ep-fg-muted)]">Vacinas</dt>
-              <dd>{listNames(petContext?.vaccines)}</dd>
+              <dd>{listNames(petContext?.vaccines) || t("aic2.specialistProductShell.naoRegistrado")}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-[var(--ep-fg-muted)]">Condições</dt>
-              <dd>{String(health.conditions ?? "Não registrado")}</dd>
+              <dt className="text-[var(--ep-fg-muted)]">{t("aic.specialistProductShell.condicoes")}</dt>
+              <dd>{String(health.conditions ?? t("aic2.specialistProductShell.naoRegistrado"))}</dd>
             </div>
           </dl>
         </aside>
@@ -141,7 +144,7 @@ export function SpecialistProductShell({
           {experience.historyLabel}
         </p>
         {!history?.length ? (
-          <p className="mt-2 text-sm text-[var(--ep-fg-muted)]">Nenhuma análise deste especialista ainda.</p>
+          <p className="mt-2 text-sm text-[var(--ep-fg-muted)]">{t("aic.specialistProductShell.nenhumaAnaliseDesteEspecialistaAinda")}</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {history.map((item) => (
@@ -169,11 +172,11 @@ export function SpecialistProductShell({
             </p>
             <h1 className="truncate text-lg font-semibold sm:text-xl">{def.name}</h1>
             <p className="text-sm text-[var(--ep-fg-muted)]">
-              {pet ? pet.name : "Selecione um pet"} · {resolvedPrice}
+              {pet ? pet.name : t("aic2.specialistProductShell.selecioneUmPet")} · {resolvedPrice}
             </p>
           </div>
         </div>
-        <Button variant="outline" size="sm" className="lg:hidden" onClick={() => setDrawer(true)} aria-label="Abrir dados do pet">
+        <Button variant="outline" size="sm" className="lg:hidden" onClick={() => setDrawer(true)} aria-label={t("aic.specialistProductShell.abrirDadosDoPet")}>
           <Menu className="h-4 w-4" />
         </Button>
       </header>
@@ -195,10 +198,10 @@ export function SpecialistProductShell({
 
       {drawer ? (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" className="absolute inset-0 bg-black/40" aria-label="Fechar" onClick={() => setDrawer(false)} />
+          <button type="button" className="absolute inset-0 bg-black/40" aria-label={t("aic.specialistProductShell.fechar")} onClick={() => setDrawer(false)} />
           <div className="absolute inset-y-0 right-0 w-[min(100%,360px)] overflow-y-auto bg-[var(--ep-bg)] p-4 shadow-xl">
             <div className="mb-3 flex justify-end">
-              <Button variant="outline" size="sm" onClick={() => setDrawer(false)} aria-label="Fechar painel">
+              <Button variant="outline" size="sm" onClick={() => setDrawer(false)} aria-label={t("aic.specialistProductShell.fecharPainel")}>
                 <X className="h-4 w-4" />
               </Button>
             </div>

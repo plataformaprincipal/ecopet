@@ -3819,5 +3819,327 @@
       "location": "Location",
       "type": "Type"
     }
+  },
+  "aic": {
+    "adminMetrics": {
+      "carregando": "Loading…",
+      "metricasEccopetAi": "EccoPet AI metrics",
+      "receitaPorProduto": "Revenue by product"
+    },
+    "workspaceResults": {
+      "esteResultadoFoiUtil": "Was this result helpful?",
+      "resultadoDeTriagem": "Triage result",
+      "mapaVisualSimplificadoNaoE": "Simplified visual map. Not an official clinical dental chart.",
+      "naoECertificacaoOficialNao": "Not an official certificate. We never make up doses.",
+      "comparacaoDeAcompanhamentoNaoE": "Progress comparison. Not a clinical diagnosis.",
+      "minutaAutomatizadaSemAssinaturaDe": "Automated draft, not signed by a veterinarian.",
+      "resultadosAutomatizadosEOrientativosNao": "Automated guidance only. Not a veterinary report, certificate, prescription or official opinion.",
+      "referencia": "Reference",
+      "situacao": "Status",
+      "tendencia": "Trend",
+      "nenhumProdutoDoMarketplaceEncontrado": "No marketplace products matched this assessment. Nothing was made up.",
+      "produtosEccopetCompativeis": "Matching EccoPet products",
+      "verProduto": "View product",
+      "adicionarAoCarrinho": "Add to cart",
+      "resumoDoCaso": "Case summary",
+      "historicoConsiderado": "History considered",
+      "pontosDeAtencao": "Points of attention",
+      "possibilidadesAConsiderar": "Possibilities to consider",
+      "proximosPassos": "Next steps",
+      "oQueObservar": "What to watch for",
+      "perguntasParaOVeterinario": "Questions for the vet",
+      "qualidadeDaImagem": "Image quality",
+      "areaVisivel": "Visible area",
+      "alteracoesAparentes": "Visible changes",
+      "sinaisDeAtencao": "Warning signs",
+      "areasParaObservar": "Areas to watch",
+      "perfilInformado": "Profile provided",
+      "padroesIdentificados": "Patterns found",
+      "possiveisGatilhos": "Possible triggers",
+      "frequenciaIntensidadeRelatada": "Reported frequency/intensity",
+      "aplicadasProximasPendentes": "Given / upcoming / pending",
+      "planoDeMedicamentos": "Medication plan",
+      "observacoes": "Notes",
+      "visaoGeral": "Overview",
+      "alimentacao": "Diet",
+      "prevencao": "Prevention",
+      "pontosParaAcompanhamento": "Things to follow up",
+      "dossie": "Record",
+      "oQueAcompanhar": "What to follow up",
+      "sinaisDeAlarme": "Red flags",
+      "acaoRecomendada": "Recommended action",
+      "limitacoes": "Limitations"
+    },
+    "myServices": {
+      "carregando": "Loading…",
+      "historicoEccopetAi": "EccoPet AI history",
+      "nenhumaExecucaoAindaEscolhaUma": "Nothing here yet. Pick an EccoPet AI tool to get started.",
+      "pet": "Pet:",
+      "usarAgora": "Use now",
+      "verResultado": "View result",
+      "abrirFerramenta": "Open tool"
+    },
+    "confirmation": {
+      "aguardandoConfirmacaoAssimQueO": "Waiting for confirmation. Your tool unlocks as soon as Mercado Pago confirms the payment.",
+      "pedido": "Order #",
+      "usarAgora": "Use now",
+      "verPedido": "View order",
+      "irParaMeusServicos": "Go to my services"
+    },
+    "healthProfile": {
+      "perfilDeSaude": "Health profile",
+      "ultimoEccovet": "Last EccoVet:",
+      "ultimoCheckup": "Last checkup:",
+      "semVacinasCadastradas": "No vaccines recorded.",
+      "semMedicamentosCadastrados": "No medications recorded.",
+      "semExamesCadastrados": "No tests recorded.",
+      "alimentacaoERestricoesEntramPelo": "Diet and restrictions come from EccoNutri AI and your pet's profile.",
+      "analisesOraisConfirmadasAparecemAqui": "Confirmed dental checks show up here after you add them to the profile.",
+      "registrosAbcConfirmadosPeloTutor": "Behavior logs you confirm are added to the long-term history.",
+      "exporteODossieEm": "Export the record in",
+      "meusServicosDeIa": "My AI services"
+    },
+    "workspaceForms": {
+      "respondaSoOEssencialSinais": "Answer only the essentials. Serious signs are never downplayed.",
+      "tipoDeRelatorio": "Report type",
+      "gerarMinutaTecnicaSemAssinatura": "Generate technical draft (not signed by a vet)",
+      "envieOExameEmPdf": "Upload the test as PDF, JPEG, PNG or WEBP. A sharp original works best.",
+      "confirmeOsDadosExtraidos": "Confirm the extracted data",
+      "ajusteValoresIncertosAntesDa": "Fix any unclear values before the analysis.",
+      "regiao": "Area",
+      "boaIluminacaoSemFiltro": "good lighting, no filter",
+      "anguloGeralEDetalhe": "wide shot and close-up",
+      "guiaDeCapturaNaoForce": "Photo guide. Never force your pet's mouth open.",
+      "fotoLateralSuperiorOpcionalNao": "Side/top photo is optional. It does not claim clinical accuracy.",
+      "fotoDoComprovanteOcrVoce": "Photo of the record (we read it, you confirm before saving)",
+      "organizaOQueJaFoi": "Organizes what was already prescribed. The AI never changes doses.",
+      "proximo": "Next",
+      "organizeODossieComO": "Build the record from what your pet already has. New purchases are added to the timeline.",
+      "oQueAconteceuAgora": "What just happened?",
+      "observacoesOpcional": "Notes (optional)",
+      "oQueVoceObservou": "What did you notice?",
+      "oQueDeveEntrarNeste": "What should this summary include?"
+    },
+    "adminExecutions": {
+      "execucoesDeIaComercial": "Paid AI runs",
+      "todosOsStatus": "All statuses",
+      "todosOsSkus": "All SKUs",
+      "duracao": "Duration",
+      "erro": "Error",
+      "filtrarProduto": "Filter product"
+    },
+    "workspace": {
+      "tentarNovamente": "Try again",
+      "gerarAnaliseDe": "Generate analysis of",
+      "fazerTriagemEmergencia": "Triage / Emergency",
+      "encontrarVeterinario": "Find a vet",
+      "ferramentaNaoEncontrada": "Tool not found.",
+      "paraQualPet": "Which pet is this for?",
+      "carregandoPets": "Loading pets…",
+      "cadastreUmPetParaUsar": "Add a pet to use this tool.",
+      "cadastrarPet": "Add pet",
+      "adicionarAoCarrinho": "Add to cart"
+    },
+    "adminProducts": {
+      "produtosDeIa": "AI products",
+      "alterarPrecoCriaUmaNova": "Changing the price creates a new version. Past orders keep the amount charged.",
+      "preco": "Price",
+      "utilizacoes": "Uses",
+      "descricaoCurta": "Short description",
+      "descricao": "Description",
+      "precoCentavos": "Price (cents)",
+      "salvarNovaVersao": "Save new version",
+      "cancelar": "Cancel",
+      "execucoes": "Runs",
+      "metricas": "Metrics"
+    },
+    "petTimeline": {
+      "inteligenciaESaude": "Insights and health",
+      "ver": "View"
+    },
+    "specialistProductShell": {
+      "pet": "Pet",
+      "medicacoes": "Medications",
+      "condicoes": "Conditions",
+      "nenhumaAnaliseDesteEspecialistaAinda": "No analyses from this specialist yet.",
+      "abrirDadosDoPet": "Open pet details",
+      "fechar": "Close",
+      "fecharPainel": "Close panel"
+    },
+    "landing": {
+      "13EspecialistasDeIaUm": "13 AI specialists. One health history for your pet.",
+      "converseComOEspecialistaCerto": "Talk to the right specialist. Each one has its own protocol, result and report.",
+      "abrir": "Open",
+      "pergunteOuBusqueUmEspecialista": "Ask or search for a specialist…"
+    },
+    "specialistStartSurface": {
+      "priorizaRespiracaoConscienciaHemorragiaConvulsao": "Checks breathing, alertness, bleeding, seizures, injuries and poisoning first. Any red flag stops the flow right away.",
+      "envieOExameDoSeu": "Upload your pet's test",
+      "pdfJpgOuPngA": "PDF, JPG or PNG. The analysis starts once you choose the pet.",
+      "cameraUpload": "Camera / upload",
+      "escolhaARegiaoAbaixoSem": "Choose the area below. This is not a final diagnosis.",
+      "especie": "Species",
+      "raca": "Breed",
+      "calculo": "Calculation",
+      "graficoDePeso": "Weight chart",
+      "mensagemParaOEspecialista": "Message for the specialist",
+      "enviar": "Send"
+    },
+    "checkoutPage": {
+      "carregando": "Loading…",
+      "servicosDigitaisEccopetAiMercado": "EccoPet AI digital services · Mercado Pago",
+      "servicosDigitaisEProdutosFisicos": "Digital services and physical products are paid separately. This checkout only charges for AI tools.",
+      "irParaPagamento": "Go to payment",
+      "resumoDoPedido": "Order summary",
+      "pet": "Pet:",
+      "total": "Total",
+      "voltarAoCarrinho": "Back to cart"
+    },
+    "smartWizard": {
+      "continuar": "Continue",
+      "jaEnviei": "I've sent it",
+      "seguirSemArquivo": "Continue without a file",
+      "enviar": "Send",
+      "protocoloDoEspecialistaIndisponivel": "Specialist protocol unavailable.",
+      "voce": "You",
+      "sinalDeAtencaoIdentificadoEm": "Warning sign found in",
+      "escrevaAqui": "Type here",
+      "progressoDaAnamnese": "Questionnaire progress"
+    },
+    "workbenchResults": {
+      "impressaoDiagnosticaAssistidaPorIa": "AI-assisted diagnostic impression",
+      "naoEDiagnosticoProfissionalEmitido": "This is not a professional diagnosis from a veterinarian.",
+      "compativelPorque": "Fits because",
+      "diagnosticosDiferenciais": "Differential diagnoses",
+      "paraDiferenciar": "To tell them apart",
+      "porQueAEccopetChegou": "Why did EccoPet reach this conclusion?",
+      "baseadoEm": "Based on:",
+      "analiseConcluidaNaoConseguimosGerar": "Analysis complete, but we couldn't create the PDF. Try again with the button below.",
+      "salvarNoHealthProfile": "Save to health profile",
+      "conteudoVisualGeradoPorIa": "AI-generated image. Educational only, not clinical evidence.",
+      "oQueSeraAdicionado": "What will be added?",
+      "inferenciasDaIaNaoEntram": "AI inferences are not saved as clinical facts. You confirm the summary and next steps as reported information.",
+      "confirmar": "Confirm",
+      "cancelar": "Cancel",
+      "proximoPasso": "Next step",
+      "oChatUsaEstaAnalise": "The chat builds on this analysis instead of starting over.",
+      "enviar": "Send",
+      "oQueFazerAgora": "What to do now",
+      "oQueEvitar": "What to avoid",
+      "informacoesParaLevar": "Information to bring",
+      "buscarAtendimentoProximo": "Find care nearby",
+      "referencia": "Reference",
+      "situacao": "Status",
+      "variacao30d": "30-day change",
+      "tendencia": "Trend",
+      "qualidadeDaImagem": "Image quality:",
+      "estadoDoAcompanhamento": "Follow-up status:",
+      "recomendacoes": "Recommendations",
+      "proximosPassos": "Next steps",
+      "perguntasParaOVeterinario": "Questions for the vet",
+      "conteudoVisualGeradoPorIa2": "AI-generated image"
+    }
+  },
+  "aic2": {
+    "adminMetrics": {
+      "pedidosIa": "AI orders",
+      "ticketMedio": "Average ticket",
+      "utilizacoes": "Uses",
+      "taxaDeFalha": "Failure rate"
+    },
+    "adminProducts": {
+      "naoFoiPossivelSalvar": "Couldn't save."
+    },
+    "checkoutPage": {
+      "naoFoiPossivelIniciarO": "Couldn't start the payment."
+    },
+    "landing": {
+      "adicionarAoCarrinho": "Add to cart"
+    },
+    "myServices": {
+      "disponiveis": "Available",
+      "emAndamento": "In progress",
+      "concluidos": "Completed",
+      "historico": "History"
+    },
+    "sparkline": {
+      "semSerieComparavelAinda": "Not enough data to compare yet."
+    },
+    "specialistProductShell": {
+      "naoRegistrado": "Not recorded",
+      "selecioneUmPet": "Select a pet"
+    },
+    "specialistStartSurface": {
+      "registreOPesoAtualPara": "Record the current weight to see the trend."
+    },
+    "workbenchResults": {
+      "preenchaAsInformacoes": "Fill in the details",
+      "analisandoInformacoes": "Analyzing…",
+      "organizandoResultados": "Organizing results…",
+      "preparandoSeuRelatorio": "Preparing your report…",
+      "concluido": "Completed",
+      "naoConcluido": "Not completed",
+      "adicionadoAoHealthProfileApos": "Added to the health profile after your confirmation.",
+      "naoFoiPossivelSalvar": "Couldn't save.",
+      "querConversarComigoSobreA": "Want to talk about {petName}'s analysis?",
+      "naoFoiPossivelResponderAgora": "Couldn't reply right now.",
+      "precisamosDeUmaImagemMelhor": ". We need a better photo (natural light, closer, no flash).",
+      "pontosARevisar": "Points to review",
+      "informacoesIncompletas": "Incomplete information",
+      "atencaoRecomendada": "Attention recommended"
+    },
+    "workspaceForms": {
+      "quandoComecou": "When it started",
+      "progressao": "Progression",
+      "frequencia": "Frequency",
+      "agua": "Water",
+      "vomitos": "Vomiting",
+      "respiracao": "Breathing",
+      "condicoesConhecidas": "Known conditions",
+      "respiracaoAlterada": "Abnormal breathing",
+      "conscienciaAlterada": "Altered alertness",
+      "convulsao": "Seizure",
+      "ingestaoDeSubstancia": "Swallowed something",
+      "vomitosPersistentes": "Persistent vomiting",
+      "incapacidadeDeUrinar": "Unable to urinate",
+      "distensao": "Bloated belly",
+      "alimentacaoAtual": "Current diet",
+      "quantidade": "Amount",
+      "restricoesInformadas": "Known restrictions",
+      "duracao": "Duration",
+      "proximaDose": "Next dose",
+      "apresentacao": "Form",
+      "horario": "Time",
+      "inicio": "Start",
+      "alimentacao": "Diet",
+      "peleEPelagem": "Skin and coat",
+      "olhosEOuvidos": "Eyes and ears",
+      "prevencao": "Prevention"
+    },
+    "workspaceResults": {
+      "novaAnalise": "New analysis"
+    },
+    "workspace": {
+      "naoEncontrado": "Not found.",
+      "naoFoiPossivelCarregarTente": "Couldn't load. Please try again.",
+      "aAnaliseDemorouAlemDo": "The analysis took longer than expected.",
+      "voceAtingiuTemporariamenteOLimite": "You've hit this tool's limit for now. Please try again later.",
+      "naoFoiPossivelConcluirA": "Couldn't finish the analysis right now. Please try again.",
+      "naoConseguimosLerEsseArquivo": "We couldn't read that file.",
+      "carregandoAFerramenta": "Loading the tool…",
+      "analise": "Analysis",
+      "naoFoiPossivelSalvarNo": "Couldn't save to the profile.",
+      "salvoNoPerfil": "Saved to profile",
+      "salvarNoPerfil": "Save to profile",
+      "naoFoiPossivelCarregarSeus": "Couldn't load your pets. Please try again.",
+      "selecioneUmPetAntesDe": "Select a pet before continuing.",
+      "naoFoiPossivelAdicionarAo": "Couldn't add to cart.",
+      "voceAtingiuTemporariamenteOLimite2": "You've hit this tool's limit for now.",
+      "estaFerramentaEstaTemporariamenteIndisponivel": "This tool is temporarily unavailable."
+    },
+    "age": {
+      "years": "{n} years old",
+      "underOne": "under 1 year old"
+    }
   }
 }

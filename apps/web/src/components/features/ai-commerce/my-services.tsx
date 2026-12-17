@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -21,6 +23,7 @@ type Item = {
 };
 
 export function MyAiServicesPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [items, setItems] = useState<Item[] | null>(null);
   const [tab, setTab] = useState<"available" | "progress" | "done" | "history">("available");
@@ -52,7 +55,7 @@ export function MyAiServicesPage() {
       .then((d) => setItems(d.success ? d.data.items : []));
   }, []);
 
-  if (!items) return <p className="p-8 text-sm text-muted-foreground">Carregando…</p>;
+  if (!items) return <p className="p-8 text-sm text-muted-foreground">{t("aic.myServices.carregando")}</p>;
 
   const filtered = items.filter((i) => {
     if (tab === "available") return (i.status === "AVAILABLE" || i.status === "ACTIVE") && i.remaining > 0;
@@ -63,13 +66,13 @@ export function MyAiServicesPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-semibold">Histórico EccoPet AI</h1>
+      <h1 className="text-3xl font-semibold">{t("aic.myServices.historicoEccopetAi")}</h1>
       <div className="mt-6 flex flex-wrap gap-2">
         {[
-          ["available", "Disponíveis"],
-          ["progress", "Em andamento"],
-          ["done", "Concluídos"],
-          ["history", "Histórico"],
+          ["available", t("aic2.myServices.disponiveis")],
+          ["progress", t("aic2.myServices.emAndamento")],
+          ["done", t("aic2.myServices.concluidos")],
+          ["history", t("aic2.myServices.historico")],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -82,7 +85,7 @@ export function MyAiServicesPage() {
       </div>
       {filtered.length === 0 && (
         <p className="mt-8 text-sm text-muted-foreground">
-          Nenhuma execução ainda. Escolha uma ferramenta EccoPet AI para começar.
+          {t("aic.myServices.nenhumaExecucaoAindaEscolhaUma")}
         </p>
       )}
       {filtered.length === 0 && (
@@ -94,7 +97,7 @@ export function MyAiServicesPage() {
         {filtered.map((i) => (
           <li key={i.id} className="rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-5">
             <p className="font-semibold">{i.name}</p>
-            <p className="text-sm text-[var(--ep-fg-muted)]">Pet: {i.pet.name}</p>
+            <p className="text-sm text-[var(--ep-fg-muted)]">{t("aic.myServices.pet")} {i.pet.name}</p>
             <p className="text-sm text-[var(--ep-fg-muted)]">
               {new Date(i.purchasedAt).toLocaleDateString("pt-BR")}
             </p>
@@ -104,16 +107,16 @@ export function MyAiServicesPage() {
             <div className="mt-3 flex flex-wrap gap-2">
               {i.remaining > 0 && (
                 <Button size="sm" loading={busy === i.id} onClick={() => start(i)}>
-                  Usar agora
+                  {t("aic.myServices.usarAgora")}
                 </Button>
               )}
               {i.latestExecution?.href ? (
                 <Button asChild size="sm" variant="outline">
-                  <Link href={i.latestExecution.href}>Ver resultado</Link>
+                  <Link href={i.latestExecution.href}>{t("aic.myServices.verResultado")}</Link>
                 </Button>
               ) : (
                 <Button asChild size="sm" variant="outline">
-                  <Link href={i.href ?? "/eccopet"}>Abrir ferramenta</Link>
+                  <Link href={i.href ?? "/eccopet"}>{t("aic.myServices.abrirFerramenta")}</Link>
                 </Button>
               )}
             </div>

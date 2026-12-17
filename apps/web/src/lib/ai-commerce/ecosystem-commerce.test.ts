@@ -81,7 +81,7 @@ describe("ecossistema comercial 13/13", () => {
 
   it("loja /eccopet agrupa os 13 sem misturar Marketplace Saúde", () => {
     const landing = readSrc("components/features/ai-commerce/landing.tsx");
-    assert.match(landing, /13 especialistas de IA/);
+    assert.match(landing, /aic\.landing\.13EspecialistasDeIaUm/);
     assert.match(landing, /Mais usados/);
     assert.match(landing, /Nutrição e bem-estar/);
     assert.doesNotMatch(landing, /Bubis/);

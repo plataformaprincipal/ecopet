@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 type Point = { label: string; value: number; unit?: string };
 
 export function Sparkline({
@@ -7,7 +9,7 @@ export function Sparkline({
   points,
   unit = "",
   goal,
-  empty = "Sem série comparável ainda.",
+  empty,
 }: {
   title: string;
   points: Point[];
@@ -15,11 +17,12 @@ export function Sparkline({
   goal?: number | null;
   empty?: string;
 }) {
+  const { t } = useTranslation();
   if (points.length < 2) {
     return (
       <div className="rounded-2xl border border-black/5 p-4 dark:border-white/10">
         <h3 className="text-sm font-semibold">{title}</h3>
-        <p className="mt-2 text-sm text-muted-foreground">{empty}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{empty ?? t("aic2.sparkline.semSerieComparavelAinda")}</p>
       </div>
     );
   }

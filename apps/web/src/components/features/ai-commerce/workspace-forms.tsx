@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -69,27 +71,28 @@ function Chips({
 }
 
 export function EccovetForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <Field id="complaint" label="Queixa principal" textarea value={String(input.complaint ?? "")} onChange={(v) => onChange({ ...input, complaint: v })} />
       <div className="grid gap-3 sm:grid-cols-2">
         {[
-          ["onset", "Quando começou"],
-          ["progress", "Progressão"],
-          ["frequency", "Frequência"],
+          ["onset", t("aic2.workspaceForms.quandoComecou")],
+          ["progress", t("aic2.workspaceForms.progressao")],
+          ["frequency", t("aic2.workspaceForms.frequencia")],
           ["intensity", "Intensidade percebida"],
           ["appetite", "Apetite"],
-          ["water", "Água"],
+          ["water", t("aic2.workspaceForms.agua")],
           ["urine", "Urina"],
           ["stool", "Fezes"],
-          ["vomit", "Vômitos"],
+          ["vomit", t("aic2.workspaceForms.vomitos")],
           ["activity", "Atividade"],
           ["sleep", "Sono"],
-          ["breathing", "Respiração"],
+          ["breathing", t("aic2.workspaceForms.respiracao")],
           ["pain", "Dor aparente"],
           ["behavior", "Comportamento"],
           ["meds", "Medicamentos informados"],
-          ["conditions", "Condições conhecidas"],
+          ["conditions", t("aic2.workspaceForms.condicoesConhecidas")],
         ].map(([id, label]) => (
           <Field key={id} id={id} label={label} value={String(input[id] ?? "")} onChange={(v) => onChange({ ...input, [id]: v })} />
         ))}
@@ -101,23 +104,24 @@ export function EccovetForm({ input, onChange, onUpload }: Props) {
 }
 
 export function TriageForm({ input, onChange }: Props) {
+  const { t } = useTranslation();
   const flags = [
-    ["breathing", "Respiração alterada"],
-    ["consciousness", "Consciência alterada"],
+    ["breathing", t("aic2.workspaceForms.respiracaoAlterada")],
+    ["consciousness", t("aic2.workspaceForms.conscienciaAlterada")],
     ["trauma", "Trauma"],
-    ["seizure", "Convulsão"],
+    ["seizure", t("aic2.workspaceForms.convulsao")],
     ["bleeding", "Sangramento"],
     ["pain", "Dor intensa aparente"],
-    ["toxin", "Ingestão de substância"],
-    ["vomit", "Vômitos persistentes"],
+    ["toxin", t("aic2.workspaceForms.ingestaoDeSubstancia")],
+    ["vomit", t("aic2.workspaceForms.vomitosPersistentes")],
     ["diarrhea", "Diarreia grave"],
-    ["urine", "Incapacidade de urinar"],
-    ["distension", "Distensão"],
+    ["urine", t("aic2.workspaceForms.incapacidadeDeUrinar")],
+    ["distension", t("aic2.workspaceForms.distensao")],
   ] as const;
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">Responda só o essencial. Sinais graves não são minimizados.</p>
-      <Field id="complaint" label="O que aconteceu agora?" textarea value={String(input.complaint ?? "")} onChange={(v) => onChange({ ...input, complaint: v })} />
+      <p className="text-sm text-muted-foreground">{t("aic.workspaceForms.respondaSoOEssencialSinais")}</p>
+      <Field id="complaint" label={t("aic.workspaceForms.oQueAconteceuAgora")} textarea value={String(input.complaint ?? "")} onChange={(v) => onChange({ ...input, complaint: v })} />
       <div className="grid gap-2 sm:grid-cols-2">
         {flags.map(([id, label]) => (
           <label key={id} className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
@@ -136,6 +140,7 @@ export function TriageForm({ input, onChange }: Props) {
 }
 
 export function ReportForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   const types = [
     "Resumo geral de saúde",
     "Resumo para consulta",
@@ -149,7 +154,7 @@ export function ReportForm({ input, onChange, onUpload }: Props) {
   const selected = Array.isArray(input.sources) ? (input.sources as string[]) : [];
   return (
     <div className="space-y-4">
-      <p className="text-sm font-medium">Tipo de relatório</p>
+      <p className="text-sm font-medium">{t("aic.workspaceForms.tipoDeRelatorio")}</p>
       <Chips options={types} value={String(input.reportType ?? "")} onChange={(v) => onChange({ ...input, reportType: v })} />
       <p className="text-sm font-medium">Fontes</p>
       <div className="flex flex-wrap gap-2">
@@ -175,7 +180,7 @@ export function ReportForm({ input, onChange, onUpload }: Props) {
           checked={Boolean(input.technicalDraft)}
           onChange={(e) => onChange({ ...input, technicalDraft: e.target.checked })}
         />
-        Gerar minuta técnica (sem assinatura veterinária)
+        {t("aic.workspaceForms.gerarMinutaTecnicaSemAssinatura")}
       </label>
       <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple onChange={(e) => onUpload(e.target.files, "lab")} />
     </div>
@@ -183,15 +188,16 @@ export function ReportForm({ input, onChange, onUpload }: Props) {
 }
 
 export function ExamsForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <p className="text-sm">Envie o exame em PDF, JPEG, PNG ou WEBP. Prefira o original nítido.</p>
+      <p className="text-sm">{t("aic.workspaceForms.envieOExameEmPdf")}</p>
       <input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple onChange={(e) => onUpload(e.target.files, "lab")} />
-      <Field id="notes" label="Observações (opcional)" textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
+      <Field id="notes" label={t("aic.workspaceForms.observacoesOpcional")} textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
       {Array.isArray(input.extractedMarkers) && (
         <div className="rounded-xl border p-3 text-sm">
-          <p className="font-medium">Confirme os dados extraídos</p>
-          <p className="text-muted-foreground">Ajuste valores incertos antes da interpretação.</p>
+          <p className="font-medium">{t("aic.workspaceForms.confirmeOsDadosExtraidos")}</p>
+          <p className="text-muted-foreground">{t("aic.workspaceForms.ajusteValoresIncertosAntesDa")}</p>
         </div>
       )}
     </div>
@@ -199,15 +205,16 @@ export function ExamsForm({ input, onChange, onUpload }: Props) {
 }
 
 export function VisionForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   const regions = ["pele", "pelagem", "olhos", "ouvidos", "boca", "dentes", "patas", "unhas", "feridas", "lesões aparentes", "condição corporal", "fezes", "outro"];
   return (
     <div className="space-y-4">
-      <p className="text-sm font-medium">Região</p>
+      <p className="text-sm font-medium">{t("aic.workspaceForms.regiao")}</p>
       <Chips options={regions} value={String(input.region ?? "")} onChange={(v) => onChange({ ...input, region: v })} />
       <ul className="list-disc pl-5 text-sm text-muted-foreground">
-        <li>boa iluminação, sem filtro</li>
+        <li>{t("aic.workspaceForms.boaIluminacaoSemFiltro")}</li>
         <li>foco adequado</li>
-        <li>ângulo geral e detalhe</li>
+        <li>{t("aic.workspaceForms.anguloGeralEDetalhe")}</li>
       </ul>
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => onUpload(e.target.files, "vision")} />
     </div>
@@ -215,9 +222,10 @@ export function VisionForm({ input, onChange, onUpload }: Props) {
 }
 
 export function DentalForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <p className="text-sm">Guia de captura. Não force a boca do animal.</p>
+      <p className="text-sm">{t("aic.workspaceForms.guiaDeCapturaNaoForce")}</p>
       <div className="grid gap-3 sm:grid-cols-3">
         {["frontal", "lateral esquerda", "lateral direita"].map((slot) => (
           <div key={slot} className="rounded-xl border p-3 text-center text-sm">
@@ -226,24 +234,25 @@ export function DentalForm({ input, onChange, onUpload }: Props) {
           </div>
         ))}
       </div>
-      <Field id="notes" label="O que você observou?" textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
+      <Field id="notes" label={t("aic.workspaceForms.oQueVoceObservou")} textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
     </div>
   );
 }
 
 export function NutriForm({ input, onChange }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         {[
-          ["diet", "Alimentação atual"],
-          ["amount", "Quantidade"],
-          ["frequency", "Frequência"],
+          ["diet", t("aic2.workspaceForms.alimentacaoAtual")],
+          ["amount", t("aic2.workspaceForms.quantidade")],
+          ["frequency", t("aic2.workspaceForms.frequencia")],
           ["treats", "Petiscos"],
-          ["water", "Água"],
+          ["water", t("aic2.workspaceForms.agua")],
           ["activity", "Atividade"],
           ["goal", "Objetivo"],
-          ["restrictions", "Restrições informadas"],
+          ["restrictions", t("aic2.workspaceForms.restricoesInformadas")],
         ].map(([id, label]) => (
           <Field key={id} id={id} label={label} value={String(input[id] ?? "")} onChange={(v) => onChange({ ...input, [id]: v })} />
         ))}
@@ -253,6 +262,7 @@ export function NutriForm({ input, onChange }: Props) {
 }
 
 export function PesoForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -261,13 +271,14 @@ export function PesoForm({ input, onChange, onUpload }: Props) {
         <Field id="goal" label="Meta" value={String(input.goal ?? "")} onChange={(v) => onChange({ ...input, goal: v })} />
         <Field id="activity" label="Atividade" value={String(input.activity ?? "")} onChange={(v) => onChange({ ...input, activity: v })} />
       </div>
-      <p className="text-sm text-muted-foreground">Foto lateral/superior opcional — não afirma precisão clínica.</p>
+      <p className="text-sm text-muted-foreground">{t("aic.workspaceForms.fotoLateralSuperiorOpcionalNao")}</p>
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => onUpload(e.target.files, "vision")} />
     </div>
   );
 }
 
 export function BehaviorForm({ input, onChange }: Props) {
+  const { t } = useTranslation();
   const cats = ["ansiedade", "separação", "medo", "agressividade relatada", "latidos", "destruição", "eliminação inadequada", "socialização", "filhote", "adaptação", "mudança de ambiente", "outro"];
   return (
     <div className="space-y-4">
@@ -277,8 +288,8 @@ export function BehaviorForm({ input, onChange }: Props) {
         {[
           ["when", "Quando acontece"],
           ["trigger", "Gatilho"],
-          ["frequency", "Frequência"],
-          ["duration", "Duração"],
+          ["frequency", t("aic2.workspaceForms.frequencia")],
+          ["duration", t("aic2.workspaceForms.duracao")],
           ["intensity", "Intensidade"],
           ["people", "Pessoas presentes"],
           ["animals", "Animais presentes"],
@@ -293,6 +304,7 @@ export function BehaviorForm({ input, onChange }: Props) {
 }
 
 export function VaccineForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <p className="text-sm">Carteira digital. Nunca inventamos dose aplicada.</p>
@@ -304,29 +316,30 @@ export function VaccineForm({ input, onChange, onUpload }: Props) {
           ["date", "Data"],
           ["dose", "Dose"],
           ["place", "Estabelecimento"],
-          ["nextDue", "Próxima dose"],
+          ["nextDue", t("aic2.workspaceForms.proximaDose")],
         ].map(([id, label]) => (
           <Field key={id} id={id} label={label} value={String(input[id] ?? "")} onChange={(v) => onChange({ ...input, [id]: v })} />
         ))}
       </div>
-      <p className="text-sm">Foto do comprovante (OCR — você confirma antes de salvar)</p>
+      <p className="text-sm">{t("aic.workspaceForms.fotoDoComprovanteOcrVoce")}</p>
       <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => onUpload(e.target.files, "lab")} />
     </div>
   );
 }
 
 export function MedForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <p className="text-sm">Organiza o que já foi prescrito. A IA não altera dose.</p>
+      <p className="text-sm">{t("aic.workspaceForms.organizaOQueJaFoi")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {[
           ["name", "Medicamento informado"],
-          ["presentation", "Apresentação"],
+          ["presentation", t("aic2.workspaceForms.apresentacao")],
           ["dose", "Dose prescrita informada"],
-          ["frequency", "Frequência"],
-          ["time", "Horário"],
-          ["start", "Início"],
+          ["frequency", t("aic2.workspaceForms.frequencia")],
+          ["time", t("aic2.workspaceForms.horario")],
+          ["start", t("aic2.workspaceForms.inicio")],
           ["end", "Fim"],
           ["prescriber", "Prescritor informado"],
         ].map(([id, label]) => (
@@ -339,24 +352,25 @@ export function MedForm({ input, onChange, onUpload }: Props) {
 }
 
 export function CheckupForm({ input, onChange }: Props) {
+  const { t } = useTranslation();
   const sections = [
-    ["feeding", "Alimentação"],
+    ["feeding", t("aic2.workspaceForms.alimentacao")],
     ["weight", "Peso"],
-    ["water", "Água"],
+    ["water", t("aic2.workspaceForms.agua")],
     ["urine", "Urina"],
     ["stool", "Fezes"],
     ["activity", "Atividade"],
     ["sleep", "Sono"],
-    ["breathing", "Respiração"],
-    ["skin", "Pele e pelagem"],
-    ["eyes", "Olhos e ouvidos"],
+    ["breathing", t("aic2.workspaceForms.respiracao")],
+    ["skin", t("aic2.workspaceForms.peleEPelagem")],
+    ["eyes", t("aic2.workspaceForms.olhosEOuvidos")],
     ["teeth", "Dentes"],
     ["behavior", "Comportamento"],
     ["pain", "Dor aparente"],
     ["mobility", "Mobilidade"],
     ["vaccines", "Vacinas"],
     ["meds", "Medicamentos"],
-    ["prevention", "Prevenção"],
+    ["prevention", t("aic2.workspaceForms.prevencao")],
   ];
   const current = Number(input.section ?? 0);
   const [id, label] = sections[Math.min(current, sections.length - 1)]!;
@@ -376,7 +390,7 @@ export function CheckupForm({ input, onChange }: Props) {
           disabled={current >= sections.length - 1}
           onClick={() => onChange({ ...input, section: current + 1 })}
         >
-          Próximo
+          {t("aic.workspaceForms.proximo")}
         </Button>
       </div>
     </div>
@@ -384,10 +398,11 @@ export function CheckupForm({ input, onChange }: Props) {
 }
 
 export function ProfileForm({ input, onChange, onUpload }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
-      <p className="text-sm">Organize o dossiê com o que já existe no pet. Novas compras alimentam a timeline.</p>
-      <Field id="notes" label="O que deve entrar neste resumo?" textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
+      <p className="text-sm">{t("aic.workspaceForms.organizeODossieComO")}</p>
+      <Field id="notes" label={t("aic.workspaceForms.oQueDeveEntrarNeste")} textarea value={String(input.notes ?? "")} onChange={(v) => onChange({ ...input, notes: v })} />
       <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple onChange={(e) => onUpload(e.target.files, "lab")} />
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -38,6 +40,7 @@ function Block({ title, body, items }: { title: string; body?: string; items?: s
 }
 
 function Downloads({ executionId, sku }: { executionId: string; sku: string }) {
+  const { t } = useTranslation();
   const def = getProductDefBySku(sku);
   return (
     <div className="flex flex-wrap gap-2">
@@ -53,7 +56,7 @@ function Downloads({ executionId, sku }: { executionId: string; sku: string }) {
       ) : null}
       <Button asChild variant="outline">
         <Link href={def?.href ?? "/eccopet"} onClick={() => analyticsService.track(AiEvents.REPURCHASE, { screen: "eccopet_workspace" })}>
-          {def?.billingType === "SUBSCRIPTION" ? "Renovar plano" : "Nova análise"}
+          {def?.billingType === "SUBSCRIPTION" ? "Renovar plano" : t("aic2.workspaceResults.novaAnalise")}
         </Link>
       </Button>
     </div>
@@ -61,11 +64,12 @@ function Downloads({ executionId, sku }: { executionId: string; sku: string }) {
 }
 
 function Feedback({ executionId }: { executionId: string }) {
+  const { t } = useTranslation();
   const [done, setDone] = useState(false);
   if (done) return <p className="text-sm text-muted-foreground">Obrigado pelo retorno.</p>;
   return (
     <div className="text-sm">
-      <p className="font-medium">Este resultado foi útil?</p>
+      <p className="font-medium">{t("aic.workspaceResults.esteResultadoFoiUtil")}</p>
       <div className="mt-2 flex gap-2">
         {["Sim", "Não"].map((label) => (
           <Button
@@ -107,13 +111,14 @@ export function SpecializedResult({
     previousCheckup?: Record<string, unknown> | null;
   };
 }) {
+  const { t } = useTranslation();
   const urgency = URGENCY_LABELS[String(output.urgencyLevel ?? "")] ?? String(output.urgencyLevel ?? "");
 
   return (
     <div className="mt-10 space-y-4">
       {kind === "triage" && (
         <div className="rounded-2xl border-2 border-ecopet-green p-6 text-center">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">Resultado de triagem</p>
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">{t("aic.workspaceResults.resultadoDeTriagem")}</p>
           <p className="mt-2 text-2xl font-semibold">{urgency || "Acompanhamento"}</p>
           <p className="mt-2 text-sm text-muted-foreground">{String(output.summary ?? "")}</p>
           <Button asChild className="mt-4">
@@ -131,26 +136,26 @@ export function SpecializedResult({
 
       {kind === "assessment" && (
         <>
-          <Block title="Resumo do caso" body={String(output.summary ?? "")} />
-          <Block title="Histórico considerado" body={String(output.relevantHistory ?? "")} />
+          <Block title={t("aic.workspaceResults.resumoDoCaso")} body={String(output.summary ?? "")} />
+          <Block title={t("aic.workspaceResults.historicoConsiderado")} body={String(output.relevantHistory ?? "")} />
           <Block title="Queixa principal" body={String(output.complaint ?? "")} />
           <Block title="Sinais informados" items={list(output.observations)} />
-          <Block title="Pontos de atenção" items={list(output.attentionSigns)} />
-          <Block title="Possibilidades a considerar" items={list(output.possibleConsiderations)} />
-          <Block title="Próximos passos" items={list(output.recommendedNextSteps)} />
-          <Block title="O que observar" items={list(output.watchFor)} />
-          <Block title="Perguntas para o veterinário" items={list(output.vetQuestions)} />
+          <Block title={t("aic.workspaceResults.pontosDeAtencao")} items={list(output.attentionSigns)} />
+          <Block title={t("aic.workspaceResults.possibilidadesAConsiderar")} items={list(output.possibleConsiderations)} />
+          <Block title={t("aic.workspaceResults.proximosPassos")} items={list(output.recommendedNextSteps)} />
+          <Block title={t("aic.workspaceResults.oQueObservar")} items={list(output.watchFor)} />
+          <Block title={t("aic.workspaceResults.perguntasParaOVeterinario")} items={list(output.vetQuestions)} />
         </>
       )}
 
       {kind === "vision" && (
         <>
-          <Block title="Qualidade da imagem" body={String(output.imageQuality ?? "")} />
-          <Block title="Área visível" body={String(output.visibleRegion ?? output.bodyArea ?? "")} />
+          <Block title={t("aic.workspaceResults.qualidadeDaImagem")} body={String(output.imageQuality ?? "")} />
+          <Block title={t("aic.workspaceResults.areaVisivel")} body={String(output.visibleRegion ?? output.bodyArea ?? "")} />
           <Block title="Achados visuais" items={list(output.visibleObservations ?? output.visibleFindings)} />
-          <Block title="Alterações aparentes" items={list(output.apparentChanges)} />
-          <Block title="Sinais de atenção" items={list(output.attentionSigns)} />
-          <Block title="Próximos passos" items={list(output.recommendedNextSteps)} />
+          <Block title={t("aic.workspaceResults.alteracoesAparentes")} items={list(output.apparentChanges)} />
+          <Block title={t("aic.workspaceResults.sinaisDeAtencao")} items={list(output.attentionSigns)} />
+          <Block title={t("aic.workspaceResults.proximosPassos")} items={list(output.recommendedNextSteps)} />
         </>
       )}
 
@@ -158,8 +163,8 @@ export function SpecializedResult({
         <>
           <Block title="Resumo visual" body={String(output.summary ?? output.imageQuality ?? "")} />
           <Block title="Achados aparentes" items={list(output.visibleObservations ?? output.visibleFindings)} />
-          <Block title="Áreas para observar" items={list(output.apparentChanges)} />
-          <p className="text-xs text-muted-foreground">Mapa visual simplificado — não é odontograma clínico oficial.</p>
+          <Block title={t("aic.workspaceResults.areasParaObservar")} items={list(output.apparentChanges)} />
+          <p className="text-xs text-muted-foreground">{t("aic.workspaceResults.mapaVisualSimplificadoNaoE")}</p>
         </>
       )}
 
@@ -171,7 +176,7 @@ export function SpecializedResult({
         <>
           <Block title="Resumo nutricional" body={String(output.overview ?? output.summary ?? "")} />
           <Block title="Rotina atual" body={String(output.routine ?? "")} />
-          <Block title="Pontos de atenção" items={list(output.followUpPoints ?? output.attentionSigns)} />
+          <Block title={t("aic.workspaceResults.pontosDeAtencao")} items={list(output.followUpPoints ?? output.attentionSigns)} />
           <Block title="Metas" items={list(output.priorities)} />
           <MarketplaceCards products={extras?.marketplaceProducts ?? []} />
         </>
@@ -183,44 +188,44 @@ export function SpecializedResult({
 
       {kind === "behavior" && (
         <>
-          <Block title="Perfil informado" body={String(output.overview ?? output.summary ?? "")} />
-          <Block title="Padrões identificados" items={list(output.followUpPoints ?? output.observations)} />
-          <Block title="Possíveis gatilhos" items={list(output.priorities)} />
+          <Block title={t("aic.workspaceResults.perfilInformado")} body={String(output.overview ?? output.summary ?? "")} />
+          <Block title={t("aic.workspaceResults.padroesIdentificados")} items={list(output.followUpPoints ?? output.observations)} />
+          <Block title={t("aic.workspaceResults.possiveisGatilhos")} items={list(output.priorities)} />
           <Block title="Plano orientativo" items={list(output.nextSteps)} />
-          <Sparkline title="Frequência/intensidade relatada" points={(extras?.weightSeries ?? []).map((p) => ({ ...p, unit: "" }))} empty="O check-in semanal alimenta este gráfico." />
+          <Sparkline title={t("aic.workspaceResults.frequenciaIntensidadeRelatada")} points={(extras?.weightSeries ?? []).map((p) => ({ ...p, unit: "" }))} empty="O check-in semanal alimenta este gráfico." />
         </>
       )}
 
       {kind === "vaccine" && (
         <>
           <Block title="Carteira" body={String(output.summary ?? output.overview ?? "")} />
-          <Block title="Aplicadas / próximas / pendentes" items={list(output.observations ?? output.followUpPoints)} />
-          <p className="text-xs text-muted-foreground">Não é certificação oficial. Não inventamos doses.</p>
+          <Block title={t("aic.workspaceResults.aplicadasProximasPendentes")} items={list(output.observations ?? output.followUpPoints)} />
+          <p className="text-xs text-muted-foreground">{t("aic.workspaceResults.naoECertificacaoOficialNao")}</p>
         </>
       )}
 
       {kind === "med" && (
         <>
-          <Block title="Plano de medicamentos" body={String(output.summary ?? "")} />
+          <Block title={t("aic.workspaceResults.planoDeMedicamentos")} body={String(output.summary ?? "")} />
           <div className="rounded-2xl border p-4">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Hoje</p>
             <p className="mt-2 text-sm">{String(output.routine ?? "Horários organizados a partir do que você informou.")}</p>
           </div>
-          <Block title="Observações" items={list(output.watchFor ?? output.recommendedNextSteps)} />
+          <Block title={t("aic.workspaceResults.observacoes")} items={list(output.watchFor ?? output.recommendedNextSteps)} />
         </>
       )}
 
       {kind === "checkup" && (
         <>
-          <Block title="Visão geral" body={String(output.overview ?? "")} />
+          <Block title={t("aic.workspaceResults.visaoGeral")} body={String(output.overview ?? "")} />
           <Block title="Rotina" body={String(output.routine ?? "")} />
-          <Block title="Alimentação" body={String(output.feeding ?? "")} />
-          <Block title="Prevenção" body={String(output.prevention ?? "")} />
+          <Block title={t("aic.workspaceResults.alimentacao")} body={String(output.feeding ?? "")} />
+          <Block title={t("aic.workspaceResults.prevencao")} body={String(output.prevention ?? "")} />
           <Block title="Prioridades" items={list(output.priorities)} />
           {extras?.previousCheckup && (
             <section className="rounded-2xl border p-4 text-sm">
               <h3 className="font-semibold">Check-up atual versus anterior</h3>
-              <p className="mt-1 text-muted-foreground">Comparação de acompanhamento — não é diagnóstico clínico.</p>
+              <p className="mt-1 text-muted-foreground">{t("aic.workspaceResults.comparacaoDeAcompanhamentoNaoE")}</p>
               {["feeding", "activity", "prevention"].map((key) => (
                 <p key={key} className="mt-2">
                   <span className="font-medium capitalize">{key}: </span>
@@ -236,15 +241,15 @@ export function SpecializedResult({
         <>
           <Block title="Objetivo" body={String(output.summary ?? "")} />
           <Block title="Fontes utilizadas" items={list(output.observations)} />
-          <Block title="Pontos para acompanhamento" items={list(output.watchFor)} />
-          <p className="text-xs text-muted-foreground">Minuta automatizada. Sem assinatura de veterinário.</p>
+          <Block title={t("aic.workspaceResults.pontosParaAcompanhamento")} items={list(output.watchFor)} />
+          <p className="text-xs text-muted-foreground">{t("aic.workspaceResults.minutaAutomatizadaSemAssinaturaDe")}</p>
         </>
       )}
 
       {kind === "profile" && (
         <>
-          <Block title="Dossiê" body={String(output.overview ?? output.summary ?? "")} />
-          <Block title="O que acompanhar" items={list(output.followUpPoints ?? output.watchFor)} />
+          <Block title={t("aic.workspaceResults.dossie")} body={String(output.overview ?? output.summary ?? "")} />
+          <Block title={t("aic.workspaceResults.oQueAcompanhar")} items={list(output.followUpPoints ?? output.watchFor)} />
         </>
       )}
 
@@ -252,14 +257,14 @@ export function SpecializedResult({
         <>
           <Block title="Justificativa" body={String(output.summary ?? "")} />
           <Block title="Sinais observados" items={list(output.observations)} />
-          <Block title="Sinais de alarme" items={list(output.attentionSigns)} />
-          <Block title="Ação recomendada" items={list(output.recommendedNextSteps)} />
+          <Block title={t("aic.workspaceResults.sinaisDeAlarme")} items={list(output.attentionSigns)} />
+          <Block title={t("aic.workspaceResults.acaoRecomendada")} items={list(output.recommendedNextSteps)} />
         </>
       )}
 
-      <Block title="Limitações" items={list(output.limitations)} />
+      <Block title={t("aic.workspaceResults.limitacoes")} items={list(output.limitations)} />
       <p className="text-xs text-muted-foreground">
-        Resultados automatizados e orientativos. Não é laudo veterinário, atestado, receita ou parecer oficial.
+        {t("aic.workspaceResults.resultadosAutomatizadosEOrientativosNao")}
       </p>
       <Downloads executionId={executionId} sku={sku} />
       <Feedback executionId={executionId} />
@@ -274,6 +279,7 @@ function ExamTable({
   output: Record<string, unknown>;
   series: Array<{ name: string; points: Array<{ label: string; value: number; unit?: string }> }>;
 }) {
+  const { t } = useTranslation();
   const markers = Array.isArray(output.markers) ? (output.markers as Array<Record<string, unknown>>) : [];
   return (
     <>
@@ -284,8 +290,8 @@ function ExamTable({
             <tr className="border-b text-left">
               <th className="p-3">Marcador</th>
               <th className="p-3">Atual</th>
-              <th className="p-3">Referência</th>
-              <th className="p-3">Situação</th>
+              <th className="p-3">{t("aic.workspaceResults.referencia")}</th>
+              <th className="p-3">{t("aic.workspaceResults.situacao")}</th>
             </tr>
           </thead>
           <tbody>
@@ -316,6 +322,7 @@ function PesoDashboard({
   output: Record<string, unknown>;
   series: Array<{ label: string; value: number }>;
 }) {
+  const { t } = useTranslation();
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-3">
@@ -324,7 +331,7 @@ function PesoDashboard({
           <p className="text-xl font-semibold">{String(output.summary ?? series.at(-1)?.value ?? "—")}</p>
         </div>
         <div className="rounded-2xl border p-4">
-          <p className="text-xs text-muted-foreground">Tendência</p>
+          <p className="text-xs text-muted-foreground">{t("aic.workspaceResults.tendencia")}</p>
           <p className="text-xl font-semibold">{String(output.routine ?? "—")}</p>
         </div>
         <div className="rounded-2xl border p-4">
@@ -338,12 +345,13 @@ function PesoDashboard({
 }
 
 function MarketplaceCards({ products }: { products: Hit[] }) {
+  const { t } = useTranslation();
   if (!products.length) {
-    return <p className="text-sm text-muted-foreground">Nenhum produto do marketplace encontrado para as palavras da avaliação. Nada foi inventado.</p>;
+    return <p className="text-sm text-muted-foreground">{t("aic.workspaceResults.nenhumProdutoDoMarketplaceEncontrado")}</p>;
   }
   return (
     <section>
-      <h3 className="font-semibold">Produtos EccoPet compatíveis</h3>
+      <h3 className="font-semibold">{t("aic.workspaceResults.produtosEccopetCompativeis")}</h3>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {products.map((p) => (
           <article key={p.id} className="rounded-2xl border p-4">
@@ -352,7 +360,7 @@ function MarketplaceCards({ products }: { products: Hit[] }) {
             <p className="text-xs text-muted-foreground">{p.sellerName} · {p.available ? "Disponível" : "Sem estoque"}</p>
             <div className="mt-3 flex gap-2">
               <Button asChild size="sm" variant="outline">
-                <Link href={p.href}>Ver produto</Link>
+                <Link href={p.href}>{t("aic.workspaceResults.verProduto")}</Link>
               </Button>
               <Button
                 size="sm"
@@ -366,7 +374,7 @@ function MarketplaceCards({ products }: { products: Hit[] }) {
                   });
                 }}
               >
-                Adicionar ao carrinho
+                {t("aic.workspaceResults.adicionarAoCarrinho")}
               </Button>
             </div>
           </article>

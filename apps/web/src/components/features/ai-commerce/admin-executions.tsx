@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 
 type Row = {
@@ -17,6 +19,7 @@ type Row = {
 };
 
 export function AdminAiExecutionsPage() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<Row[]>([]);
   const [status, setStatus] = useState("");
   const [sku, setSku] = useState("");
@@ -45,7 +48,7 @@ export function AdminAiExecutionsPage() {
   }, [load]);
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-semibold">Execuções de IA comercial</h1>
+      <h1 className="text-2xl font-semibold">{t("aic.adminExecutions.execucoesDeIaComercial")}</h1>
       <div className="mt-4 flex flex-wrap gap-3">
         <select
           aria-label="Filtrar status"
@@ -53,19 +56,19 @@ export function AdminAiExecutionsPage() {
           value={status}
           onChange={(e) => setStatus(e.target.value)}
         >
-          <option value="">Todos os status</option>
+          <option value="">{t("aic.adminExecutions.todosOsStatus")}</option>
           <option value="DRAFT">DRAFT</option>
           <option value="PROCESSING">PROCESSING</option>
           <option value="COMPLETED">COMPLETED</option>
           <option value="FAILED">FAILED</option>
         </select>
         <select
-          aria-label="Filtrar produto"
+          aria-label={t("aic.adminExecutions.filtrarProduto")}
           className="rounded-lg border bg-transparent px-3 py-2 text-sm"
           value={sku}
           onChange={(e) => setSku(e.target.value)}
         >
-          <option value="">Todos os SKUs</option>
+          <option value="">{t("aic.adminExecutions.todosOsSkus")}</option>
           <option value="AI_ECCOVET">AI_ECCOVET</option>
           <option value="AI_ECCOVET_VISION">AI_ECCOVET_VISION</option>
           <option value="AI_ECCOLAB">AI_ECCOLAB</option>
@@ -80,10 +83,10 @@ export function AdminAiExecutionsPage() {
               <th>SKU</th>
               <th>Status</th>
               <th>Modelo</th>
-              <th>Duração</th>
+              <th>{t("aic.adminExecutions.duracao")}</th>
               <th>Custo est.</th>
               <th>Tokens</th>
-              <th>Erro</th>
+              <th>{t("aic.adminExecutions.erro")}</th>
             </tr>
           </thead>
           <tbody>
