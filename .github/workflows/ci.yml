@@ -56,6 +56,9 @@ jobs:
       - run: npm run migrate:deploy
         working-directory: packages/database
 
+      # O pacote @ecopet/database exporta tipos de dist/: sem build, o type-check do web falha.
+      - run: npm run build -w @ecopet/database
+
       - run: npm run type-check
 
       - run: npm run lint
