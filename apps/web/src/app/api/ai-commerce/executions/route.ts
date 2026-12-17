@@ -2,9 +2,10 @@ import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { grantFreeBetaEntitlement } from "@/lib/ai-commerce/entitlement-service";
+import { grantFromPlanOrFreeQuota } from "@/lib/ai-commerce/plan-access";
 import { startOrGetExecution } from "@/lib/ai-commerce/execution-service";
 import { enforceAiCommerceRateLimit, handleAiCommerceError } from "@/lib/ai-commerce/http";
-import { isAiCommerceSku, isAiMonetizationFree } from "@/lib/ai-commerce/flags";
+import { isAiCommerceSku, isAiMonetizationFree, isAiToolSku } from "@/lib/ai-commerce/flags";
 import { AI_TOOL_GLOBAL_HOURLY_LIMIT, AI_TOOL_RATE_WINDOW_MS, aiToolHourlyLimit } from "@/lib/ai-commerce/rate-policy";
 import { prisma } from "@/lib/prisma";
 import { AIEntitlementStatus } from "@prisma/client";
@@ -88,7 +89,7 @@ export async function POST(request: Request) {
   try {
     let entitlementId = parsed.data.entitlementId;
     if (!entitlementId) {
-      if (!sku || !isAiCommerceSku(sku) || !parsed.data.petId) {
+      if (!sku || !isAiToolSku(sku) || !parsed.data.petId) {
         return apiFailure("VALIDATION", "Selecione um pet antes de continuar.", 400);
       }
       if (isAiMonetizationFree()) {
@@ -119,7 +120,15 @@ export async function POST(request: Request) {
           });
         }
         if (!found) {
-          return apiFailure("ENTITLEMENT_UNAVAILABLE", "Nenhuma utilização disponível para esta ferramenta.", 409);
+          // Plano EccoPet AI com saldo ou um dos usos grátis do mês.
+          found = await grantFromPlanOrFreeQuota({ userId: user!.id, petId: parsed.data.petId, sku });
+        }
+        if (!found) {
+          return apiFailure(
+            "ENTITLEMENT_UNAVAILABLE",
+            "Seus usos grátis deste mês acabaram. Assine o Plano EccoPet AI ou compre esta ferramenta avulsa.",
+            409
+          );
         }
         entitlementId = found.id;
       }

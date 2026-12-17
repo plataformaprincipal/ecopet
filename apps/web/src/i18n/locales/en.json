@@ -2691,7 +2691,7 @@
       "areaAdoptionDesc": "Discover animals looking for a family.",
       "areaProfile": "Profile",
       "areaProfileDesc": "Sign in or create account",
-      "aiFreeBadge": "Free guidance chat · advanced tools are paid",
+      "aiFreeBadge": "Free guidance chat · 3 free tool uses a month",
       "marketServicesTitle": "Everything for your pet in one place",
       "marketServicesSubtitle": "Marketplace products and partner services, without mixing the journeys.",
       "communityAdoptionTitle": "A community that connects people who care",
@@ -7072,5 +7072,27 @@
       "findByCity": "Find by city",
       "allCities": "See all cities"
     }
+  },
+  "aiplan": {
+    "badge": "New",
+    "title": "EccoPet AI Plan",
+    "price": "R$ 29.90 for 30 days",
+    "subtitle": "All 13 EccoPet AI tools for all your pets, up to {uses} uses every 30 days.",
+    "included1": "Assessment, triage, exams, nutrition, weight, behavior, vaccines, medicines, checkup and documents",
+    "included2": "Covers every pet on your account",
+    "included3": "PDF reports and history on the pet",
+    "included4": "No auto-renewal: you decide whether to renew",
+    "disclaimer": "Guidance only. Not a substitute for a vet; seek care for warning signs.",
+    "petLabel": "Main pet for the plan",
+    "petHint": "The plan covers all pets; we pick one only to record the purchase.",
+    "subscribe": "Subscribe for R$ 29.90",
+    "login": "Sign in to subscribe",
+    "addPet": "Add a pet to subscribe",
+    "active": "Plan active: {remaining} of {allowance} uses left until {date}.",
+    "error": "Could not add the plan. Please try again.",
+    "free": "You have {count} of {total} free uses this month.",
+    "freeGuest": "Create an account and get {total} free uses a month on any tool.",
+    "seePlan": "See the EccoPet AI Plan",
+    "bannerTitle": "3 free uses a month + all-in plan for R$ 29.90"
   }
 }

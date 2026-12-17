@@ -1,11 +1,11 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { AI_COMMERCE_PRODUCTS } from "./catalog";
+import { AI_COMMERCE_PRODUCTS, AI_PLAN_PRODUCT } from "./catalog";
 import { getCatalogBySku } from "@/lib/pricing/catalog";
 import { areAiCommercePricesConfirmed } from "./flags";
 
 export async function ensureAiCommerceProducts() {
-  for (const def of AI_COMMERCE_PRODUCTS) {
+  for (const def of [...AI_COMMERCE_PRODUCTS, AI_PLAN_PRODUCT]) {
     const catalog = getCatalogBySku(def.sku);
     const amountCents = catalog?.amountCents ?? 0;
     const source = def.priceSource;
@@ -22,7 +22,7 @@ export async function ensureAiCommerceProducts() {
             billingType: def.billingType,
             usageLimit: def.usageLimit,
             capabilityId: def.capabilityId,
-            sortOrder: AI_COMMERCE_PRODUCTS.findIndex((p) => p.sku === def.sku),
+            sortOrder: def === AI_PLAN_PRODUCT ? -1 : AI_COMMERCE_PRODUCTS.findIndex((p) => p.sku === def.sku),
             maxImages: def.maxImages,
             maxFiles: def.maxFiles,
             avgFillMinutes: def.avgFillMinutes,
@@ -40,7 +40,7 @@ export async function ensureAiCommerceProducts() {
             billingType: def.billingType,
             usageLimit: def.usageLimit,
             capabilityId: def.capabilityId,
-            sortOrder: AI_COMMERCE_PRODUCTS.findIndex((p) => p.sku === def.sku),
+            sortOrder: def === AI_PLAN_PRODUCT ? -1 : AI_COMMERCE_PRODUCTS.findIndex((p) => p.sku === def.sku),
             maxImages: def.maxImages,
             maxFiles: def.maxFiles,
             avgFillMinutes: def.avgFillMinutes,

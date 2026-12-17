@@ -75,7 +75,7 @@ describe("ecossistema comercial 13/13", () => {
     const composer = readSrc("components/features/client/home-ai-composer.tsx");
     assert.ok(home.indexOf("HomeAiComposer") < home.indexOf("Resumo"));
     assert.match(composer, /\/api\/ai\/chat\/stream/);
-    assert.match(composer, /Pergunte qualquer coisa sobre seu pet/);
+    assert.match(composer, /homeAiComposer\.pergunteQualquerCoisaSobreSeu/);
     assert.match(composer, /\/marketplace\/emergencia/);
   });
 
@@ -130,7 +130,7 @@ describe("Bubis e veterinário humano", () => {
     assert.match(page, /BubisChat/);
     assert.match(chat, /AI_ECCOVET_TRIAGE/);
     assert.match(chat, /\/api\/ai-commerce\/executions/);
-    assert.match(chat, /Assistente veterinária virtual/);
+    assert.match(chat, /bubisChat\.assistenteVeterinariaVirtualDaEccopet/);
     assert.match(chat, /não sou médica-veterinária humana/);
     assert.match(chat, /emergency24h=true/);
     assert.match(chat, /shouldInterruptInterview/);

@@ -2691,7 +2691,7 @@
       "areaAdoptionDesc": "Descobrir animais procurando uma família.",
       "areaProfile": "Perfil",
       "areaProfileDesc": "Entrar ou criar conta",
-      "aiFreeBadge": "Chat de orientação grátis · ferramentas avançadas pagas",
+      "aiFreeBadge": "Chat de orientação grátis · 3 usos grátis por mês nas ferramentas",
       "marketServicesTitle": "Tudo para seu pet em um só lugar",
       "marketServicesSubtitle": "Produtos do marketplace e serviços de parceiros, sem misturar as jornadas.",
       "communityAdoptionTitle": "Uma comunidade que conecta quem cuida",
@@ -7071,5 +7071,27 @@
       "findByCity": "Encontre por cidade",
       "allCities": "Ver todas as cidades"
     }
+  },
+  "aiplan": {
+    "badge": "Novo",
+    "title": "Plano EccoPet AI",
+    "price": "R$ 29,90 por 30 dias",
+    "subtitle": "As 13 ferramentas da EccoPet AI para todos os seus pets, com até {uses} usos a cada 30 dias.",
+    "included1": "Avaliação, triagem, exames, nutrição, peso, comportamento, vacinas, medicamentos, checkup e documentos",
+    "included2": "Vale para todos os pets da sua conta",
+    "included3": "Relatórios em PDF e histórico no pet",
+    "included4": "Sem renovação automática: você decide se renova",
+    "disclaimer": "Resultados orientativos. Não substitui o veterinário; em sinais de alerta, procure atendimento.",
+    "petLabel": "Pet principal do plano",
+    "petHint": "O plano vale para todos os pets; escolhemos um só para registrar a compra.",
+    "subscribe": "Assinar por R$ 29,90",
+    "login": "Entrar para assinar",
+    "addPet": "Cadastre um pet para assinar",
+    "active": "Plano ativo: {remaining} de {allowance} usos restantes até {date}.",
+    "error": "Não foi possível adicionar o plano. Tente de novo.",
+    "free": "Você tem {count} de {total} usos grátis neste mês.",
+    "freeGuest": "Crie sua conta e ganhe {total} usos grátis por mês em qualquer ferramenta.",
+    "seePlan": "Conhecer o Plano EccoPet AI",
+    "bannerTitle": "3 usos grátis por mês + plano com tudo por R$ 29,90"
   }
 }

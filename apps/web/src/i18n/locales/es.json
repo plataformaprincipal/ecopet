@@ -2691,7 +2691,7 @@
       "areaAdoptionDesc": "Descubrir animales que buscan una familia.",
       "areaProfile": "Perfil",
       "areaProfileDesc": "Inicia sesión o crea una cuenta",
-      "aiFreeBadge": "Chat de orientación gratis · herramientas avanzadas de pago",
+      "aiFreeBadge": "Chat de orientación gratis · 3 usos gratis al mes en las herramientas",
       "marketServicesTitle": "Todo para tu mascota en un solo lugar",
       "marketServicesSubtitle": "Productos del marketplace y servicios de socios, sin mezclar los recorridos.",
       "communityAdoptionTitle": "Una comunidad que conecta a quienes cuidan",
@@ -7072,5 +7072,27 @@
       "findByCity": "Buscar por ciudad",
       "allCities": "Ver todas las ciudades"
     }
+  },
+  "aiplan": {
+    "badge": "Nuevo",
+    "title": "Plan EccoPet AI",
+    "price": "R$ 29,90 por 30 días",
+    "subtitle": "Las 13 herramientas de EccoPet AI para todas tus mascotas, hasta {uses} usos cada 30 días.",
+    "included1": "Evaluación, triaje, exámenes, nutrición, peso, comportamiento, vacunas, medicamentos, chequeo y documentos",
+    "included2": "Vale para todas las mascotas de tu cuenta",
+    "included3": "Informes en PDF e historial en la mascota",
+    "included4": "Sin renovación automática: tú decides si renuevas",
+    "disclaimer": "Resultados orientativos. No reemplaza al veterinario; ante señales de alerta, busca atención.",
+    "petLabel": "Mascota principal del plan",
+    "petHint": "El plan vale para todas las mascotas; elegimos una solo para registrar la compra.",
+    "subscribe": "Suscribirse por R$ 29,90",
+    "login": "Inicia sesión para suscribirte",
+    "addPet": "Registra una mascota para suscribirte",
+    "active": "Plan activo: {remaining} de {allowance} usos restantes hasta {date}.",
+    "error": "No fue posible agregar el plan. Inténtalo de nuevo.",
+    "free": "Tienes {count} de {total} usos gratis este mes.",
+    "freeGuest": "Crea tu cuenta y obtén {total} usos gratis al mes en cualquier herramienta.",
+    "seePlan": "Conocer el Plan EccoPet AI",
+    "bannerTitle": "3 usos gratis al mes + plan completo por R$ 29,90"
   }
 }

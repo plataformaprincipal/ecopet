@@ -478,8 +478,8 @@ async function main() {
   });
   assert(dup.status === 409, "email duplicado 409");
   assert(
-    validationMessage(dup) === "Usuário já cadastrado.",
-    "e-mail duplicado → mensagem genérica"
+    validationMessage(dup) === "Este e-mail já está cadastrado.",
+    "e-mail duplicado → mensagem específica"
   );
   assert(dup.data?.error?.code === "EMAIL_DUPLICATE", "e-mail duplicado → código técnico preservado");
 
@@ -733,8 +733,8 @@ async function main() {
   });
   assert(dupCnpj.status === 409, "cnpj duplicado 409");
   assert(
-    validationMessage(dupCnpj) === "Usuário já cadastrado.",
-    "cnpj duplicado ONG → mensagem genérica"
+    validationMessage(dupCnpj) === "Este CNPJ já possui cadastro na EccoPet.",
+    "cnpj duplicado ONG → mensagem específica"
   );
 
   // 13. Register ONG

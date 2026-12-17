@@ -5,7 +5,7 @@ import { AI_AUDIT, writeAiCommerceAudit } from "./audit";
 import { getProductDefBySku } from "./catalog";
 import { AiCommerceError } from "./errors";
 import { grantAccessForPaidItem } from "./subscription-service";
-import { AI_ENTITLEMENT_SOURCE_FREE_BETA, isAiCommerceSku, isAiMonetizationFree } from "./flags";
+import { AI_ENTITLEMENT_SOURCE_FREE_BETA, isAiMonetizationFree, isAiToolSku } from "./flags";
 
 async function resolveOwnedPetId(
   tx: Prisma.TransactionClient,
@@ -234,7 +234,7 @@ export async function grantFreeBetaEntitlement(params: {
   if (!isAiMonetizationFree()) {
     throw new AiCommerceError("AI_PAID_REQUIRED", "Esta ferramenta exige compra neste ambiente.", 409);
   }
-  if (!isAiCommerceSku(params.sku)) {
+  if (!isAiToolSku(params.sku)) {
     throw new AiCommerceError("SKU_UNKNOWN", "Ferramenta não encontrada.", 404);
   }
   await assertPetOwned(params.userId, params.petId);
