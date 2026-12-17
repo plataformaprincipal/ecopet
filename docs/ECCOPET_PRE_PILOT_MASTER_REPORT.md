@@ -36,7 +36,7 @@
 - Diagnostics sanitizados de assinatura + vetores unitários
 
 ### P1 ABERTOS
-- Backup/restore drill isolado (`docs/FASE_3_5_BACKUP_RESTORE_DRILL.md` — risco aberto)  
+- Backup/restore drill isolado (`docs/arquivo/fases/FASE_3_5_BACKUP_RESTORE_DRILL.md` — risco aberto)  
 - Dry-run operacional 3.7  
 - Bypass Vercel na URL de webhook de homolog (risco operacional residual)  
 - Float em partes do domínio Order (documentado; sem migração ampla)

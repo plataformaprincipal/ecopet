@@ -35,10 +35,10 @@
 | `apps/web/src/components/features/marketplace/service-detail-content.tsx` | FASE 2 | Sim | Remove carrinho Zustand de serviço | Baixo |
 | `apps/api/src/middleware/commercial-legacy-disabled.ts` | FASE 2 | Sim | 410 mutações comerciais | Médio |
 | `apps/api/src/index.ts` | FASE 2 | Sim | Wire do middleware 410 | Médio |
-| `docs/FASE_2_*.md` / `ORDER_STATE_MACHINE.md` / `PRICING_*` | DOCUMENTAÇÃO | Sim | Entregáveis Fase 2 | Baixo |
+| `docs/arquivo/fases/FASE_2_*.md` / `ORDER_STATE_MACHINE.md` / `PRICING_*` | DOCUMENTAÇÃO | Sim | Entregáveis Fase 2 | Baixo |
 | `scripts/test-fase2-commercial-flow.mjs` | TESTE | Sim | E2E HTTP homologação Fase 2.1 | Baixo |
 | `docs/WORKING_TREE_REVIEW.md` | DOCUMENTAÇÃO | Sim | Classificação do tree | Baixo |
-| `docs/FASE_2_1_HOMOLOGACAO_SANDBOX_RESULTADO.md` | DOCUMENTAÇÃO | Sim | Relatório Fase 2.1 | Baixo |
+| `docs/arquivo/fases/FASE_2_1_HOMOLOGACAO_SANDBOX_RESULTADO.md` | DOCUMENTAÇÃO | Sim | Relatório Fase 2.1 | Baixo |
 | `apps/web/src/lib/mercado-pago/webhooks/pipeline.ts` | FASE 2 / 2.1 | Sim | Fail-closed sem webhook secret | Alto |
 | `apps/web/src/lib/mercado-pago/webhook-signature.ts` | FASE 2.1 | Sim | Secret env + `secret:""` explícito | Médio |
 | `apps/web/tsconfig.tsbuildinfo` | TEMPORÁRIO | **Não** | Artefato de build TS; regenerável | Baixo (ruído) |
