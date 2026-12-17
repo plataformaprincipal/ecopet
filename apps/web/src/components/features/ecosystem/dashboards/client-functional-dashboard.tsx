@@ -32,7 +32,7 @@ export function ClientFunctionalDashboard() {
     <div className="space-y-6">
       <ClientOverviewModule />
 
-      <ProfileSection title="Acesso rápido">
+      <ProfileSection title={t("pnl.clientFunctionalDashboard.acessoRapido")}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
             <Link key={m.label} href={m.href} className="flex items-start gap-3 rounded-[16px] border border-ecopet-gray/10 p-4 transition-all hover:-translate-y-0.5 hover:border-ecopet-green/30 hover:shadow-md">
@@ -48,7 +48,7 @@ export function ClientFunctionalDashboard() {
 
       <Tabs defaultValue="quotes">
         <TabsList>
-          <TabsTrigger value="quotes">Orçamentos ({quotes.length})</TabsTrigger>
+          <TabsTrigger value="quotes">{t("pnl.clientFunctionalDashboard.orcamentos")}{quotes.length})</TabsTrigger>
           <TabsTrigger value="chats">Chats</TabsTrigger>
         </TabsList>
         <TabsContent value="quotes" className="space-y-4 mt-4">

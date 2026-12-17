@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MercadoPagoCheckout } from "@/components/features/marketplace/mercado-pago-checkout";
@@ -9,13 +11,14 @@ export function CheckoutPayAgain(props: {
   amount: number;
   payerEmail: string;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
 
   if (done) {
     return (
       <p className="text-sm text-green-700" role="status">
-        Pagamento atualizado. Atualize a página se o status ainda não refletir.
+        {t("pnl.checkoutPayAgain.pagamentoAtualizadoAtualizeAPagina")}
       </p>
     );
   }
@@ -23,7 +26,7 @@ export function CheckoutPayAgain(props: {
   if (!open) {
     return (
       <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
-        Pagar / tentar novamente
+        {t("pnl.checkoutPayAgain.pagarTentarNovamente")}
       </Button>
     );
   }

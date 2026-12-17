@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Trash2, Calendar, Clock, FileText, AlertTriangle } from "lucide-react";
@@ -14,6 +16,7 @@ interface CartQuoteItemProps {
 }
 
 export function CartQuoteItem({ item }: CartQuoteItemProps) {
+  const { t } = useTranslation();
   const { removeFromCart } = useMarketplaceStore();
   const expiring = item.quoteValidUntil && new Date(item.quoteValidUntil).getTime() - Date.now() < 3 * 24 * 60 * 60 * 1000;
 
@@ -30,7 +33,7 @@ export function CartQuoteItem({ item }: CartQuoteItemProps) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-1">
-              <p className="text-[10px] font-medium uppercase text-ecopet-yellow">Orçamento personalizado</p>
+              <p className="text-[10px] font-medium uppercase text-ecopet-yellow">{t("pnl.cartQuoteItem.orcamentoPersonalizado")}</p>
               {item.quoteStatus && <Badge variant="outline" className="text-[10px]">{item.quoteStatus}</Badge>}
             </div>
             <p className="line-clamp-1 text-sm font-semibold">{item.name}</p>
@@ -53,14 +56,14 @@ export function CartQuoteItem({ item }: CartQuoteItemProps) {
             </span>
           )}
           {item.executionDeadline && (
-            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> Execução: {new Date(item.executionDeadline).toLocaleDateString("pt-BR")}</span>
+            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {t("pnl.cartQuoteItem.execucao")} {new Date(item.executionDeadline).toLocaleDateString("pt-BR")}</span>
           )}
         </div>
 
         <div className="mt-2 flex items-center justify-between">
           {item.quoteId && (
             <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" asChild>
-              <Link href={`/marketplace/orcamentos?id=${item.quoteId}`}>Ver detalhes</Link>
+              <Link href={`/marketplace/orcamentos?id=${item.quoteId}`}>{t("pnl.cartQuoteItem.verDetalhes")}</Link>
             </Button>
           )}
           <span className="ml-auto font-bold text-ecopet-green">{formatMpPrice(item.price)}</span>

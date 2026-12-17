@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { ExternalMetricsCard } from "./external-metrics-card";
 import { ProfileSection } from "@/components/features/profile/shared/smart-widgets";
 
@@ -23,8 +25,9 @@ const EXTERNAL_SOURCES = [
 ];
 
 export function IntegrationMetricsPanel() {
+  const { t } = useTranslation();
   return (
-    <ProfileSection title="Sistemas externos conectados" description="Métricas sincronizadas de plataformas vinculadas">
+    <ProfileSection title="Sistemas externos conectados" description={t("pnl.integrationMetricsPanel.metricasSincronizadasDePlataformasVinculadas")}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {EXTERNAL_SOURCES.map((s) => (
           <ExternalMetricsCard key={s.name} {...s} />

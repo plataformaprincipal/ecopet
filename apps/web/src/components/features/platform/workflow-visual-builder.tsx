@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bell, Calendar, ClipboardList, GitBranch, Play, Save, Ticket, Trash2, Zap,
@@ -82,6 +84,7 @@ function parseGraphFromWorkflow(wf: Record<string, unknown>) {
 }
 
 export function WorkflowVisualBuilder() {
+  const { t } = useTranslation();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [workflows, setWorkflows] = useState<Record<string, unknown>[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -220,7 +223,7 @@ export function WorkflowVisualBuilder() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={resetNew}>Novo</Button>
+        <Button size="sm" variant="outline" onClick={resetNew}>{t("pnl.workflowVisualBuilder.novo")}</Button>
         {workflows.map((w) => (
           <Button key={String(w.id)} size="sm" variant={selectedId === w.id ? "default" : "outline"} onClick={() => loadWorkflow(String(w.id))}>
             {String(w.name)}
@@ -230,9 +233,9 @@ export function WorkflowVisualBuilder() {
 
       <div className="grid gap-4 lg:grid-cols-[220px_1fr_260px]">
         <Card className="card-premium">
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Quando → Então</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm">{t("pnl.workflowVisualBuilder.quandoEntao")}</CardTitle></CardHeader>
           <CardContent className="space-y-2">
-            <p className="text-xs text-ecopet-gray">Arraste ações para o canvas ou clique para adicionar.</p>
+            <p className="text-xs text-ecopet-gray">{t("pnl.workflowVisualBuilder.arrasteAcoesParaOCanvas")}</p>
             {ACTION_PALETTE.map((a) => (
               <button
                 key={a.type}
@@ -249,7 +252,7 @@ export function WorkflowVisualBuilder() {
               </button>
             ))}
             <div className="border-t pt-2 text-xs text-ecopet-gray">
-              <GitBranch className="mb-1 inline h-3.5 w-3.5" /> Modo conectar: selecione um nó e clique em &quot;Conectar&quot;, depois clique no destino.
+              <GitBranch className="mb-1 inline h-3.5 w-3.5" /> {t("pnl.workflowVisualBuilder.modoConectarSelecioneUmNo")}
             </div>
           </CardContent>
         </Card>
@@ -331,8 +334,8 @@ export function WorkflowVisualBuilder() {
         <Card className="card-premium">
           <CardHeader className="pb-2"><CardTitle className="text-sm">Propriedades</CardTitle></CardHeader>
           <CardContent className="space-y-3">
-            <Input placeholder="Nome do workflow" value={name} onChange={(e) => setName(e.target.value)} />
-            <Input placeholder="Descrição" value={description} onChange={(e) => setDescription(e.target.value)} />
+            <Input placeholder={t("pnl.workflowVisualBuilder.nomeDoWorkflow")} value={name} onChange={(e) => setName(e.target.value)} />
+            <Input placeholder={t("pnl.workflowVisualBuilder.descricao")} value={description} onChange={(e) => setDescription(e.target.value)} />
             <select className="w-full rounded-lg border px-3 py-2 text-sm dark:bg-ecopet-dark-card" value={personaScope} onChange={(e) => setPersonaScope(e.target.value)}>
               {PERSONAS.map((p) => <option key={p} value={p}>{p}</option>)}
             </select>
@@ -352,15 +355,15 @@ export function WorkflowVisualBuilder() {
 
             {activeNode && activeNode.type !== "trigger" && (
               <Input
-                placeholder="Rótulo da ação"
+                placeholder={t("pnl.workflowVisualBuilder.rotuloDaAcao")}
                 value={activeNode.label}
                 onChange={(e) => setNodes((ns) => ns.map((n) => n.id === activeNode.id ? { ...n, label: e.target.value } : n))}
               />
             )}
 
             <div className="text-xs text-ecopet-gray">
-              <p>Conexões: {edges.length}</p>
-              <p>Nós: {nodes.length}</p>
+              <p>{t("pnl.workflowVisualBuilder.conexoes")} {edges.length}</p>
+              <p>{t("pnl.workflowVisualBuilder.nos")} {nodes.length}</p>
             </div>
 
             {msg && <p className="text-sm text-ecopet-green">{msg}</p>}

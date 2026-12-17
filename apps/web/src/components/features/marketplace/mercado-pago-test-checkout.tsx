@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -70,6 +72,7 @@ function loadMpSdk(): Promise<void> {
  * Nunca envia Access Token; APIs apenas em /api/checkout-test/*.
  */
 export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }: Props) {
+  const { t } = useTranslation();
   const [config, setConfig] = useState<MpConfig | null>(null);
   const [method, setMethod] = useState<"card" | "pix" | "boleto">("card");
   const [enabledMethods, setEnabledMethods] = useState<Array<"card" | "pix" | "boleto">>(["card"]);
@@ -257,7 +260,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
   if (loading) {
     return (
       <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-        Carregando checkout de teste…
+        {t("pnl.mercadoPagoTestCheckout.carregandoCheckoutDeTeste")}
       </p>
     );
   }
@@ -282,7 +285,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
         </p>
       </div>
 
-      <div className="flex gap-2" role="tablist" aria-label="Método de pagamento de teste">
+      <div className="flex gap-2" role="tablist" aria-label={t("pnl.mercadoPagoTestCheckout.metodoDePagamentoDeTeste")}>
         {(
           [
             ["card", "Cartão"],
@@ -334,7 +337,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
                 variant="outline"
                 onClick={() => void navigator.clipboard.writeText(result.mpOrder?.qrCode || "")}
               >
-                Copiar código Pix
+                {t("pnl.mercadoPagoTestCheckout.copiarCodigoPix")}
               </Button>
             </div>
           ) : null}
@@ -353,7 +356,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
               rel="noopener noreferrer"
               className="underline"
             >
-              Abrir boleto de teste
+              {t("pnl.mercadoPagoTestCheckout.abrirBoletoDeTeste")}
             </a>
           ) : null}
         </div>
@@ -363,7 +366,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
         <form onSubmit={handleCardPay} className="space-y-3" noValidate>
           <div>
             <label htmlFor="mp-test-card-number" className="mb-1 block text-sm font-medium">
-              Número do cartão de teste
+              {t("pnl.mercadoPagoTestCheckout.numeroDoCartaoDeTeste")}
             </label>
             <Input
               id="mp-test-card-number"
@@ -377,7 +380,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
           </div>
           <div>
             <label htmlFor="mp-test-card-name" className="mb-1 block text-sm font-medium">
-              Nome no cartão
+              {t("pnl.mercadoPagoTestCheckout.nomeNoCartao")}
             </label>
             <Input
               id="mp-test-card-name"
@@ -391,7 +394,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
           <div className="grid grid-cols-3 gap-2">
             <div>
               <label htmlFor="mp-test-exp-m" className="mb-1 block text-sm font-medium">
-                Mês
+                {t("pnl.mercadoPagoTestCheckout.mes")}
               </label>
               <Input
                 id="mp-test-exp-m"
@@ -436,7 +439,7 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
           </div>
           <div>
             <label htmlFor="mp-test-doc" className="mb-1 block text-sm font-medium">
-              CPF do titular
+              {t("pnl.mercadoPagoTestCheckout.cpfDoTitular")}
             </label>
             <Input
               id="mp-test-doc"
@@ -466,12 +469,12 @@ export function MercadoPagoTestCheckout({ orderId, amount, payerEmail, onPaid }:
                   </option>
                 ))
               ) : (
-                <option value={1}>1x de R$ {amount.toFixed(2)}</option>
+                <option value={1}>{t("pnl.mercadoPagoTestCheckout.1xDeR")} {amount.toFixed(2)}</option>
               )}
             </select>
           </div>
           <p className="text-xs text-muted-foreground">
-            Use um cartão de teste do Mercado Pago. O EccoPet não armazena número nem CVV.
+            {t("pnl.mercadoPagoTestCheckout.useUmCartaoDeTeste")}
           </p>
           <Button type="submit" disabled={submitting} className="w-full">
             {submitting ? "Processando teste…" : `Pagar teste R$ ${amount.toFixed(2)}`}

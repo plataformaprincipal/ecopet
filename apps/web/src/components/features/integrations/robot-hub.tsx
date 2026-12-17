@@ -20,8 +20,8 @@ export function RobotHub({ profileCategory }: RobotHubProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="heading-2">Robôs 24h</h2>
-        <p className="secondary-text">Automações inteligentes contínuas — monitoramento, sugestões e execução</p>
+        <h2 className="heading-2">{t("pnl.robotHub.robos24h")}</h2>
+        <p className="secondary-text">{t("pnl.robotHub.automacoesInteligentesContinuasMonitoramentoSugestoes")}</p>
       </div>
 
       {robots.length === 0 ? (
@@ -41,7 +41,7 @@ export function RobotHub({ profileCategory }: RobotHubProps) {
       <AIIntegrationInsights />
 
       <div>
-        <h3 className="section-title mb-3">Histórico recente</h3>
+        <h3 className="section-title mb-3">{t("pnl.robotHub.historicoRecente")}</h3>
         {AUTOMATION_LOGS.length === 0 ? (
           <EmptyState icon={Bot} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
         ) : (

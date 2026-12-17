@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { MessageSquare, PawPrint } from "lucide-react";
 import type { SerializedOngListing } from "@/lib/ong/serialize-listing";
@@ -12,6 +14,7 @@ type OngAdoptionRequestCardProps = {
 };
 
 export function OngAdoptionRequestCard({ listing }: OngAdoptionRequestCardProps) {
+  const { t } = useTranslation();
   const displayStatus = listing.displayStatus as OngAnimalDisplayStatus;
 
   return (
@@ -29,7 +32,7 @@ export function OngAdoptionRequestCard({ listing }: OngAdoptionRequestCardProps)
             />
           </div>
           <p className="mt-1 text-sm text-zinc-500">
-            Cadastrado em{" "}
+            {t("pnl.ongAdoptionRequestCard.cadastradoEm")}{" "}
             {new Date(listing.createdAt).toLocaleDateString("pt-BR", {
               day: "2-digit",
               month: "short",

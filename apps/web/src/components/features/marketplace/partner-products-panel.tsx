@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -127,6 +129,7 @@ function buildPayload(form: ProductForm) {
 }
 
 export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "list" | "new" | "edit"; productId?: string }) {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -229,13 +232,13 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
         <CardContent className="space-y-3 p-4">
           <form onSubmit={handleSubmit} className="space-y-3" aria-describedby={error ? "product-form-error" : undefined} noValidate>
             <FormField id="product-name" label="Nome" required>
-              <Input id="product-name" placeholder="Digite o nome do produto" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+              <Input id="product-name" placeholder={t("pnl.partnerProductsPanel.digiteONomeDoProduto")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
             </FormField>
-            <FormField id="product-short-desc" label="Descrição curta">
-              <Input id="product-short-desc" placeholder="Resumo para o catálogo" value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} />
+            <FormField id="product-short-desc" label={t("pnl.partnerProductsPanel.descricaoCurta")}>
+              <Input id="product-short-desc" placeholder={t("pnl.partnerProductsPanel.resumoParaOCatalogo")} value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} />
             </FormField>
-            <FormField id="product-desc" label="Descrição completa" required>
-              <textarea id="product-desc" className="w-full rounded border px-3 py-2 text-sm" rows={3} placeholder="Descrição detalhada do produto" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required />
+            <FormField id="product-desc" label={t("pnl.partnerProductsPanel.descricaoCompleta")} required>
+              <textarea id="product-desc" className="w-full rounded border px-3 py-2 text-sm" rows={3} placeholder={t("pnl.partnerProductsPanel.descricaoDetalhadaDoProduto")} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required />
               <div className="mt-2">
                 <AIComposerAssistant
                   endpoint="/api/ai/partner/product-description"
@@ -244,7 +247,7 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
                       ? `Produto: ${form.name}. Categoria: ${form.catalogCategory}. Marca: ${form.brand || "n/d"}. Gere uma descrição completa em português.`
                       : "Sugira uma descrição de produto pet em português."
                   }
-                  label="Gerar descrição com IA"
+                  label={t("pnl.partnerProductsPanel.gerarDescricaoComIa")}
                   onSuggestion={(text) => {
                     // Aceita texto livre ou JSON com description / descrição
                     try {
@@ -281,18 +284,18 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
               <FormField id="product-brand" label="Marca">
-                <Input id="product-brand" placeholder="Marca do produto" value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />
+                <Input id="product-brand" placeholder={t("pnl.partnerProductsPanel.marcaDoProduto")} value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />
               </FormField>
               <FormField id="product-sku" label="SKU">
-                <Input id="product-sku" placeholder="Código interno" value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} />
+                <Input id="product-sku" placeholder={t("pnl.partnerProductsPanel.codigoInterno")} value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} />
               </FormField>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
-              <FormField id="product-price" label="Preço" required>
+              <FormField id="product-price" label={t("pnl.partnerProductsPanel.preco")} required>
                 <Input id="product-price" type="number" step="0.01" min="0.01" placeholder="0,00" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
               </FormField>
-              <FormField id="product-compare-price" label="Preço promocional">
-                <Input id="product-compare-price" type="number" step="0.01" placeholder="Preço anterior (opcional)" value={form.comparePrice} onChange={(e) => setForm({ ...form, comparePrice: e.target.value })} />
+              <FormField id="product-compare-price" label={t("pnl.partnerProductsPanel.precoPromocional")}>
+                <Input id="product-compare-price" type="number" step="0.01" placeholder={t("pnl.partnerProductsPanel.precoAnteriorOpcional")} value={form.comparePrice} onChange={(e) => setForm({ ...form, comparePrice: e.target.value })} />
               </FormField>
             </div>
             {Number(form.price) > 0 ? (
@@ -300,10 +303,10 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
             ) : null}
             <div className="grid gap-2 sm:grid-cols-3">
               <FormField id="product-stock" label="Estoque">
-                <Input id="product-stock" type="number" min="0" placeholder="Quantidade" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} />
+                <Input id="product-stock" type="number" min="0" placeholder={t("pnl.partnerProductsPanel.quantidade")} value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} />
               </FormField>
-              <FormField id="product-min-stock" label="Estoque mínimo">
-                <Input id="product-min-stock" type="number" min="0" placeholder="Alerta de estoque" value={form.minStock} onChange={(e) => setForm({ ...form, minStock: e.target.value })} />
+              <FormField id="product-min-stock" label={t("pnl.partnerProductsPanel.estoqueMinimo")}>
+                <Input id="product-min-stock" type="number" min="0" placeholder={t("pnl.partnerProductsPanel.alertaDeEstoque")} value={form.minStock} onChange={(e) => setForm({ ...form, minStock: e.target.value })} />
               </FormField>
               <FormField id="product-unit" label="Unidade">
                 <Input id="product-unit" placeholder="kg, un, cx" value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />
@@ -312,7 +315,7 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
             <div className="grid gap-2 sm:grid-cols-2">
               <Input type="number" min="1" placeholder="Peso (gramas)" value={form.weightGrams} onChange={(e) => setForm({ ...form, weightGrams: e.target.value })} />
               <select className="rounded border px-3 py-2" value={form.speciesTarget} onChange={(e) => setForm({ ...form, speciesTarget: e.target.value })}>
-                <option value="">Espécie indicada</option>
+                <option value="">{t("pnl.partnerProductsPanel.especieIndicada")}</option>
                 {SPECIES.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
@@ -321,36 +324,36 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
               <Input type="number" placeholder="Altura (cm)" value={form.heightCm} onChange={(e) => setForm({ ...form, heightCm: e.target.value })} />
               <Input type="number" placeholder="Profundidade (cm)" value={form.depthCm} onChange={(e) => setForm({ ...form, depthCm: e.target.value })} />
             </div>
-            <Input placeholder="Tags (separadas por vírgula)" value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} />
+            <Input placeholder={t("pnl.partnerProductsPanel.tagsSeparadasPorVirgula")} value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} />
             <div className="grid gap-2 sm:grid-cols-2">
               <Input placeholder="Idade indicada" value={form.ageTarget} onChange={(e) => setForm({ ...form, ageTarget: e.target.value })} />
               <Input placeholder="Porte indicado" value={form.sizeTarget} onChange={(e) => setForm({ ...form, sizeTarget: e.target.value })} />
             </div>
-            <Input placeholder="Restrições" value={form.restrictions} onChange={(e) => setForm({ ...form, restrictions: e.target.value })} />
-            <Input placeholder="Composição" value={form.composition} onChange={(e) => setForm({ ...form, composition: e.target.value })} />
-            <Input placeholder="Modo de uso" value={form.usageInstructions} onChange={(e) => setForm({ ...form, usageInstructions: e.target.value })} />
+            <Input placeholder={t("pnl.partnerProductsPanel.restricoes")} value={form.restrictions} onChange={(e) => setForm({ ...form, restrictions: e.target.value })} />
+            <Input placeholder={t("pnl.partnerProductsPanel.composicao")} value={form.composition} onChange={(e) => setForm({ ...form, composition: e.target.value })} />
+            <Input placeholder={t("pnl.partnerProductsPanel.modoDeUso")} value={form.usageInstructions} onChange={(e) => setForm({ ...form, usageInstructions: e.target.value })} />
             <Input placeholder="Validade" value={form.expiryDate} onChange={(e) => setForm({ ...form, expiryDate: e.target.value })} />
-            <Input placeholder="Observações" value={form.observations} onChange={(e) => setForm({ ...form, observations: e.target.value })} />
+            <Input placeholder={t("pnl.partnerProductsPanel.observacoes")} value={form.observations} onChange={(e) => setForm({ ...form, observations: e.target.value })} />
             <div className="flex flex-wrap gap-4 text-sm">
               <label htmlFor="product-pickup" className="flex items-center gap-2">
                 <input id="product-pickup" type="checkbox" checked={form.pickupAvailable} onChange={(e) => setForm({ ...form, pickupAvailable: e.target.checked })} />
-                Retirada no local
+                {t("pnl.partnerProductsPanel.retiradaNoLocal")}
               </label>
               <label htmlFor="product-delivery" className="flex items-center gap-2">
                 <input id="product-delivery" type="checkbox" checked={form.deliveryAvailable} onChange={(e) => setForm({ ...form, deliveryAvailable: e.target.checked })} />
-                Entrega disponível
+                {t("pnl.partnerProductsPanel.entregaDisponivel")}
               </label>
             </div>
             <FormField id="product-status" label="Status">
               <select id="product-status" className="w-full rounded border px-3 py-2" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
-              <option value="ACTIVE">Ativo (visível no marketplace)</option>
+              <option value="ACTIVE">{t("pnl.partnerProductsPanel.ativoVisivelNoMarketplace")}</option>
               <option value="DRAFT">Rascunho</option>
               <option value="INACTIVE">Inativo</option>
               </select>
             </FormField>
             <FileUploadField
               purpose="product_image"
-              label="Imagem do produto"
+              label={t("pnl.partnerProductsPanel.imagemDoProduto")}
               value={form.imageUrl}
               onChange={(url) => setForm({ ...form, imageUrl: url })}
               accept="image/jpeg,image/png,image/webp"
@@ -358,20 +361,20 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
               fieldId="product-image-upload"
             />
             {error && <p id="product-form-error" className="text-sm text-red-600" role="alert">{error}</p>}
-            <Button type="submit">Salvar produto</Button>
+            <Button type="submit">{t("pnl.partnerProductsPanel.salvarProduto")}</Button>
           </form>
         </CardContent>
       </Card>
     );
   }
 
-  if (loading) return <p>Carregando...</p>;
+  if (loading) return <p>{t("pnl.partnerProductsPanel.carregando")}</p>;
   return (
     <div className="space-y-3">
-      <Button asChild><Link href="/dashboard/partner/products/new">Criar produto</Link></Button>
+      <Button asChild><Link href="/dashboard/partner/products/new">{t("pnl.partnerProductsPanel.criarProduto")}</Link></Button>
       {error && <p className="text-sm text-red-600">{error}</p>}
       {products.length === 0 ? (
-        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum produto cadastrado.</p>
+        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.partnerProductsPanel.nenhumProdutoCadastrado")}</p>
       ) : products.map((p) => (
         <Card key={String(p.id)}>
           <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
@@ -380,7 +383,7 @@ export function PartnerProductsPanel({ mode = "list", productId }: { mode?: "lis
               <p className="text-muted-foreground">R$ {Number(p.price).toFixed(2)} · {String(p.status)} · estoque {String(p.stock)}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/products/${String(p.id)}`}>Ver</Link></Button>
+              <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/products/${String(p.id)}`}>{t("pnl.partnerProductsPanel.ver")}</Link></Button>
               <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/products/${String(p.id)}/edit`}>Editar</Link></Button>
               <Button size="sm" variant="outline" onClick={() => toggleStatus(String(p.id), String(p.status))}>
                 {String(p.status) === "ACTIVE" ? "Desativar" : "Ativar"}

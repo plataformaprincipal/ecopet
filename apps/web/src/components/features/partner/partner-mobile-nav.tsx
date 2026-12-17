@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -12,13 +14,14 @@ type PartnerMobileNavProps = {
 
 /** Bottom nav parceiro — máximo 5 itens, grid igual (área operacional). */
 export function PartnerMobileNav({ accessLevel }: PartnerMobileNavProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const items = PARTNER_NAV_ITEMS.slice(0, 5);
 
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bottom-nav/95 backdrop-blur-xl lg:hidden"
-      aria-label="Navegação móvel do parceiro"
+      aria-label={t("pnl.partnerMobileNav.navegacaoMovelDoParceiro")}
     >
       <div
         className="mx-auto grid h-16 max-w-lg grid-cols-5 items-stretch px-1 pt-1 sm:h-[4.5rem]"

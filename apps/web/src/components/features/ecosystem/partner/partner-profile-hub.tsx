@@ -37,19 +37,19 @@ export function PartnerProfileHub({ id, mode = "public" }: PartnerProfileHubProp
   return (
     <Tabs defaultValue={defaultTab} className="space-y-6">
       <TabsList className="flex h-auto flex-wrap">
-        <TabsTrigger value="overview">Visão geral</TabsTrigger>
-        <TabsTrigger value="products">Produtos</TabsTrigger>
-        <TabsTrigger value="services">Serviços</TabsTrigger>
+        <TabsTrigger value="overview">{t("pnl.partnerProfileHub.visaoGeral")}</TabsTrigger>
+        <TabsTrigger value="products">{t("pnl.partnerProfileHub.produtos")}</TabsTrigger>
+        <TabsTrigger value="services">{t("pnl.partnerProfileHub.servicos")}</TabsTrigger>
         <TabsTrigger value="custom">Personalizados</TabsTrigger>
-        <TabsTrigger value="portfolio">Portfólio</TabsTrigger>
-        <TabsTrigger value="reviews">Avaliações</TabsTrigger>
+        <TabsTrigger value="portfolio">{t("pnl.partnerProfileHub.portfolio")}</TabsTrigger>
+        <TabsTrigger value="reviews">{t("pnl.partnerProfileHub.avaliacoes")}</TabsTrigger>
         <TabsTrigger value="quality">Qualidade</TabsTrigger>
         <TabsTrigger value="chat">Chat</TabsTrigger>
-        <TabsTrigger value="metrics">Métricas</TabsTrigger>
+        <TabsTrigger value="metrics">{t("pnl.partnerProfileHub.metricas")}</TabsTrigger>
         <TabsTrigger value="access">Equipe</TabsTrigger>
         <TabsTrigger value="suppliers">Fornecedores</TabsTrigger>
-        <TabsTrigger value="integrations">Integrações</TabsTrigger>
-        <TabsTrigger value="policies">Políticas</TabsTrigger>
+        <TabsTrigger value="integrations">{t("pnl.partnerProfileHub.integracoes")}</TabsTrigger>
+        <TabsTrigger value="policies">{t("pnl.partnerProfileHub.politicas")}</TabsTrigger>
         <TabsTrigger value="about">Sobre</TabsTrigger>
       </TabsList>
 
@@ -58,7 +58,7 @@ export function PartnerProfileHub({ id, mode = "public" }: PartnerProfileHubProp
       <TabsContent value="services"><PartnerServiceManager /></TabsContent>
       <TabsContent value="custom" className="space-y-6">
         <QuoteBuilder partnerId={id} partnerName="Meu Parceiro" />
-        <ProfileSection title="Orçamentos enviados">
+        <ProfileSection title={t("pnl.partnerProfileHub.orcamentosEnviados")}>
           {getQuotesForPartner(id).length === 0 ? (
             <EmptyState icon={FileText} title={t("empty.quotes.noQuotes")} description={t("empty.quotes.noQuotesHint")} />
           ) : (

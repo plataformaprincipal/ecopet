@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +27,7 @@ interface PartnerSearchCardProps {
 }
 
 export function PartnerSearchCard({ partner, productCount, serviceCount }: PartnerSearchCardProps) {
+  const { t } = useTranslation();
   const { toggleFavoritePartner, isFavoritePartner } = useMarketplaceStore();
   const fav = isFavoritePartner(partner.id);
   const qualityIndex = partner.qualityIndex ?? Math.round(partner.rating * 20);
@@ -79,16 +82,16 @@ export function PartnerSearchCard({ partner, productCount, serviceCount }: Partn
         </div>
 
         <div className="flex shrink-0 flex-wrap gap-2 lg:flex-col">
-          <Button size="sm" variant="default" asChild><Link href={`/marketplace/parceiro/${partner.id}`}>Ver perfil</Link></Button>
+          <Button size="sm" variant="default" asChild><Link href={`/marketplace/parceiro/${partner.id}`}>{t("pnl.partnerSearchCard.verPerfil")}</Link></Button>
           <Button size="sm" variant="outline" asChild><Link href={`/marketplace/chat?partner=${partner.id}`}><MessageCircle className="h-4 w-4" /> Conversar</Link></Button>
           <Button size="sm" variant={fav ? "default" : "outline"} onClick={() => toggleFavoritePartner(partner.id)}>
             <Heart className={cn("h-4 w-4", fav && "fill-white")} /> Seguir
           </Button>
           {productCount > 0 && (
-            <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?tab=products`}><Package className="h-4 w-4" /> Produtos ({productCount})</Link></Button>
+            <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?tab=products`}><Package className="h-4 w-4" /> {t("pnl.partnerSearchCard.produtos")}{productCount})</Link></Button>
           )}
           {serviceCount > 0 && (
-            <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?tab=services`}><Wrench className="h-4 w-4" /> Serviços ({serviceCount})</Link></Button>
+            <Button size="sm" variant="ghost" asChild><Link href={`/marketplace/parceiro/${partner.id}?tab=services`}><Wrench className="h-4 w-4" /> {t("pnl.partnerSearchCard.servicos")}{serviceCount})</Link></Button>
           )}
         </div>
       </div>

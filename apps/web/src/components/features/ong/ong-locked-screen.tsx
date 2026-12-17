@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import type { OngAccessLevel } from "@/lib/ong/access";
@@ -10,6 +12,7 @@ type OngLockedScreenProps = {
 };
 
 export function OngLockedScreen({ accessLevel }: OngLockedScreenProps) {
+  const { t } = useTranslation();
   const description =
     accessLevel === "blocked"
       ? "Sua conta está suspensa ou foi recusada. Acesse Perfil e Gestão para mais informações."
@@ -18,7 +21,7 @@ export function OngLockedScreen({ accessLevel }: OngLockedScreenProps) {
   return (
     <OngEmptyState
       icon={Lock}
-      title="Recurso indisponível"
+      title={t("pnl.ongLockedScreen.recursoIndisponivel")}
       description={description}
       actionLabel="Ir para Perfil e Gestão"
       actionHref="/ong/perfil-gestao"

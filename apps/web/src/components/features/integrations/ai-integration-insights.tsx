@@ -33,11 +33,11 @@ export function AIIntegrationInsights({ insights = AI_AUTOMATION_INSIGHTS }: AII
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-ecopet-yellow" />
-            <h2 className="section-title">IA de Automação</h2>
+            <h2 className="section-title">{t("pnl.aiIntegrationInsights.iaDeAutomacao")}</h2>
             <Badge variant="premium">IA</Badge>
           </div>
           <Button variant="secondary" size="sm" onClick={() => setShowModal(true)}>
-            Pedir análise da IA
+            {t("pnl.aiIntegrationInsights.pedirAnaliseDaIa")}
           </Button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -56,7 +56,7 @@ export function AIIntegrationInsights({ insights = AI_AUTOMATION_INSIGHTS }: AII
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowModal(false)}>
           <div className="w-full max-w-lg rounded-[16px] bg-white p-6 shadow-2xl dark:bg-ecopet-dark-card" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="heading-3 flex items-center gap-2"><Sparkles className="h-5 w-5 text-ecopet-yellow" /> Análise IA</h2>
+              <h2 className="heading-3 flex items-center gap-2"><Sparkles className="h-5 w-5 text-ecopet-yellow" /> {t("pnl.aiIntegrationInsights.analiseIa")}</h2>
               <Button variant="ghost" size="icon" onClick={() => setShowModal(false)}><X className="h-5 w-5" /></Button>
             </div>
             <EmptyState icon={Sparkles} title={t("empty.ai.noHistory")} description={t("empty.admin.noData")} />

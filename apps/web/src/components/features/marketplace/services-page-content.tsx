@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, Wrench } from "lucide-react";
@@ -14,6 +16,7 @@ import type { MarketplaceService } from "@/lib/marketplace/types";
 import { cn } from "@/lib/utils";
 
 export function ServicesPageContent() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const catParam = searchParams.get("cat") ?? "";
   const { setSearchPanelOpen, filters } = useMarketplaceStore();
@@ -41,7 +44,7 @@ export function ServicesPageContent() {
             onClick={() => setCategory("")}
             className={cn("rounded-full px-3 py-1.5 text-xs font-semibold", !category ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}
           >
-            Todos
+            {t("pnl.servicesPageContent.todos")}
           </button>
           {SERVICE_CATEGORIES.map((c) => (
             <button
@@ -55,14 +58,14 @@ export function ServicesPageContent() {
           ))}
         </div>
         <Button variant="outline" size="sm" onClick={() => setSearchPanelOpen(true)}>
-          <SlidersHorizontal className="h-4 w-4" /> Filtros
+          <SlidersHorizontal className="h-4 w-4" /> {t("pnl.servicesPageContent.filtros")}
         </Button>
       </div>
 
       {loading ? (
         <MarketplaceGridSkeleton type="service" />
       ) : filtered.length === 0 ? (
-        <EmptyState icon={Wrench} title="Nenhum serviço encontrado" description="Tente alterar os filtros ou categoria." />
+        <EmptyState icon={Wrench} title={t("pnl.servicesPageContent.nenhumServicoEncontrado")} description={t("pnl.servicesPageContent.tenteAlterarOsFiltrosOu")} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((s) => <ServiceCard key={s.id} service={s} />)}

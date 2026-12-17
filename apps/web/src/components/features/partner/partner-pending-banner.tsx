@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowRight } from "lucide-react";
@@ -12,6 +14,7 @@ type PartnerPendingBannerProps = {
 };
 
 export function PartnerPendingBanner({ accessLevel, className }: PartnerPendingBannerProps) {
+  const { t } = useTranslation();
   if (accessLevel === "full") return null;
 
   return (
@@ -25,11 +28,9 @@ export function PartnerPendingBanner({ accessLevel, className }: PartnerPendingB
       <div className="flex items-start gap-3">
         <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300" />
         <div>
-          <p className="font-medium">Conta em análise</p>
+          <p className="font-medium">{t("pnl.partnerPendingBanner.contaEmAnalise")}</p>
           <p className="mt-0.5 text-amber-800/90 dark:text-amber-100/80">
-            Enquanto aguarda aprovação, você pode completar seu perfil e acompanhar a
-            Comunidade EccoPet. Marketplace, Agenda e Atividades com IA serão liberados após
-            aprovação.
+            {t("pnl.partnerPendingBanner.enquantoAguardaAprovacaoVocePode")}
           </p>
         </div>
       </div>
@@ -37,7 +38,7 @@ export function PartnerPendingBanner({ accessLevel, className }: PartnerPendingB
         href="/parceiro/perfil-gestao"
         className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-amber-700"
       >
-        Completar cadastro
+        {t("pnl.partnerPendingBanner.completarCadastro")}
         <ArrowRight className="h-3.5 w-3.5" />
       </Link>
     </div>

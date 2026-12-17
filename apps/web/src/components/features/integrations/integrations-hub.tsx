@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IntegrationDashboard } from "./integration-dashboard";
@@ -20,6 +22,7 @@ interface IntegrationsHubProps {
 }
 
 export function IntegrationsHub({ profileCategory }: IntegrationsHubProps) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState("dashboard");
   const external = getExternalForProfile(profileCategory);
   const internal = getInternalForProfile(profileCategory);
@@ -28,8 +31,8 @@ export function IntegrationsHub({ profileCategory }: IntegrationsHubProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="heading-2">Integrações</h2>
-        <p className="secondary-text">Conecte sistemas externos e módulos internos da EccoPet</p>
+        <h2 className="heading-2">{t("pnl.integrationsHub.integracoes")}</h2>
+        <p className="secondary-text">{t("pnl.integrationsHub.conecteSistemasExternosEModulos")}</p>
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>

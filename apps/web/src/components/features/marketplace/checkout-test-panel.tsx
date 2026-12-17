@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -20,6 +22,7 @@ function readIdempotencyKey(): string {
 }
 
 export function CheckoutTestPanel() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [cart, setCart] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState("");
@@ -115,7 +118,7 @@ export function CheckoutTestPanel() {
     return (
       <div className="mx-auto max-w-lg space-y-4">
         <CheckoutTestBanner />
-        <p className="text-sm font-medium">Pagar com Mercado Pago TEST</p>
+        <p className="text-sm font-medium">{t("pnl.checkoutTestPanel.pagarComMercadoPagoTest")}</p>
         <MercadoPagoTestCheckout
           orderId={pendingOrder.id}
           amount={pendingOrder.total}
@@ -134,16 +137,16 @@ export function CheckoutTestPanel() {
     );
   }
 
-  if (!cart || testReady === null) return <p className="text-sm">Carregando checkout de teste...</p>;
+  if (!cart || testReady === null) return <p className="text-sm">{t("pnl.checkoutTestPanel.carregandoCheckoutDeTeste")}</p>;
   const items = (cart.items as Record<string, unknown>[]) ?? [];
   if (items.length === 0) {
     return (
       <div className="space-y-4">
         <CheckoutTestBanner />
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Carrinho vazio. Adicione um produto para a compra de teste.{" "}
+          {t("pnl.checkoutTestPanel.carrinhoVazioAdicioneUmProduto")}{" "}
           <Link href="/produtos" className="underline">
-            Ver produtos
+            {t("pnl.checkoutTestPanel.verProdutos")}
           </Link>
         </p>
       </div>
@@ -155,7 +158,7 @@ export function CheckoutTestPanel() {
       <CheckoutTestBanner />
       <Card>
         <CardContent className="space-y-3 p-4">
-          <h2 className="font-medium">Resumo do pedido de teste</h2>
+          <h2 className="font-medium">{t("pnl.checkoutTestPanel.resumoDoPedidoDeTeste")}</h2>
           {items.map((item) => (
             <p key={String(item.id)} className="text-sm">
               {String(item.name)} · {Number(item.quantity)}x · R$ {Number(item.unitPrice).toFixed(2)}
@@ -166,10 +169,9 @@ export function CheckoutTestPanel() {
       </Card>
       <Card>
         <CardContent className="space-y-4 p-4">
-          <p className="text-sm font-medium">Pagar com Mercado Pago TEST</p>
+          <p className="text-sm font-medium">{t("pnl.checkoutTestPanel.pagarComMercadoPagoTest")}</p>
           <p className="text-xs text-muted-foreground">
-            Única opção deste fluxo. Não há PIX, cartão ou dinheiro na entrega. Credenciais LIVE não
-            são usadas.
+            {t("pnl.checkoutTestPanel.unicaOpcaoDesteFluxoNao")}
           </p>
           {error ? (
             <p className="text-sm text-red-600" role="alert" aria-live="polite">

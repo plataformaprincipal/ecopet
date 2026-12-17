@@ -5287,5 +5287,550 @@
       "buscarProdutos": "Search products...",
       "buscarProdutosNoMarketplace": "Search products in the marketplace"
     }
+  },
+  "pnl": {
+    "marketplaceOverlay": {
+      "fechar": "Close"
+    },
+    "subscriptionCard": {
+      "detalhes": "Details"
+    },
+    "clientOrdersHub": {
+      "carregandoPedidos": "Loading orders...",
+      "pedidoNaoEncontrado": "Order not found.",
+      "voceAindaNaoPossuiPedidos": "You don't have any orders yet.",
+      "exploreOMarketplaceOuConheca": "Browse the marketplace or check out the EccoPet AI tools.",
+      "nenhumPedidoNesteFiltro": "No orders match this filter.",
+      "pedido": "Order #",
+      "verDetalhes": "View details",
+      "compradoEm": "Purchased on",
+      "liberandoSeuAcesso": "Unlocking your access...",
+      "valor": "Amount:",
+      "rastrearPedido": "Track order",
+      "pedidoInterno": "Internal order:",
+      "idDoPedido": "Order ID:",
+      "idDoPagamento": "Payment ID:",
+      "voltar": "Back",
+      "buscarNumeroProdutoServicoOu": "Search number, product, service or seller",
+      "buscarPedidos": "Search orders"
+    },
+    "marketplaceHome": {
+      "tudoParaOSeuPet": "Everything for your pet, in one place",
+      "produtosServicosParceirosVerificadosE": "Products, services, verified partners and smart recommendations from EccoPet AI.",
+      "solicitarServicoPersonalizado": "Request a custom service",
+      "buscarNoMarketplace": "Search the marketplace",
+      "buscar": "Search",
+      "filtros": "Filters",
+      "produtosEmDestaque": "Featured products",
+      "verTodos": "View all",
+      "servicosMaisProcurados": "Most popular services",
+      "parceirosProximos": "Partners near you",
+      "ofertasECombos": "Deals and bundles",
+      "buscarRacaoBanhoVeterinarioHospedagem": "Search pet food, bathing, vets, boarding..."
+    },
+    "partnerProductsPanel": {
+      "especieIndicada": "Recommended species",
+      "retiradaNoLocal": "In-store pickup",
+      "entregaDisponivel": "Delivery available",
+      "ativoVisivelNoMarketplace": "Active (visible in the marketplace)",
+      "salvarProduto": "Save product",
+      "carregando": "Loading...",
+      "criarProduto": "Create product",
+      "nenhumProdutoCadastrado": "No products yet.",
+      "ver": "View",
+      "digiteONomeDoProduto": "Enter the product name",
+      "descricaoCurta": "Short description",
+      "resumoParaOCatalogo": "Catalog summary",
+      "descricaoCompleta": "Full description",
+      "descricaoDetalhadaDoProduto": "Detailed product description",
+      "gerarDescricaoComIa": "Write description with AI",
+      "marcaDoProduto": "Product brand",
+      "codigoInterno": "Internal code",
+      "preco": "Price",
+      "precoPromocional": "Sale price",
+      "precoAnteriorOpcional": "Previous price (optional)",
+      "quantidade": "Quantity",
+      "estoqueMinimo": "Minimum stock",
+      "alertaDeEstoque": "Stock alert",
+      "tagsSeparadasPorVirgula": "Tags (comma-separated)",
+      "restricoes": "Restrictions",
+      "composicao": "Ingredients",
+      "modoDeUso": "How to use",
+      "observacoes": "Notes",
+      "imagemDoProduto": "Product image"
+    },
+    "checkoutPayAgain": {
+      "pagamentoAtualizadoAtualizeAPagina": "Payment updated. Refresh the page if the status hasn't changed yet.",
+      "pagarTentarNovamente": "Pay / try again"
+    },
+    "productsPageContent": {
+      "todos": "All",
+      "filtros": "Filters",
+      "nenhumProdutoEncontrado": "No products found",
+      "tenteAlterarOsFiltrosOu": "Try changing the filters or category."
+    },
+    "financeiroPanel": {
+      "carregandoCentralFinanceira": "Loading finance hub…",
+      "pedidosEPagamentos": "Orders and payments",
+      "nenhumPedido": "No orders.",
+      "emRevisaoExpedicaoBloqueadaDetalhes": "Under review, shipping on hold (internal details hidden).",
+      "verPedido": "View order",
+      "reclamacoes": "Complaints",
+      "nenhuma": "None.",
+      "contestacoes": "Disputes"
+    },
+    "partnerProductDetailClient": {
+      "produtoCadastradoComSucesso": "Product created."
+    },
+    "checkoutTestBanner": {
+      "ambienteDeTesteNenhumaCobranca": "TEST ENVIRONMENT. NO REAL CHARGES",
+      "rotaTemporariaEIsoladaUsa": "Temporary, isolated route. Uses Mercado Pago TEST credentials only."
+    },
+    "checkoutTestPanel": {
+      "pagarComMercadoPagoTest": "Pay with Mercado Pago TEST",
+      "carregandoCheckoutDeTeste": "Loading test checkout...",
+      "carrinhoVazioAdicioneUmProduto": "Cart is empty. Add a product for the test purchase.",
+      "verProdutos": "View products",
+      "resumoDoPedidoDeTeste": "Test order summary",
+      "unicaOpcaoDesteFluxoNao": "Only option in this flow. No Pix, card or cash on delivery. LIVE credentials aren't used."
+    },
+    "ordersPanels": {
+      "carregando": "Loading...",
+      "pedidoNaoEncontrado": "Order not found.",
+      "pedido": "Order:",
+      "total": "Total:",
+      "respondaAte": "Reply by",
+      "aceitarPedido": "Accept order",
+      "voltar": "Back",
+      "nenhumPedidoEncontrado": "No orders found.",
+      "nenhumPedidoNestaAba": "No orders in this tab.",
+      "nenhumProdutoCadastrado": "No products yet.",
+      "precisoDeAjuda": "I need help",
+      "enviarSolicitacao": "Send request",
+      "nenhumaAvaliacaoEncontrada": "No reviews found.",
+      "codigoDeRastreio": "Tracking code",
+      "urlDeRastreio": "Tracking URL",
+      "descrevaOOcorrido": "Describe what happened"
+    },
+    "checkoutPolicies": {
+      "vocePodeDesistirEmAte": "you can cancel within 7 days of delivery and get the full amount back, shipping included.",
+      "reclameEmAte30Dias": "report it within 30 days (food, hygiene) or 90 days (accessories). We exchange it or refund you.",
+      "emMeusPedidosEnquantoO": "in My orders, as long as it hasn't shipped. The refund goes back to the same payment method, and everything is confirmed by email.",
+      "trocasEDevolucoes": "Exchanges and returns"
+    },
+    "mercadoPagoTestCheckout": {
+      "carregandoCheckoutDeTeste": "Loading test checkout…",
+      "copiarCodigoPix": "Copy Pix code",
+      "abrirBoletoDeTeste": "Open test boleto",
+      "numeroDoCartaoDeTeste": "Test card number",
+      "nomeNoCartao": "Name on card",
+      "mes": "Month",
+      "cpfDoTitular": "Cardholder CPF",
+      "1xDeR": "1x of R$",
+      "useUmCartaoDeTeste": "Use a Mercado Pago test card. EccoPet doesn't store the card number or CVV.",
+      "metodoDePagamentoDeTeste": "Test payment method"
+    },
+    "servicesPageContent": {
+      "todos": "All",
+      "filtros": "Filters",
+      "nenhumServicoEncontrado": "No services found",
+      "tenteAlterarOsFiltrosOu": "Try changing the filters or category."
+    },
+    "partnerMobileNav": {
+      "navegacaoMovelDoParceiro": "Partner mobile navigation"
+    },
+    "partnerLockedScreen": {
+      "recursoDisponivelAposAprovacao": "Available after approval",
+      "completeSeuCadastroEAguarde": "Complete your sign-up and wait for the EccoPet team to review it to access this area."
+    },
+    "partnerReviewReply": {
+      "suaResposta": "Your reply:",
+      "responderAvaliacao": "Reply to review"
+    },
+    "partnerPendingBanner": {
+      "contaEmAnalise": "Account under review",
+      "enquantoAguardaAprovacaoVocePode": "While you wait for approval, you can complete your profile and follow the EccoPet community. Marketplace, Schedule and AI tools unlock after approval.",
+      "completarCadastro": "Complete sign-up"
+    },
+    "partnerShell": {
+      "parceiroEccopet": "EccoPet partner"
+    },
+    "partnerMpConnectButton": {
+      "integracaoDeVendedorMercadoPago": "Mercado Pago seller connection isn't enabled on the platform yet. It stays disconnected until EccoPet finishes the setup."
+    },
+    "partnerPricingPreview": {
+      "precoDeReferenciaEccopetNao": "EccoPet reference price. Not a mandatory price list.",
+      "seuPreco": "Your price:",
+      "comissao": "Commission:"
+    },
+    "partnerSidebar": {
+      "areaDoParceiro": "Partner area",
+      "navegacaoDoParceiro": "Partner navigation"
+    },
+    "ongSidebar": {
+      "areaDaOng": "NGO area",
+      "navegacaoDaOng": "NGO navigation"
+    },
+    "ongPendingBanner": {
+      "contaRestrita": "Restricted account",
+      "acoesPublicasEstaoBloqueadasAcesse": "Public actions are blocked. Go to Profile and account to see the status or contact support.",
+      "verPerfil": "View profile",
+      "contaEmAnalise": "Account under review",
+      "completeSeuCadastroEnquantoAguarda": "Complete your sign-up while you wait for approval. Community, adoptions and activities unlock after the EccoPet team reviews it.",
+      "completarCadastro": "Complete sign-up"
+    },
+    "ongLockedScreen": {
+      "recursoIndisponivel": "Not available"
+    },
+    "ongAdoptionRequestCard": {
+      "cadastradoEm": "Added on"
+    },
+    "ongAnimalCard": {
+      "verInteressados": "View interested people"
+    },
+    "ongSettingsPanels": {
+      "contrasteFonteLibrasEOutras": "Contrast, font size, sign language and other preferences are in the accessibility bar and in detailed settings.",
+      "abrirConfiguracoesDeAcessibilidade": "Open accessibility settings",
+      "escolhaOIdiomaDaInterface": "Choose the EccoPet interface language."
+    },
+    "externalIntegrationGrid": {
+      "todas": "All ("
+    },
+    "robotCard": {
+      "frequencia": "Frequency",
+      "acoes": "Actions",
+      "ultimaExec": "Last run",
+      "proxima": "Next",
+      "historico": "History"
+    },
+    "integrationDashboard": {
+      "sincronizacoesDia": "Syncs/day",
+      "falhasPorIntegracao": "Failures by integration",
+      "acoesDosRobosSemana": "Robot actions/week"
+    },
+    "robotHub": {
+      "robos24h": "24h robots",
+      "automacoesInteligentesContinuasMonitoramentoSugestoes": "Always-on automations: monitoring, suggestions and actions",
+      "historicoRecente": "Recent history"
+    },
+    "integrationCard": {
+      "responsavel": "Owner:"
+    },
+    "robotConfigPanel": {
+      "area": "Area",
+      "nivelDeAutonomia": "Autonomy level",
+      "frequencia": "Frequency",
+      "canaisDeAlerta": "Alert channels",
+      "acoesPermitidas": "Allowed actions",
+      "horarioDeAtuacao": "Active hours",
+      "horarioComercial": "Business hours",
+      "limiteDeRisco": "Risk limit",
+      "medioAcoesComAprovacao": "Medium: actions need approval",
+      "altoAutomacaoCompleta": "High: fully automated",
+      "salvarConfiguracao": "Save settings",
+      "cancelar": "Cancel"
+    },
+    "integrationConfigPanel": {
+      "frequenciaDeSync": "Sync frequency",
+      "aCada5Min": "Every 5 min",
+      "aCada15Min": "Every 15 min",
+      "aCada1h": "Every hour",
+      "diario": "Daily",
+      "responsavel": "Owner",
+      "testeDeConexao": "Connection test",
+      "ultimaSync": "Last sync:",
+      "testarConexao": "Test connection",
+      "salvar": "Save",
+      "cancelar": "Cancel"
+    },
+    "aiIntegrationInsights": {
+      "iaDeAutomacao": "Automation AI",
+      "pedirAnaliseDaIa": "Ask the AI to analyze",
+      "analiseIa": "AI analysis"
+    },
+    "integrationsHub": {
+      "integracoes": "Integrations",
+      "conecteSistemasExternosEModulos": "Connect external systems and EccoPet modules"
+    },
+    "automationLogs": {
+      "todos": "All"
+    },
+    "internalIntegrationMap": {
+      "permissoes": "Permissions:"
+    },
+    "gestorCenters": {
+      "novoBackup": "New backup",
+      "automacoesQuandoEntaoEstiloN8n": "\"When → Then\" automations, like N8N / Make / Zapier",
+      "slaAplicadoAutomaticamenteEmTickets": "SLA applied automatically to tickets and reports: response and resolution time",
+      "politicasSla": "SLA policies",
+      "motorDeRegras": "Rules engine",
+      "seEntaoRegrasDeclarativasAutomaticas": "IF → THEN automatic rules",
+      "eventosDaPlataformaAlimentandoBi": "Platform events feeding BI, AI, robots and audit",
+      "cerebroCorporativoInsightsRiscosE": "Company insights, risks and forecasts",
+      "centralDeCustos": "Cost center",
+      "iaApisEMailStorage": "AI, APIs, email, storage, robots and integrations",
+      "lancamentosRecentes": "Recent entries",
+      "frontendBackendApisIaRobos": "Frontend, backend, APIs, AI, robots and IoT",
+      "backupAutomaticoManualSnapshotsE": "Automatic and manual backups, snapshots and restore",
+      "ativarDesativarModulosSemAlterar": "Turn modules on/off without code changes",
+      "governancaCompliance": "Governance & compliance",
+      "lgpdCorporativaOrganizacoesERetencao": "Company LGPD, organizations and data retention",
+      "solicitacoesLgpd": "LGPD requests",
+      "politicasDeRetencao": "Retention policies",
+      "organizacoes": "Organizations"
+    },
+    "personaPanels": {
+      "carregandoPrivacidade": "Loading privacy...",
+      "visualizeExporteOuSoliciteAlteracao": "View, export or request changes to your data under the LGPD.",
+      "solicitarExclusao": "Request deletion",
+      "solicitacoesRecentes": "Recent requests",
+      "automacoes": "Automations",
+      "configureAutomacoesNoWorkflowCenter": "Set up automations in the EccoPet Manager workflow center or through integrations."
+    },
+    "workflowVisualBuilder": {
+      "novo": "New",
+      "quandoEntao": "When → Then",
+      "arrasteAcoesParaOCanvas": "Drag actions onto the canvas or click to add.",
+      "modoConectarSelecioneUmNo": "Connect mode: select a node, click \"Connect\", then click the target.",
+      "conexoes": "Connections:",
+      "nos": "Nodes:",
+      "nomeDoWorkflow": "Workflow name",
+      "descricao": "Description",
+      "rotuloDaAcao": "Action label"
+    },
+    "platformPanels": {
+      "nenhumRegistro": "No records."
+    },
+    "partnerMarketplacePage": {
+      "cadastrarProduto": "Add product",
+      "verNoMarketplace": "View in marketplace",
+      "vitrineEMarketplace": "Storefront and marketplace",
+      "gerencieSeusProdutosCadastradosE": "Manage your products and browse the official EccoPet catalog for partners."
+    },
+    "partnerAgendaServicesPage": {
+      "gerenciarHorarios": "Manage hours",
+      "verAgenda": "View schedule",
+      "novoServico": "New service",
+      "agendaEServicos": "Schedule and services",
+      "gerencieServicosAgendamentosRecebidosSolicitacoes": "Manage services, incoming bookings, pending requests and service history.",
+      "nenhumServicoCadastrado": "No services yet",
+      "cadastreServicosParaReceberAgendamentos": "Add services to get bookings from EccoPet customers.",
+      "nenhumAgendamento": "No bookings",
+      "quandoClientesAgendaremSeusServicos": "When customers book your services, they'll show up here.",
+      "semHistoricoDeAtendimentos": "No service history",
+      "atendimentosConcluidosCanceladosOuNo": "Completed, cancelled or no-show bookings will show up here.",
+      "nenhumaAvaliacaoRecebida": "No reviews yet",
+      "avaliacoesDeClientesSobreSeus": "Customer reviews of your services will show up here."
+    },
+    "partnerCommunityPage": {
+      "criarPublicacao": "Create post",
+      "minhasPublicacoes": "My posts",
+      "publicacoesEstaraoDisponiveisAposA": "Posting unlocks after your account is approved. Meanwhile, you can follow the community feed.",
+      "feedDoEcossistemaPetConecte": "The pet community feed. Connect with customers, NGOs and partners: post, comment, like, save and share."
+    },
+    "partnerProfileManagementPage": {
+      "enviarParaAnalise": "Submit for review",
+      "perfilPublico": "Public profile",
+      "nomeLogoDescricaoRegiaoAproximada": "Name, logo, description, approximate area, verification, products, services, reviews and hours customers can see.",
+      "perfilOperacional": "Business profile",
+      "cnpjCpfDocumentosPagamentosEquipe": "CNPJ/CPF, documents, payments, team, catalog, pricing preview and finances. Only you can see this.",
+      "editarPerfil": "Edit profile",
+      "atualizeEnderecoHorariosDescricaoE": "Update address, hours, description and company details.",
+      "completarCadastro": "Complete sign-up",
+      "perfilEGestao": "Profile and account",
+      "perfilPublicoOQueO": "Public profile (what customers see) and business profile (documents, payments, team), kept separate."
+    },
+    "partnerAiActivitiesPage": {
+      "naoFoiPossivelCarregarO": "Couldn't load the dashboard.",
+      "recomendacoesInteligentes": "Smart recommendations",
+      "tudoEmOrdemNenhumaRecomendacao": "All good. No pending recommendations based on your current data.",
+      "pedidosRecentes": "Recent orders",
+      "nenhumPedidoRecente": "No recent orders.",
+      "nenhumAgendamentoRecente": "No recent bookings.",
+      "alertasDeEstoque": "Stock alerts",
+      "avaliacoesRecebidas": "Reviews received",
+      "nenhumaAvaliacaoRecente": "No recent reviews.",
+      "painelInteligenteComResumoDas": "A summary of your activity and recommendations.",
+      "resumoDasUltimasMovimentacoesE": "Summary of recent activity and recommendations based on your real data."
+    },
+    "partnerErpShell": {
+      "carregandoModulo": "Loading module…",
+      "aprovacaoPendente": "Approval pending",
+      "esteModuloErpEstaraDisponivel": "This module will be available once your partner sign-up is approved.",
+      "semIndicadoresNoPeriodo": "No data for this period.",
+      "nenhumRegistro": "No records.",
+      "historicoAuditoria": "History / audit"
+    },
+    "partnerIaErpPage": {
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "enviarViaOrchestrator": "Send"
+    },
+    "ongProfileManagementPage": {
+      "enviarParaAnalise": "Submit for review",
+      "suaContaEstaSuspensaOu": "Your account is suspended or was declined. Public actions are blocked. Contact support if you need help.",
+      "editarPerfil": "Edit profile",
+      "atualizeEnderecoHorariosDescricaoE": "Update address, hours, description and organization details.",
+      "completarCadastro": "Complete sign-up",
+      "perfilEGestao": "Profile and account",
+      "dadosDaOngProtetorDocumentos": "NGO/rescuer details, documents, contacts, hours and account settings."
+    },
+    "ongAiActivitiesPage": {
+      "naoFoiPossivelCarregarO": "Couldn't load the dashboard.",
+      "recomendacoesInteligentes": "Smart recommendations",
+      "tudoEmOrdemNenhumaRecomendacao": "All good. No pending recommendations based on your current data.",
+      "verDetalhes": "View details",
+      "nenhumAnimalCadastrado": "No animals yet.",
+      "acoesSugeridas": "Suggested actions",
+      "atividadesEApoioComIa": "Activities and AI support",
+      "painelInteligenteComResumoDas": "A summary of activity and recommendations.",
+      "resumoDasUltimasMovimentacoesE": "Summary of recent activity and recommendations based on your real data."
+    },
+    "ongAdoptionsPage": {
+      "cadastrarAnimal": "Add animal",
+      "remover": "Remove",
+      "disponivel": "Available",
+      "emAnalise": "Under review",
+      "indisponivel": "Unavailable",
+      "cancelar": "Cancel",
+      "confirmar": "Confirm",
+      "adocoesEAnimais": "Adoptions and animals",
+      "cadastreEGerencieAnimaisDisponiveis": "Add and manage available animals, follow requests and adoption history.",
+      "cadastroDisponivelAposAprovacao": "Available after approval",
+      "aposAAnaliseDaSua": "Once your account is reviewed, you can list animals for public adoption.",
+      "nenhumAnimalCadastrado": "No animals yet",
+      "cadastreAnimaisComFotosDescricao": "Add animals with photos, a description and requirements.",
+      "nenhumaSolicitacaoEmAndamento": "No requests in progress",
+      "animaisComStatusEmAnalise": "Animals under review show up here. Interested people can contact you through messages.",
+      "nenhumaAdocaoConcluida": "No completed adoptions",
+      "quandoUmAnimalForAdotado": "When an animal is adopted, it'll show up in the history.",
+      "raca": "Breed",
+      "condicaoDeSaude": "Health condition",
+      "urlsDasFotosUmaPor": "Photo URLs (one per line)",
+      "descricao": "Description *",
+      "requisitosParaAdocao": "Adoption requirements"
+    },
+    "ongCommunityPage": {
+      "criarPublicacao": "Create post",
+      "publicacoesDaOng": "NGO posts",
+      "publicacoesEstaraoDisponiveisAposA": "Posting unlocks after your account is approved. Meanwhile, you can follow the community feed.",
+      "comunidadeEDivulgacao": "Community and outreach",
+      "feedDaOngPubliqueAnimais": "NGO feed: post available animals, campaigns, requests for help, events and completed adoptions."
+    },
+    "ongDashboardHome": {
+      "cadastrarAnimal": "Add animal",
+      "criarPublicacao": "Create post",
+      "verSolicitacoes": "View requests",
+      "completarPerfil": "Complete profile",
+      "recomendacoes": "Recommendations",
+      "painelDaSuaOngOu": "Your NGO or rescuer dashboard: follow animals, adoptions, messages and posts.",
+      "nenhumAnimalCadastrado": "No animals yet"
+    },
+    "ngoIaErpPage": {
+      "iaAindaNaoConfigurada": "AI isn't set up yet.",
+      "enviarViaOrchestrator": "Send"
+    },
+    "ngoIntegracoesPanel": {
+      "acoesDeIntegracao": "Integration actions"
+    },
+    "ngoErpShell": {
+      "carregandoModulo": "Loading module…",
+      "ongEmAnalise": "NGO under review",
+      "esteModuloEstaraDisponivelApos": "This module will be available once the NGO sign-up is approved.",
+      "nenhumRegistro": "No records."
+    },
+    "partnerSearchCard": {
+      "verPerfil": "View profile",
+      "produtos": "Products (",
+      "servicos": "Services ("
+    },
+    "marketplaceSearchResults": {
+      "porParceiro": "By partner (",
+      "todosProdutos": "All products (",
+      "todosServicos": "All services (",
+      "todosParceiros": "All partners ("
+    },
+    "partnerServicesPreview": {
+      "servicosDe": "Services from",
+      "verTodos": "View all ("
+    },
+    "partnerProductsPreview": {
+      "produtosDe": "Products from",
+      "verTodos": "View all ("
+    },
+    "cartQuoteItem": {
+      "orcamentoPersonalizado": "Custom quote",
+      "execucao": "Completion:",
+      "verDetalhes": "View details"
+    },
+    "quoteBuilder": {
+      "gerarOrcamentoPersonalizado": "Create custom quote",
+      "para": "For",
+      "nomeDoOrcamento": "Quote name",
+      "descricaoDetalhada": "Detailed description",
+      "valorR": "Amount (R$)",
+      "validadeDoOrcamento": "Quote valid until",
+      "prazoDeExecucao": "Completion time",
+      "itensIncluidos": "Included items",
+      "adicionar": "Add",
+      "itensNaoIncluidos": "Items not included",
+      "condicoes": "Terms",
+      "observacoes": "Notes",
+      "enviarOrcamento": "Send quote",
+      "salvarRascunho": "Save draft",
+      "itemIncluido": "Included item",
+      "itemExcluido": "Excluded item"
+    },
+    "customQuoteCard": {
+      "orcamentoExpiraEm": "Quote expires on",
+      "execucaoAte": "Completed by",
+      "emissao": "Issued",
+      "incluido": "Included",
+      "naoIncluido": "Not included",
+      "condicoes": "Terms",
+      "historico": "History",
+      "adicionarAoCarrinho": "Add to cart",
+      "solicitarAlteracao": "Request a change"
+    },
+    "ngoFunctionalDashboard": {
+      "metricas": "Metrics",
+      "niveisDeAcesso": "Access levels",
+      "modulosOperacionais": "Operational modules"
+    },
+    "clientFunctionalDashboard": {
+      "orcamentos": "Quotes (",
+      "acessoRapido": "Quick access"
+    },
+    "accessManagementPanel": {
+      "gestaoDeAcessos": "Access management",
+      "membrosPermissoesPorSetorE": "Members, permissions by area and security logs",
+      "membrosDaEquipe": "Team members",
+      "matrizDePermissoes": "Permission matrix"
+    },
+    "partnerProfileHub": {
+      "visaoGeral": "Overview",
+      "produtos": "Products",
+      "servicos": "Services",
+      "portfolio": "Portfolio",
+      "avaliacoes": "Reviews",
+      "metricas": "Metrics",
+      "integracoes": "Integrations",
+      "politicas": "Policies",
+      "orcamentosEnviados": "Quotes sent"
+    },
+    "supplierManagementPanel": {
+      "cadastroContratosAvaliacoesEInsights": "Sign-up, contracts, reviews and AI insights",
+      "cadastrarFornecedor": "Add supplier"
+    },
+    "integrationMetricsPanel": {
+      "metricasSincronizadasDePlataformasVinculadas": "Metrics synced from linked platforms"
+    },
+    "externalMetricsCard": {
+      "ultimaSync": "Last sync:"
+    },
+    "ecopetInsightsDashboard": {
+      "metricasEInsights": "Metrics and insights",
+      "filtros": "Filters",
+      "funilDeConversao": "Conversion funnel"
+    }
   }
 }

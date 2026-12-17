@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -49,11 +51,12 @@ export function ItemsList({ title, items, renderItem }: {
   items: Record<string, unknown>[];
   renderItem: (item: Record<string, unknown>) => React.ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <Card className="card-premium">
       <CardHeader><CardTitle className="text-base">{title}</CardTitle></CardHeader>
       <CardContent className="space-y-2">
-        {items.length === 0 && <p className="text-sm text-ecopet-gray">Nenhum registro.</p>}
+        {items.length === 0 && <p className="text-sm text-ecopet-gray">{t("pnl.platformPanels.nenhumRegistro")}</p>}
         {items.map((item, idx) => (
           <div key={(item.id as string) ?? idx} className="rounded-xl border border-ecopet-gray/10 p-3 text-sm">
             {renderItem(item)}

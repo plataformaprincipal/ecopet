@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { PlatformModulePanel, MetricsGrid, InsightsList, ItemsList } from "@/components/features/platform/platform-panels";
 import {
   fetchWorkflows, runWorkflow, fetchSlaDashboard, fetchBusinessRules,
@@ -11,10 +13,11 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export function WorkflowCenterPanel({ scope }: { scope?: string }) {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="Workflow Center"
-      description="Automações Quando → Então — estilo N8N / Make / Zapier"
+      description={t("pnl.gestorCenters.automacoesQuandoEntaoEstiloN8n")}
       fetcher={async () => ({ items: await fetchWorkflows(scope) })}
       renderContent={(data) => (
         <ItemsList
@@ -40,10 +43,11 @@ export function WorkflowCenterPanel({ scope }: { scope?: string }) {
 }
 
 export function SlaCenterPanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="SLA Center"
-      description="SLA aplicado automaticamente em tickets e denúncias — tempo de resposta e resolução"
+      description={t("pnl.gestorCenters.slaAplicadoAutomaticamenteEmTickets")}
       fetcher={fetchSlaDashboard as () => Promise<Record<string, unknown>>}
       renderContent={(data) => (
         <>
@@ -66,7 +70,7 @@ export function SlaCenterPanel() {
               </div>
             )}
           />
-          <ItemsList title="Políticas SLA" items={(data.policies as Record<string, unknown>[]) ?? []} renderItem={(p) => (
+          <ItemsList title={t("pnl.gestorCenters.politicasSla")} items={(data.policies as Record<string, unknown>[]) ?? []} renderItem={(p) => (
             <div>
               <p className="font-semibold">{String(p.name)}</p>
               <p className="text-xs text-ecopet-gray">{String(p.entityType)} · resposta {String(p.responseMins)}min · resolução {String(p.resolutionMins)}min</p>
@@ -79,10 +83,11 @@ export function SlaCenterPanel() {
 }
 
 export function RulesEnginePanel({ scope }: { scope?: string }) {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
-      title="Motor de Regras"
-      description="SE → ENTÃO — regras declarativas automáticas"
+      title={t("pnl.gestorCenters.motorDeRegras")}
+      description={t("pnl.gestorCenters.seEntaoRegrasDeclarativasAutomaticas")}
       fetcher={async () => ({ items: await fetchBusinessRules(scope) })}
       renderContent={(data) => (
         <ItemsList title="Regras ativas" items={(data.items as Record<string, unknown>[]) ?? []} renderItem={(r) => (
@@ -98,10 +103,11 @@ export function RulesEnginePanel({ scope }: { scope?: string }) {
 }
 
 export function EventCenterPanel({ scope }: { scope?: string }) {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="Event Center"
-      description="Eventos da plataforma alimentando BI, IA, robôs e auditoria"
+      description={t("pnl.gestorCenters.eventosDaPlataformaAlimentandoBi")}
       fetcher={async () => ({ items: await fetchPlatformEvents(scope) })}
       renderContent={(data) => (
         <ItemsList title="Eventos recentes" items={(data.items as Record<string, unknown>[]) ?? []} renderItem={(e) => (
@@ -116,10 +122,11 @@ export function EventCenterPanel({ scope }: { scope?: string }) {
 }
 
 export function IntelligencePanel({ scope = "GESTOR" }: { scope?: string }) {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="EccoPet Intelligence"
-      description="Cérebro corporativo — insights, riscos e previsões"
+      description={t("pnl.gestorCenters.cerebroCorporativoInsightsRiscosE")}
       fetcher={() => fetchIntelligence(scope) as Promise<Record<string, unknown>>}
       renderContent={(data) => (
         <>
@@ -136,15 +143,16 @@ export function IntelligencePanel({ scope = "GESTOR" }: { scope?: string }) {
 }
 
 export function CostCenterPanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
-      title="Central de Custos"
-      description="IA, APIs, e-mail, storage, robôs e integrações"
+      title={t("pnl.gestorCenters.centralDeCustos")}
+      description={t("pnl.gestorCenters.iaApisEMailStorage")}
       fetcher={fetchCostDashboard as () => Promise<Record<string, unknown>>}
       renderContent={(data) => (
         <>
           <MetricsGrid metrics={(data.metrics as { label: string; value: number }[]) ?? []} />
-          <ItemsList title="Lançamentos recentes" items={(data.entries as Record<string, unknown>[]) ?? []} renderItem={(e) => (
+          <ItemsList title={t("pnl.gestorCenters.lancamentosRecentes")} items={(data.entries as Record<string, unknown>[]) ?? []} renderItem={(e) => (
             <div className="flex justify-between"><span>{String(e.category)}</span><span className="font-semibold">R$ {Number(e.amount).toFixed(2)}</span></div>
           )} />
         </>
@@ -172,10 +180,11 @@ export function DataLayerPanel() {
 }
 
 export function ObservabilityPanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="Observabilidade"
-      description="Frontend, backend, APIs, IA, robôs e IoT"
+      description={t("pnl.gestorCenters.frontendBackendApisIaRobos")}
       fetcher={fetchObservability as () => Promise<Record<string, unknown>>}
       renderContent={(data) => (
         <>
@@ -193,12 +202,13 @@ export function ObservabilityPanel() {
 }
 
 export function BackupCenterPanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="Backup Center"
-      description="Backup automático, manual, snapshots e restauração"
+      description={t("pnl.gestorCenters.backupAutomaticoManualSnapshotsE")}
       fetcher={async () => ({ items: await fetchBackups() })}
-      actions={<Button size="sm" onClick={() => triggerBackup("manual").then(() => window.location.reload())}>Novo backup</Button>}
+      actions={<Button size="sm" onClick={() => triggerBackup("manual").then(() => window.location.reload())}>{t("pnl.gestorCenters.novoBackup")}</Button>}
       renderContent={(data) => (
         <ItemsList title="Backups" items={(data.items as Record<string, unknown>[]) ?? []} renderItem={(b) => (
           <div className="flex justify-between"><span>{String(b.type)} · {String(b.status)}</span><span className="text-xs text-ecopet-gray">{new Date(String(b.createdAt)).toLocaleString("pt-BR")}</span></div>
@@ -209,10 +219,11 @@ export function BackupCenterPanel() {
 }
 
 export function FeatureManagementPanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
       title="Feature Management"
-      description="Ativar/desativar módulos sem alterar código"
+      description={t("pnl.gestorCenters.ativarDesativarModulosSemAlterar")}
       fetcher={async () => ({ items: await fetchFeatureFlags() })}
       renderContent={(data) => (
         <ItemsList title="Feature flags" items={(data.items as Record<string, unknown>[]) ?? []} renderItem={(f) => (
@@ -229,10 +240,11 @@ export function FeatureManagementPanel() {
 }
 
 export function GovernancePanel() {
+  const { t } = useTranslation();
   return (
     <PlatformModulePanel
-      title="Governança & Compliance"
-      description="LGPD corporativa, organizações e retenção de dados"
+      title={t("pnl.gestorCenters.governancaCompliance")}
+      description={t("pnl.gestorCenters.lgpdCorporativaOrganizacoesERetencao")}
       fetcher={async () => {
         const [lgpd, orgs] = await Promise.all([fetchLgpdDashboard(), fetchOrganizations()]);
         return { lgpd, orgs };
@@ -242,13 +254,13 @@ export function GovernancePanel() {
         const orgs = data.orgs as Record<string, unknown>[];
         return (
           <>
-            <ItemsList title="Solicitações LGPD" items={(lgpd.requests as Record<string, unknown>[]) ?? []} renderItem={(r) => (
+            <ItemsList title={t("pnl.gestorCenters.solicitacoesLgpd")} items={(lgpd.requests as Record<string, unknown>[]) ?? []} renderItem={(r) => (
               <div className="flex justify-between"><span>{String(r.type)}</span><Badge>{String(r.status)}</Badge></div>
             )} />
-            <ItemsList title="Políticas de retenção" items={(lgpd.retentionPolicies as Record<string, unknown>[]) ?? []} renderItem={(p) => (
+            <ItemsList title={t("pnl.gestorCenters.politicasDeRetencao")} items={(lgpd.retentionPolicies as Record<string, unknown>[]) ?? []} renderItem={(p) => (
               <p>{String(p.name)} — {String(p.retentionDays)} dias</p>
             )} />
-            <ItemsList title="Organizações" items={orgs ?? []} renderItem={(o) => (
+            <ItemsList title={t("pnl.gestorCenters.organizacoes")} items={orgs ?? []} renderItem={(o) => (
               <p className="font-semibold">{String(o.name)} <Badge variant="outline">{String(o.type)}</Badge></p>
             )} />
             <Button variant="outline" onClick={() => seedPlatformInfra().then(() => window.location.reload())}>Reinicializar infraestrutura plataforma</Button>

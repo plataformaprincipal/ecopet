@@ -13,9 +13,9 @@ export function SupplierManagementPanel() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-display text-lg font-bold">Fornecedores</h3>
-          <p className="text-sm text-ecopet-gray">Cadastro, contratos, avaliações e insights IA</p>
+          <p className="text-sm text-ecopet-gray">{t("pnl.supplierManagementPanel.cadastroContratosAvaliacoesEInsights")}</p>
         </div>
-        <Button><Plus className="h-4 w-4" /> Cadastrar fornecedor</Button>
+        <Button><Plus className="h-4 w-4" /> {t("pnl.supplierManagementPanel.cadastrarFornecedor")}</Button>
       </div>
 
       <EmptyState

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 
 export function CheckoutPolicies({ className }: { className?: string }) {
@@ -11,22 +12,18 @@ export function CheckoutPolicies({ className }: { className?: string }) {
       </h3>
       <ul className="mt-2 space-y-1.5 text-xs text-muted-foreground">
         <li>
-          <strong className="text-[var(--ep-fg)]">Arrependimento:</strong> você pode desistir em até 7
-          dias após o recebimento e recebe o valor integral de volta, incluindo o frete.
+          <strong className="text-[var(--ep-fg)]">Arrependimento:</strong> <T k="pnl.checkoutPolicies.vocePodeDesistirEmAte" />
         </li>
         <li>
-          <strong className="text-[var(--ep-fg)]">Defeito:</strong> reclame em até 30 dias (ração,
-          higiene) ou 90 dias (acessórios). Trocamos ou devolvemos o dinheiro.
+          <strong className="text-[var(--ep-fg)]">Defeito:</strong> <T k="pnl.checkoutPolicies.reclameEmAte30Dias" />
         </li>
         <li>
-          <strong className="text-[var(--ep-fg)]">Cancelamento:</strong> em Meus pedidos, enquanto o
-          pedido não foi enviado. O reembolso volta pelo mesmo meio de pagamento, e tudo é confirmado
-          por e-mail.
+          <strong className="text-[var(--ep-fg)]">Cancelamento:</strong> <T k="pnl.checkoutPolicies.emMeusPedidosEnquantoO" />
         </li>
       </ul>
       <p className="mt-2 text-xs">
         <Link href="/legal/cliente/trocas" className="text-ecopet-green underline">
-          Trocas e devoluções
+          <T k="pnl.checkoutPolicies.trocasEDevolucoes" />
         </Link>
         {" · "}
         <Link href="/legal/cliente/cancelamento" className="text-ecopet-green underline">

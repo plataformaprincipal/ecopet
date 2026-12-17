@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +14,7 @@ interface IntegrationConfigPanelProps {
 }
 
 export function IntegrationConfigPanel({ integration, onClose }: IntegrationConfigPanelProps) {
+  const { t } = useTranslation();
   const categoryLabel = INTEGRATION_CATEGORIES.find((c) => c.id === integration.category)?.label;
 
   return (
@@ -25,20 +28,20 @@ export function IntegrationConfigPanel({ integration, onClose }: IntegrationConf
           <div><label className="text-sm font-semibold">Provedor</label><Input defaultValue={integration.provider} className="mt-1" readOnly /></div>
           <div><label className="text-sm font-semibold">Tipo</label><Input defaultValue={categoryLabel} className="mt-1" readOnly /></div>
           <div><label className="text-sm font-semibold">API Key (mock)</label><Input defaultValue="ecopet_••••••••••••••••" className="mt-1 font-mono text-xs" type="password" /></div>
-          <div><label className="text-sm font-semibold">Frequência de sync</label>
+          <div><label className="text-sm font-semibold">{t("pnl.integrationConfigPanel.frequenciaDeSync")}</label>
             <select className="mt-1 flex h-11 w-full rounded-xl border px-4 text-sm dark:bg-ecopet-dark-card">
-              <option>Tempo real</option><option>A cada 5 min</option><option>A cada 15 min</option><option>A cada 1h</option><option>Diário</option>
+              <option>Tempo real</option><option>{t("pnl.integrationConfigPanel.aCada5Min")}</option><option>{t("pnl.integrationConfigPanel.aCada15Min")}</option><option>{t("pnl.integrationConfigPanel.aCada1h")}</option><option>{t("pnl.integrationConfigPanel.diario")}</option>
             </select>
           </div>
-          <div><label className="text-sm font-semibold">Responsável</label><Input defaultValue={integration.responsible} className="mt-1" /></div>
+          <div><label className="text-sm font-semibold">{t("pnl.integrationConfigPanel.responsavel")}</label><Input defaultValue={integration.responsible} className="mt-1" /></div>
           <div className="rounded-xl border border-ecopet-green/20 bg-ecopet-green/5 p-3 text-sm">
-            <p className="font-semibold text-ecopet-green">Teste de conexão</p>
-            <p className="caption-text mt-1">Última sync: {integration.lastSync ?? "Nunca"}</p>
-            <Button variant="outline" size="sm" className="mt-2">Testar conexão</Button>
+            <p className="font-semibold text-ecopet-green">{t("pnl.integrationConfigPanel.testeDeConexao")}</p>
+            <p className="caption-text mt-1">{t("pnl.integrationConfigPanel.ultimaSync")} {integration.lastSync ?? "Nunca"}</p>
+            <Button variant="outline" size="sm" className="mt-2">{t("pnl.integrationConfigPanel.testarConexao")}</Button>
           </div>
           <div className="flex gap-2">
-            <Button className="flex-1">Salvar</Button>
-            <Button variant="outline" onClick={onClose}>Cancelar</Button>
+            <Button className="flex-1">{t("pnl.integrationConfigPanel.salvar")}</Button>
+            <Button variant="outline" onClick={onClose}>{t("pnl.integrationConfigPanel.cancelar")}</Button>
           </div>
         </div>
       </div>

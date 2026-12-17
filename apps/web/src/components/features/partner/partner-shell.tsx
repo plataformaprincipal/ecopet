@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -29,6 +31,7 @@ export function PartnerShell({
   verificationStatus,
   accessLevel,
 }: PartnerShellProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const allowed = canAccessPartnerRoute(pathname, accessLevel);
 
@@ -43,7 +46,7 @@ export function PartnerShell({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="glass sticky top-0 z-30 border-b border-ecopet-gray/10 px-4 py-3 lg:hidden dark:border-white/10">
-          <p className="overline-text text-ecopet-gray/70">Parceiro EccoPet</p>
+          <p className="overline-text text-ecopet-gray/70">{t("pnl.partnerShell.parceiroEccopet")}</p>
           <p className="truncate font-display text-base font-semibold text-ecopet-dark dark:text-white">
             {businessName}
           </p>

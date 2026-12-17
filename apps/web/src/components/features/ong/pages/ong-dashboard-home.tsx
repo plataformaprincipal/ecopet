@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -32,6 +34,7 @@ export function OngDashboardHome({
   verificationStatus,
   accessLevel,
 }: OngDashboardHomeProps) {
+  const { t } = useTranslation();
   const [summary, setSummary] = useState<OngDashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -59,7 +62,7 @@ export function OngDashboardHome({
     <div className="space-y-8" data-testid="ong-ops-dashboard">
       <OngPageHeader
         title={`Olá, ${firstName}`}
-        description="Painel da sua ONG ou protetor — acompanhe animais, adoções, mensagens e publicações."
+        description={t("pnl.ongDashboardHome.painelDaSuaOngOu")}
         actions={
           <OngStatusBadge
             accountStatus={accountStatus}
@@ -96,18 +99,18 @@ export function OngDashboardHome({
         {canPublish ? (
           <>
             <Button asChild size="sm">
-              <Link href="/ong/adocoes">Cadastrar animal</Link>
+              <Link href="/ong/adocoes">{t("pnl.ongDashboardHome.cadastrarAnimal")}</Link>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <Link href="/ong/comunidade">Criar publicação</Link>
+              <Link href="/ong/comunidade">{t("pnl.ongDashboardHome.criarPublicacao")}</Link>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <Link href="/ong/adocoes">Ver solicitações</Link>
+              <Link href="/ong/adocoes">{t("pnl.ongDashboardHome.verSolicitacoes")}</Link>
             </Button>
           </>
         ) : (
           <Button asChild size="sm">
-            <Link href="/ong/perfil-gestao">Completar perfil</Link>
+            <Link href="/ong/perfil-gestao">{t("pnl.ongDashboardHome.completarPerfil")}</Link>
           </Button>
         )}
         <Button asChild size="sm" variant="ghost">
@@ -122,7 +125,7 @@ export function OngDashboardHome({
         <section className="space-y-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-zinc-500">
             <Sparkles className="h-4 w-4" aria-hidden />
-            Recomendações
+            {t("pnl.ongDashboardHome.recomendacoes")}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {summary.insights.slice(0, 4).map((rec) => (
@@ -144,7 +147,7 @@ export function OngDashboardHome({
         {!summary || summary.recentAnimals.length === 0 ? (
           <OngEmptyState
             icon={PawPrint}
-            title="Nenhum animal cadastrado"
+            title={t("pnl.ongDashboardHome.nenhumAnimalCadastrado")}
             description={
               canPublish
                 ? "Cadastre animais disponíveis para adoção e acompanhe o status aqui."

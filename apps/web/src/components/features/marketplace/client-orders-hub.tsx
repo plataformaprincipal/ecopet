@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -88,6 +90,7 @@ function badgeVariant(label: string): "success" | "warning" | "destructive" | "s
 }
 
 export function ClientOrdersHub({ mode = "list", orderId }: { mode?: "list" | "detail"; orderId?: string }) {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<OrderView[]>([]);
   const [order, setOrder] = useState<OrderView | null>(null);
   const [loading, setLoading] = useState(true);
@@ -137,18 +140,18 @@ export function ClientOrdersHub({ mode = "list", orderId }: { mode?: "list" | "d
     });
   }, [orders, filter, query]);
 
-  if (loading) return <p className="text-sm text-muted-foreground">Carregando pedidos...</p>;
+  if (loading) return <p className="text-sm text-muted-foreground">{t("pnl.clientOrdersHub.carregandoPedidos")}</p>;
 
   if (mode === "detail") {
-    if (!order) return <p className="text-sm">Pedido não encontrado.</p>;
+    if (!order) return <p className="text-sm">{t("pnl.clientOrdersHub.pedidoNaoEncontrado")}</p>;
     return <OrderDetailCard order={order} receiptOpen={receiptOpen} setReceiptOpen={setReceiptOpen} />;
   }
 
   if (orders.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-[var(--ep-border)] px-5 py-12 text-center">
-        <p className="text-base font-semibold text-[var(--ep-fg)]">Você ainda não possui pedidos.</p>
-        <p className="mt-1 text-sm text-muted-foreground">Explore o marketplace ou conheça as ferramentas EccoPet AI.</p>
+        <p className="text-base font-semibold text-[var(--ep-fg)]">{t("pnl.clientOrdersHub.voceAindaNaoPossuiPedidos")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t("pnl.clientOrdersHub.exploreOMarketplaceOuConheca")}</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Button asChild>
             <Link href="/marketplace">Explorar marketplace</Link>
@@ -166,8 +169,8 @@ export function ClientOrdersHub({ mode = "list", orderId }: { mode?: "list" | "d
       <Input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Buscar número, produto, serviço ou vendedor"
-        aria-label="Buscar pedidos"
+        placeholder={t("pnl.clientOrdersHub.buscarNumeroProdutoServicoOu")}
+        aria-label={t("pnl.clientOrdersHub.buscarPedidos")}
       />
       <div className="flex flex-wrap gap-2">
         {CLIENT_ORDER_FILTERS.map((tab) => (
@@ -183,7 +186,7 @@ export function ClientOrdersHub({ mode = "list", orderId }: { mode?: "list" | "d
       </div>
       {visible.length === 0 ? (
         <p className="rounded-2xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhum pedido neste filtro.
+          {t("pnl.clientOrdersHub.nenhumPedidoNesteFiltro")}
         </p>
       ) : (
         visible.map((row) => <OrderCard key={row.id} order={row} />)
@@ -193,12 +196,13 @@ export function ClientOrdersHub({ mode = "list", orderId }: { mode?: "list" | "d
 }
 
 function OrderCard({ order }: { order: OrderView }) {
+  const { t } = useTranslation();
   return (
     <Card className="overflow-hidden rounded-2xl border-[var(--ep-border)] shadow-sm">
       <CardContent className="space-y-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-lg font-semibold">Pedido #{order.orderNumber}</p>
+            <p className="text-lg font-semibold">{t("pnl.clientOrdersHub.pedido")}{order.orderNumber}</p>
             <p className="text-xs text-muted-foreground">{when(order.createdAt)}</p>
           </div>
           <div className="flex flex-wrap justify-end gap-2">
@@ -215,7 +219,7 @@ function OrderCard({ order }: { order: OrderView }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ep-border)] pt-3">
           <p className="text-sm font-semibold">{money(Number(order.total))}</p>
           <Button asChild size="sm" variant="outline">
-            <Link href={`/dashboard/client/orders/${order.id}`}>Ver detalhes</Link>
+            <Link href={`/dashboard/client/orders/${order.id}`}>{t("pnl.clientOrdersHub.verDetalhes")}</Link>
           </Button>
         </div>
       </CardContent>
@@ -224,6 +228,7 @@ function OrderCard({ order }: { order: OrderView }) {
 }
 
 function ItemRow({ item }: { item: OrderItemView }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-xl bg-[var(--surface-muted)] px-3 py-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -235,7 +240,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
           <p className="mt-1 text-xs">{item.operationalLabel}</p>
           {item.entitlement ? (
             <p className="mt-1 text-[11px] text-muted-foreground">
-              Comprado em {when(item.entitlement.purchasedAt)}
+              {t("pnl.clientOrdersHub.compradoEm")} {when(item.entitlement.purchasedAt)}
               {item.entitlement.activatedAt ? ` · ativado em ${when(item.entitlement.activatedAt)}` : ""}
               {item.entitlement.expiresAt ? ` · válido até ${when(item.entitlement.expiresAt)}` : ""}
               {item.entitlement.usageLimit > 0 ? ` · usos restantes ${item.entitlement.remaining}/${item.entitlement.usageLimit}` : ""}
@@ -247,7 +252,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
             <Link href={item.cta.href}>{item.cta.label}</Link>
           </Button>
         ) : item.releasing ? (
-          <Badge variant="warning">Liberando seu acesso...</Badge>
+          <Badge variant="warning">{t("pnl.clientOrdersHub.liberandoSeuAcesso")}</Badge>
         ) : null}
       </div>
     </div>
@@ -263,12 +268,13 @@ function OrderDetailCard({
   receiptOpen: boolean;
   setReceiptOpen: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Card className="rounded-2xl">
       <CardContent className="space-y-4 p-5 text-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-lg font-semibold">Pedido #{order.orderNumber}</p>
+            <p className="text-lg font-semibold">{t("pnl.clientOrdersHub.pedido")}{order.orderNumber}</p>
             <p className="text-xs text-muted-foreground">{when(order.createdAt)}</p>
           </div>
           <div className="flex flex-wrap justify-end gap-2">
@@ -278,7 +284,7 @@ function OrderDetailCard({
           </div>
         </div>
         <p>
-          <strong>Valor:</strong> {money(Number(order.total))}
+          <strong>{t("pnl.clientOrdersHub.valor")}</strong> {money(Number(order.total))}
         </p>
         {order.paymentMethodLabel ? (
           <p>
@@ -293,7 +299,7 @@ function OrderDetailCard({
             <strong>Rastreio:</strong>{" "}
             {order.trackingUrl ? (
               <a className="text-ecopet-green underline" href={order.trackingUrl} target="_blank" rel="noreferrer">
-                Rastrear pedido
+                {t("pnl.clientOrdersHub.rastrearPedido")}
               </a>
             ) : (
               `${order.carrierName ?? ""} ${order.trackingCode}`
@@ -307,10 +313,10 @@ function OrderDetailCard({
             </Button>
             {receiptOpen ? (
               <div className="mt-3 space-y-1 rounded-xl border border-[var(--ep-border)] p-3 text-xs">
-                <p>Pedido interno: {order.receipt.orderNumber}</p>
-                <p>ID do pedido: {order.receipt.orderId}</p>
-                {order.receipt.paymentId ? <p>ID do pagamento: {order.receipt.paymentId}</p> : null}
-                <p>Valor: {money(order.receipt.amount)}</p>
+                <p>{t("pnl.clientOrdersHub.pedidoInterno")} {order.receipt.orderNumber}</p>
+                <p>{t("pnl.clientOrdersHub.idDoPedido")} {order.receipt.orderId}</p>
+                {order.receipt.paymentId ? <p>{t("pnl.clientOrdersHub.idDoPagamento")} {order.receipt.paymentId}</p> : null}
+                <p>{t("pnl.clientOrdersHub.valor")} {money(order.receipt.amount)}</p>
                 <p>Forma: {order.receipt.paymentMethod ?? "—"}</p>
                 <p>Data: {when(order.receipt.paidAt)}</p>
                 <p>Vendedor: {order.receipt.seller}</p>
@@ -324,7 +330,7 @@ function OrderDetailCard({
           </Button>
         ) : null}
         <Button asChild variant="ghost">
-          <Link href="/dashboard/client/orders">Voltar</Link>
+          <Link href="/dashboard/client/orders">{t("pnl.clientOrdersHub.voltar")}</Link>
         </Button>
       </CardContent>
     </Card>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
@@ -15,6 +17,7 @@ import { Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ProductsPageContent() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const catParam = searchParams.get("cat") ?? "";
   const subParam = searchParams.get("sub");
@@ -49,7 +52,7 @@ export function ProductsPageContent() {
             onClick={() => setCategory("")}
             className={cn("rounded-full px-3 py-1.5 text-xs font-semibold", !category ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}
           >
-            Todos
+            {t("pnl.productsPageContent.todos")}
           </button>
           {PRODUCT_CATEGORIES.map((c) => (
             <button
@@ -63,14 +66,14 @@ export function ProductsPageContent() {
           ))}
         </div>
         <Button variant="outline" size="sm" onClick={() => setSearchPanelOpen(true)}>
-          <SlidersHorizontal className="h-4 w-4" /> Filtros
+          <SlidersHorizontal className="h-4 w-4" /> {t("pnl.productsPageContent.filtros")}
         </Button>
       </div>
 
       {loading ? (
         <MarketplaceGridSkeleton />
       ) : filtered.length === 0 ? (
-        <EmptyState icon={Package} title="Nenhum produto encontrado" description="Tente alterar os filtros ou categoria." />
+        <EmptyState icon={Package} title={t("pnl.productsPageContent.nenhumProdutoEncontrado")} description={t("pnl.productsPageContent.tenteAlterarOsFiltrosOu")} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((p) => <ProductCard key={p.id} product={p} />)}

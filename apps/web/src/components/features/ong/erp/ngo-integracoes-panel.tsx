@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NgoErpModulePanel } from "./ngo-erp-module-panel";
@@ -14,6 +16,7 @@ type IntegrationRow = {
 };
 
 export function NgoIntegracoesPanel() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<IntegrationRow[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [loadingId, setLoadingId] = useState<string | null>(null);
@@ -77,7 +80,7 @@ export function NgoIntegracoesPanel() {
     <div className="space-y-4">
       <NgoErpModulePanel config={NGO_ERP_MODULE_CONFIG.integracoes} />
       <section className="mx-4 mb-6 rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card sm:mx-6">
-        <h2 className="mb-3 font-semibold">Ações de integração</h2>
+        <h2 className="mb-3 font-semibold">{t("pnl.ngoIntegracoesPanel.acoesDeIntegracao")}</h2>
         {feedback ? <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{feedback}</p> : null}
         <div className="space-y-2">
           {rows.map((row) => (
