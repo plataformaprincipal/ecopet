@@ -1935,7 +1935,9 @@
       "title": "Idioma da interface",
       "autoTranslate": "Tradução automática via API",
       "autoTranslateNote": "Idiomas sem bundle local usam tradução automática (OpenAI/DeepL/Google). Cache local aplicado."
-    }
+    },
+    "postImageBy": "Imagem da publicação de {name}",
+    "storyBy": "Story de {name}"
   },
   "lang": {
     "header": {

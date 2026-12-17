@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/site-url";
 
-const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL ||
-  process.env.NEXTAUTH_URL ||
-  "https://ecopet-web.vercel.app";
+const APP_URL = SITE_URL;
 
 // Rotas públicas estáticas. Rotas dinâmicas (produtos, pets, ONGs) podem ser
 // adicionadas posteriormente via consultas, mantendo este arquivo simples.

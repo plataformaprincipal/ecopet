@@ -68,7 +68,7 @@ export function StoryViewer({ storyId }: { storyId: string }) {
             {media && isVideo ? (
               <video src={media} controls autoPlay className="max-h-[80vh] w-full object-contain" />
             ) : media ? (
-              <Image src={media} alt="" width={720} height={1280} className="max-h-[80vh] w-full object-contain" unoptimized />
+              <Image src={media} alt={t("a11y.storyBy", { name: story.author.name })} width={720} height={1280} className="max-h-[80vh] w-full object-contain" unoptimized />
             ) : null}
           </div>
           {story.content ? <p className="text-sm text-[var(--ep-fg)]">{story.content}</p> : null}

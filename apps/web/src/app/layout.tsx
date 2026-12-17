@@ -23,11 +23,12 @@ import { ForegroundNotificationListener } from "@/components/notifications/foreg
 import { GoogleAnalyticsProvider } from "@/providers/google-analytics-provider";
 import { GoogleTagManagerProvider } from "@/providers/google-tag-manager-provider";
 import { ConsentBanner } from "@/components/shared/consent/consent-banner";
+import { SITE_URL } from "@/lib/seo/site-url";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", weight: ["500", "600", "700", "800"] });
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || "https://ecopet-web.vercel.app";
+const APP_URL = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
@@ -46,13 +47,11 @@ export const metadata: Metadata = {
     title: "EccoPet — Tudo para a vida do seu pet, em um só lugar",
     description:
       "Compras, serviços, saúde, comunidade, adoção e inteligência artificial conectados pela EccoPet.",
-    images: [{ url: "/brand/ecopet-logo.png", width: 512, height: 512, alt: "EccoPet" }],
-  },
+      },
   twitter: {
     card: "summary_large_image",
     title: "EccoPet — Tudo para a vida do seu pet, em um só lugar",
     description: "Compras, serviços, saúde, comunidade, adoção e IA conectados pela EccoPet.",
-    images: ["/brand/ecopet-logo.png"],
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",

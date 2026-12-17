@@ -92,7 +92,7 @@ export function SavedPageContent() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {posts.map((post) => (
               <Link key={post.id} href={`/social/post/${post.id}`} className="relative aspect-square overflow-hidden rounded-xl">
-                {post.media[0] && <Image src={post.media[0].url} alt="" fill className="object-cover" />}
+                {post.media[0] && <Image src={post.media[0].url} alt={t("a11y.postImageBy", { name: post.author.name })} fill className="object-cover" />}
                 <div className="absolute inset-0 bg-black/20" />
                 <p className="absolute bottom-2 left-2 right-2 truncate text-xs font-semibold text-white">{post.author.name}</p>
               </Link>
