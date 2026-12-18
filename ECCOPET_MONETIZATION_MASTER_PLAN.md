@@ -801,6 +801,7 @@ Passos 1–5 e 8 existem e foram testados nas suítes foundation. Passos 6–7 e
 
 | # | Pendência | Dono |
 |---|---|---|
+| 0 | ~~Fechar acesso anon/authenticated (migração `20261218210000_lockdown_data_api`)~~ — aplicada em produção 18/12/2026 com OK do dono. | Feito |
 | 1 | ~~Aplicar a migração `20261218200000_monetization_registry` em produção~~ — feito em 18/12/2026 com OK do dono (Supabase `ecopet`, tabelas com RLS ligado). | Feito |
 | 2 | Criar e ativar o draft "política 12%" em `/admin/pricing` | Admin |
 | 3 | ~~Decidir preço das 13 ferramentas AI_* e do Plano~~ — dono decidiu: tabela vale para tudo. Falta o Admin aplicar SKU a SKU em `/admin/monetizacao` (ver 3.1). | Admin |
@@ -851,5 +852,13 @@ Auditoria somente leitura no projeto de produção `ecopet` (`rzzchclcvbhyuchshs
 | Chaves no repositório (público) | Nenhuma chave `service_role`/JWT do Supabase encontrada no código nem no histórico |
 | Uso da Data API pelo app | Nenhum: o app só acessa o banco via Prisma como `postgres` (dono, BYPASSRLS); Storage usaria `service_role` (BYPASSRLS) |
 
-Correção: migração `20261218210000_lockdown_data_api` (revoga tudo de `anon`/`authenticated` em tabelas, sequências e funções de `public`, revoga os privilégios padrão e liga RLS sem políticas em todas as tabelas). Não altera dados. `rollback.sql` restaura o estado anterior; `verify.sql` confere. Teste de regressão local (Postgres com papéis `anon`/`authenticated` e os mesmos grants): antes `anon` lia `User`; depois "permission denied"; 0 tabelas sem RLS; 0 grants; o dono continua lendo e escrevendo; testes de automações, pricing (24) e IA (59) passam com RLS ligado. Migração idempotente (reaplicada sem erro). **Aplicação em produção aguarda autorização do dono.**
+Correção: migração `20261218210000_lockdown_data_api` (revoga tudo de `anon`/`authenticated` em tabelas, sequências e funções de `public`, revoga os privilégios padrão e liga RLS sem políticas em todas as tabelas). Não altera dados. `rollback.sql` restaura o estado anterior; `verify.sql` confere. Teste de regressão local (Postgres com papéis `anon`/`authenticated` e os mesmos grants): antes `anon` lia `User`; depois "permission denied"; 0 tabelas sem RLS; 0 grants; o dono continua lendo e escrevendo; testes de automações, pricing (24) e IA (59) passam com RLS ligado. Migração idempotente (reaplicada sem erro). **Aplicada em produção em 18/12/2026 às 17:22 (horário de Fortaleza), com autorização do dono.** Antes: 3766 grants (269 tabelas × 7 privilégios × 2 papéis, hash `9a8fa994…`), 266 tabelas sem RLS. Depois: 0 grants, 0 tabelas sem RLS, `SET ROLE anon` → "permission denied for table User", advisor ERROR `rls_disabled_in_public` zerado (restou só o INFO `rls_enabled_no_policy`, que é o bloqueio intencional), migração registrada em `_prisma_migrations`. O site seguiu normal: `/api/ai-commerce/catalog` respondeu 200 lendo o banco, sem erros de runtime na Vercel nos 15 minutos seguintes.
+
+## 12. Compras pagas sem entrega (levantamento em produção, 18/12/2026)
+
+Consulta somente leitura no banco de produção:
+- Pagamentos reais (ambiente `production`): **1**, de R$ 14,90 (AI_ECCOVET_EXAMS, 06/10/2026). O acesso foi liberado (`AIEntitlement` AVAILABLE, ainda não usado) e a ferramenta está ativa e com executor real. Está operante.
+- Assinaturas One/Pro (`CatalogSubscription`, `CatalogEntitlement`, `Subscription`, `MembershipSubscription`): **0**. Nenhum cliente pagou por benefício que não é entregue.
+- Os outros 6 pagamentos aprovados são do ambiente de teste (agosto e outubro, ração). Um deles (pedido 6933608) tem pagamento de teste aprovado com o pedido ainda PENDING, mas é inconsistência de teste, sem dinheiro real.
+- Conclusão: não há compra paga inoperante para remediar hoje. O gate da etapa 1 impede que novas compras de SKUs sem entrega aconteçam.
 
