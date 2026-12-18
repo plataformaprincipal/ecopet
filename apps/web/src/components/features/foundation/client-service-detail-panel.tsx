@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -10,6 +12,7 @@ import { fetchWithTimeout } from "@/lib/http/fetch-with-timeout";
 type LoadState = "loading" | "success" | "empty" | "error";
 
 export function ClientServiceDetailPanel() {
+  const { t } = useTranslation();
   const params = useParams();
   const serviceId = String(params.serviceId);
   const [service, setService] = useState<Record<string, unknown> | null>(null);
@@ -43,16 +46,16 @@ export function ClientServiceDetailPanel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [serviceId]);
 
-  if (state === "loading") return <p className="text-sm">Carregando...</p>;
+  if (state === "loading") return <p className="text-sm">{t("fnd.clientServiceDetailPanel.carregando")}</p>;
   if (state === "error" || state === "empty" || !service) {
     return (
       <div className="space-y-3 text-sm">
         <p className="text-red-600">{error || "Serviço não encontrado."}</p>
         <Button size="sm" variant="outline" onClick={load}>
-          Tentar novamente
+          {t("fnd.clientServiceDetailPanel.tentarNovamente")}
         </Button>
         <Button asChild variant="ghost" size="sm">
-          <Link href="/dashboard/client/services">Voltar</Link>
+          <Link href="/dashboard/client/services">{t("fnd.clientServiceDetailPanel.voltar")}</Link>
         </Button>
       </div>
     );
@@ -63,12 +66,12 @@ export function ClientServiceDetailPanel() {
       <CardContent className="space-y-3 p-4 text-sm">
         <p className="text-lg font-medium">{String(service.name)}</p>
         <p>{String(service.description)}</p>
-        <p>Preço: R$ {Number(service.price).toFixed(2)}</p>
+        <p>{t("fnd.clientServiceDetailPanel.precoR")} {Number(service.price).toFixed(2)}</p>
         <Button asChild>
           <Link href={`/dashboard/client/appointments/new?serviceId=${serviceId}`}>Agendar</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/dashboard/client/services">Voltar</Link>
+          <Link href="/dashboard/client/services">{t("fnd.clientServiceDetailPanel.voltar")}</Link>
         </Button>
       </CardContent>
     </Card>

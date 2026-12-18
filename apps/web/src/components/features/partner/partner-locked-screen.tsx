@@ -1,15 +1,18 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { PartnerEmptyState } from "./partner-empty-state";
 
 export function PartnerLockedScreen() {
+  const { t } = useTranslation();
   return (
     <PartnerEmptyState
       icon={Lock}
-      title="Recurso disponível após aprovação"
-      description="Complete seu cadastro e aguarde a análise da equipe EccoPet para acessar esta área."
+      title={t("pnl.partnerLockedScreen.recursoDisponivelAposAprovacao")}
+      description={t("pnl.partnerLockedScreen.completeSeuCadastroEAguarde")}
       actionLabel="Ir para Perfil e Gestão"
       actionHref="/parceiro/perfil-gestao"
     />

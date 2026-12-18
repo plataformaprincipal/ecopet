@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ export function AdminEntityMapPanel({
   type: "partner" | "ong";
   title: string;
 }) {
+  const { t } = useTranslation();
   const [results, setResults] = useState<NearbyResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +72,7 @@ export function AdminEntityMapPanel({
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title={title}
-        description="Visualização administrativa. Lista textual disponível abaixo do mapa."
+        description={t("adm.adminEntityMapPanel.visualizacaoAdministrativaListaTextualDisponivel")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Localizações", href: "/admin/localizacoes" },
@@ -77,7 +80,7 @@ export function AdminEntityMapPanel({
         ]}
       >
         <Button asChild variant="outline">
-          <Link href="/admin/localizacoes">Voltar</Link>
+          <Link href="/admin/localizacoes">{t("adm.adminEntityMapPanel.voltar")}</Link>
         </Button>
       </AdminPageHeader>
 
@@ -86,7 +89,7 @@ export function AdminEntityMapPanel({
           {error}
         </p>
       ) : null}
-      {loading ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading ? <p className="text-sm text-muted-foreground">{t("adm.adminEntityMapPanel.carregando")}</p> : null}
       {!loading ? <NearbyResultsMap results={results} /> : null}
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { cn } from "@/lib/utils";
 import { MessageSquare } from "lucide-react";
 
@@ -19,8 +21,9 @@ type Props = {
 };
 
 export function AIConversationList({ items, selectedId, onSelect, className }: Props) {
+  const { t } = useTranslation();
   if (items.length === 0) {
-    return <p className="p-4 text-sm text-muted-foreground">Nenhuma conversa registrada.</p>;
+    return <p className="p-4 text-sm text-muted-foreground">{t("fnd.aiConversationList.nenhumaConversaRegistrada")}</p>;
   }
 
   return (

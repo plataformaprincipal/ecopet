@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Flame, Hash, TrendingUp, Users } from "lucide-react";
@@ -25,16 +27,17 @@ const FEED_CATEGORIES = [
 ];
 
 function TrendingSidebar({ hashtags }: { hashtags: Array<{ name: string; slug: string; usageCount: number }> }) {
+  const { t } = useTranslation();
   return (
-    <aside className="hidden space-y-4 xl:block" aria-label="Tendências">
+    <aside className="hidden space-y-4 xl:block" aria-label={t("fnd.publicSocialPage.tendencias")}>
       <div className="rounded-[20px] border border-zinc-200/80 bg-white/80 p-5 backdrop-blur-md dark:border-white/10 dark:bg-card">
         <h2 className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-white">
           <TrendingUp className="h-5 w-5 text-ecopet-green" aria-hidden />
-          Em alta
+          {t("fnd.publicSocialPage.emAlta")}
         </h2>
         <ul className="mt-4 space-y-3">
           {hashtags.length === 0 ? (
-            <li className="text-sm text-zinc-500">Nenhuma hashtag ainda.</li>
+            <li className="text-sm text-zinc-500">{t("fnd.publicSocialPage.nenhumaHashtagAinda")}</li>
           ) : (
             hashtags.map((h) => (
               <li key={h.slug}>
@@ -55,10 +58,10 @@ function TrendingSidebar({ hashtags }: { hashtags: Array<{ name: string; slug: s
       </div>
       <div className="rounded-[20px] bg-gradient-to-br from-ecopet-green to-emerald-700 p-5 text-white">
         <Users className="h-8 w-8 text-ecopet-yellow" aria-hidden />
-        <h3 className="mt-3 font-semibold">Faça parte da comunidade</h3>
-        <p className="mt-2 text-sm text-white/85">Publique, siga tutores e compartilhe momentos do seu pet.</p>
+        <h3 className="mt-3 font-semibold">{t("fnd.publicSocialPage.facaParteDaComunidade")}</h3>
+        <p className="mt-2 text-sm text-white/85">{t("fnd.publicSocialPage.publiqueSigaTutoresECompartilhe")}</p>
         <Button asChild size="sm" className="mt-4 rounded-xl bg-white text-ecopet-dark hover:bg-ecopet-cream">
-          <Link href="/cadastro">Criar conta grátis</Link>
+          <Link href="/cadastro">{t("fnd.publicSocialPage.criarContaGratis")}</Link>
         </Button>
       </div>
     </aside>
@@ -72,8 +75,9 @@ function CategoriesSidebar({
   activeId: string;
   onSelect: (id: string) => void;
 }) {
+  const { t } = useTranslation();
   return (
-    <aside className="hidden space-y-2 lg:block" aria-label="Categorias do feed">
+    <aside className="hidden space-y-2 lg:block" aria-label={t("fnd.publicSocialPage.categoriasDoFeed")}>
       <div className="rounded-[20px] border border-zinc-200/80 bg-white/80 p-4 backdrop-blur-md dark:border-white/10 dark:bg-card">
         <h2 className="mb-3 flex items-center gap-2 font-semibold text-zinc-900 dark:text-white">
           <Flame className="h-5 w-5 text-ecopet-yellow" aria-hidden />
@@ -101,6 +105,7 @@ function CategoriesSidebar({
 }
 
 function GuestSocialFeed() {
+  const { t } = useTranslation();
   const [category, setCategory] = useState("");
   const [posts, setPosts] = useState<ApiSocialPost[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -146,9 +151,9 @@ function GuestSocialFeed() {
 
       <div className="min-w-0 space-y-6">
         <header className="space-y-2">
-          <h1 className="font-display text-3xl font-bold text-zinc-900 dark:text-white">Comunidade Pet</h1>
+          <h1 className="font-display text-3xl font-bold text-zinc-900 dark:text-white">{t("fnd.publicSocialPage.comunidadePet")}</h1>
           <p className="text-zinc-500 dark:text-zinc-400">
-            Histórias reais, adoções e dicas — explore a rede social do EccoPet.
+            {t("fnd.publicSocialPage.historiasReaisAdocoesEDicas")}
           </p>
         </header>
 
@@ -167,8 +172,8 @@ function GuestSocialFeed() {
         ) : posts.length === 0 ? (
           <EmptyStatePremium
             icon={Users}
-            title="A comunidade está crescendo"
-            description="Ainda não há posts públicos. Seja o primeiro a compartilhar a história do seu pet."
+            title={t("fnd.publicSocialPage.aComunidadeEstaCrescendo")}
+            description={t("fnd.publicSocialPage.aindaNaoHaPostsPublicos")}
             actionLabel="Criar conta"
             actionHref="/cadastro"
           />

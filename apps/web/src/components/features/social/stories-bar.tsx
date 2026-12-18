@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,6 +16,7 @@ interface StoriesBarProps {
 }
 
 export function StoriesBar({ stories }: StoriesBarProps) {
+  const { t } = useTranslation();
   const { requireAuth } = useAuthGate();
   const [open, setOpen] = useState(false);
 
@@ -29,7 +32,7 @@ export function StoriesBar({ stories }: StoriesBarProps) {
             <Plus className="h-6 w-6 text-ecopet-green" />
           </div>
         </div>
-        <span className="max-w-[64px] truncate text-[10px] font-medium">Seu story</span>
+        <span className="max-w-[64px] truncate text-[10px] font-medium">{t("cli.storiesBar.seuStory")}</span>
       </button>
       {stories.map((story) => (
         <Link

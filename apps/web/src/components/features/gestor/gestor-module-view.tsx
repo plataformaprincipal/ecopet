@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AnalyticsCards } from "@/components/features/profile/shared/analytics-cards";
@@ -15,6 +17,7 @@ interface GestorModuleViewProps {
 }
 
 export function GestorModuleView({ moduleId, title, description }: GestorModuleViewProps) {
+  const { t } = useTranslation();
   const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,12 +64,12 @@ export function GestorModuleView({ moduleId, title, description }: GestorModuleV
         />
       )}
 
-      {renderModuleContent(moduleId, data)}
+      {renderModuleContent(moduleId, data, t)}
     </div>
   );
 }
 
-function renderModuleContent(moduleId: string, data: Record<string, unknown>) {
+function renderModuleContent(moduleId: string, data: Record<string, unknown>, t: ReturnType<typeof useTranslation>["t"]) {
   const listKeys = ["transactions", "reports", "partners", "documents", "robots", "conversations", "devices", "dispatches", "errors", "health", "departments", "team", "projects", "campaigns", "pipeline", "sectors"];
 
   for (const key of listKeys) {
@@ -107,7 +110,7 @@ function renderModuleContent(moduleId: string, data: Record<string, unknown>) {
   return (
     <Card>
       <CardContent className="p-6 text-sm text-ecopet-gray">
-        Módulo operacional conectado ao backend EccoPet. Dados persistidos em banco de dados com auditoria e permissões RBAC.
+        {t("etc.gestorModuleView.moduloOperacionalConectadoAoBackend")}
       </CardContent>
     </Card>
   );

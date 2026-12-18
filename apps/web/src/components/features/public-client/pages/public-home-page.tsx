@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import {
   Calendar,
@@ -69,13 +70,13 @@ export function PublicHomePage() {
     <div className="space-y-12">
       <PublicHero
         badge="Ecossistema pet"
-        title="Tudo o que seu pet precisa, em um só lugar"
+        title={<T k="fnd.publicHomePage.tudoOQueSeuPet" />}
         subtitle="EccoPet conecta tutores, parceiros e ONGs em uma plataforma premium para cuidar, comprar, agendar e acompanhar a rotina do seu pet."
       />
 
       <section aria-labelledby="beneficios-heading">
         <h2 id="beneficios-heading" className="font-display text-xl font-semibold text-zinc-900 dark:text-white">
-          O que você encontra no EccoPet
+          <T k="fnd.publicHomePage.oQueVoceEncontraNo" />
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map(({ icon: Icon, title, description, href }) => (
@@ -116,8 +117,8 @@ export function PublicHomePage() {
       </section>
 
       <PublicCTASection
-        title="Pronto para entrar no ecossistema?"
-        description="Explore gratuitamente ou crie sua conta para desbloquear Meu Pet, pedidos e agenda completa."
+        title={<T k="fnd.publicHomePage.prontoParaEntrarNoEcossistema" />}
+        description={<T k="fnd.publicHomePage.exploreGratuitamenteOuCrieSua" />}
         primaryLabel="Criar conta"
         primaryHref="/cadastro"
         secondaryLabel="Explorar sem cadastro"

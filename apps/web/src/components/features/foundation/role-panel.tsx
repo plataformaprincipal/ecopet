@@ -1,3 +1,5 @@
+import type React from "react";
+import { T } from "@/components/shared/i18n/t";
 import type { SafeUser } from "@/lib/auth";
 import { formatUserRole } from "@/lib/auth/format-user-role";
 import { getClientDisplayUsername, getFirstName } from "@/lib/validation/full-name";
@@ -9,7 +11,7 @@ import { LogoutButton } from "@/components/shared/auth/logout-button";
 interface FoundationRolePanelProps {
   user: SafeUser;
   title: string;
-  description: string;
+  description: React.ReactNode;
 }
 
 export function FoundationRolePanel({ user, title, description }: FoundationRolePanelProps) {
@@ -30,7 +32,7 @@ export function FoundationRolePanel({ user, title, description }: FoundationRole
       <div className="mx-auto max-w-2xl space-y-4 p-6">
         {isClient && (
           <p className="text-xl font-semibold text-green-800" aria-label={`Saudação: Olá, ${getFirstName(user.name)}`}>
-            Olá, {getFirstName(user.name)}
+            <T k="fnd.rolePanel.ola" /> {getFirstName(user.name)}
           </p>
         )}
         <Card>
@@ -40,20 +42,20 @@ export function FoundationRolePanel({ user, title, description }: FoundationRole
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <p>
-              <strong>Usuário:</strong> {isClient ? displayUsername : user.name}
+              <strong><T k="fnd.rolePanel.usuario" /></strong> {isClient ? displayUsername : user.name}
             </p>
             <p>
-              <strong>E-mail:</strong> {user.email}
+              <strong><T k="fnd.rolePanel.eMail" /></strong> {user.email}
             </p>
             <p>
-              <strong>Perfil:</strong> {formatUserRole(user.role)}
+              <strong><T k="fnd.rolePanel.perfil" /></strong> {formatUserRole(user.role)}
             </p>
             <p>
-              <strong>Status da conta:</strong> {statusLabel}
+              <strong><T k="fnd.rolePanel.statusDaConta" /></strong> {statusLabel}
             </p>
             {user.partnerProfile && (
               <p>
-                <strong>Parceiro:</strong> {user.partnerProfile.businessName}
+                <strong><T k="fnd.rolePanel.parceiro" /></strong> {user.partnerProfile.businessName}
               </p>
             )}
             {user.ongProfile && (
@@ -62,7 +64,7 @@ export function FoundationRolePanel({ user, title, description }: FoundationRole
               </p>
             )}
             <p className="text-muted-foreground pt-2">
-              Os módulos deste painel serão implementados nas próximas etapas de desenvolvimento.
+              <T k="fnd.rolePanel.osModulosDestePainelSerao" />
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild variant="default">
@@ -74,24 +76,24 @@ export function FoundationRolePanel({ user, title, description }: FoundationRole
                       : user.role === "ONG"
                         ? "/dashboard/ong/profile"
                         : "/perfil"
-                }>Meu perfil</Link>
+                }><T k="fnd.rolePanel.meuPerfil" /></Link>
               </Button>
               {user.role === "CLIENT" && (
                 <>
                   <Button asChild variant="outline"><Link href="/dashboard/client/pets">Meus pets</Link></Button>
-                  <Button asChild variant="outline"><Link href="/servicos">Serviços</Link></Button>
-                  <Button asChild variant="outline"><Link href="/produtos">Produtos</Link></Button>
+                  <Button asChild variant="outline"><Link href="/servicos"><T k="fnd.rolePanel.servicos" /></Link></Button>
+                  <Button asChild variant="outline"><Link href="/produtos"><T k="fnd.rolePanel.produtos" /></Link></Button>
                   <Button asChild variant="outline"><Link href="/dashboard/client/appointments">Agendamentos</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/client/orders">Pedidos</Link></Button>
-                  <Button asChild variant="outline"><Link href="/carrinho">Carrinho</Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/client/orders"><T k="fnd.rolePanel.pedidos" /></Link></Button>
+                  <Button asChild variant="outline"><Link href="/carrinho"><T k="fnd.rolePanel.carrinho" /></Link></Button>
                 </>
               )}
               {user.role === "PARTNER" && user.accountStatus !== "SUSPENDED" && user.accountStatus !== "REJECTED" && (
                 <>
-                  <Button asChild variant="outline"><Link href="/dashboard/partner/services">Serviços</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/partner/products">Produtos</Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/partner/services"><T k="fnd.rolePanel.servicos" /></Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/partner/products"><T k="fnd.rolePanel.produtos" /></Link></Button>
                   <Button asChild variant="outline"><Link href="/dashboard/partner/inventory">Estoque</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/partner/orders">Pedidos</Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/partner/orders"><T k="fnd.rolePanel.pedidos" /></Link></Button>
                   <Button asChild variant="outline"><Link href="/dashboard/partner/availability">Disponibilidade</Link></Button>
                   <Button asChild variant="outline"><Link href="/dashboard/partner/appointments">Agendamentos</Link></Button>
                 </>
@@ -99,14 +101,14 @@ export function FoundationRolePanel({ user, title, description }: FoundationRole
               {user.role === "ADMIN" && (
                 <>
                   <Button asChild variant="outline"><Link href="/dashboard/admin/accounts">Contas</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/admin/products">Produtos</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/admin/orders">Pedidos</Link></Button>
-                  <Button asChild variant="outline"><Link href="/dashboard/admin/reviews">Avaliações</Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/admin/products"><T k="fnd.rolePanel.produtos" /></Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/admin/orders"><T k="fnd.rolePanel.pedidos" /></Link></Button>
+                  <Button asChild variant="outline"><Link href="/dashboard/admin/reviews"><T k="fnd.rolePanel.avaliacoes" /></Link></Button>
                   <Button asChild variant="outline"><Link href="/dashboard/admin/audit-logs">Auditoria</Link></Button>
                 </>
               )}
               <Button asChild variant="outline">
-                <Link href="/configuracoes">Configurações</Link>
+                <Link href="/configuracoes"><T k="fnd.rolePanel.configuracoes" /></Link>
               </Button>
               <LogoutButton />
             </div>

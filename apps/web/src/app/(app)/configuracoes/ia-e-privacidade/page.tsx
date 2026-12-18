@@ -13,6 +13,7 @@ type Settings = {
 };
 
 export default function AiPrivacySettingsPage() {
+  const { t } = useTranslation();
   const { locale } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -66,20 +67,20 @@ export default function AiPrivacySettingsPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-4 md:p-8">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">IA e privacidade</h1>
+        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">{t("etc.page.iaEPrivacidade")}</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Controle histórico, recomendações personalizadas e exportação dos seus dados de IA (LGPD).
+          {t("etc.page.controleHistoricoRecomendacoesPersonalizadasE")}
         </p>
       </header>
 
       <AIPrivacyNotice locale={locale} />
 
       {!settings ? (
-        <p className="text-sm text-zinc-500">Carregando…</p>
+        <p className="text-sm text-zinc-500">{t("etc.page.carregando3")}</p>
       ) : (
         <div className="space-y-4 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
           <label className="flex items-center justify-between gap-4 text-sm">
-            <span>Salvar histórico de conversas</span>
+            <span>{t("etc.page.salvarHistoricoDeConversas")}</span>
             <input
               type="checkbox"
               checked={settings.historyEnabled}
@@ -88,7 +89,7 @@ export default function AiPrivacySettingsPage() {
             />
           </label>
           <label className="flex items-center justify-between gap-4 text-sm">
-            <span>Recomendações personalizadas</span>
+            <span>{t("etc.page.recomendacoesPersonalizadas")}</span>
             <input
               type="checkbox"
               checked={settings.personalizedRecommendations}
@@ -106,7 +107,7 @@ export default function AiPrivacySettingsPage() {
             />
           </label>
           <label className="flex items-center justify-between gap-4 text-sm">
-            <span>Retenção (dias)</span>
+            <span>{t("etc.page.retencaoDias")}</span>
             <input
               type="number"
               min={7}

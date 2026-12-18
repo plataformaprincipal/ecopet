@@ -1,6 +1,9 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
+import { CheckoutPolicies } from "@/components/features/marketplace/checkout-policies";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -24,6 +27,7 @@ type Cart = {
 };
 
 export function AiCheckoutPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [cart, setCart] = useState<Cart | null>(null);
   const [order, setOrder] = useState<{ orderId: string; total: number } | null>(null);
@@ -67,7 +71,7 @@ export function AiCheckoutPage() {
         router.push("/login?callbackUrl=/eccopet/checkout");
         return;
       }
-      setError(data.error?.message ?? "Não foi possível iniciar o pagamento.");
+      setError(data.error?.message ?? t("aic2.checkoutPage.naoFoiPossivelIniciarO"));
       return;
     }
     analyticsService.track(AiEvents.CHECKOUT_STARTED, {
@@ -78,23 +82,22 @@ export function AiCheckoutPage() {
     setOrder({ orderId: data.data.orderId, total: data.data.total });
   }
 
-  if (!cart) return <p className="p-8 text-sm text-muted-foreground">Carregando…</p>;
+  if (!cart) return <p className="p-8 text-sm text-muted-foreground">{t("aic.checkoutPage.carregando")}</p>;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-3xl font-semibold">Pagamento</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Serviços digitais EccoPet AI · Mercado Pago</p>
+      <p className="mt-2 text-sm text-muted-foreground">{t("aic.checkoutPage.servicosDigitaisEccopetAiMercado")}</p>
       {cart.mixed && (
         <p className="mt-4 rounded-lg border border-amber-300/50 bg-amber-50 p-3 text-sm dark:bg-amber-950/30">
-          Serviços digitais e produtos físicos são pagos em fluxos separados. Este checkout cobra apenas as
-          ferramentas de IA.
+          {t("aic.checkoutPage.servicosDigitaisEProdutosFisicos")}
         </p>
       )}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <section className="min-w-0">
           {!order && (
             <Button onClick={startPay} loading={busy} disabled={!aiItems.length}>
-              Ir para pagamento
+              {t("aic.checkoutPage.irParaPagamento")}
             </Button>
           )}
           {order && (
@@ -112,12 +115,12 @@ export function AiCheckoutPage() {
           )}
         </section>
         <aside className="rounded-2xl border border-black/5 p-5 dark:border-white/10">
-          <h2 className="font-semibold">Resumo do pedido</h2>
+          <h2 className="font-semibold">{t("aic.checkoutPage.resumoDoPedido")}</h2>
           <ul className="mt-4 space-y-3 text-sm">
             {aiItems.map((i) => (
               <li key={i.id}>
                 <p className="font-medium">{i.name}</p>
-                {i.petName && <p className="text-muted-foreground">Pet: {i.petName}</p>}
+                {i.petName && <p className="text-muted-foreground">{t("aic.checkoutPage.pet")} {i.petName}</p>}
                 <p>
                   {i.quantity} utilização · R$ {i.unitPrice.toFixed(2)}
                 </p>
@@ -125,11 +128,12 @@ export function AiCheckoutPage() {
             ))}
           </ul>
           <p className="mt-6 flex justify-between font-semibold">
-            <span>Total</span>
+            <span>{t("aic.checkoutPage.total")}</span>
             <span>R$ {(cart.aiSubtotal ?? 0).toFixed(2)}</span>
           </p>
+          <CheckoutPolicies className="mt-6 border-t border-black/5 pt-4 dark:border-white/10" />
           <Link href="/carrinho" className="mt-4 inline-block text-sm text-ecopet-green hover:underline">
-            Voltar ao carrinho
+            {t("aic.checkoutPage.voltarAoCarrinho")}
           </Link>
         </aside>
       </div>

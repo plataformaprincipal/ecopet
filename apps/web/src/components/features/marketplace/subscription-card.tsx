@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Image from "next/image";
 import { formatMpPrice } from "@/lib/marketplace/config";
 import { Button } from "@/components/ui/button";
@@ -11,6 +13,7 @@ interface SubscriptionCardProps {
 }
 
 export function SubscriptionCard({ plan }: SubscriptionCardProps) {
+  const { t } = useTranslation();
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 to-transparent">
       <div className="relative h-32 overflow-hidden">
@@ -31,7 +34,7 @@ export function SubscriptionCard({ plan }: SubscriptionCardProps) {
         </ul>
         <div className="mt-auto flex gap-2 pt-4">
           <Button size="sm" className="flex-1">Assinar</Button>
-          <Button size="sm" variant="outline">Detalhes</Button>
+          <Button size="sm" variant="outline">{t("pnl.subscriptionCard.detalhes")}</Button>
         </div>
         <p className="mt-2 text-[10px] text-ecopet-gray">Pause, altere ou cancele quando quiser</p>
       </div>

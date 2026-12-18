@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { X, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 
 export function AgroAiChat() {
+  const { t } = useTranslation();
   const { aiChatOpen, setAiChatOpen, aiMessages, sendAiMessage } = useAgroStore();
   const [input, setInput] = useState("");
 
@@ -34,7 +37,7 @@ export function AgroAiChat() {
         <div className="flex items-center justify-between border-b border-ecopet-gray/10 p-4">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-ecopet-yellow" />
-            <h2 className="font-display font-bold">Pergunte à IA Agro</h2>
+            <h2 className="font-display font-bold">{t("etc.agroAiChat.pergunteAIaAgro")}</h2>
           </div>
           <Button size="icon" variant="ghost" onClick={() => setAiChatOpen(false)}><X className="h-5 w-5" /></Button>
         </div>
@@ -46,14 +49,14 @@ export function AgroAiChat() {
           ))}
         </div>
         <div className="border-t border-ecopet-gray/10 p-4">
-          <p className="mb-2 text-xs font-semibold text-ecopet-gray">Perguntas rápidas</p>
+          <p className="mb-2 text-xs font-semibold text-ecopet-gray">{t("etc.agroAiChat.perguntasRapidas")}</p>
           <div className="mb-3 flex flex-wrap gap-1">
             {AI_QUICK_QUESTIONS.slice(0, 4).map((q) => (
               <button key={q} type="button" onClick={() => handleSend(q)} className="rounded-full bg-ecopet-green/10 px-2 py-1 text-[10px] hover:bg-ecopet-green/20">{q}</button>
             ))}
           </div>
           <div className="flex gap-2">
-            <Input placeholder="Digite sua pergunta..." value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSend()} />
+            <Input placeholder={t("etc.agroAiChat.digiteSuaPergunta")} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSend()} />
             <Button onClick={() => handleSend()}><Send className="h-4 w-4" /></Button>
           </div>
         </div>

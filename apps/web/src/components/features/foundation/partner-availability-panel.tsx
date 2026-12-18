@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,7 @@ import { Input } from "@/components/ui/input";
 const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 export function PartnerAvailabilityPanel() {
+  const { t } = useTranslation();
   const [slots, setSlots] = useState<{ weekday: number; startTime: string; endTime: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -39,13 +42,13 @@ export function PartnerAvailabilityPanel() {
     setError("");
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("fnd.partnerAvailabilityPanel.carregando")}</p>;
 
   return (
     <div className="space-y-4">
       {slots.length === 0 ? (
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhuma disponibilidade configurada.
+          {t("fnd.partnerAvailabilityPanel.nenhumaDisponibilidadeConfigurada")}
         </p>
       ) : (
         slots.map((s, i) => (
@@ -65,7 +68,7 @@ export function PartnerAvailabilityPanel() {
           </form>
         </CardContent>
       </Card>
-      <Button asChild variant="outline"><Link href="/dashboard/partner">Voltar</Link></Button>
+      <Button asChild variant="outline"><Link href="/dashboard/partner">{t("fnd.partnerAvailabilityPanel.voltar")}</Link></Button>
     </div>
   );
 }

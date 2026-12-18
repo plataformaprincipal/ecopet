@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +24,7 @@ type HealthPayload = {
 };
 
 export function AdminMessagingHealthPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<HealthPayload["health"] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,7 +91,7 @@ export function AdminMessagingHealthPanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Métricas</CardTitle>
+              <CardTitle className="text-base">{t("adm.adminMessagingHealthPanel.metricas")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <p>Conversas vinculadas TalkJS: {data.talkjsLinkedConversations}</p>

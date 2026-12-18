@@ -1,13 +1,16 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { AdminAiSection } from "@/components/features/admin/admin-ai-section";
 import { Badge } from "@/components/ui/badge";
 
 export default function AdminAiModelsPage() {
+  const { t } = useTranslation();
   return (
     <AdminAiSection
       title="Modelos"
-      description="Registro de modelos por provedor com capacidades e custos."
+      description={t("adm.page.registroDeModelosPorProvedor")}
       endpoint="/api/ai/models"
       render={(data) => {
         const models = (data as { models: { id: string; label: string; provider: string; contextWindow: number; streaming: boolean; vision: boolean; functionCalling: boolean; status: string }[] }).models ?? [];

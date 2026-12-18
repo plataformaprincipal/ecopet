@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -13,8 +14,8 @@ export default async function RejectedAccountPage() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
       <Card className="max-w-lg">
         <CardHeader>
-          <CardTitle>Cadastro não aprovado</CardTitle>
-          <CardDescription>Sua solicitação de acesso à EccoPet foi rejeitada.</CardDescription>
+          <CardTitle><T k="etc.page.cadastroNaoAprovado" /></CardTitle>
+          <CardDescription><T k="etc.page.suaSolicitacaoDeAcessoA" /></CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           {user.accountStatusReason ? (
@@ -22,10 +23,10 @@ export default async function RejectedAccountPage() {
               <strong>Motivo:</strong> {user.accountStatusReason}
             </p>
           ) : (
-            <p>Entre em contato com o suporte para mais informações.</p>
+            <p><T k="etc.page.entreEmContatoComO" /></p>
           )}
           <Button asChild variant="outline">
-            <Link href="/login">Voltar ao login</Link>
+            <Link href="/login"><T k="etc.page.voltarAoLogin2" /></Link>
           </Button>
         </CardContent>
       </Card>

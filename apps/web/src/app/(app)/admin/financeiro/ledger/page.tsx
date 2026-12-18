@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { UserRole } from "@prisma/client";
@@ -27,7 +28,7 @@ export default async function AdminFinanceLedgerPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">Financeiro — Ledger</h1>
         <div className="flex gap-3 text-sm">
-          <Link href="/admin/financeiro">Voltar</Link>
+          <Link href="/admin/financeiro"><T k="adm.page.voltar" /></Link>
           <Link href="/api/admin/financeiro/export?type=ledger">Exportar ledger CSV</Link>
         </div>
       </div>
@@ -42,18 +43,18 @@ export default async function AdminFinanceLedgerPage() {
           <p className="font-medium">R$ {report.receitaBrutaEccopet.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Parceiros (payable)</p>
+          <p className="text-muted-foreground"><T k="adm.page.parceirosPayable" /></p>
           <p className="font-medium">R$ {report.valoresParceiros.toFixed(2)}</p>
         </div>
         <div>
-          <p className="text-muted-foreground">Divergências</p>
+          <p className="text-muted-foreground"><T k="adm.page.divergencias" /></p>
           <p className="font-medium">{report.divergencias}</p>
         </div>
       </section>
       <p className="text-xs text-muted-foreground">{report.notes.gmvIsNotRevenue}</p>
 
       <section className="space-y-2">
-        <h2 className="font-medium">Lançamentos recentes</h2>
+        <h2 className="font-medium"><T k="adm.page.lancamentosRecentes" /></h2>
         <ul className="space-y-1 text-sm">
           {entries.map((e) => (
             <li key={e.id}>
@@ -61,7 +62,7 @@ export default async function AdminFinanceLedgerPage() {
               {e.partnerId ? ` — partner ${e.partnerId.slice(0, 8)}` : ""}
             </li>
           ))}
-          {entries.length === 0 && <li>Nenhum lançamento.</li>}
+          {entries.length === 0 && <li><T k="adm.page.nenhumLancamento" /></li>}
         </ul>
       </section>
 
@@ -88,14 +89,14 @@ export default async function AdminFinanceLedgerPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-medium">Divergências de conciliação</h2>
+        <h2 className="font-medium"><T k="adm.page.divergenciasDeConciliacao" /></h2>
         <ul className="space-y-1 text-sm">
           {recon.map((r) => (
             <li key={r.id}>
               {r.status} — payment {r.paymentId?.slice(0, 8) ?? "—"}
             </li>
           ))}
-          {recon.length === 0 && <li>Nenhuma divergência aberta.</li>}
+          {recon.length === 0 && <li><T k="adm.page.nenhumaDivergenciaAberta" /></li>}
         </ul>
       </section>
     </main>

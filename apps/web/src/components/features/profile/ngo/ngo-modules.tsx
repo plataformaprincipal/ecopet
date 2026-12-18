@@ -40,7 +40,7 @@ export function NGOOverviewModule() {
     <div className="space-y-6">
       {NGO_WIDGETS.length > 0 && <SmartWidgets widgets={NGO_WIDGETS} />}
       {NGO_IMPACT.reports.length > 0 && (
-        <ProfileSection title="Impacto social & transparência">
+        <ProfileSection title={t("cli.ngoModules.impactoSocialTransparencia")}>
           <ProfileList items={NGO_IMPACT.reports.map((r) => ({ label: r.title, value: r.status, badge: r.date }))} />
         </ProfileSection>
       )}
@@ -54,7 +54,7 @@ export function NGOOverviewModule() {
 export function NGOSocialModule() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Área Social" description="Feed, campanhas, adoções e eventos">
+    <ProfileSection title={t("cli.ngoModules.areaSocial")} description={t("cli.ngoModules.feedCampanhasAdocoesEEventos")}>
       {NGO_SOCIAL.length === 0 ? (
         <EmptyState icon={Heart} title={t("empty.posts.title")} description={t("empty.posts.description")} />
       ) : (
@@ -67,7 +67,7 @@ export function NGOSocialModule() {
 export function NGOOperationsPanel() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Área Operacional" description="Voluntários, agenda e processos">
+    <ProfileSection title={t("cli.ngoModules.areaOperacional")} description={t("cli.ngoModules.voluntariosAgendaEProcessos")}>
       {NGO_OPERATIONS.length === 0 ? (
         <EmptyState icon={Heart} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
       ) : (
@@ -81,7 +81,7 @@ export function NGORescueModule() {
   const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="Área de Resgate" description="Animais resgatados, triagem e adoção">
+      <ProfileSection title={t("cli.ngoModules.areaDeResgate")} description={t("cli.ngoModules.animaisResgatadosTriagemEAdocao")}>
         {NGO_RESCUE.length === 0 ? (
           <EmptyState icon={Heart} title={t("empty.pets.title")} description={t("empty.pets.description")} />
         ) : (
@@ -89,7 +89,7 @@ export function NGORescueModule() {
         )}
       </ProfileSection>
       {NGO_AI_INSIGHTS.length > 0 && (
-        <AIInsightsPanel insights={NGO_AI_INSIGHTS.filter(i => i.tag === "Resgate" || i.tag === "Adoção")} title="IA de Risco e Adoção" />
+        <AIInsightsPanel insights={NGO_AI_INSIGHTS.filter(i => i.tag === "Resgate" || i.tag === t("cli2.ngoModules.adocao"))} title={t("cli.ngoModules.iaDeRiscoEAdocao")} />
       )}
     </div>
   );
@@ -98,7 +98,7 @@ export function NGORescueModule() {
 export function NGODonationsModule() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Área de Doações" description="Arrecadação, metas e transparência">
+    <ProfileSection title={t("cli.ngoModules.areaDeDoacoes")} description={t("cli.ngoModules.arrecadacaoMetasETransparencia")}>
       {NGO_DONATIONS.length === 0 ? (
         <EmptyState icon={Heart} title={t("empty.admin.noData")} description={t("empty.admin.noData")} />
       ) : (

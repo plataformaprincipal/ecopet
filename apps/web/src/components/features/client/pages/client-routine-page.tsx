@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { CalendarClock, ListChecks } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -53,6 +55,7 @@ function categorize(reminder: RoutineReminder): string {
 }
 
 export function ClientRoutinePage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<RoutineData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -80,10 +83,10 @@ export function ClientRoutinePage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Rotina" description="Rotina inteligente do seu pet." />
+        <ClientPageHeader title="Rotina" description={t("cli.clientRoutinePage.rotinaInteligenteDoSeuPet")} />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientRoutinePage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -93,11 +96,11 @@ export function ClientRoutinePage() {
   if (data.petsCount === 0) {
     return (
       <div className="space-y-6">
-        <ClientPageHeader title="Rotina" description="Rotina inteligente do seu pet." />
+        <ClientPageHeader title="Rotina" description={t("cli.clientRoutinePage.rotinaInteligenteDoSeuPet")} />
         <ClientEmptyState
           icon={ListChecks}
-          title="Nenhum pet cadastrado"
-          description="Cadastre um pet para organizar alimentação, passeios, banho, medicamentos e mais."
+          title={t("cli.clientRoutinePage.nenhumPetCadastrado")}
+          description={t("cli.clientRoutinePage.cadastreUmPetParaOrganizar")}
           actionLabel="Cadastrar pet"
           actionHref="/cliente/pets"
         />
@@ -116,7 +119,7 @@ export function ClientRoutinePage() {
     <div className="space-y-6">
       <ClientPageHeader
         title="Rotina"
-        description="Alimentação, passeio, banho, escovação, medicamentos, treino, sono, consultas e vacinas."
+        description={t("cli.clientRoutinePage.alimentacaoPasseioBanhoEscovacaoMedicamentos")}
         actions={
           <Button asChild size="sm">
             <Link href="/cliente/agenda">Agendar</Link>
@@ -127,8 +130,8 @@ export function ClientRoutinePage() {
       {data.reminders.length === 0 && data.appointments.length === 0 ? (
         <ClientEmptyState
           icon={CalendarClock}
-          title="Sem rotina cadastrada"
-          description="Crie lembretes de cuidados nas páginas de cada pet para montar a rotina."
+          title={t("cli.clientRoutinePage.semRotinaCadastrada")}
+          description={t("cli.clientRoutinePage.crieLembretesDeCuidadosNas")}
           actionLabel="Ver meus pets"
           actionHref="/cliente/pets"
         />
@@ -136,7 +139,7 @@ export function ClientRoutinePage() {
         <>
           {data.appointments.length > 0 && (
             <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-              <h2 className="mb-3 font-semibold">Próximas consultas e serviços</h2>
+              <h2 className="mb-3 font-semibold">{t("cli.clientRoutinePage.proximasConsultasEServicos")}</h2>
               <ul className="space-y-2">
                 {data.appointments.map((a) => (
                   <li key={a.id} className="flex items-center justify-between text-sm">

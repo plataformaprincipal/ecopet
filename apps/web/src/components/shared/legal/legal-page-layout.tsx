@@ -1,3 +1,5 @@
+import type React from "react";
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { EcoPetLogo } from "@/components/shared/brand/ecopet-logo";
 
@@ -8,7 +10,7 @@ export interface LegalSection {
 }
 
 interface LegalPageLayoutProps {
-  title: string;
+  title: React.ReactNode;
   updatedAt: string;
   sections: LegalSection[];
 }
@@ -20,14 +22,14 @@ export function LegalPageLayout({ title, updatedAt, sections }: LegalPageLayoutP
         <div className="mx-auto flex max-w-3xl items-center justify-between">
           <EcoPetLogo href="/" variant="light" size="sm" showText />
           <Link href="/" className="text-sm text-ecopet-green hover:underline">
-            Voltar ao início
+            <T k="etc.legalPageLayout.voltarAoInicio" />
           </Link>
         </div>
       </header>
 
       <article className="mx-auto max-w-3xl px-6 py-10">
         <h1 className="font-display text-3xl font-bold text-ecopet-dark dark:text-white">{title}</h1>
-        <p className="mt-2 text-sm text-ecopet-gray">Última atualização: {updatedAt}</p>
+        <p className="mt-2 text-sm text-ecopet-gray"><T k="etc.legalPageLayout.ultimaAtualizacao" /> {updatedAt}</p>
 
         <div className="prose prose-ecopet mt-8 max-w-none space-y-8 text-ecopet-dark dark:text-white/90">
           {sections.map((section) => (

@@ -57,6 +57,7 @@ const COMMERCE_ROWS: CommerceRow[] = [
   { sku: "AI_ECCOMED", name: "EccoMed AI", unit: "por análise", reais: 9.9, cost: 2.5, capabilityId: "eccomed.review", billingType: "ONE_TIME", usageLimit: 1, priceSource: "DOCUMENT", priceReference: "AI-T11", sourceSection: "AI-T11 — Assistente de medicamentos — R$ 9,90/evento" },
   { sku: "AI_ECCOCHECKUP", name: "EccoCheckup AI", unit: "plano de 30 dias", reais: 29.9, cost: 9, capabilityId: "eccocheckup.assessment", billingType: "SUBSCRIPTION", usageLimit: 2, priceSource: "DOCUMENT_DERIVED", priceReference: "AI-T02", sourceSection: "Base Care Navigator / acompanhamento inteligente (AI-T02). SKU nominal Checkup não existia." },
   { sku: "AI_PET_HEALTH_PROFILE", name: "Pet Health Profile", unit: "ativação", reais: 49.9, cost: 10.3, capabilityId: "pethealth.profile", billingType: "ACTIVATION", usageLimit: 1, priceSource: "DOCUMENT", priceReference: "SAU-011", sourceSection: "SAU-011 — Organização de prontuário — R$ 49,90" },
+  { sku: "AI_ECCOPET_PLAN", name: "Plano EccoPet AI", unit: "plano de 30 dias", reais: 29.9, cost: 12, capabilityId: "eccopet.plan", billingType: "SUBSCRIPTION", usageLimit: 30, priceSource: "DOCUMENT", priceReference: "AI-PLAN-2026-12", sourceSection: "Decisão do dono (dez/2026): plano único com as 13 ferramentas, 30 usos/mês, R$ 29,90" },
 ];
 
 export const AI_COMMERCE_CATALOG: CatalogItem[] = COMMERCE_ROWS.map((row) => ({

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -35,6 +37,7 @@ type GtmLive = {
 };
 
 export function AdminGtmProductionPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ProductionReadinessReport | null>(null);
   const [gtm, setGtm] = useState<GtmLive | null>(null);
   const [loading, setLoading] = useState(true);
@@ -105,8 +108,8 @@ export function AdminGtmProductionPanel() {
   return (
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
-        title="Produção — Google Tag Manager"
-        description="Status geral, segurança, LGPD, performance, SEO, analytics, health e checklist de go-live GTM."
+        title={t("adm.adminGtmProductionPanel.producaoGoogleTagManager")}
+        description={t("adm.adminGtmProductionPanel.statusGeralSegurancaLgpdPerformance")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Produção", href: "/admin/producao" },
@@ -118,7 +121,7 @@ export function AdminGtmProductionPanel() {
             Atualizar
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/integracoes/google-tag-manager">Governança GTM</Link>
+            <Link href="/admin/integracoes/google-tag-manager">{t("adm.adminGtmProductionPanel.governancaGtm")}</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/admin/integracoes/google-analytics">GA4 Ops</Link>
@@ -132,7 +135,7 @@ export function AdminGtmProductionPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminGtmProductionPanel.carregando")}</p> : null}
 
       {data ? (
         <>
@@ -159,10 +162,10 @@ export function AdminGtmProductionPanel() {
                 value={gtm?.deduplication?.claims ?? "Sem dados"}
               />
               <Metric
-                label="Duplicações bloqueadas"
+                label={t("adm.adminGtmProductionPanel.duplicacoesBloqueadas")}
                 value={gtm?.deduplication?.duplicatesBlocked ?? "Sem dados"}
               />
-              <Metric label="Último erro" value={gtm?.lastErrorCode ?? "Sem dados"} />
+              <Metric label={t("adm.adminGtmProductionPanel.ultimoErro")} value={gtm?.lastErrorCode ?? "Sem dados"} />
             </CardContent>
           </Card>
 
@@ -182,9 +185,9 @@ export function AdminGtmProductionPanel() {
           {section === "diagnostics" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Diagnóstico</CardTitle>
+                <CardTitle>{t("adm.adminGtmProductionPanel.diagnostico")}</CardTitle>
                 <CardDescription>
-                  Links para APIs reais — sem simulação de container publicado.
+                  {t("adm.adminGtmProductionPanel.linksParaApisReaisSem")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
@@ -217,16 +220,16 @@ export function AdminGtmProductionPanel() {
                   </Link>
                 </p>
                 <p>
-                  Amostras Data Layer (ops): use a seção Logs no{" "}
+                  {t("adm.adminGtmProductionPanel.amostrasDataLayerOpsUse")}{" "}
                   <Link
                     href="/admin/integracoes/google-tag-manager"
                     className="underline underline-offset-2"
                   >
-                    Centro de Governança GTM
+                    {t("adm.adminGtmProductionPanel.centroDeGovernancaGtm")}
                   </Link>
                   .
                 </p>
-                <p className="text-xs">Sem warehouse de eventos do navegador. Sem PII nos logs.</p>
+                <p className="text-xs">{t("adm.adminGtmProductionPanel.semWarehouseDeEventosDo")}</p>
               </CardContent>
             </Card>
           ) : null}
@@ -234,13 +237,13 @@ export function AdminGtmProductionPanel() {
           {section === "versoes" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Versões</CardTitle>
+                <CardTitle>{t("adm.adminGtmProductionPanel.versoes")}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
-                <Metric label="Módulo produção" value={data.version} />
+                <Metric label={t("adm.adminGtmProductionPanel.moduloProducao")} value={data.version} />
                 <Metric label="Build" value={data.build ?? "Sem dados"} />
                 <Metric label="Contrato eventos" value={gtm?.eventContractVersion ?? "—"} />
-                <Metric label="Estratégia" value="B (gtag + espelhos GTM)" />
+                <Metric label={t("adm.adminGtmProductionPanel.estrategia")} value="B (gtag + espelhos GTM)" />
               </CardContent>
             </Card>
           ) : null}
@@ -265,7 +268,7 @@ export function AdminGtmProductionPanel() {
                       <p className="text-xs text-muted-foreground">{c.detail}</p>
                       {c.href ? (
                         <Link href={c.href} className="text-xs underline underline-offset-2">
-                          Abrir
+                          {t("adm.adminGtmProductionPanel.abrir")}
                         </Link>
                       ) : null}
                     </div>
@@ -273,7 +276,7 @@ export function AdminGtmProductionPanel() {
                   </div>
                 ))}
                 {filteredChecks.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Sem dados nesta seção.</p>
+                  <p className="text-sm text-muted-foreground">{t("adm.adminGtmProductionPanel.semDadosNestaSecao")}</p>
                 ) : null}
               </CardContent>
             </Card>

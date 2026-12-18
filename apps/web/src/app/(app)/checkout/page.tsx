@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { dashboardPathForRole } from "@/lib/auth/dashboard";
@@ -12,7 +13,7 @@ export default async function CheckoutPage() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <header className="mb-6 space-y-1">
         <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Checkout</h1>
-        <p className="text-sm text-muted-foreground">Revise o pedido e pague com cartão, Pix ou boleto.</p>
+        <p className="text-sm text-muted-foreground"><T k="etc.page.reviseOPedidoEPague" /></p>
       </header>
       <CheckoutPanel />
     </main>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Loader2, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -49,6 +51,7 @@ export function AddressByCepField({
   showReference = true,
   variant = "default",
 }: AddressByCepFieldProps) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [cepMessage, setCepMessage] = useState<string | null>(null);
   const lastFetched = useRef<string>("");
@@ -187,7 +190,7 @@ export function AddressByCepField({
       {isBootstrap ? (
         <>
           <div className="col-md-3">
-            <label htmlFor={`${idPrefix}-number`} className={labelClass}>Número</label>
+            <label htmlFor={`${idPrefix}-number`} className={labelClass}>{t("etc.addressByCepField.numero")}</label>
             <input id={`${idPrefix}-number`} className={inputClass} value={value.number} onChange={(e) => patch({ number: e.target.value })} />
           </div>
           <div className="col-md-5">
@@ -198,7 +201,7 @@ export function AddressByCepField({
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor={`${idPrefix}-number`} className={labelClass}>Número</label>
+            <label htmlFor={`${idPrefix}-number`} className={labelClass}>{t("etc.addressByCepField.numero")}</label>
             <Input id={`${idPrefix}-number`} className={inputClass} value={value.number} onChange={(e) => patch({ number: e.target.value })} placeholder="Nº" />
           </div>
           <div>
@@ -271,11 +274,11 @@ export function AddressByCepField({
 
       {showReference && col(isBootstrap ? "col-12" : "", (
         <div>
-          <label htmlFor={`${idPrefix}-reference`} className={labelClass}>Referência</label>
+          <label htmlFor={`${idPrefix}-reference`} className={labelClass}>{t("etc.addressByCepField.referencia")}</label>
           {isBootstrap ? (
             <input id={`${idPrefix}-reference`} className={inputClass} value={value.reference ?? ""} onChange={(e) => patch({ reference: e.target.value })} />
           ) : (
-            <Input id={`${idPrefix}-reference`} className={inputClass} value={value.reference ?? ""} onChange={(e) => patch({ reference: e.target.value })} placeholder="Ponto de referência para entrega" />
+            <Input id={`${idPrefix}-reference`} className={inputClass} value={value.reference ?? ""} onChange={(e) => patch({ reference: e.target.value })} placeholder={t("etc.addressByCepField.pontoDeReferenciaParaEntrega")} />
           )}
         </div>
       ))}

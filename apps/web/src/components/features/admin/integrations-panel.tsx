@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +43,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 export function AdminIntegrationsPanel() {
+  const { t } = useTranslation();
   const [integrations, setIntegrations] = useState<IntegrationItem[]>([]);
   const [logs, setLogs] = useState<LogItem[]>([]);
   const [environment, setEnvironment] = useState("");
@@ -67,7 +70,7 @@ export function AdminIntegrationsPanel() {
   }, []);
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Carregando status das integrações…</p>;
+    return <p className="text-sm text-muted-foreground">{t("adm.integrationsPanel.carregandoStatusDasIntegracoes")}</p>;
   }
 
   if (error) {
@@ -77,13 +80,13 @@ export function AdminIntegrationsPanel() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Ambiente: <strong>{environment}</strong> · Última checagem: {checkedAt ? new Date(checkedAt).toLocaleString("pt-BR") : "—"}
+        Ambiente: <strong>{environment}</strong> {t("adm.integrationsPanel.ultimaChecagem")} {checkedAt ? new Date(checkedAt).toLocaleString("pt-BR") : "—"}
       </p>
 
       {integrations.length === 0 ? (
         <Card>
           <CardContent className="p-6 text-sm text-muted-foreground">
-            Nenhuma integração registrada.
+            {t("adm.integrationsPanel.nenhumaIntegracaoRegistrada")}
           </CardContent>
         </Card>
       ) : (
@@ -102,10 +105,10 @@ export function AdminIntegrationsPanel() {
               <CardContent className="space-y-2 text-sm">
                 <p>{item.message}</p>
                 <p className="text-muted-foreground">
-                  Produção: {item.canRunInProduction ? "permitido" : "bloqueado"} · Dev: {item.canRunInDevelopment ? "permitido" : "bloqueado"}
+                  {t("adm.integrationsPanel.producao")} {item.canRunInProduction ? "permitido" : "bloqueado"} · Dev: {item.canRunInDevelopment ? "permitido" : "bloqueado"}
                 </p>
                 {item.requiredEnvVars.length > 0 && (
-                  <p><strong>Variáveis necessárias:</strong> {item.requiredEnvVars.join(", ")}</p>
+                  <p><strong>{t("adm.integrationsPanel.variaveisNecessarias")}</strong> {item.requiredEnvVars.join(", ")}</p>
                 )}
                 {item.missingEnvVars.length > 0 && (
                   <p className="text-amber-700"><strong>Ausentes:</strong> {item.missingEnvVars.join(", ")}</p>
@@ -123,7 +126,7 @@ export function AdminIntegrationsPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Logs recentes</CardTitle>
-          <CardDescription>Sem exposição de secrets — apenas status e códigos de erro.</CardDescription>
+          <CardDescription>{t("adm.integrationsPanel.semExposicaoDeSecretsApenas")}</CardDescription>
         </CardHeader>
         <CardContent>
           {logs.length === 0 ? (
@@ -150,7 +153,7 @@ export function AdminIntegrationsPanel() {
           <Link href="/dashboard/admin/payments">Pagamentos</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/dashboard/admin/payment-events">Eventos de pagamento</Link>
+          <Link href="/dashboard/admin/payment-events">{t("adm.integrationsPanel.eventosDePagamento")}</Link>
         </Button>
       </div>
     </div>

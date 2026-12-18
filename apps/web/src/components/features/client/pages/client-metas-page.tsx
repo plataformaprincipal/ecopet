@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,7 @@ type GoalsPanel = { goals: ClientGoal[]; suggestions: ClientGoal[] };
 const GOAL_TYPES = Object.keys(GOAL_LABELS) as GoalType[];
 
 export function ClientMetasPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<GoalsPanel | null>(null);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
@@ -52,10 +55,10 @@ export function ClientMetasPage() {
 
   return (
     <div className="space-y-6">
-      <ClientPageHeader title="Metas" description="Objetivos de saúde, rotina e economia." />
+      <ClientPageHeader title="Metas" description={t("cli.clientMetasPage.objetivosDeSaudeRotinaE")} />
 
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-        <h2 className="mb-3 font-semibold">Criar meta</h2>
+        <h2 className="mb-3 font-semibold">{t("cli.clientMetasPage.criarMeta")}</h2>
         <div className="flex flex-wrap gap-2">
           {GOAL_TYPES.map((t) => (
             <Button key={t} size="sm" variant="outline" disabled={creating} onClick={() => void createGoal(t)}>
@@ -66,14 +69,14 @@ export function ClientMetasPage() {
       </section>
 
       {data.goals.length === 0 && data.suggestions.length === 0 ? (
-        <ClientEmptyState icon={Target} title="Nenhuma meta" description="Crie metas ou aguarde sugestões baseadas nos seus dados." />
+        <ClientEmptyState icon={Target} title={t("cli.clientMetasPage.nenhumaMeta")} description={t("cli.clientMetasPage.crieMetasOuAguardeSugestoes")} />
       ) : (
         <>
           {data.goals.length > 0 ? (
-            <GoalList title="Suas metas" goals={data.goals} />
+            <GoalList title={t("cli.clientMetasPage.suasMetas")} goals={data.goals} />
           ) : null}
           {data.suggestions.length > 0 ? (
-            <GoalList title="Sugestões inteligentes" goals={data.suggestions} />
+            <GoalList title={t("cli.clientMetasPage.sugestoesInteligentes")} goals={data.suggestions} />
           ) : null}
         </>
       )}

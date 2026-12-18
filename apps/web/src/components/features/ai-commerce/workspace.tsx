@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -61,6 +63,7 @@ type Execution = {
 };
 
 export function AiWorkspace({ executionId }: { executionId: string }) {
+  const { t } = useTranslation();
   const [ex, setEx] = useState<Execution | null>(null);
   const [input, setInput] = useState<Record<string, unknown>>({});
   const [busy, setBusy] = useState(false);
@@ -80,7 +83,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
         const data = await res.json();
         if (signal?.aborted) return;
         if (!data.success) {
-          setMsg(data.error?.message ?? "Não encontrado.");
+          setMsg(data.error?.message ?? t("aic2.workspace.naoEncontrado"));
           return;
         }
         setEx(data.data);
@@ -110,7 +113,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
         }
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setMsg("Não encontrado.");
+        setMsg(t("aic2.workspace.naoEncontrado"));
       }
     },
     [executionId]
@@ -120,7 +123,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
     const ac = new AbortController();
     const timer = window.setTimeout(() => {
       ac.abort();
-      setMsg((current) => current || "Não foi possível carregar. Tente novamente.");
+      setMsg((current) => current || t("aic2.workspace.naoFoiPossivelCarregarTente"));
     }, 15_000);
     void load(ac.signal).finally(() => window.clearTimeout(timer));
     return () => {
@@ -155,7 +158,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
       signal: ac.signal,
     }).catch(() => null);
     clearTimeout(timer);
-    const data = res ? await res.json() : { success: false, error: { code: "ANALYSIS_TIMEOUT", message: "A análise demorou além do esperado." } };
+    const data = res ? await res.json() : { success: false, error: { code: "ANALYSIS_TIMEOUT", message: t("aic2.workspace.aAnaliseDemorouAlemDo") } };
     setBusy(false);
     if (!data.success) {
       setPhase("FAILED");
@@ -163,8 +166,8 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
       const code = data.error?.code as string | undefined;
       setMsg(
         code === "RATE_LIMIT"
-          ? "Você atingiu temporariamente o limite desta ferramenta. Tente novamente mais tarde."
-          : data.error?.message ?? "Não foi possível concluir a análise agora. Tente novamente."
+          ? t("aic2.workspace.voceAtingiuTemporariamenteOLimite")
+          : data.error?.message ?? t("aic2.workspace.naoFoiPossivelConcluirA")
       );
       return;
     }
@@ -185,7 +188,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
       form.set("type", type);
       const res = await fetch("/api/ai-commerce/upload", { method: "POST", credentials: "include", body: form });
       const data = await res.json();
-      if (!data.success) setMsg(data.error?.message ?? "Não conseguimos ler esse arquivo.");
+      if (!data.success) setMsg(data.error?.message ?? t("aic2.workspace.naoConseguimosLerEsseArquivo"));
       else analyticsService.track(AiEvents.ATTACHMENT_ADDED, { screen: "eccopet_workspace", label: type });
     }
     setPhase("IDLE");
@@ -194,10 +197,10 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
   if (!ex) {
     return (
       <div className="p-8 text-sm text-[var(--ep-fg-muted)]">
-        <p>{msg || "Carregando a ferramenta…"}</p>
+        <p>{msg || t("aic2.workspace.carregandoAFerramenta")}</p>
         {msg ? (
           <Button className="mt-3" variant="outline" onClick={() => void load()}>
-            Tentar novamente
+            {t("aic.workspace.tentarNovamente")}
           </Button>
         ) : null}
       </div>
@@ -238,7 +241,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
               loading={busy}
               disabled={busy || !canAnalyze}
             >
-              Gerar análise de {petNameFromContext(petContext, ex.pet.name)}
+              {t("aic.workspace.gerarAnaliseDe")} {petNameFromContext(petContext, ex.pet.name)}
             </Button>
           </div>
         </>
@@ -269,22 +272,22 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
                   method: "POST",
                   credentials: "include",
                   headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ items: [String(out.summary ?? out.clinicalOverview ?? "Análise")] }),
+                  body: JSON.stringify({ items: [String(out.summary ?? out.clinicalOverview ?? t("aic2.workspace.analise"))] }),
                 });
                 const data = await res.json();
                 setSaved(Boolean(data.success));
-                if (!data.success) setMsg(data.error?.message ?? "Não foi possível salvar no perfil.");
+                if (!data.success) setMsg(data.error?.message ?? t("aic2.workspace.naoFoiPossivelSalvarNo"));
               }}
             >
-              {saved ? "Salvo no perfil" : "Salvar no perfil"}
+              {saved ? t("aic2.workspace.salvoNoPerfil") : t("aic2.workspace.salvarNoPerfil")}
             </Button>
             {kind === "triage" ? (
               <Button asChild>
-                <Link href="/marketplace/emergencia">Fazer triagem / Emergência</Link>
+                <Link href="/marketplace/emergencia">{t("aic.workspace.fazerTriagemEmergencia")}</Link>
               </Button>
             ) : null}
             <Button asChild variant="outline">
-              <Link href="/marketplace/servicos?emergency24h=true">Encontrar veterinário</Link>
+              <Link href="/marketplace/servicos?emergency24h=true">{t("aic.workspace.encontrarVeterinario")}</Link>
             </Button>
           </div>
           <ArtifactActions executionId={executionId} sku={ex.sku} output={out} runtime={runtime} />
@@ -303,6 +306,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
 }
 
 export function AiWorkbench({ slug }: { slug: string }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const def = useMemo(() => getProductDefBySlug(slug), [slug]);
   const runtime = def ? getCapabilityRuntime(def.sku) : undefined;
@@ -327,18 +331,18 @@ export function AiWorkbench({ slug }: { slug: string }) {
         } else {
           setPets([]);
           setGuest(status === 401);
-          if (status >= 500) setMsg("Não foi possível carregar seus pets. Tente novamente.");
+          if (status >= 500) setMsg(t("aic2.workspace.naoFoiPossivelCarregarSeus"));
         }
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === "AbortError") {
           setPets([]);
-          setMsg("Não foi possível carregar seus pets. Tente novamente.");
+          setMsg(t("aic2.workspace.naoFoiPossivelCarregarSeus"));
           return;
         }
         setPets([]);
         setGuest(true);
-        setMsg("Não foi possível carregar seus pets. Tente novamente.");
+        setMsg(t("aic2.workspace.naoFoiPossivelCarregarSeus"));
       })
       .finally(() => window.clearTimeout(timer));
     return () => {
@@ -358,7 +362,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
       return;
     }
     if (!petId) {
-      setMsg("Selecione um pet antes de continuar.");
+      setMsg(t("aic2.workspace.selecioneUmPetAntesDe"));
       return;
     }
     setBusy(true);
@@ -376,7 +380,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
         router.push(`/login?callbackUrl=${encodeURIComponent(`/eccopet/${slug}`)}`);
         return;
       }
-      setMsg(json.error?.message ?? "Não foi possível adicionar ao carrinho.");
+      setMsg(json.error?.message ?? t("aic2.workspace.naoFoiPossivelAdicionarAo"));
       return;
     }
     analyticsService.track(AiEvents.ADD_TO_CART, { screen: `eccopet_${slug}`, label: def.sku });
@@ -404,7 +408,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
       return;
     }
     if (!petId) {
-      setMsg("Selecione um pet antes de continuar.");
+      setMsg(t("aic2.workspace.selecioneUmPetAntesDe"));
       return;
     }
     setBusy(true);
@@ -425,18 +429,18 @@ export function AiWorkbench({ slug }: { slug: string }) {
         return;
       }
       if (code === "RATE_LIMIT") {
-        setMsg("Você atingiu temporariamente o limite desta ferramenta.");
+        setMsg(t("aic2.workspace.voceAtingiuTemporariamenteOLimite2"));
         return;
       }
       if (code === "PET_FORBIDDEN") {
-        setMsg("Selecione um pet antes de continuar.");
+        setMsg(t("aic2.workspace.selecioneUmPetAntesDe"));
         return;
       }
       if (code === "ENTITLEMENT_UNAVAILABLE" || code === "AI_PAID_REQUIRED") {
         await buyNow();
         return;
       }
-      setMsg(data.error?.message ?? "Esta ferramenta está temporariamente indisponível.");
+      setMsg(data.error?.message ?? t("aic2.workspace.estaFerramentaEstaTemporariamenteIndisponivel"));
       return;
     }
     const executionId = data.data.executionId as string;
@@ -456,7 +460,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
   const selectedPet = pets?.find((p) => p.id === petId) ?? pets?.[0] ?? null;
 
   if (!def || !runtime) {
-    return <div className="mx-auto max-w-3xl px-4 py-16 text-sm">Ferramenta não encontrada.</div>;
+    return <div className="mx-auto max-w-3xl px-4 py-16 text-sm">{t("aic.workspace.ferramentaNaoEncontrada")}</div>;
   }
 
   return (
@@ -477,13 +481,13 @@ export function AiWorkbench({ slug }: { slug: string }) {
           </p>
         );
       })()}
-      <label className="block text-sm font-medium">Para qual pet?</label>
-      {pets === null && <p className="mt-2 text-sm text-[var(--ep-fg-muted)]">Carregando pets…</p>}
+      <label className="block text-sm font-medium">{t("aic.workspace.paraQualPet")}</label>
+      {pets === null && <p className="mt-2 text-sm text-[var(--ep-fg-muted)]">{t("aic.workspace.carregandoPets")}</p>}
       {pets && pets.length === 0 && (
         <div className="mt-3">
-          <p className="text-sm">Cadastre um pet para usar a ferramenta.</p>
+          <p className="text-sm">{t("aic.workspace.cadastreUmPetParaUsar")}</p>
           <Button asChild className="mt-3">
-            <Link href={`/onboarding/pet?callbackUrl=${encodeURIComponent(`/eccopet/${slug}`)}`}>Cadastrar pet</Link>
+            <Link href={`/onboarding/pet?callbackUrl=${encodeURIComponent(`/eccopet/${slug}`)}`}>{t("aic.workspace.cadastrarPet")}</Link>
           </Button>
         </div>
       )}
@@ -492,7 +496,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
           className="mt-3 w-full max-w-md rounded-[16px] border border-[var(--ep-border)] bg-[var(--ep-bg)] px-3 py-2"
           value={petId}
           onChange={(e) => setPetId(e.target.value)}
-          aria-label="Para qual pet?"
+          aria-label={t("etc.workspace.paraQualPet")}
         >
           <option value="">Selecionar</option>
           {pets.map((p) => (
@@ -511,7 +515,7 @@ export function AiWorkbench({ slug }: { slug: string }) {
       />
       <div className="mt-4">
         <Button className="w-full sm:w-auto" loading={busy} disabled={busy} onClick={() => void addToCartOnly()}>
-          Adicionar ao carrinho
+          {t("aic.workspace.adicionarAoCarrinho")}
         </Button>
       </div>
       {msg ? (

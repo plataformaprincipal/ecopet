@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -45,6 +47,7 @@ type FirebaseDiag = {
 };
 
 export function AdminFirebasePanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<FirebaseDiag | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -117,7 +120,7 @@ export function AdminFirebasePanel() {
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title="Firebase Cloud Messaging"
-        description="Push web via FCM HTTP v1 — diagnóstico sanitizado, sem tokens ou chaves privadas."
+        description={t("adm.adminFirebasePanel.pushWebViaFcmHttp")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Integrações", href: "/admin/integracoes" },
@@ -132,7 +135,7 @@ export function AdminFirebasePanel() {
             <Link href="/admin/notificacoes/push">Painel Push</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/integracoes">Voltar</Link>
+            <Link href="/admin/integracoes">{t("adm.adminFirebasePanel.voltar")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -143,14 +146,14 @@ export function AdminFirebasePanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminFirebasePanel.carregando")}</p> : null}
 
       {data ? (
         <>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-4">
               <div>
-                <CardTitle>Status da integração</CardTitle>
+                <CardTitle>{t("adm.adminFirebasePanel.statusDaIntegracao")}</CardTitle>
                 <CardDescription>{data.status.sanitizedMessage}</CardDescription>
               </div>
               <AdminStatusBadge status={data.status.status} />
@@ -158,7 +161,7 @@ export function AdminFirebasePanel() {
             <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
               <p>Admin SDK: {data.adminConfigured ? "configurado" : "pendente"}</p>
               <p>Cliente Web: {data.clientReady ? "pronto" : "pendente"}</p>
-              <p>VAPID pública: {data.status.vapidConfigured ? "sim" : "não"}</p>
+              <p>{t("adm.adminFirebasePanel.vapidPublica")} {data.status.vapidConfigured ? "sim" : "não"}</p>
               <p>Project ID: {data.status.projectIdMasked ?? "—"}</p>
               <p>Ambiente: {data.status.environment}</p>
               <p>
@@ -176,18 +179,18 @@ export function AdminFirebasePanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Métricas</CardTitle>
-              <CardDescription>Entregas aceitas pelo FCM — sem confirmação de leitura no dispositivo.</CardDescription>
+              <CardTitle>{t("adm.adminFirebasePanel.metricas")}</CardTitle>
+              <CardDescription>{t("adm.adminFirebasePanel.entregasAceitasPeloFcmSem")}</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm sm:grid-cols-3">
               <p>Dispositivos ativos: {data.metrics.activeDevices}</p>
-              <p>Usuários com push: {data.metrics.usersWithPush}</p>
+              <p>{t("adm.adminFirebasePanel.usuariosComPush")} {data.metrics.usersWithPush}</p>
               <p>Envios (SENT): {data.metrics.sent}</p>
               <p>Falhas: {data.metrics.failed}</p>
-              <p>Tokens inválidos: {data.metrics.invalidTokens}</p>
+              <p>{t("adm.adminFirebasePanel.tokensInvalidos")} {data.metrics.invalidTokens}</p>
               <p>Retries pendentes: {data.metrics.retries}</p>
-              <p>Último envio: {data.metrics.lastSentAt ? new Date(data.metrics.lastSentAt).toLocaleString() : "—"}</p>
-              <p>Último erro: {data.metrics.lastErrorCode ?? "—"}</p>
+              <p>{t("adm.adminFirebasePanel.ultimoEnvio")} {data.metrics.lastSentAt ? new Date(data.metrics.lastSentAt).toLocaleString() : "—"}</p>
+              <p>{t("adm.adminFirebasePanel.ultimoErro")} {data.metrics.lastErrorCode ?? "—"}</p>
             </CardContent>
           </Card>
 
@@ -195,13 +198,13 @@ export function AdminFirebasePanel() {
             <CardHeader>
               <CardTitle>Teste neste dispositivo</CardTitle>
               <CardDescription>
-                Ativa push no navegador do admin e envia somente para este deviceId — sem colar token.
+                {t("adm.adminFirebasePanel.ativaPushNoNavegadorDo")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" disabled={push.busy} onClick={() => void push.enable()}>
-                  Ativar push aqui
+                  {t("adm.adminFirebasePanel.ativarPushAqui")}
                 </Button>
                 <Button type="button" disabled={testBusy} onClick={() => void sendTest()}>
                   {testBusy ? "Enviando…" : "Enviar notificação de teste para este dispositivo"}

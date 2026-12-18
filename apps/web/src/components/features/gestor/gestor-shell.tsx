@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -106,7 +107,7 @@ export function GestorPasswordGate({
   return <>{children}</>;
 }
 
-export function GestorPageHeader({ title, description }: { title: string; description?: string }) {
+export function GestorPageHeader({ title, description }: { title: React.ReactNode; description?: React.ReactNode }) {
   return (
     <div className="mb-6">
       <h1 className="font-display text-2xl font-extrabold text-ecopet-dark dark:text-white">{title}</h1>

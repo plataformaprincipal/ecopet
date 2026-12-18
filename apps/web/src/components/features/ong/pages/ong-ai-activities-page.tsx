@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -31,6 +33,7 @@ function formatDate(iso: string) {
 }
 
 export function OngAIActivitiesPage() {
+  const { t } = useTranslation();
   const [summary, setSummary] = useState<OngDashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -55,10 +58,10 @@ export function OngAIActivitiesPage() {
     return (
       <div className="space-y-6">
         <OngPageHeader
-          title="Atividades e Apoio com IA"
-          description="Painel inteligente com resumo das movimentações e recomendações."
+          title={t("pnl.ongAiActivitiesPage.atividadesEApoioComIa")}
+          description={t("pnl.ongAiActivitiesPage.painelInteligenteComResumoDas")}
         />
-        <p className="text-sm text-zinc-500">Não foi possível carregar o painel.</p>
+        <p className="text-sm text-zinc-500">{t("pnl.ongAiActivitiesPage.naoFoiPossivelCarregarO")}</p>
       </div>
     );
   }
@@ -66,8 +69,8 @@ export function OngAIActivitiesPage() {
   return (
     <div className="space-y-8">
       <OngPageHeader
-        title="Atividades e Apoio com IA"
-        description="Resumo das últimas movimentações e recomendações baseadas nos seus dados reais. Integração com IA avançada em preparação."
+        title={t("pnl.ongAiActivitiesPage.atividadesEApoioComIa")}
+        description={t("pnl.ongAiActivitiesPage.resumoDasUltimasMovimentacoesE")}
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-700 dark:text-violet-300">
             <Sparkles className="h-3.5 w-3.5" />
@@ -98,11 +101,11 @@ export function OngAIActivitiesPage() {
 
       <section className="space-y-4">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
-          Recomendações inteligentes
+          {t("pnl.ongAiActivitiesPage.recomendacoesInteligentes")}
         </h2>
         {summary.insights.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500 dark:border-white/10">
-            Tudo em ordem. Nenhuma recomendação pendente com base nos seus dados atuais.
+            {t("pnl.ongAiActivitiesPage.tudoEmOrdemNenhumaRecomendacao")}
           </p>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
@@ -120,7 +123,7 @@ export function OngAIActivitiesPage() {
                     </p>
                     {insight.href ? (
                       <Button asChild variant="ghost" className="mt-2 h-auto p-0 text-sm">
-                        <Link href={insight.href}>Ver detalhes</Link>
+                        <Link href={insight.href}>{t("pnl.ongAiActivitiesPage.verDetalhes")}</Link>
                       </Button>
                     ) : null}
                   </div>
@@ -135,7 +138,7 @@ export function OngAIActivitiesPage() {
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Animais recentes</h2>
           {summary.recentAnimals.length === 0 ? (
-            <p className="text-sm text-zinc-500">Nenhum animal cadastrado.</p>
+            <p className="text-sm text-zinc-500">{t("pnl.ongAiActivitiesPage.nenhumAnimalCadastrado")}</p>
           ) : (
             summary.recentAnimals.map((animal) => (
               <Link
@@ -153,7 +156,7 @@ export function OngAIActivitiesPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Ações sugeridas</h2>
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">{t("pnl.ongAiActivitiesPage.acoesSugeridas")}</h2>
           <div className="space-y-2">
             {[
               { label: "Cadastrar animal", href: "/ong/adocoes" },

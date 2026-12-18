@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/shared/legal/legal-page-layout";
 
@@ -22,5 +23,5 @@ const SECTIONS = [
 ];
 
 export default function LegalCookiesPage() {
-  return <LegalPageLayout title="Política de Cookies" updatedAt="15 de junho de 2026" sections={SECTIONS} />;
+  return <LegalPageLayout title={<T k="etc.page.politicaDeCookies" />} updatedAt="15 de junho de 2026" sections={SECTIONS} />;
 }

@@ -92,9 +92,23 @@ export function canonicalAiCommerceSku(sku: string): string {
   return AI_COMMERCE_LEGACY_SKU_MAP[sku] ?? sku;
 }
 
+/** Plano único: libera as 13 ferramentas com franquia mensal. Não entra na lista das 13 ferramentas. */
+export const AI_PLAN_SKU = "AI_ECCOPET_PLAN" as const;
+/** Usos por período de 30 dias no plano (franquia justa somando todas as ferramentas). */
+export const AI_PLAN_MONTHLY_USES = 30;
+/** Usos grátis por mês para todo tutor logado (exceto ativação do Pet Health Profile). */
+export const AI_FREE_MONTHLY_USES = 3;
+export const AI_ENTITLEMENT_SOURCE_PLAN = "PLAN" as const;
+export const AI_ENTITLEMENT_SOURCE_FREE_MONTHLY = "FREE_MONTHLY" as const;
+
 export function isAiCommerceSku(sku: string): sku is AiCommerceSku {
   const canonical = canonicalAiCommerceSku(sku);
-  return (AI_COMMERCE_SKU_LIST as string[]).includes(canonical);
+  return (AI_COMMERCE_SKU_LIST as string[]).includes(canonical) || canonical === AI_PLAN_SKU;
+}
+
+/** Uma das 13 ferramentas (o plano não é ferramenta executável). */
+export function isAiToolSku(sku: string): sku is AiCommerceSku {
+  return (AI_COMMERCE_SKU_LIST as string[]).includes(canonicalAiCommerceSku(sku));
 }
 
 export const PUBLIC_AI_PRODUCT_SLUGS = [

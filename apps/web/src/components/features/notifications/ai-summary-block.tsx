@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Sparkles } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { AiSummary } from "@/lib/notifications/types";
@@ -16,6 +18,7 @@ const priorityDot = {
 };
 
 export function AiSummaryBlock({ summary }: AiSummaryBlockProps) {
+  const { t } = useTranslation();
   return (
     <Card className="overflow-hidden border-violet-500/20 bg-gradient-to-br from-violet-500/5 via-white to-ecopet-green/5 dark:from-violet-500/10 dark:via-[#0f1419] dark:to-ecopet-green/5">
       <CardContent className="p-0">
@@ -41,7 +44,7 @@ export function AiSummaryBlock({ summary }: AiSummaryBlockProps) {
           ))}
         </ul>
         <p className="border-t border-violet-500/10 px-4 py-2 text-[10px] text-ecopet-gray/70 dark:border-violet-500/20">
-          Gerado pela IA EccoPet · atualização simulada
+          {t("etc.aiSummaryBlock.geradoPelaIaEccopetAtualizacao")}
         </p>
       </CardContent>
     </Card>

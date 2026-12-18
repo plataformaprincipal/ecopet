@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { FileText, Send, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,14 +28,15 @@ export function OngProfileManagementPage({
   accessLevel,
   verificationStatus,
 }: OngProfileManagementPageProps) {
+  const { t } = useTranslation();
   const needsCompletion = accessLevel === "limited";
   const isBlocked = accessLevel === "blocked";
 
   return (
     <div className="space-y-8">
       <OngPageHeader
-        title="Perfil e Gestão"
-        description="Dados da ONG/protetor, documentos, contatos, horários e configurações da conta."
+        title={t("pnl.ongProfileManagementPage.perfilEGestao")}
+        description={t("pnl.ongProfileManagementPage.dadosDaOngProtetorDocumentos")}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <OngStatusBadge
@@ -44,7 +47,7 @@ export function OngProfileManagementPage({
               <Button asChild size="sm" className="gap-2">
                 <Link href="/conta/em-analise">
                   <Send className="h-4 w-4" />
-                  Enviar para análise
+                  {t("pnl.ongProfileManagementPage.enviarParaAnalise")}
                 </Link>
               </Button>
             ) : null}
@@ -55,8 +58,7 @@ export function OngProfileManagementPage({
 
       {isBlocked ? (
         <div className="rounded-2xl border border-red-200/80 bg-red-50/50 p-4 text-sm text-red-900 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-100">
-          Sua conta está suspensa ou foi recusada. Ações públicas estão bloqueadas. Entre em contato
-          com o suporte se precisar de ajuda.
+          {t("pnl.ongProfileManagementPage.suaContaEstaSuspensaOu")}
         </div>
       ) : null}
 
@@ -99,14 +101,14 @@ export function OngProfileManagementPage({
       >
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">Editar perfil</h2>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">{t("pnl.ongProfileManagementPage.editarPerfil")}</h2>
             <p className="text-sm text-zinc-500">
-              Atualize endereço, horários, descrição e dados da instituição.
+              {t("pnl.ongProfileManagementPage.atualizeEnderecoHorariosDescricaoE")}
             </p>
           </div>
           {needsCompletion ? (
             <Button asChild variant="outline" size="sm">
-              <Link href="/conta/em-analise">Completar cadastro</Link>
+              <Link href="/conta/em-analise">{t("pnl.ongProfileManagementPage.completarCadastro")}</Link>
             </Button>
           ) : null}
         </div>

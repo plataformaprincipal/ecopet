@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EccoPetAiLanding } from "@/components/features/ai-commerce/landing";
+import { AiPlanBanner } from "@/components/features/ai-commerce/plan/ai-plan-banner";
 
 export const metadata: Metadata = {
   title: "EccoPet AI — Inteligência para cuidar melhor do seu pet",
@@ -15,5 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default function EccoPetPage() {
-  return <EccoPetAiLanding />;
+  return (
+    <>
+      <AiPlanBanner />
+      <EccoPetAiLanding />
+    </>
+  );
 }

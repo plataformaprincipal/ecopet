@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import type { ErpModuleResponse } from "@/lib/admin/erp/types";
 import { ErpChartView } from "@/components/features/admin/erp/erp-charts";
@@ -24,11 +26,12 @@ function formatKpiValue(value: number | string) {
 }
 
 export function PartnerErpShell({ title, description, data, loading, error, locked }: Props) {
+  const { t } = useTranslation();
   if (loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-zinc-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden />
-        Carregando módulo…
+        {t("pnl.partnerErpShell.carregandoModulo")}
       </div>
     );
   }
@@ -40,8 +43,8 @@ export function PartnerErpShell({ title, description, data, loading, error, lock
         <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-900 dark:bg-amber-950/20">
           <Lock className="h-6 w-6 text-amber-600" aria-hidden />
           <div>
-            <p className="font-semibold text-amber-900 dark:text-amber-100">Aprovação pendente</p>
-            <p className="text-sm text-amber-700 dark:text-amber-300">Este módulo ERP estará disponível após a aprovação do seu cadastro de parceiro.</p>
+            <p className="font-semibold text-amber-900 dark:text-amber-100">{t("pnl.partnerErpShell.aprovacaoPendente")}</p>
+            <p className="text-sm text-amber-700 dark:text-amber-300">{t("pnl.partnerErpShell.esteModuloErpEstaraDisponivel")}</p>
           </div>
         </div>
       </div>
@@ -98,7 +101,7 @@ export function PartnerErpShell({ title, description, data, loading, error, lock
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-sm text-zinc-500 dark:border-white/10">
-          Sem indicadores no período.
+          {t("pnl.partnerErpShell.semIndicadoresNoPeriodo")}
         </div>
       )}
 
@@ -110,23 +113,23 @@ export function PartnerErpShell({ title, description, data, loading, error, lock
         </div>
       )}
 
-      {tables.map((t) => (
-        <section key={t.id} className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white dark:border-white/10 dark:bg-card">
-          <h3 className="border-b border-zinc-100 px-4 py-3 text-sm font-semibold dark:border-white/5">{t.label}</h3>
-          {t.rows.length === 0 ? (
-            <p className="p-4 text-sm text-zinc-500">Nenhum registro.</p>
+      {tables.map((tbl) => (
+        <section key={tbl.id} className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white dark:border-white/10 dark:bg-card">
+          <h3 className="border-b border-zinc-100 px-4 py-3 text-sm font-semibold dark:border-white/5">{tbl.label}</h3>
+          {tbl.rows.length === 0 ? (
+            <p className="p-4 text-sm text-zinc-500">{t("pnl.partnerErpShell.nenhumRegistro")}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase text-zinc-500 dark:bg-white/5">
                   <tr>
-                    {Object.keys(t.rows[0] ?? {}).map((col) => (
+                    {Object.keys(tbl.rows[0] ?? {}).map((col) => (
                       <th key={col} className="px-4 py-2">{col}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {t.rows.slice(0, 15).map((row, i) => (
+                  {tbl.rows.slice(0, 15).map((row, i) => (
                     <tr key={i} className="border-t border-zinc-50 dark:border-white/5">
                       {Object.values(row).map((val, j) => (
                         <td key={j} className="px-4 py-2 text-zinc-600 dark:text-zinc-300">{String(val ?? "—")}</td>
@@ -142,7 +145,7 @@ export function PartnerErpShell({ title, description, data, loading, error, lock
 
       {(data?.timeline?.length ?? 0) > 0 && (
         <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-          <h3 className="mb-3 text-sm font-semibold">Histórico / Auditoria</h3>
+          <h3 className="mb-3 text-sm font-semibold">{t("pnl.partnerErpShell.historicoAuditoria")}</h3>
           <ul className="space-y-2">
             {(data?.timeline ?? []).slice(0, 10).map((ev) => (
               <li key={ev.id} className="flex justify-between text-sm">

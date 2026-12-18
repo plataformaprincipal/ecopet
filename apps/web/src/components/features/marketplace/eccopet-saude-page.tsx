@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ type PlanRow = {
 };
 
 export function EccoPetSaudePage() {
+  const { t } = useTranslation();
   const [plans, setPlans] = useState<PlanRow[] | null>(
     listEccoPetSaudeQuotes().map((row) => ({
       seller: row.seller,
@@ -54,7 +57,7 @@ export function EccoPetSaudePage() {
 
   async function activate(tierId: string) {
     if (!petId) {
-      setMsg("Selecione um pet.");
+      setMsg(t("mkt2.eccopetSaudePage.selecioneUmPet"));
       return;
     }
     setBusy(tierId);
@@ -68,12 +71,12 @@ export function EccoPetSaudePage() {
     const data = await res.json();
     setBusy(null);
     if (!data.success) {
-      setMsg(data.error?.message ?? "Não foi possível ativar.");
+      setMsg(data.error?.message ?? t("mkt2.eccopetSaudePage.naoFoiPossivelAtivar"));
       return;
     }
     setMsg(
       data.data.mode === "FREE_BETA"
-        ? `Acesso beta de ${data.data.entitlementPeriodDays} dias registrado. Não é cobrança recorrente.`
+        ? t("mkt3.betaAccess", { days: String(data.data.entitlementPeriodDays) })
         : "Plano registrado."
     );
   }
@@ -84,21 +87,18 @@ export function EccoPetSaudePage() {
         <Link href="/marketplace" className="text-ecopet-green hover:underline">
           Marketplace
         </Link>
-        {" › "}EccoPet Saúde
+        {" › "}{t("mkt.eccopetSaudeBeneficios.eccopetSaude")}
       </p>
       <header className="mt-4 max-w-3xl">
         <p className="text-xs font-medium uppercase tracking-wide text-ecopet-green">Vendido pela EccoPet</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">Saúde do seu pet em um só lugar.</h1>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{t("mkt.eccopetSaudePage.saudeDoSeuPetEm")}</h1>
         <p className="mt-3 text-[var(--ep-fg-muted)]">
-          Prevenção, acompanhamento e acesso a uma rede de cuidados integrada ao EccoPet. Isto não é um produto de seguro.
-          Não há recorrência automática neste ambiente.
+          {t("mkt.eccopetSaudePage.prevencaoAcompanhamentoEAcessoA")}
         </p>
         <aside className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm dark:border-amber-800 dark:bg-amber-950/40" role="status">
-          <p className="font-medium">Compra paga ainda não está habilitada.</p>
+          <p className="font-medium">{t("mkt.eccopetSaudePage.compraPagaAindaNaoEsta")}</p>
           <p className="mt-1 text-[var(--ep-fg-muted)]">
-            SAU-006, SAU-007 e SAU-055 estão CATALOG_ONLY no Pricing Engine (saúde PROVIDER_DEFINED, não produto digital EccoPet).
-            Checkout Mercado Pago só quando o item for PURCHASABLE. No beta, o acesso é registrado por 30 dias com renovação
-            manual — sem cobrança recorrente.
+            {t("mkt.eccopetSaudePage.sau006Sau007E")}
           </p>
         </aside>
       </header>
@@ -108,9 +108,9 @@ export function EccoPetSaudePage() {
           className="mt-6 rounded-2xl border border-[var(--ep-border)] px-3 py-2 text-sm"
           value={petId}
           onChange={(e) => setPetId(e.target.value)}
-          aria-label="Pet"
+          aria-label={t("mkt.eccopetSaudePage.pet")}
         >
-          <option value="">Selecionar pet</option>
+          <option value="">{t("mkt.eccopetSaudePage.selecionarPet")}</option>
           {pets.map((p) => (
             <option key={p.id} value={p.id}>
               {p.name}
@@ -145,7 +145,7 @@ export function EccoPetSaudePage() {
             </Button>
             {!plan.quote.purchasable ? (
               <p className="mt-2 text-xs text-[var(--ep-fg-muted)]">
-                Item {plan.commercialAvailability}. Checkout Mercado Pago só quando o SKU estiver PURCHASABLE.
+                {t("mkt.eccopetSaudePage.compraPagaAindaNaoEsta")}
               </p>
             ) : null}
           </article>
@@ -162,13 +162,13 @@ export function EccoPetSaudePage() {
           Check-up preventivo
         </Link>
         <Link className="rounded-2xl border p-4 text-sm" href="/marketplace/emergencia">
-          Emergência com Bubis
+          {t("mkt.eccopetSaudePage.emergenciaComBubis")}
         </Link>
         <Link className="rounded-2xl border p-4 text-sm" href="/marketplace/saude/beneficios">
-          Meus benefícios / histórico
+          {t("mkt.eccopetSaudePage.meusBeneficiosHistorico")}
         </Link>
         <Link className="rounded-2xl border p-4 text-sm" href="/marketplace/servicos?group=health">
-          Rede disponível
+          {t("mkt.eccopetSaudePage.redeDisponivel")}
         </Link>
       </section>
     </div>

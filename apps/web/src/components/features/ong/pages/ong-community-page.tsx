@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { PenSquare, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ type OngCommunityPageProps = {
 };
 
 export function OngCommunityPage({ ongId, accessLevel }: OngCommunityPageProps) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<"ecosystem" | "mine">("ecosystem");
   const [refreshKey, setRefreshKey] = useState(0);
   const canPublish = accessLevel === "full";
@@ -22,8 +25,8 @@ export function OngCommunityPage({ ongId, accessLevel }: OngCommunityPageProps) 
   return (
     <div className="space-y-6">
       <OngPageHeader
-        title="Comunidade e Divulgação"
-        description="Feed da ONG — publique animais disponíveis, campanhas, pedidos de ajuda, eventos e adoções concluídas."
+        title={t("pnl.ongCommunityPage.comunidadeEDivulgacao")}
+        description={t("pnl.ongCommunityPage.feedDaOngPubliqueAnimais")}
         actions={
           canPublish ? (
             <Button
@@ -34,7 +37,7 @@ export function OngCommunityPage({ ongId, accessLevel }: OngCommunityPageProps) 
               }
             >
               <PenSquare className="h-4 w-4" />
-              Criar publicação
+              {t("pnl.ongCommunityPage.criarPublicacao")}
             </Button>
           ) : null
         }
@@ -66,7 +69,7 @@ export function OngCommunityPage({ ongId, accessLevel }: OngCommunityPageProps) 
               : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400"
           }`}
         >
-          Publicações da ONG
+          {t("pnl.ongCommunityPage.publicacoesDaOng")}
         </button>
       </div>
 
@@ -76,8 +79,7 @@ export function OngCommunityPage({ ongId, accessLevel }: OngCommunityPageProps) 
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white/60 p-4 text-sm text-zinc-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400">
-          Publicações estarão disponíveis após a aprovação da sua conta. Enquanto isso, acompanhe o
-          feed do ecossistema.
+          {t("pnl.ongCommunityPage.publicacoesEstaraoDisponiveisAposA")}
         </div>
       )}
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AdminPageHeader } from "./admin-page-header";
@@ -19,6 +21,7 @@ type Props = {
 };
 
 export function AdminModulePanel({ config }: Props) {
+  const { t } = useTranslation();
   const [data, setData] = useState<AdminModuleResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -81,12 +84,12 @@ export function AdminModulePanel({ config }: Props) {
 
         {loading && (
           <p className="text-sm text-muted-foreground" role="status">
-            Carregando dados reais…
+            {t("adm.adminModulePanel.carregandoDadosReais")}
           </p>
         )}
 
         {forbidden && (
-          <AdminEmptyState title="Permissão negada" description="Você não tem acesso a este módulo." />
+          <AdminEmptyState title={t("adm.adminModulePanel.permissaoNegada")} description={t("adm.adminModulePanel.voceNaoTemAcessoA")} />
         )}
 
         {error && !forbidden && <AdminAlert type="error" message={error} onDismiss={() => setError("")} />}
@@ -137,7 +140,7 @@ export function AdminModulePanel({ config }: Props) {
           ))}
 
         {!loading && !error && !forbidden && !items.length && !tables.length && !metrics.length && (
-          <AdminEmptyState description="Nenhum registro no período selecionado." />
+          <AdminEmptyState description={t("adm.adminModulePanel.nenhumRegistroNoPeriodoSelecionado")} />
         )}
 
         {data?.disclaimer && (
@@ -169,7 +172,7 @@ export function AdminModulePanel({ config }: Props) {
               Anterior
             </button>
             <span className="text-sm text-muted-foreground">
-              Página {filters.page} de {(data.pagination as { pages: number }).pages}
+              {t("adm.adminModulePanel.pagina")} {filters.page} de {(data.pagination as { pages: number }).pages}
             </span>
             <button
               type="button"
@@ -177,7 +180,7 @@ export function AdminModulePanel({ config }: Props) {
               disabled={Number(filters.page) >= (data.pagination as { pages: number }).pages}
               onClick={() => setFilters((f) => ({ ...f, page: String(Number(f.page) + 1) }))}
             >
-              Próxima
+              {t("adm.adminModulePanel.proxima")}
             </button>
           </div>
         )}

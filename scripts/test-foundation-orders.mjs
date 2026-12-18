@@ -90,6 +90,14 @@ async function registerPartner(email, suffix) {
       },
     },
   });
+  // Vendedor externo só vende com Mercado Pago conectado (marketplace split).
+  // Fixture de teste: conexão simulada, sem tokens reais.
+  const user = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+  await prisma.partnerMpConnection.upsert({
+    where: { partnerId: user.id },
+    create: { partnerId: user.id, status: "CONNECTED", mpUserId: `test-${suffix}`, connectedAt: new Date() },
+    update: { status: "CONNECTED", mpUserId: `test-${suffix}`, connectedAt: new Date() },
+  });
   await login(email);
 }
 
@@ -156,6 +164,12 @@ async function main() {
     body: JSON.stringify({ productId, quantity: 1 }),
   });
 
+  const cartView = await req("/api/cart");
+  const cartItems = cartView.data.data?.cart?.items ?? cartView.data.cart?.items ?? [];
+  const blocked = cartItems.filter((i) => i.payable === false);
+  assert(cartItems.length === 1, `carrinho do cliente com 1 item → ${JSON.stringify(cartView.data).slice(0, 400)}`);
+  assert(blocked.length === 0, `item bloqueado no carrinho → ${JSON.stringify(blocked.map((i) => ({ availability: i.availability, message: i.availabilityMessage })))}`);
+
   const stockBefore = create.data.data.product.stock;
   const checkout = await req("/api/checkout", {
     method: "POST",
@@ -163,9 +177,21 @@ async function main() {
       deliveryMethod: "PICKUP_LOCAL",
       paymentMethod: "PIX",
       phone: phoneE164(ts + 2),
-      address: { street: "Rua A", city: "São Paulo", state: "SP" },
+      address: { street: "Rua A", number: "100", city: "São Paulo", state: "SP", zipCode: "01310-100" },
     }),
   });
+  if (checkout.status === 503 && checkout.data?.error?.code === "NOT_CONFIGURED") {
+    // CI sem Mercado Pago: o checkout precisa recusar com segurança, sem criar pedido nem baixar estoque.
+    const untouched = await prisma.product.findUnique({ where: { id: productId } });
+    assert(untouched && untouched.stock === stockBefore, "sem gateway: estoque intacto");
+    const clientUser = await prisma.user.findUnique({ where: { email: clientEmail }, select: { id: true } });
+    const created = await prisma.order.count({ where: { userId: clientUser.id } });
+    assert(created === 0, "sem gateway: nenhum pedido criado");
+    const ordersNoGateway = await req("/api/client/orders");
+    assert(ordersNoGateway.status === 200, "cliente lista pedidos sem gateway");
+    console.log("✓ test:foundation:orders passou (sem gateway: checkout recusado com 503, sem pedido)");
+    return;
+  }
   assert(
     checkout.status === 201 || checkout.status === 200,
     `checkout creates order → ${checkout.status} ${JSON.stringify(checkout.data?.error ?? checkout.data)}`

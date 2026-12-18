@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,6 +18,7 @@ interface ProfilePageContentProps {
 }
 
 export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
+  const { t } = useTranslation();
   const [profile, setProfile] = useState<SocialProfile | null>(null);
   const [posts, setPosts] = useState<SocialPost[]>([]);
   const [reels, setReels] = useState<SocialReel[]>([]);
@@ -38,7 +41,7 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
   if (loading) {
     return (
       <>
-        <AppHeader title="Perfil" />
+        <AppHeader title={t("cli.profilePageContent.perfil")} />
         <main className="mx-auto max-w-2xl p-4"><Skeleton className="h-64 w-full rounded-2xl" /></main>
       </>
     );
@@ -47,8 +50,8 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
   if (!profile) {
     return (
       <>
-        <AppHeader title="Perfil" />
-        <main className="p-8 text-center text-ecopet-gray">Perfil não encontrado</main>
+        <AppHeader title={t("cli.profilePageContent.perfil")} />
+        <main className="p-8 text-center text-ecopet-gray">{t("cli.profilePageContent.perfilNaoEncontrado")}</main>
       </>
     );
   }
@@ -97,7 +100,7 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
 
         {tab === "posts" ? (
           posts.length > 0 ? posts.map((p) => <FeedPostCard key={p.id} post={p} />) : (
-            <p className="py-8 text-center text-ecopet-gray">Nenhum post ainda</p>
+            <p className="py-8 text-center text-ecopet-gray">{t("cli.profilePageContent.nenhumPostAinda")}</p>
           )
         ) : (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

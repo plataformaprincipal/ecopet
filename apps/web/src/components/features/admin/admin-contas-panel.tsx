@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { AdminPageHeader } from "./ui/admin-page-header";
 import { AdminAlert } from "./admin-alert";
@@ -49,6 +51,7 @@ const ACTIONS = [
 ] as const;
 
 export function AdminContasPanel() {
+  const { t } = useTranslation();
   const config = getAdminModule("contas")!;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<AccountDetail | null>(null);
@@ -123,8 +126,8 @@ export function AdminContasPanel() {
   return (
     <>
       <AdminPageHeader
-        title="Gestão de Contas"
-        description="Advertências, suspensões, bloqueios, sessões e histórico — todas as ações geram AuditLog."
+        title={t("adm.adminContasPanel.gestaoDeContas")}
+        description={t("adm.adminContasPanel.advertenciasSuspensoesBloqueiosSessoesE")}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Contas" }]}
       />
       <div className="grid gap-6 p-4 lg:grid-cols-3 sm:p-6">
@@ -132,19 +135,19 @@ export function AdminContasPanel() {
           <AdminErpModulePanel config={config} />
         </div>
         <div className="space-y-4 rounded-lg border bg-card p-4">
-          <h3 className="font-semibold">Ações na conta</h3>
+          <h3 className="font-semibold">{t("adm.adminContasPanel.acoesNaConta")}</h3>
           {!selectedId && (
             <AdminEmptyState
-              title="Selecione uma conta"
-              description="Clique em um ID na tabela (via busca abaixo) ou informe o ID do usuário."
+              title={t("adm.adminContasPanel.selecioneUmaConta")}
+              description={t("adm.adminContasPanel.cliqueEmUmIdNa")}
             />
           )}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">ID do usuário</label>
+            <label className="text-sm text-muted-foreground">{t("adm.adminContasPanel.idDoUsuario")}</label>
             <Input
               value={selectedId ?? ""}
               onChange={(e) => setSelectedId(e.target.value.trim() || null)}
-              placeholder="cuid do usuário"
+              placeholder={t("adm.adminContasPanel.cuidDoUsuario")}
             />
           </div>
           {error && <AdminAlert type="error" message={error} />}
@@ -158,13 +161,13 @@ export function AdminContasPanel() {
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <span>Pets: {detail.counts.pets}</span>
-                <span>Pedidos: {detail.counts.orders}</span>
+                <span>{t("adm.adminContasPanel.pedidos")} {detail.counts.orders}</span>
                 <span>Posts: {detail.counts.posts}</span>
                 <span>Tickets: {detail.counts.tickets}</span>
               </div>
               {detail.warnings.length > 0 && (
                 <div>
-                  <p className="font-medium mb-1">Advertências</p>
+                  <p className="font-medium mb-1">{t("adm.adminContasPanel.advertencias")}</p>
                   <ul className="space-y-1 max-h-32 overflow-auto">
                     {detail.warnings.map((w) => (
                       <li key={w.id} className="rounded border p-2 text-xs">
@@ -176,7 +179,7 @@ export function AdminContasPanel() {
               )}
               {detail.sessions.length > 0 && (
                 <div>
-                  <p className="font-medium mb-1">Sessões ativas ({detail.sessions.length})</p>
+                  <p className="font-medium mb-1">{t("adm.adminContasPanel.sessoesAtivas")}{detail.sessions.length})</p>
                 </div>
               )}
             </div>
@@ -201,7 +204,7 @@ export function AdminContasPanel() {
                 onChange={(e) => setWarningType(e.target.value)}
               >
                 <option value="leve">Leve</option>
-                <option value="media">Média</option>
+                <option value="media">{t("adm.adminContasPanel.media")}</option>
                 <option value="grave">Grave</option>
               </select>
               <select
@@ -210,15 +213,15 @@ export function AdminContasPanel() {
                 onChange={(e) => setSeverity(e.target.value)}
               >
                 <option value="low">Baixa</option>
-                <option value="medium">Média</option>
+                <option value="medium">{t("adm.adminContasPanel.media")}</option>
                 <option value="high">Alta</option>
-                <option value="critical">Crítica</option>
+                <option value="critical">{t("adm.adminContasPanel.critica")}</option>
               </select>
             </div>
           )}
           <textarea
             className="w-full min-h-[80px] rounded-md border bg-background px-3 py-2 text-sm"
-            placeholder="Motivo obrigatório"
+            placeholder={t("adm.adminContasPanel.motivoObrigatorio")}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           />

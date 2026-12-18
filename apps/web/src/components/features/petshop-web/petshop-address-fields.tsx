@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 /**
  * Campos de endereço do Petshop Web — integração com busca automática de CEP.
  * Complemento e ponto de referência são opcionais (único optativo no endereço).
@@ -13,6 +15,7 @@ function Required() {
 }
 
 export function PetshopClientAddressFields() {
+  const { t } = useTranslation();
   const [address, setAddress] = useState({ ...EMPTY_ADDRESS });
 
   return (
@@ -22,7 +25,7 @@ export function PetshopClientAddressFields() {
         onChange={setAddress}
         variant="bootstrap"
         idPrefix="petshop-client"
-        title="Endereço do tutor"
+        title={t("etc.petshopAddressFields.enderecoDoTutor")}
         showReference
       />
       {/* Campos ocultos para envio do formulário HTML */}
@@ -40,6 +43,7 @@ export function PetshopClientAddressFields() {
 }
 
 export function PetshopDeliveryAddressFields() {
+  const { t } = useTranslation();
   const [address, setAddress] = useState({ ...EMPTY_ADDRESS });
 
   return (
@@ -49,7 +53,7 @@ export function PetshopDeliveryAddressFields() {
         onChange={setAddress}
         variant="bootstrap"
         idPrefix="petshop-delivery"
-        title="Endereço para entrega/busca do pet"
+        title={t("etc.petshopAddressFields.enderecoParaEntregaBuscaDo")}
         showReference
       />
       <input type="hidden" name="cepEntrega" value={address.zipCode} data-entrega-required />

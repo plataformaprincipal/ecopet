@@ -36,7 +36,7 @@ export function EcoPetInsightsDashboard({ scope = "network" }: EcoPetInsightsDas
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold">Métricas e Insights</h3>
+          <h3 className="font-display text-lg font-bold">{t("pnl.ecopetInsightsDashboard.metricasEInsights")}</h3>
           <p className="text-sm text-ecopet-gray">
             {scope === "network" ? "Rede EccoPet completa" : scope === "partner" ? "Seu negócio" : scope === "ngo" ? "Impacto social" : "Sua jornada"}
           </p>
@@ -47,13 +47,13 @@ export function EcoPetInsightsDashboard({ scope = "network" }: EcoPetInsightsDas
               {p}
             </Button>
           ))}
-          <Button size="sm" variant="outline"><Filter className="h-4 w-4" /> Filtros</Button>
+          <Button size="sm" variant="outline"><Filter className="h-4 w-4" /> {t("pnl.ecopetInsightsDashboard.filtros")}</Button>
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <AnalyticsChartMock title="Crescimento semanal" data={INSIGHTS_CHART_LINE} />
-        <AnalyticsChartMock title="Funil de conversão" data={INSIGHTS_FUNNEL} />
+        <AnalyticsChartMock title={t("pnl.ecopetInsightsDashboard.funilDeConversao")} data={INSIGHTS_FUNNEL} />
       </div>
 
       <IntegrationMetricsPanel />

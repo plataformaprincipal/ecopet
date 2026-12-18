@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { AdminPageHeader } from "@/components/features/admin/ui/admin-page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,6 +28,7 @@ type Payload = {
 };
 
 export default function AdminCommercePage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState("");
 
@@ -41,7 +44,7 @@ export default function AdminCommercePage() {
 
   return (
     <div className="space-y-6 p-6">
-      <AdminPageHeader title="Comércio catalogado" description="Assinaturas, casos clínicos, proteção e entretenimento. Split real permanece desligado." />
+      <AdminPageHeader title={t("adm.page.comercioCatalogado")} description={t("adm.page.assinaturasCasosClinicosProtecaoE")} />
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {data
@@ -71,7 +74,7 @@ export default function AdminCommercePage() {
           ))}
           {(data?.recentQuotes ?? []).map((q) => (
             <p key={q.id}>
-              Orçamento {q.id.slice(0, 8)} · {q.status} · R$ {(q.totalAmount || q.value).toFixed(2)}
+              {t("adm.page.orcamento")} {q.id.slice(0, 8)} · {q.status} · R$ {(q.totalAmount || q.value).toFixed(2)}
               {q.conversationId ? (
                 <>
                   {" "}

@@ -1,6 +1,23 @@
 import type { AiModelConfig, AiModelProvider } from "@/lib/ai/types";
 
 export const AI_MODEL_REGISTRY: Record<string, AiModelConfig> = {
+  /** Sucessor mais barato do gpt-4o-mini (US$ 0,10 / 0,50 por 1M tokens, dez/2026). Ativar via OPENAI_MODEL após testar no preview. */
+  "gpt-6-luna": {
+    id: "gpt-6-luna",
+    provider: "openai",
+    label: "GPT-6 Luna",
+    description: "Modelo econômico OpenAI (geração 6).",
+    version: "2026",
+    contextWindow: 128000,
+    streaming: true,
+    vision: true,
+    functionCalling: true,
+    maxTokens: 4096,
+    inputCostPer1kUsd: 0.0001,
+    outputCostPer1kUsd: 0.0005,
+    enabled: true,
+    status: "INACTIVE",
+  },
   "gpt-4o-mini": {
     id: "gpt-4o-mini",
     provider: "openai",

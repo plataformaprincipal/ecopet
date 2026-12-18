@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -16,6 +18,7 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { cn } from "@/lib/utils";
 
 export function MyPetDashboard() {
+  const { t } = useTranslation();
   const { token, loading: userLoading } = useCurrentUser();
   const searchParams = useSearchParams();
   const [pets, setPets] = useState<PetSummary[]>([]);
@@ -69,7 +72,7 @@ export function MyPetDashboard() {
     return (
       <>
         <AppHeader title="Meus Pets" />
-        <main className="flex-1 p-8 text-center text-sm text-ecopet-gray">Carregando...</main>
+        <main className="flex-1 p-8 text-center text-sm text-ecopet-gray">{t("cli.myPetDashboard.carregando")}</main>
       </>
     );
   }
@@ -79,8 +82,8 @@ export function MyPetDashboard() {
       <>
         <AppHeader title="Meus Pets" />
         <main className="mx-auto max-w-2xl flex-1 p-8 text-center">
-          <p className="text-ecopet-gray">Faça login para gerenciar seus pets.</p>
-          <Link href="/login"><Button className="mt-4">Entrar</Button></Link>
+          <p className="text-ecopet-gray">{t("cli.myPetDashboard.facaLoginParaGerenciarSeus")}</p>
+          <Link href="/login"><Button className="mt-4">{t("cli.myPetDashboard.entrar")}</Button></Link>
         </main>
       </>
     );
@@ -97,9 +100,9 @@ export function MyPetDashboard() {
                 <PawPrint className="h-12 w-12 text-ecopet-green" />
               </div>
               <h1 className="mt-6 font-display text-2xl font-bold">Meus Pets</h1>
-              <p className="mt-2 text-ecopet-gray">Você ainda não cadastrou pets.</p>
+              <p className="mt-2 text-ecopet-gray">{t("cli.myPetDashboard.voceAindaNaoCadastrouPets")}</p>
               <Button className="mt-6" size="lg" onClick={() => setShowForm(true)}>
-                <Plus className="h-5 w-5" /> Cadastrar pet
+                <Plus className="h-5 w-5" /> {t("cli.myPetDashboard.cadastrarPet")}
               </Button>
             </div>
           ) : (
@@ -132,7 +135,7 @@ export function MyPetDashboard() {
             ))}
           </div>
           <Button size="sm" variant="outline" onClick={() => setShowForm(true)}>
-            <Plus className="h-4 w-4" /> Novo pet
+            <Plus className="h-4 w-4" /> {t("cli.myPetDashboard.novoPet")}
           </Button>
         </div>
 
@@ -146,7 +149,7 @@ export function MyPetDashboard() {
           />
         ) : (
           <Card>
-            <CardContent className="p-8 text-center text-sm text-ecopet-gray">Selecione um pet.</CardContent>
+            <CardContent className="p-8 text-center text-sm text-ecopet-gray">{t("cli.myPetDashboard.selecioneUmPet")}</CardContent>
           </Card>
         )}
       </main>

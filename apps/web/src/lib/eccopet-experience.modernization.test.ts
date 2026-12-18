@@ -98,7 +98,9 @@ describe("Home e navegação", () => {
     assert.match(home, /href[=:]\s*"\/adocao"/);
     assert.match(home, /isAuthenticated/);
     assert.ok(!home.includes("IA Pet"));
-    assert.equal(pt.pub.home.aiFreeBadge.includes("Grátis") || pt.pub.home.aiSubtitle.includes("gratuit"), true);
+    // A home não pode prometer IA toda grátis: as ferramentas avançadas são pagas.
+    assert.ok(!pt.pub.home.aiFreeBadge.includes("nesta fase"));
+    assert.ok(pt.pub.home.aiFreeBadge.includes("pagas"));
   });
 
   it("navegação pública desktop e mobile ficam em 5 itens sem Explorar no header", () => {

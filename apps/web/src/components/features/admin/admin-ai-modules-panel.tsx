@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -51,6 +53,7 @@ type Payload = {
 };
 
 export function AdminAiModulesPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,9 +86,9 @@ export function AdminAiModulesPanel() {
     <div className="space-y-6 p-4 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">IA — Módulos & Ferramentas</h2>
+          <h2 className="text-lg font-semibold">{t("adm.adminAiModulesPanel.iaModulosFerramentas")}</h2>
           <p className="text-sm text-muted-foreground">
-            Context builder, tool registry, function calling (prep), memória e diagnóstico.
+            {t("adm.adminAiModulesPanel.contextBuilderToolRegistryFunction")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -109,9 +112,9 @@ export function AdminAiModulesPanel() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Metric label="Módulos" value={business.modules.length} />
             <Metric label="Ferramentas" value={business.toolsCount} />
-            <Metric label="Tokens (mês)" value={data.analytics.monthTokens} />
+            <Metric label={t("adm.adminAiModulesPanel.tokensMes")} value={data.analytics.monthTokens} />
             <Metric
-              label="Custo est. (mês)"
+              label={t("adm.adminAiModulesPanel.custoEstMes")}
               value={`USD ${Number(data.analytics.monthCostUsd).toFixed(4)}`}
             />
           </div>
@@ -123,7 +126,7 @@ export function AdminAiModulesPanel() {
                 <AdminStatusBadge status={data.health.status} />
               </CardTitle>
               <CardDescription>
-                Latência fundação: {data.health.latencyMs ?? "—"} ms · Falhas mês:{" "}
+                {t("adm.adminAiModulesPanel.latenciaFundacao")} {data.health.latencyMs ?? "—"} ms · Falhas mês:{" "}
                 {data.analytics.failuresMonth}
               </CardDescription>
             </CardHeader>
@@ -136,9 +139,9 @@ export function AdminAiModulesPanel() {
             </CardHeader>
             <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
               <Flag ok={business.functionCalling.schemas} label="Schemas" />
-              <Flag ok={business.functionCalling.validation} label="Validação" />
+              <Flag ok={business.functionCalling.validation} label={t("adm.adminAiModulesPanel.validacao")} />
               <Flag ok={business.functionCalling.executor} label="Executor" />
-              <Flag ok={business.functionCalling.permissions} label="Permissões" />
+              <Flag ok={business.functionCalling.permissions} label={t("adm.adminAiModulesPanel.permissoes")} />
               <Flag ok={business.functionCalling.openAiToolLoop} label="Loop OpenAI tools" />
               <Flag ok={business.functionCalling.mcp} label="MCP" />
             </CardContent>
@@ -146,13 +149,13 @@ export function AdminAiModulesPanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Memória & RAG</CardTitle>
+              <CardTitle>{t("adm.adminAiModulesPanel.memoriaRag")}</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
-              <Flag ok={business.memory.shortTerm} label="Memória curta" />
-              <Flag ok={business.memory.longTermSummary} label="Memória longa / resumo" />
+              <Flag ok={business.memory.shortTerm} label={t("adm.adminAiModulesPanel.memoriaCurta")} />
+              <Flag ok={business.memory.longTermSummary} label={t("adm.adminAiModulesPanel.memoriaLongaResumo")} />
               <Flag ok={business.memory.extractiveSummary} label="Resumo extrativo" />
-              <Flag ok={business.rag.abstractionReady} label="Abstração RAG" />
+              <Flag ok={business.rag.abstractionReady} label={t("adm.adminAiModulesPanel.abstracaoRag")} />
               <Flag ok={business.rag.embeddingsEnabledByDefault} label="Embeddings default" />
               <Flag ok={business.rag.vectorDb} label="Banco vetorial" />
               <Flag ok={business.cache.redisReady} label="Cache Redis-ready" />
@@ -162,7 +165,7 @@ export function AdminAiModulesPanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Módulos</CardTitle>
+              <CardTitle>{t("adm.adminAiModulesPanel.modulos")}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {business.modules.map((m) => (
@@ -179,7 +182,7 @@ export function AdminAiModulesPanel() {
           <Card>
             <CardHeader>
               <CardTitle>Ferramentas registradas</CardTitle>
-              <CardDescription>Somente leitura via services — sem Prisma direto na IA</CardDescription>
+              <CardDescription>{t("adm.adminAiModulesPanel.somenteLeituraViaServicesSem")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
               {business.tools.map((tool) => (

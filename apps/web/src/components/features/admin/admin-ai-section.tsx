@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +22,7 @@ type SectionProps = {
 };
 
 export function AdminAiSection({ title, description, endpoint, render }: SectionProps) {
+  const { t } = useTranslation();
   const [data, setData] = useState<unknown>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -40,7 +43,7 @@ export function AdminAiSection({ title, description, endpoint, render }: Section
     void load();
   }, [load]);
 
-  if (loading) return <p className="p-6 text-sm text-muted-foreground">Carregando…</p>;
+  if (loading) return <p className="p-6 text-sm text-muted-foreground">{t("adm.adminAiSection.carregando")}</p>;
   if (error) return <div className="p-6"><AIErrorState message={error} onRetry={load} /></div>;
 
   return (
@@ -55,10 +58,11 @@ export function AdminAiSection({ title, description, endpoint, render }: Section
 }
 
 export function AdminAiProviderBanner({ configured }: { configured: boolean }) {
+  const { t } = useTranslation();
   return (
     <Card className="mx-6 mt-6 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base">Provedor de IA</CardTitle>
+        <CardTitle className="text-base">{t("adm.adminAiSection.provedorDeIa")}</CardTitle>
         <CardDescription>
           {configured
             ? "Provedor registrado e pronto para uso."

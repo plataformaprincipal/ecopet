@@ -113,6 +113,17 @@ async function ensureUser({ email, role, name, phoneSuffix }) {
   return user;
 }
 
+/** TalkJS é opcional: sem credenciais (CI), os testes que dependem dele validam o modo sem TalkJS. */
+const TALKJS_CONFIGURED = Boolean(
+  process.env.NEXT_PUBLIC_TALKJS_APP_ID?.trim() && process.env.TALKJS_SECRET_KEY?.trim()
+);
+const NATIVE_CHAT = !["0", "false", "off", "no"].includes(
+  String(process.env.NEXT_PUBLIC_NATIVE_MARKETPLACE_CHAT ?? process.env.NATIVE_MARKETPLACE_CHAT ?? "true")
+    .trim()
+    .toLowerCase()
+);
+const EXPECT_TALKJS_IDS = TALKJS_CONFIGURED && !NATIVE_CHAT;
+
 function assertTalkJsEnvConfigured() {
   const appId = process.env.NEXT_PUBLIC_TALKJS_APP_ID?.trim();
   const secret = process.env.TALKJS_SECRET_KEY?.trim();
@@ -126,6 +137,10 @@ const tests = [
   {
     name: "env TalkJS configurado (APP_ID + SECRET)",
     async run() {
+      if (!TALKJS_CONFIGURED && process.env.TALKJS_REQUIRED !== "1") {
+        console.log("  (TalkJS sem credenciais neste ambiente — validando modo sem TalkJS)");
+        return;
+      }
       assertTalkJsEnvConfigured();
     },
   },
@@ -166,11 +181,13 @@ const tests = [
       assert(res.status === 200 || res.status === 201, JSON.stringify(res.data));
       assert(res.data.success, JSON.stringify(res.data));
       assert(res.data.data?.conversationId, "missing conversationId");
-      assert(res.data.data?.talkjsConversationId, "missing talkjsConversationId");
-      assert(
-        String(res.data.data.talkjsConversationId).startsWith("ecopet_GENERAL_"),
-        `talkjs id inválido: ${res.data.data.talkjsConversationId}`
-      );
+      if (EXPECT_TALKJS_IDS) {
+        assert(res.data.data?.talkjsConversationId, "missing talkjsConversationId");
+        assert(
+          String(res.data.data.talkjsConversationId).startsWith("ecopet_GENERAL_"),
+          `talkjs id inválido: ${res.data.data.talkjsConversationId}`
+        );
+      }
 
       const detail = await reqAs(
         client.email,
@@ -207,10 +224,13 @@ const tests = [
       });
       assert(res.status === 200 || res.status === 201, JSON.stringify(res.data));
       assert(res.data.success, JSON.stringify(res.data));
-      assert(
-        String(res.data.data?.talkjsConversationId ?? "").includes("ADOPTION"),
-        `context in id: ${res.data.data?.talkjsConversationId}`
-      );
+      assert(res.data.data?.conversationId, "missing conversationId");
+      if (EXPECT_TALKJS_IDS) {
+        assert(
+          String(res.data.data?.talkjsConversationId ?? "").includes("ADOPTION"),
+          `context in id: ${res.data.data?.talkjsConversationId}`
+        );
+      }
     },
   },
   {
@@ -303,6 +323,11 @@ const tests = [
         phoneSuffix: `${ts}10`,
       });
       const res = await reqAs(client.email, "/api/messages/talkjs/session");
+      if (!TALKJS_CONFIGURED) {
+        assert(res.status === 503, `sem TalkJS: esperado 503, veio ${res.status}`);
+        assert(res.data?.error?.code === "TALKJS_NOT_CONFIGURED", "código TALKJS_NOT_CONFIGURED");
+        return;
+      }
       assert(res.status === 200, `session ${res.status} ${JSON.stringify(res.data)}`);
       assert(res.data?.data?.appId, "appId ausente");
       assert(

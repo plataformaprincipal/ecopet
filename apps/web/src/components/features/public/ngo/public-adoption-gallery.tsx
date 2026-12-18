@@ -198,7 +198,7 @@ export function PublicAdoptionGallery() {
             value={draft.q}
             onChange={(e) => setDraft((d) => ({ ...d, q: e.target.value }))}
             className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-card dark:text-white"
-            placeholder="Nome do animal"
+            placeholder={t("fnd.publicAdoptionGallery.nomeDoAnimal")}
           />
         </label>
         <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -263,7 +263,7 @@ export function PublicAdoptionGallery() {
             value={draft.city}
             onChange={(e) => setDraft((d) => ({ ...d, city: e.target.value }))}
             className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-card dark:text-white"
-            placeholder="Ex.: João Pessoa"
+            placeholder={t("fnd.publicAdoptionGallery.exJoaoPessoa")}
           />
         </label>
         <Button
@@ -338,16 +338,16 @@ export function PublicAdoptionGallery() {
         <aside className="hidden lg:block">{filterPanel("adocao-filtros")}</aside>
 
         {filtersOpen ? (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filtros de adoção">
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("fnd.publicAdoptionGallery.filtrosDeAdocao")}>
             <button
               type="button"
               className="absolute inset-0 bg-black/40"
-              aria-label="Fechar filtros"
+              aria-label={t("fnd.publicAdoptionGallery.fecharFiltros")}
               onClick={() => setFiltersOpen(false)}
             />
             <div className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-[var(--surface,#fff)] p-4 shadow-2xl dark:bg-card">
               <div className="mb-2 flex justify-end">
-                <Button type="button" size="icon" variant="ghost" onClick={() => setFiltersOpen(false)} aria-label="Fechar">
+                <Button type="button" size="icon" variant="ghost" onClick={() => setFiltersOpen(false)} aria-label={t("fnd.publicAdoptionGallery.fechar")}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>
@@ -379,7 +379,7 @@ export function PublicAdoptionGallery() {
                 </Button>
                 {activeCount > 0 ? (
                   <Button type="button" variant="ghost" onClick={clearFilters}>
-                    Limpar filtros
+                    {t("fnd.publicAdoptionGallery.limparFiltros")}
                   </Button>
                 ) : null}
               </div>

@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -13,16 +14,16 @@ export default async function ReportVerifyPage({ params }: { params: Promise<{ i
   if (!report) {
     return (
       <main className="mx-auto max-w-lg p-8">
-        <h1 className="text-2xl font-semibold">Documento não encontrado</h1>
+        <h1 className="text-2xl font-semibold"><T k="etc.page.documentoNaoEncontrado" /></h1>
       </main>
     );
   }
   const owned = user?.id === report.userId;
   return (
     <main className="mx-auto max-w-lg p-8">
-      <h1 className="text-2xl font-semibold">Verificação EccoPet AI</h1>
+      <h1 className="text-2xl font-semibold"><T k="etc.page.verificacaoEccopetAi" /></h1>
       <p className="mt-4 text-sm text-muted-foreground">ID: {report.id}</p>
-      <p className="text-sm text-muted-foreground">Emitido em {report.createdAt.toLocaleString("pt-BR")}</p>
+      <p className="text-sm text-muted-foreground"><T k="etc.page.emitidoEm" /> {report.createdAt.toLocaleString("pt-BR")}</p>
       <p className="mt-4 text-sm">
         {owned
           ? "Este documento pertence à sua conta. O conteúdo completo está no histórico do pet."

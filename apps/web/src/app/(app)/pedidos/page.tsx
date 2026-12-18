@@ -26,16 +26,17 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 function OrderCard({ order, isPartner }: { order: Order & { user?: { name: string } }; isPartner?: boolean }) {
+  const { t } = useTranslation();
   const last = order.statusHistory[order.statusHistory.length - 1];
   return (
     <Card className="card-premium">
       <CardContent className="p-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-semibold">Pedido #{order.orderNumber}</span>
+          <span className="font-semibold">{t("etc.page.pedido")}{order.orderNumber}</span>
           <Badge>{STATUS_LABEL[order.status] ?? order.status}</Badge>
         </div>
         {isPartner && order.user && <p className="text-sm text-ecopet-gray">Cliente: {order.user.name}</p>}
-        <p className="text-sm">Total: R$ {order.total.toFixed(2)}</p>
+        <p className="text-sm">{t("etc.page.totalR")} {order.total.toFixed(2)}</p>
         <ul className="text-xs text-ecopet-gray space-y-1">
           {order.items.map((i) => (
             <li key={i.id}>{i.quantity}x {i.name}</li>

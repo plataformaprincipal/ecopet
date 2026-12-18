@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +32,7 @@ type Payload = {
 };
 
 export function AdminObservabilityPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,7 +86,7 @@ export function AdminObservabilityPanel() {
         <div>
           <h2 className="text-lg font-semibold">Observabilidade</h2>
           <p className="text-sm text-muted-foreground">
-            Better Stack — logs sanitizados. Sem Session Replay. Sem exposição de tokens.
+            {t("adm.adminObservabilityPanel.betterStackLogsSanitizadosSem")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -91,7 +94,7 @@ export function AdminObservabilityPanel() {
             Atualizar
           </Button>
           <Button type="button" onClick={() => void sendTest()}>
-            Enviar evento de teste
+            {t("adm.adminObservabilityPanel.enviarEventoDeTeste")}
           </Button>
         </div>
       </div>
@@ -127,10 +130,10 @@ export function AdminObservabilityPanel() {
             <CardContent className="space-y-1 text-sm text-muted-foreground">
               <p>Host: {h.hostPreview ?? "—"}</p>
               <p>Source ID: {h.sourceIdPreview ?? "—"}</p>
-              <p>Região: {h.region ?? "—"}</p>
-              <p>Último sucesso: {data?.transport.lastSuccessAt ?? "—"}</p>
+              <p>{t("adm.adminObservabilityPanel.regiao")} {h.region ?? "—"}</p>
+              <p>{t("adm.adminObservabilityPanel.ultimoSucesso")} {data?.transport.lastSuccessAt ?? "—"}</p>
               <p>
-                Último erro: {data?.transport.lastErrorAt ?? "—"}{" "}
+                {t("adm.adminObservabilityPanel.ultimoErro")} {data?.transport.lastErrorAt ?? "—"}{" "}
                 {data?.transport.lastErrorCode ? `(${data.transport.lastErrorCode})` : ""}
               </p>
               <p>Eventos suprimidos (transporte): {data?.transport.suppressed ?? 0}</p>
@@ -161,7 +164,7 @@ export function AdminObservabilityPanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Limitações</CardTitle>
+              <CardTitle className="text-base">{t("adm.adminObservabilityPanel.limitacoes")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-1 text-sm text-muted-foreground">
               {Object.entries(data?.limitations ?? {}).map(([k, v]) => (

@@ -125,7 +125,7 @@ export function ContentStudioWorkspace({
             onChange={(e) => setLanguage(e.target.value)}
             className="mt-1 w-full rounded-xl border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] px-3 py-2 text-sm text-[var(--ep-fg)]"
           >
-            <option value="pt-BR">Português</option>
+            <option value="pt-BR">{t("etc.contentStudioWorkspace.portugues")}</option>
             <option value="en">English</option>
             <option value="es">Español</option>
           </select>

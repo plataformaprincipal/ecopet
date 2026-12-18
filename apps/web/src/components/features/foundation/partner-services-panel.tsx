@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -110,6 +112,7 @@ function buildPayload(form: ServiceForm) {
 }
 
 export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "list" | "new" | "detail" | "edit"; serviceId?: string }) {
+  const { t } = useTranslation();
   const [services, setServices] = useState<Service[]>([]);
   const [service, setService] = useState<Service | null>(null);
   const [loading, setLoading] = useState(true);
@@ -209,8 +212,8 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
         <CardContent className="space-y-3 p-4">
           <form onSubmit={handleSubmit} className="space-y-3">
             <Input placeholder="Nome *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-            <Input placeholder="Descrição curta" value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} />
-            <textarea className="w-full rounded border px-3 py-2 text-sm" rows={3} placeholder="Descrição completa *" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required />
+            <Input placeholder={t("fnd.partnerServicesPanel.descricaoCurta")} value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} />
+            <textarea className="w-full rounded border px-3 py-2 text-sm" rows={3} placeholder={t("fnd.partnerServicesPanel.descricaoCompleta")} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required />
             <div className="grid gap-2 sm:grid-cols-2">
               <select className="rounded border px-3 py-2" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -219,11 +222,11 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
             </div>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={form.priceOnRequest} onChange={(e) => setForm({ ...form, priceOnRequest: e.target.checked })} />
-              Preço sob consulta
+              {t("fnd.partnerServicesPanel.precoSobConsulta")}
             </label>
             {!form.priceOnRequest && (
               <>
-                <Input type="number" step="0.01" min="0.01" placeholder="Preço *" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
+                <Input type="number" step="0.01" min="0.01" placeholder={t("fnd.partnerServicesPanel.preco2")} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
                 {Number(form.price) > 0 ? (
                   <PartnerPricingPreview
                     kind={form.category.includes("VET") || form.category === "SURGERY" || form.category === "EXAMS" ? "HEALTH" : "SERVICE"}
@@ -233,25 +236,25 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
                 ) : null}
               </>
             )}
-            <Input type="number" min="1" placeholder="Duração (minutos) *" value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} required />
+            <Input type="number" min="1" placeholder={t("fnd.partnerServicesPanel.duracaoMinutos")} value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} required />
             <select className="w-full rounded border px-3 py-2" value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}>
               {MODALITIES.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
             <select className="w-full rounded border px-3 py-2" value={form.speciesTarget} onChange={(e) => setForm({ ...form, speciesTarget: e.target.value })}>
-              <option value="">Espécie atendida</option>
+              <option value="">{t("fnd.partnerServicesPanel.especieAtendida")}</option>
               {SPECIES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
-            <Input placeholder="Portes atendidos (separados por vírgula)" value={form.sizeTargets} onChange={(e) => setForm({ ...form, sizeTargets: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.portesAtendidosSeparadosPorVirgula")} value={form.sizeTargets} onChange={(e) => setForm({ ...form, sizeTargets: e.target.value })} />
             <div className="grid gap-2 sm:grid-cols-2">
-              <Input type="number" min="0" placeholder="Idade mínima (anos)" value={form.minAgeYears} onChange={(e) => setForm({ ...form, minAgeYears: e.target.value })} />
-              <Input type="number" min="0" placeholder="Idade máxima (anos)" value={form.maxAgeYears} onChange={(e) => setForm({ ...form, maxAgeYears: e.target.value })} />
+              <Input type="number" min="0" placeholder={t("fnd.partnerServicesPanel.idadeMinimaAnos")} value={form.minAgeYears} onChange={(e) => setForm({ ...form, minAgeYears: e.target.value })} />
+              <Input type="number" min="0" placeholder={t("fnd.partnerServicesPanel.idadeMaximaAnos")} value={form.maxAgeYears} onChange={(e) => setForm({ ...form, maxAgeYears: e.target.value })} />
             </div>
-            <Input placeholder="Requisitos prévios" value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })} />
-            <Input placeholder="Documentos necessários" value={form.requiredDocuments} onChange={(e) => setForm({ ...form, requiredDocuments: e.target.value })} />
-            <Input placeholder="Preparação do pet" value={form.petPreparation} onChange={(e) => setForm({ ...form, petPreparation: e.target.value })} />
-            <Input placeholder="Política de cancelamento" value={form.cancellationPolicy} onChange={(e) => setForm({ ...form, cancellationPolicy: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.requisitosPrevios")} value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.documentosNecessarios")} value={form.requiredDocuments} onChange={(e) => setForm({ ...form, requiredDocuments: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.preparacaoDoPet")} value={form.petPreparation} onChange={(e) => setForm({ ...form, petPreparation: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.politicaDeCancelamento")} value={form.cancellationPolicy} onChange={(e) => setForm({ ...form, cancellationPolicy: e.target.value })} />
             <Input placeholder="Disponibilidade" value={form.availability} onChange={(e) => setForm({ ...form, availability: e.target.value })} />
-            <Input placeholder="Local de atendimento" value={form.serviceLocation} onChange={(e) => setForm({ ...form, serviceLocation: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.localDeAtendimento")} value={form.serviceLocation} onChange={(e) => setForm({ ...form, serviceLocation: e.target.value })} />
             <div className="grid gap-2 sm:grid-cols-2">
               <Input placeholder="Cidade" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
               <select className="rounded border px-3 py-2" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
@@ -259,16 +262,16 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
                 {BRAZIL_STATES.map((st) => <option key={st} value={st}>{st}</option>)}
               </select>
             </div>
-            <Input placeholder="Tags (separadas por vírgula)" value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} />
-            <Input placeholder="Observações" value={form.observations} onChange={(e) => setForm({ ...form, observations: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.tagsSeparadasPorVirgula")} value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} />
+            <Input placeholder={t("fnd.partnerServicesPanel.observacoes")} value={form.observations} onChange={(e) => setForm({ ...form, observations: e.target.value })} />
             <select className="w-full rounded border px-3 py-2" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
-              <option value="ACTIVE">Ativo (visível publicamente)</option>
+              <option value="ACTIVE">{t("fnd.partnerServicesPanel.ativoVisivelPublicamente")}</option>
               <option value="DRAFT">Rascunho</option>
               <option value="INACTIVE">Inativo</option>
             </select>
             <FileUploadField
               purpose="service_image"
-              label="Imagem do serviço"
+              label={t("fnd.partnerServicesPanel.imagemDoServico")}
               value={form.image}
               onChange={(url) => setForm({ ...form, image: url })}
               accept="image/jpeg,image/png,image/webp"
@@ -289,8 +292,8 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
         <CardContent className="space-y-2 p-4 text-sm">
           <p className="text-lg font-medium">{service.name}</p>
           <p>{service.description}</p>
-          <p>Preço: {service.price > 0 ? `R$ ${service.price.toFixed(2)}` : "Sob consulta"}</p>
-          <p>Duração: {service.durationMin ?? 60} min</p>
+          <p>{t("fnd.partnerServicesPanel.preco")} {service.price > 0 ? `R$ ${service.price.toFixed(2)}` : "Sob consulta"}</p>
+          <p>{t("fnd.partnerServicesPanel.duracao")} {service.durationMin ?? 60} min</p>
           <p>Status: {service.status}</p>
           <Button asChild size="sm"><Link href={`/dashboard/partner/services/${service.id}/edit`}>Editar</Link></Button>
         </CardContent>
@@ -298,14 +301,14 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
     );
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("fnd.partnerServicesPanel.carregando")}</p>;
 
   return (
     <div className="space-y-4">
-      <Button asChild><Link href="/dashboard/partner/services/new">Criar serviço</Link></Button>
+      <Button asChild><Link href="/dashboard/partner/services/new">{t("fnd.partnerServicesPanel.criarServico")}</Link></Button>
       {error && <p className="text-sm text-red-600">{error}</p>}
       {services.length === 0 ? (
-        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum serviço cadastrado.</p>
+        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("fnd.partnerServicesPanel.nenhumServicoCadastrado")}</p>
       ) : services.map((s) => (
         <Card key={s.id}>
           <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4">
@@ -314,7 +317,7 @@ export function PartnerServicesPanel({ mode = "list", serviceId }: { mode?: "lis
               <p className="text-sm text-muted-foreground">R$ {s.price.toFixed(2)} · {s.durationMin ?? 60} min · {s.status}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/services/${s.id}`}>Ver</Link></Button>
+              <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/services/${s.id}`}>{t("fnd.partnerServicesPanel.ver")}</Link></Button>
               <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/services/${s.id}/edit`}>Editar</Link></Button>
               <Button size="sm" variant="outline" onClick={() => toggleStatus(s.id, s.status)}>
                 {s.status === "ACTIVE" ? "Desativar" : "Ativar"}

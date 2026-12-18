@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 /**
  * Formulário de cadastro do tutor (cliente) — Fase 2 Petshop Web
  * Campos: dados pessoais, sexo, endereço com CEP automático (ViaCEP).
@@ -21,7 +22,7 @@ export function ClientRegistrationForm() {
       <div className="row g-3">
         {/* ── Dados pessoais ── */}
         <div className="col-12">
-          <h2 className="h6 fw-bold text-success border-bottom pb-2">Dados do tutor</h2>
+          <h2 className="h6 fw-bold text-success border-bottom pb-2"><T k="etc.clientRegistrationForm.dadosDoTutor" /></h2>
         </div>
 
         <div className="col-md-8">
@@ -53,7 +54,7 @@ export function ClientRegistrationForm() {
 
         <div className="col-md-6">
           <label htmlFor="email" className="form-label">
-            E-mail<Required />
+            <T k="etc.clientRegistrationForm.eMail" /><Required />
           </label>
           <input
             type="email"
@@ -80,7 +81,7 @@ export function ClientRegistrationForm() {
 
         <div className="col-md-4">
           <label htmlFor="dataNascimento" className="form-label">
-            Data de nascimento<Required />
+            <T k="etc.clientRegistrationForm.dataDeNascimento" /><Required />
           </label>
           <input
             type="date"
@@ -93,7 +94,7 @@ export function ClientRegistrationForm() {
         </div>
         <div className="col-md-4">
           <label htmlFor="numPets" className="form-label">
-            Número de pets<Required />
+            <T k="etc.clientRegistrationForm.numeroDePets" /><Required />
           </label>
           <input
             type="number"
@@ -163,20 +164,20 @@ export function ClientRegistrationForm() {
           <div className="form-check">
             <input className="form-check-input" type="checkbox" id="newsletter" name="newsletter" required />
             <label className="form-check-label" htmlFor="newsletter">
-              Aceito receber novidades e promoções por e-mail/WhatsApp<Required />
+              <T k="etc.clientRegistrationForm.aceitoReceberNovidadesEPromocoes" /><Required />
             </label>
           </div>
           <div className="form-check mt-2">
             <input className="form-check-input" type="checkbox" id="termos" name="termos" required />
             <label className="form-check-label" htmlFor="termos">
-              Li e aceito os termos de uso e política de privacidade (LGPD)<Required />
+              <T k="etc.clientRegistrationForm.liEAceitoOsTermos" /><Required />
             </label>
           </div>
         </div>
 
         <div className="col-12">
           <label htmlFor="observacoes" className="form-label">
-            Observações<Required />
+            <T k="etc.clientRegistrationForm.observacoes" /><Required />
           </label>
           <textarea
             className="form-control"
@@ -190,7 +191,7 @@ export function ClientRegistrationForm() {
 
         <div className="col-12">
           <button type="submit" className="btn btn-primary btn-lg w-100">
-            Cadastrar Cliente
+            <T k="etc.clientRegistrationForm.cadastrarCliente" />
           </button>
           <div className="petshop-form-feedback" role="alert" aria-live="polite" />
         </div>

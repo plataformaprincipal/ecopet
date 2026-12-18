@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Plane, Battery, ArrowUp, Image as ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { AgroDrone } from "@/lib/agro/types";
@@ -14,6 +16,7 @@ interface DroneCardProps {
 }
 
 export function DroneCard({ drone }: DroneCardProps) {
+  const { t } = useTranslation();
   return (
     <article className="rounded-2xl border border-ecopet-gray/10 bg-white p-4 dark:bg-white/5">
       <div className="flex items-start justify-between">
@@ -27,7 +30,7 @@ export function DroneCard({ drone }: DroneCardProps) {
           </div>
         </div>
       </div>
-      <p className="mt-3 text-sm"><strong>Missão:</strong> {drone.mission}</p>
+      <p className="mt-3 text-sm"><strong>{t("etc.droneCard.missao")}</strong> {drone.mission}</p>
       <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
         <span className="flex items-center gap-1 rounded-lg bg-ecopet-gray/10 p-2"><Battery className="h-3 w-3" /> {drone.battery}%</span>
         <span className="flex items-center gap-1 rounded-lg bg-ecopet-gray/10 p-2"><ArrowUp className="h-3 w-3" /> {drone.altitude}m</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -35,6 +37,7 @@ type ClientDashboardHomeProps = {
 };
 
 export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
+  const { t } = useTranslation();
   const [data, setData] = useState<PetOsOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -71,10 +74,10 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
     return (
       <div className="space-y-8 animate-fade-in">
         <HomeAiComposer userName={userName} />
-        <p className="text-sm text-[var(--ep-fg-muted)]">Não foi possível carregar o resumo do painel.</p>
+        <p className="text-sm text-[var(--ep-fg-muted)]">{t("cli.clientDashboardHome.naoFoiPossivelCarregarO")}</p>
         <div className="rounded-[var(--radius-xl)] border border-ep-danger/30 bg-ep-danger/10 p-5 text-sm text-ep-danger" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientDashboardHome.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -88,16 +91,16 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
       <h2 className="text-xl font-semibold">Resumo</h2>
       {/* Linha 1: métricas do dia */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <PetOsCard title="Resumo do dia" icon={Sparkles} accent="emerald">
+        <PetOsCard title={t("cli.clientDashboardHome.resumoDoDia")} icon={Sparkles} accent="emerald">
           <PetOsMetric
             value={data.today.remindersToday + data.today.appointmentsToday}
             hint={`${data.today.remindersToday} lembretes · ${data.today.appointmentsToday} agendamentos hoje`}
           />
         </PetOsCard>
         <PetOsCard title="Pets cadastrados" icon={PawPrint} accent="violet" href="/cliente/pets">
-          <PetOsMetric value={data.petsCount} hint={data.pets.map((p) => p.name).join(", ") || "Nenhum pet"} />
+          <PetOsMetric value={data.petsCount} hint={data.pets.map((p) => p.name).join(", ") || t("cli2.clientDashboardHome.nenhumPet")} />
         </PetOsCard>
-        <PetOsCard title="Gastos do mês" icon={TrendingDown} accent="rose" href="/cliente/pedidos">
+        <PetOsCard title={t("cli.clientDashboardHome.gastosDoMes")} icon={TrendingDown} accent="rose" href="/cliente/pedidos">
           <PetOsMetric value={brl(data.finance.spentThisMonth)} hint="Compras no marketplace" />
         </PetOsCard>
         <PetOsCard title="EccoPontos" icon={Sparkles} accent="violet" href="/cliente/rewards">
@@ -110,7 +113,7 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
 
       {/* Linha 2: saúde e agenda */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <PetOsCard title="Próximas consultas" icon={CalendarClock} accent="sky" href="/cliente/agenda">
+        <PetOsCard title={t("cli.clientDashboardHome.proximasConsultas")} icon={CalendarClock} accent="sky" href="/cliente/agenda">
           {data.upcomingAppointments.length === 0 ? (
             <PetOsEmpty message="Nenhuma consulta agendada." />
           ) : (
@@ -158,7 +161,7 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
 
       {/* Linha 3: recomendações */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <PetOsCard title="Produtos recomendados" icon={ShoppingBag} accent="sky" href="/cliente/marketplace">
+        <PetOsCard title={t("cli.clientDashboardHome.produtosRecomendados")} icon={ShoppingBag} accent="sky" href="/cliente/marketplace">
           {data.recommendations.products.length === 0 ? (
             <PetOsEmpty message="Sem recomendações no momento." />
           ) : (
@@ -173,7 +176,7 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
           )}
         </PetOsCard>
 
-        <PetOsCard title="Serviços recomendados" icon={Stethoscope} accent="emerald" href="/cliente/agenda">
+        <PetOsCard title={t("cli.clientDashboardHome.servicosRecomendados")} icon={Stethoscope} accent="emerald" href="/cliente/agenda">
           {data.recommendations.services.length === 0 ? (
             <PetOsEmpty message="Sem serviços recomendados." />
           ) : (
@@ -206,7 +209,7 @@ export function ClientDashboardHome({ userName }: ClientDashboardHomeProps) {
 
       {data.recommendations.products.length === 0 && data.petsCount === 0 ? (
         <p className="text-sm text-zinc-500">
-          Comece cadastrando um pet em <Link href="/cliente/pets" className="font-medium text-emerald-700 hover:underline dark:text-emerald-400">Meus pets</Link> para liberar todo o painel.
+          {t("cli.clientDashboardHome.comeceCadastrandoUmPetEm")} <Link href="/cliente/pets" className="font-medium text-emerald-700 hover:underline dark:text-emerald-400">Meus pets</Link> {t("cli.clientDashboardHome.paraLiberarTodoOPainel")}
         </p>
       ) : null}
     </div>

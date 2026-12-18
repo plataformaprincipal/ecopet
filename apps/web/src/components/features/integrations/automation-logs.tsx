@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { AutomationLog, LogEventType } from "@/lib/integrations/types";
@@ -28,6 +30,7 @@ const statusLabels: Record<LogEventType, string> = {
 };
 
 export function AutomationLogs({ logs, compact }: AutomationLogsProps) {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<LogEventType | "all">("all");
   const filtered = filter === "all" ? logs : logs.filter((l) => l.status === filter);
 
@@ -35,7 +38,7 @@ export function AutomationLogs({ logs, compact }: AutomationLogsProps) {
     <div className="space-y-4">
       {!compact && (
         <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-          <button type="button" onClick={() => setFilter("all")} className={cn("shrink-0 rounded-full px-3 py-1.5 text-xs font-medium", filter === "all" ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}>Todos</button>
+          <button type="button" onClick={() => setFilter("all")} className={cn("shrink-0 rounded-full px-3 py-1.5 text-xs font-medium", filter === "all" ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}>{t("pnl.automationLogs.todos")}</button>
           {(Object.keys(statusLabels) as LogEventType[]).map((s) => (
             <button key={s} type="button" onClick={() => setFilter(s)} className={cn("shrink-0 rounded-full px-3 py-1.5 text-xs font-medium", filter === s ? "bg-ecopet-green text-white" : "bg-ecopet-gray/10")}>{statusLabels[s]}</button>
           ))}

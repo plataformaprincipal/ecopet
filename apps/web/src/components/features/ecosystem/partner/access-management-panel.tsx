@@ -58,13 +58,13 @@ export function AccessManagementPanel() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold">Gestão de Acessos</h3>
-          <p className="text-sm text-ecopet-gray">Membros, permissões por setor e logs de segurança</p>
+          <h3 className="font-display text-lg font-bold">{t("pnl.accessManagementPanel.gestaoDeAcessos")}</h3>
+          <p className="text-sm text-ecopet-gray">{t("pnl.accessManagementPanel.membrosPermissoesPorSetorE")}</p>
         </div>
         <Button><UserPlus className="h-4 w-4" /> Convidar membro</Button>
       </div>
 
-      <ProfileSection title="Membros da equipe">
+      <ProfileSection title={t("pnl.accessManagementPanel.membrosDaEquipe")}>
         {teamMembers.length === 0 ? (
           <EmptyState
             icon={Users}
@@ -106,7 +106,7 @@ export function AccessManagementPanel() {
       </ProfileSection>
 
       {selectedMember && (
-        <ProfileSection title="Matriz de permissões">
+        <ProfileSection title={t("pnl.accessManagementPanel.matrizDePermissoes")}>
           <PermissionMatrix />
         </ProfileSection>
       )}

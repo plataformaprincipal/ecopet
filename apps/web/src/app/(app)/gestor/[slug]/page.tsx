@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useParams } from "next/navigation";
 import { GESTOR_MODULES } from "@/lib/gestor/config";
 import { GestorPageHeader } from "@/components/features/gestor/gestor-shell";
@@ -33,11 +35,12 @@ const DESCRIPTIONS: Record<string, string> = {
 };
 
 export default function GestorModulePage() {
+  const { t } = useTranslation();
   const params = useParams();
   const slug = String(params.slug ?? "");
   const mod = GESTOR_MODULES.find((m) => m.id === slug);
   if (!mod) {
-    return <GestorPageHeader title="Módulo não encontrado" />;
+    return <GestorPageHeader title={t("etc.page.moduloNaoEncontrado")} />;
   }
 
   return (

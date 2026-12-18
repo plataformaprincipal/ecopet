@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import { AI_CONFIG } from "@/lib/ai/ai-config";
 import { AiRuntimeError, AI_RUNTIME_ERROR_CODES } from "@/lib/ai/ai-errors";
+import { createModelAwareFetch } from "@/lib/ai/model-params";
 
 let client: OpenAI | null = null;
 
@@ -20,6 +21,7 @@ export function getOpenAIClient(): OpenAI {
     client = new OpenAI({
       apiKey: AI_CONFIG.apiKey,
       timeout: AI_CONFIG.requestTimeoutMs,
+      fetch: createModelAwareFetch(),
       ...(AI_CONFIG.projectId ? { project: AI_CONFIG.projectId } : {}),
     });
   }

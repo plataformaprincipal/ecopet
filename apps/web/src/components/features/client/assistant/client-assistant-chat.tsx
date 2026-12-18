@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   CalendarClock,
@@ -36,6 +38,7 @@ type Props = {
 };
 
 export function ClientAssistantChat({ className, petId }: Props) {
+  const { t } = useTranslation();
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<AIConversationMessage[]>([]);
   const [usage, setUsage] = useState({ input: 0, output: 0, cost: 0 });
@@ -79,7 +82,7 @@ export function ClientAssistantChat({ className, petId }: Props) {
         const body = await res.json();
 
         if (!res.ok || body.success === false) {
-          setError(body.error?.message ?? "IA ainda não configurada.");
+          setError(body.error?.message ?? t("cli2.clientAssistantChat.iaAindaNaoConfigurada"));
           return;
         }
 
@@ -98,7 +101,7 @@ export function ClientAssistantChat({ className, petId }: Props) {
           });
         }
       } catch {
-        setError("Erro ao comunicar com o assistente.");
+        setError(t("cli2.clientAssistantChat.erroAoComunicarComO"));
       } finally {
         setSending(false);
       }
@@ -113,10 +116,10 @@ export function ClientAssistantChat({ className, petId }: Props) {
       <div className={cn("rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-900 dark:bg-amber-950/20", className)}>
         <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
           <Sparkles className="h-5 w-5" aria-hidden />
-          <p className="font-semibold">IA ainda não configurada.</p>
+          <p className="font-semibold">{t("cli.clientAssistantChat.iaAindaNaoConfigurada")}</p>
         </div>
         <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">
-          O assistente inteligente estará disponível assim que o provedor de IA for integrado à plataforma.
+          {t("cli.clientAssistantChat.oAssistenteInteligenteEstaraDisponivel")}
         </p>
       </div>
     );

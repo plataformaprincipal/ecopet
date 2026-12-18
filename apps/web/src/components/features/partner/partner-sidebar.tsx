@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -20,13 +22,14 @@ export function PartnerSidebar({
   accountStatus,
   verificationStatus,
 }: PartnerSidebarProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   return (
     <aside className="hidden w-72 shrink-0 border-r border-ecopet-gray/12 bg-white/90 backdrop-blur-xl dark:border-white/10 dark:bg-ecopet-dark/90 lg:flex lg:flex-col">
       <div className="border-b border-ecopet-gray/12 px-5 py-6 dark:border-white/10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ecopet-green">
-          Área do Parceiro
+          {t("pnl.partnerSidebar.areaDoParceiro")}
         </p>
         <h2 className="mt-1 truncate font-display text-lg font-semibold text-ecopet-dark dark:text-white">
           {businessName}
@@ -39,7 +42,7 @@ export function PartnerSidebar({
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 p-3" aria-label="Navegação do parceiro">
+      <nav className="flex-1 space-y-1 p-3" aria-label={t("pnl.partnerSidebar.navegacaoDoParceiro")}>
         {PARTNER_NAV_ITEMS.map((item) => {
           const active = isPartnerNavActive(pathname, item.href);
           const locked = accessLevel === "limited" && item.requiresApproval;

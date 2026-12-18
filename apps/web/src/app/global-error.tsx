@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect } from "react";
 
 /**
@@ -13,6 +15,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useTranslation();
   useEffect(() => {
     void fetch("/api/telemetry/client-error", {
       method: "POST",
@@ -51,8 +54,7 @@ export default function GlobalError({
             Algo deu errado
           </h1>
           <p style={{ opacity: 0.85, marginBottom: "1.5rem", lineHeight: 1.6 }}>
-            Ocorreu um erro inesperado. Você pode tentar novamente — se persistir,
-            volte mais tarde.
+            {t("etc.globalError.ocorreuUmErroInesperadoVoce")}
           </p>
           <button
             type="button"
@@ -67,7 +69,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Tentar novamente
+            {t("etc.globalError.tentarNovamente")}
           </button>
         </div>
       </body>

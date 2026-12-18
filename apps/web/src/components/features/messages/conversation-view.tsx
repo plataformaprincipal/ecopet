@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -20,6 +22,7 @@ export function ConversationView({
   conversationId: string;
   onBack: () => void;
 }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const { user } = useFoundationSession();
   const { messages, loading, error, refresh, setMessages } = useMessagesPolling(conversationId);
@@ -112,12 +115,12 @@ export function ConversationView({
   return (
     <div className="flex h-full min-h-0 flex-col" data-testid="native-conversation">
       <header className="flex items-center gap-2 border-b border-ecopet-gray/10 px-4 py-3 dark:border-white/10">
-        <Button size="icon" variant="ghost" className="lg:hidden" onClick={onBack} aria-label="Voltar">
+        <Button size="icon" variant="ghost" className="lg:hidden" onClick={onBack} aria-label={t("fnd.conversationView.voltar")}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex-1">
           <h2 className="font-semibold text-ecopet-dark dark:text-white">Conversa</h2>
-          <p className="text-xs text-muted-foreground">Atualização automática a cada 5s</p>
+          <p className="text-xs text-muted-foreground">{t("fnd.conversationView.atualizacaoAutomaticaACada5s")}</p>
         </div>
       </header>
 

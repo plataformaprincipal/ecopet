@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +9,7 @@ import { fetchModerationReports, resolveReport, type ContentReport } from "@/lib
 import { GestorError, GestorLoading } from "./gestor-shell";
 
 export function GestorModerationPanel() {
+  const { t } = useTranslation();
   const [reports, setReports] = useState<ContentReport[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +31,7 @@ export function GestorModerationPanel() {
   return (
     <div className="space-y-3">
       {reports.length === 0 ? (
-        <p className="text-ecopet-gray">Nenhuma denúncia pendente.</p>
+        <p className="text-ecopet-gray">{t("etc.gestorModeration.nenhumaDenunciaPendente")}</p>
       ) : reports.map((r) => (
         <article key={r.id} className="card-premium rounded-[16px] border p-4">
           <div className="flex flex-wrap gap-2">
@@ -38,7 +41,7 @@ export function GestorModerationPanel() {
           <p className="mt-2 text-sm">{r.description ?? "Sem descrição"}</p>
           <p className="text-xs text-ecopet-gray">Por {r.reporter.name} · {new Date(r.createdAt).toLocaleString("pt-BR")}</p>
           <div className="mt-3 flex gap-2">
-            <Button size="sm" onClick={() => handleResolve(r.id, "hide")}>Ocultar conteúdo</Button>
+            <Button size="sm" onClick={() => handleResolve(r.id, "hide")}>{t("etc.gestorModeration.ocultarConteudo")}</Button>
             <Button size="sm" variant="outline" onClick={() => handleResolve(r.id, "dismiss")}>Dispensar</Button>
           </div>
         </article>

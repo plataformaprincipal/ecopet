@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -32,6 +34,7 @@ type Dash = {
 };
 
 export function MercadoPagoHubPanel({ section }: { section?: string }) {
+  const { t } = useTranslation();
   const [dash, setDash] = useState<Dash | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -119,7 +122,7 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
                   ? "Eventos webhook MP"
                   : "Mercado Pago — Hub"
         }
-        description="Webhooks multi-tópico · API Orders · sem exposição de segredos"
+        description={t("adm.mercadoPagoHubPanel.webhooksMultiTopicoApiOrders")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Mercado Pago", href: "/admin/mercado-pago/eventos" },
@@ -183,7 +186,7 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
         <div className="grid gap-4 px-4 lg:grid-cols-2 sm:px-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Configuração</CardTitle>
+              <CardTitle className="text-base">{t("adm.mercadoPagoHubPanel.configuracao")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <AdminStatusBadge status={dash.config.status} />
@@ -199,7 +202,7 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Catálogo de tópicos</CardTitle>
+              <CardTitle className="text-base">{t("adm.mercadoPagoHubPanel.catalogoDeTopicos")}</CardTitle>
             </CardHeader>
             <CardContent className="max-h-64 space-y-2 overflow-auto text-xs">
               {dash.catalog.map((t) => (
@@ -261,7 +264,7 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
       {section === "fraudes" && Array.isArray(extra) ? (
         <Card className="mx-4 sm:mx-6">
           <CardHeader>
-            <CardTitle className="text-base">Fila de fraude</CardTitle>
+            <CardTitle className="text-base">{t("adm.mercadoPagoHubPanel.filaDeFraude")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
             {extra.map(
@@ -281,13 +284,13 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
                     {a.description} · payment {a.paymentProviderId ?? "—"}
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    Critérios internos de fraude não são exibidos ao cliente.
+                    {t("adm.mercadoPagoHubPanel.criteriosInternosDeFraudeNao")}
                   </p>
                 </div>
               )
             )}
             {extra.length === 0 ? (
-              <p className="text-muted-foreground">Nenhum alerta.</p>
+              <p className="text-muted-foreground">{t("adm.mercadoPagoHubPanel.nenhumAlerta")}</p>
             ) : null}
           </CardContent>
         </Card>
@@ -309,7 +312,7 @@ export function MercadoPagoHubPanel({ section }: { section?: string }) {
                 </p>
               </div>
             ))}
-            {extra.length === 0 ? <p className="text-muted-foreground">Nenhum registro.</p> : null}
+            {extra.length === 0 ? <p className="text-muted-foreground">{t("adm.mercadoPagoHubPanel.nenhumRegistro")}</p> : null}
           </CardContent>
         </Card>
       ) : null}

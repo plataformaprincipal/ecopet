@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { UserRole } from "@prisma/client";
@@ -12,9 +13,9 @@ export default async function AdminPaymentEventsPage() {
 
   return (
     <main className="mx-auto max-w-3xl p-6">
-      <h1 className="mb-4 text-2xl font-semibold">Eventos de pagamento</h1>
+      <h1 className="mb-4 text-2xl font-semibold"><T k="etc.page.eventosDePagamento" /></h1>
       <AdminPaymentEventsPanel />
-      <Link href="/dashboard/admin/integrations" className="mt-4 inline-block text-sm underline">Integrações</Link>
+      <Link href="/dashboard/admin/integrations" className="mt-4 inline-block text-sm underline"><T k="etc.page.integracoes3" /></Link>
     </main>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Bot, Play, Pause, Settings, History, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ interface RobotCardProps {
 }
 
 export function RobotCard({ robot }: RobotCardProps) {
+  const { t } = useTranslation();
   const [showConfig, setShowConfig] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
 
@@ -50,19 +53,19 @@ export function RobotCard({ robot }: RobotCardProps) {
 
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <div className="rounded-lg bg-ecopet-gray/5 p-2 dark:bg-white/5">
-            <span className="text-ecopet-gray">Frequência</span>
+            <span className="text-ecopet-gray">{t("pnl.robotCard.frequencia")}</span>
             <p className="font-semibold">{robot.frequency}</p>
           </div>
           <div className="rounded-lg bg-ecopet-gray/5 p-2 dark:bg-white/5">
-            <span className="text-ecopet-gray">Ações</span>
+            <span className="text-ecopet-gray">{t("pnl.robotCard.acoes")}</span>
             <p className="font-semibold">{robot.actionsExecuted}</p>
           </div>
           <div className="rounded-lg bg-ecopet-gray/5 p-2 dark:bg-white/5">
-            <span className="text-ecopet-gray">Última exec.</span>
+            <span className="text-ecopet-gray">{t("pnl.robotCard.ultimaExec")}</span>
             <p className="font-semibold">{robot.lastRun}</p>
           </div>
           <div className="rounded-lg bg-ecopet-gray/5 p-2 dark:bg-white/5">
-            <span className="text-ecopet-gray">Próxima</span>
+            <span className="text-ecopet-gray">{t("pnl.robotCard.proxima")}</span>
             <p className="font-semibold">{robot.nextRun}</p>
           </div>
         </div>
@@ -106,7 +109,7 @@ export function RobotCard({ robot }: RobotCardProps) {
             <Settings className="h-3 w-3" /> Configurar
           </Button>
           <Button variant="ghost" size="sm" type="button" onClick={handleHistory} aria-label={`Histórico de ${robot.name}`}>
-            <History className="h-3 w-3" /> Histórico
+            <History className="h-3 w-3" /> {t("pnl.robotCard.historico")}
           </Button>
         </div>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useMemo, useState } from "react";
 import { Eye, EyeOff, Check, X, ShieldAlert } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -39,6 +41,7 @@ export function PasswordInput({
   label = "Senha",
   confirmLabel = "Confirmar senha",
 }: PasswordInputProps) {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [confirmVisible, setConfirmVisible] = useState(false);
   const analysis = useMemo(() => analyzePassword(value), [value]);
@@ -74,7 +77,7 @@ export function PasswordInput({
         {showStrength && value.length > 0 && (
           <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-ecopet-gray">Força da senha</span>
+              <span className="font-medium text-ecopet-gray">{t("etc.passwordInput.forcaDaSenha")}</span>
               <span className={cn(
                 "font-semibold",
                 analysis.strength === "weak" && "text-red-500",
@@ -93,7 +96,7 @@ export function PasswordInput({
         )}
 
         {showRequirements && (
-          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2" aria-label="Requisitos de senha">
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2" aria-label={t("etc.passwordInput.requisitosDeSenha")}>
             {analysis.requirements.map((req) => (
               <li
                 key={req.id}
@@ -116,7 +119,7 @@ export function PasswordInput({
         {/* Preparado para alerta de senha comprometida */}
         <div className="mt-2 hidden items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-800 dark:text-amber-200" data-compromised-alert>
           <ShieldAlert className="h-4 w-4 shrink-0" />
-          <span>Esta senha apareceu em vazamentos de dados. Escolha uma senha diferente.</span>
+          <span>{t("etc.passwordInput.estaSenhaApareceuEmVazamentos")}</span>
         </div>
       </div>
 

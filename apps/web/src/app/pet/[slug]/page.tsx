@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +14,7 @@ import { getPublicPet } from "@/lib/pets/api";
 import { SPECIES_LABELS, DEFAULT_PET_PHOTO, computeAgeFromBirthDate } from "@/lib/pets/labels";
 
 export default function PublicPetPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const slug = String(params.slug);
   const [pet, setPet] = useState<Record<string, unknown> | null>(null);
@@ -28,12 +31,12 @@ export default function PublicPetPage() {
       <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
         <EcoPetLogo variant="light" showText />
         <p className="mt-6 text-red-500">{error}</p>
-        <Link href="/" className="mt-4 text-ecopet-green hover:underline">Voltar ao início</Link>
+        <Link href="/" className="mt-4 text-ecopet-green hover:underline">{t("etc.page.voltarAoInicio2")}</Link>
       </div>
     );
   }
 
-  if (!pet) return <div className="p-8 text-center text-sm">Carregando...</div>;
+  if (!pet) return <div className="p-8 text-center text-sm">{t("etc.page.carregando")}</div>;
 
   const photo = (pet.photo as string) || DEFAULT_PET_PHOTO;
   const isLost = Boolean(pet.isLost);
@@ -54,7 +57,7 @@ export default function PublicPetPage() {
             <CardContent className="flex items-start gap-3 p-4">
               <AlertTriangle className="h-6 w-6 shrink-0 text-red-600" />
               <div>
-                <p className="font-bold text-red-700">Pet perdido</p>
+                <p className="font-bold text-red-700">{t("etc.page.petPerdido")}</p>
                 <p className="text-sm text-red-600">
                   {pet.lostCity as string} · {pet.lostAt ? new Date(pet.lostAt as string).toLocaleDateString("pt-BR") : ""}
                 </p>
@@ -78,7 +81,7 @@ export default function PublicPetPage() {
               {pet.breed as string} · {SPECIES_LABELS[pet.species as keyof typeof SPECIES_LABELS]} · {computeAgeFromBirthDate(pet.birthDate as string)}
             </p>
             {forAdoption && (
-              <Badge className="bg-ecopet-yellow text-ecopet-dark"><PawPrint className="mr-1 h-3 w-3" /> Disponível para adoção</Badge>
+              <Badge className="bg-ecopet-yellow text-ecopet-dark"><PawPrint className="mr-1 h-3 w-3" /> {t("etc.page.disponivelParaAdocao")}</Badge>
             )}
             {pet.adoptionReason ? <p className="text-sm">{String(pet.adoptionReason)}</p> : null}
             {pet.adoptionRequirements ? <p className="text-xs text-ecopet-gray">Requisitos: {String(pet.adoptionRequirements)}</p> : null}
@@ -95,7 +98,7 @@ export default function PublicPetPage() {
         </Card>
 
         <p className="text-center text-xs text-ecopet-gray">
-          Página pública EccoPet · QR Code: {slug}
+          {t("etc.page.paginaPublicaEccopetQrCode")} {slug}
         </p>
       </main>
     </div>

@@ -1,15 +1,18 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Ban } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockUser } from "@/lib/social/client-api";
 
 export function BlockUserButton({ userId, initialBlocked }: { userId: string; initialBlocked?: boolean }) {
+  const { t } = useTranslation();
   const [blocked, setBlocked] = useState(initialBlocked ?? false);
 
   async function handleBlock() {
-    if (blocked || !confirm("Bloquear este usuário?")) return;
+    if (blocked || !confirm(t("cli2.blockUserButton.bloquearEsteUsuario"))) return;
     try {
       await blockUser(userId);
       setBlocked(true);

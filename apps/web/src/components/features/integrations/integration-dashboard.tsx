@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Plug, Bot, AlertTriangle, Zap, RefreshCw, Database, Shield } from "lucide-react";
 import { AnalyticsChartMock } from "@/components/features/profile/shared/analytics-chart-mock";
 import { cn } from "@/lib/utils";
@@ -11,6 +13,7 @@ interface IntegrationDashboardProps {
 }
 
 export function IntegrationDashboard({ stats }: IntegrationDashboardProps) {
+  const { t } = useTranslation();
   const cards = [
     { label: "Integrações ativas", value: stats.activeIntegrations, icon: Plug, color: "text-ecopet-green" },
     { label: "Com erro", value: stats.errorIntegrations, icon: AlertTriangle, color: "text-red-500" },
@@ -34,9 +37,9 @@ export function IntegrationDashboard({ stats }: IntegrationDashboardProps) {
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <AnalyticsChartMock title="Sincronizações/dia" data={SYNC_CHART} />
-        <AnalyticsChartMock title="Falhas por integração" data={FAILURES_CHART} />
-        <AnalyticsChartMock title="Ações dos robôs/semana" data={ROBOT_ACTIONS_CHART} />
+        <AnalyticsChartMock title={t("pnl.integrationDashboard.sincronizacoesDia")} data={SYNC_CHART} />
+        <AnalyticsChartMock title={t("pnl.integrationDashboard.falhasPorIntegracao")} data={FAILURES_CHART} />
+        <AnalyticsChartMock title={t("pnl.integrationDashboard.acoesDosRobosSemana")} data={ROBOT_ACTIONS_CHART} />
       </div>
     </div>
   );

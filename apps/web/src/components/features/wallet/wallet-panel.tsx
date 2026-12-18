@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Wallet, TrendingUp, ArrowDownLeft, ArrowUpRight, Sparkles, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export function WalletPanel() {
+  const { t } = useTranslation();
   const [balance, setBalance] = useState(0);
   const [statement, setStatement] = useState<WalletStatement | null>(null);
   const [insights, setInsights] = useState<WalletAiInsights | null>(null);
@@ -43,7 +46,7 @@ export function WalletPanel() {
   useEffect(() => { load(); }, []);
 
   if (loading) {
-    return <div className="rounded-[16px] border p-8 text-center text-sm text-ecopet-gray">Carregando Saldo EccoPet...</div>;
+    return <div className="rounded-[16px] border p-8 text-center text-sm text-ecopet-gray">{t("etc.walletPanel.carregandoSaldoEccopet")}</div>;
   }
 
   if (error) {
@@ -51,7 +54,7 @@ export function WalletPanel() {
       <Card>
         <CardContent className="p-6 text-center">
           <p className="text-sm text-red-500">{error}</p>
-          <p className="mt-2 text-xs text-ecopet-gray">Faça login para acessar sua carteira digital.</p>
+          <p className="mt-2 text-xs text-ecopet-gray">{t("etc.walletPanel.facaLoginParaAcessarSua")}</p>
         </CardContent>
       </Card>
     );
@@ -100,7 +103,7 @@ export function WalletPanel() {
         <CardContent>
           <div className="space-y-2">
             {statement?.transactions.length === 0 && (
-              <p className="text-sm text-ecopet-gray">Nenhuma movimentação ainda.</p>
+              <p className="text-sm text-ecopet-gray">{t("etc.walletPanel.nenhumaMovimentacaoAinda")}</p>
             )}
             {statement?.transactions.map((tx) => (
               <div key={tx.id} className="flex items-center justify-between rounded-xl border border-ecopet-gray/10 p-3 text-sm">

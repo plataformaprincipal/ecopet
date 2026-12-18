@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { ArrowRight, Zap } from "lucide-react";
 import { StatusBadge } from "./shared/status-badge";
 import { RiskBadge } from "./shared/risk-badge";
@@ -10,6 +12,7 @@ interface InternalIntegrationMapProps {
 }
 
 export function InternalIntegrationMap({ integrations }: InternalIntegrationMapProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-3">
       {integrations.map((int) => (
@@ -28,7 +31,7 @@ export function InternalIntegrationMap({ integrations }: InternalIntegrationMapP
           </div>
           <div className="w-full sm:w-auto">
             <p className="caption-text">Dados: {int.sharedData.join(" · ")}</p>
-            <p className="caption-text">Permissões: {int.permissions.join(", ")}</p>
+            <p className="caption-text">{t("pnl.internalIntegrationMap.permissoes")} {int.permissions.join(", ")}</p>
           </div>
         </div>
       ))}

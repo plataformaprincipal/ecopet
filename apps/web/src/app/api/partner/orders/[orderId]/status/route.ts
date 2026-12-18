@@ -4,8 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { apiSuccess, apiFailure } from "@/lib/api-response";
 import { requireActivePartner } from "@/lib/auth/require-auth";
 import { createInternalNotification } from "@/lib/notifications/internal";
-import { emailOrderEvent } from "@/lib/mail/event-dispatch";
-import { getUserEmailLocale } from "@/lib/email/templates";
+import { sendOrderStatusEmail } from "@/lib/mail/order-status-email";
+import { orderStatusLabelPt } from "@/lib/email/templates/order-status";
 import {
   assertOrderTransition,
   FINANCIAL_STATUSES,
@@ -141,30 +141,20 @@ export async function PATCH(request: Request, context: RouteContext) {
   await createInternalNotification({
     userId: order.userId,
     title: "Atualização de pedido",
-    body: `Seu pedido #${order.orderNumber} está ${nextStatus}.`,
+    body: `Seu pedido #${order.orderNumber} está ${orderStatusLabelPt(nextStatus)}.`,
     type: "ORDER_STATUS_UPDATED",
     actionUrl: `/client/orders`,
     data: { orderId, status: nextStatus },
   });
 
-  const buyer = await prisma.user.findUnique({
-    where: { id: order.userId },
-    select: { email: true, name: true, preferences: true },
+  // E-mail ao cliente em toda mudança de etapa (idempotente por assunto).
+  void sendOrderStatusEmail({
+    orderId,
+    status: nextStatus,
+    trackingCode: parsed.data.trackingCode ?? null,
+    reason: nextStatus === "CANCELLED" ? parsed.data.note ?? null : null,
+    wasPaid: order.status !== OrderStatus.PENDING && order.status !== OrderStatus.PENDING_CONFIRMATION,
   });
-  if (buyer?.email && ["CONFIRMED", "CANCELLED", "COMPLETED", "PREPARING"].includes(nextStatus)) {
-    const event =
-      nextStatus === "CONFIRMED"
-        ? "ORDER_CONFIRMED"
-        : nextStatus === "CANCELLED"
-          ? "ORDER_CANCELLED"
-          : "ORDER_COMPLETED";
-    void emailOrderEvent(event, buyer.email, order.orderNumber, {
-      name: buyer.name,
-      locale: getUserEmailLocale(buyer.preferences),
-      message: `Seu pedido #${order.orderNumber} está ${nextStatus}.`,
-      title: `Pedido #${order.orderNumber} — EccoPet`,
-    });
-  }
 
   void import("@/lib/commerce-chat/events")
     .then(({ postOrderCommercialEvent, labelForOrderStatus }) => {

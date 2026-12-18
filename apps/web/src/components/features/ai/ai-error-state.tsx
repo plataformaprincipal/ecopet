@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 type Props = {
   message: string;
   onRetry?: () => void;
@@ -7,6 +9,7 @@ type Props = {
 };
 
 export function AIErrorState({ message, onRetry, className }: Props) {
+  const { t } = useTranslation();
   return (
     <div
       role="alert"
@@ -22,7 +25,7 @@ export function AIErrorState({ message, onRetry, className }: Props) {
           onClick={onRetry}
           className="mt-2 text-xs font-semibold underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          Tentar novamente
+          {t("fnd.aiErrorState.tentarNovamente")}
         </button>
       )}
     </div>

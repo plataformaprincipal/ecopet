@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCatalogBySku } from "@/lib/pricing/catalog";
 
@@ -16,11 +17,11 @@ export function HealthPlanComparison() {
   return (
     <Card data-testid="health-plan-comparison">
       <CardHeader>
-        <CardTitle>Comparação de planos</CardTitle>
+        <CardTitle><T k="fnd.healthPlanComparison.comparacaoDePlanos" /></CardTitle>
       </CardHeader>
       <CardContent className="overflow-x-auto text-sm">
         <p className="mb-3 text-muted-foreground">
-          Preços oficiais do PFO. A EccoPet não oferece cobertura própria. Carência, rede e utilização são do operador autorizado.
+          <T k="fnd.healthPlanComparison.precosOficiaisDoPfoA" />
         </p>
         <table className="w-full min-w-[640px] border-collapse">
           <thead>
@@ -28,7 +29,7 @@ export function HealthPlanComparison() {
               <th className="border-b p-2">Plano</th>
               <th className="border-b p-2">SKU</th>
               <th className="border-b p-2">Mensal</th>
-              <th className="border-b p-2">Carência</th>
+              <th className="border-b p-2"><T k="fnd.healthPlanComparison.carencia" /></th>
               <th className="border-b p-2">Rede</th>
               <th className="border-b p-2">Pets</th>
               <th className="border-b p-2">Status</th>

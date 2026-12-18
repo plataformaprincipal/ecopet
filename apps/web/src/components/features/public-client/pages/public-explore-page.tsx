@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -30,6 +32,7 @@ function formatPrice(value: number) {
 }
 
 export function PublicExplorePage() {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [data, setData] = useState<ExploreData | null>(null);
@@ -117,14 +120,14 @@ export function PublicExplorePage() {
     <div className="space-y-8">
       <PublicPageHeader
         title="Explorar"
-        description="Descubra pets, eventos, parceiros e conteúdos — experiência inspirada em descoberta visual."
+        description={t("fnd.publicExplorePage.descubraPetsEventosParceirosE")}
       />
 
       <PublicSearchBar
         value={query}
         onChange={setQuery}
-        placeholder="Buscar produtos, serviços, lojas..."
-        aria-label="Buscar no ecossistema EccoPet"
+        placeholder={t("fnd.publicExplorePage.buscarProdutosServicosLojas")}
+        aria-label={t("fnd.publicExplorePage.buscarNoEcossistemaEccopet")}
       />
 
       <PublicCategoryGrid
@@ -138,8 +141,8 @@ export function PublicExplorePage() {
       ) : !hasResults ? (
         <PublicEmptyState
           icon={ShoppingBag}
-          title="Nenhum resultado encontrado"
-          description="Não há itens públicos para os filtros selecionados. Tente outra busca ou explore o marketplace."
+          title={t("fnd.publicExplorePage.nenhumResultadoEncontrado")}
+          description={t("fnd.publicExplorePage.naoHaItensPublicosPara")}
           actionLabel="Ver marketplace"
           actionHref="/marketplace"
         />

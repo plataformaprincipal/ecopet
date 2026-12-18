@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import {
 } from "@/lib/platform/api";
 
 export function PrivacyLgpdPanel({ persona }: { persona: "CLIENT" | "PARTNER" | "NGO" }) {
+  const { t } = useTranslation();
   const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [msg, setMsg] = useState("");
 
@@ -29,7 +32,7 @@ export function PrivacyLgpdPanel({ persona }: { persona: "CLIENT" | "PARTNER" | 
     setData((d) => ({ ...d, lgpd }));
   }
 
-  if (!data) return <p className="text-sm text-ecopet-gray">Carregando privacidade...</p>;
+  if (!data) return <p className="text-sm text-ecopet-gray">{t("pnl.personaPanels.carregandoPrivacidade")}</p>;
 
   const lgpd = data.lgpd as Record<string, unknown>;
   const intel = data.intel as Record<string, unknown>;
@@ -42,12 +45,12 @@ export function PrivacyLgpdPanel({ persona }: { persona: "CLIENT" | "PARTNER" | 
       <Card>
         <CardHeader><CardTitle>Privacidade & LGPD</CardTitle></CardHeader>
         <CardContent className="space-y-3">
-          <p className="text-sm text-ecopet-gray">Visualize, exporte ou solicite alteração dos seus dados conforme a LGPD.</p>
+          <p className="text-sm text-ecopet-gray">{t("pnl.personaPanels.visualizeExporteOuSoliciteAlteracao")}</p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" onClick={() => handleRequest("EXPORT")}>Exportar dados</Button>
             <Button size="sm" variant="outline" onClick={() => handleRequest("ACCESS")}>Acessar dados</Button>
             <Button size="sm" variant="outline" onClick={() => handleRequest("ANONYMIZE")}>Anonimizar</Button>
-            <Button size="sm" variant="destructive" onClick={() => handleRequest("DELETE")}>Solicitar exclusão</Button>
+            <Button size="sm" variant="destructive" onClick={() => handleRequest("DELETE")}>{t("pnl.personaPanels.solicitarExclusao")}</Button>
           </div>
           {msg && <p className="text-sm text-ecopet-green">{msg}</p>}
         </CardContent>
@@ -66,7 +69,7 @@ export function PrivacyLgpdPanel({ persona }: { persona: "CLIENT" | "PARTNER" | 
       </Card>
 
       <Card>
-        <CardHeader><CardTitle>Solicitações recentes</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{t("pnl.personaPanels.solicitacoesRecentes")}</CardTitle></CardHeader>
         <CardContent className="space-y-2">
           {((lgpd.requests as Record<string, unknown>[]) ?? []).map((r) => (
             <div key={String(r.id)} className="flex justify-between text-sm"><span>{String(r.type)}</span><Badge>{String(r.status)}</Badge></div>
@@ -89,6 +92,7 @@ export function PrivacyLgpdPanel({ persona }: { persona: "CLIENT" | "PARTNER" | 
 }
 
 export function PersonaWorkflowPanel({ scope }: { scope: "CLIENT" | "PARTNER" | "NGO" }) {
+  const { t } = useTranslation();
   const labels: Record<string, string> = {
     CLIENT: "Workflows do Cliente — saúde, vacinas, compras, agenda",
     PARTNER: "Workflows do Parceiro — vendas, estoque, marketing, logística",
@@ -96,10 +100,10 @@ export function PersonaWorkflowPanel({ scope }: { scope: "CLIENT" | "PARTNER" | 
   };
   return (
     <Card>
-      <CardHeader><CardTitle>Automações</CardTitle></CardHeader>
+      <CardHeader><CardTitle>{t("pnl.personaPanels.automacoes")}</CardTitle></CardHeader>
       <CardContent>
         <p className="text-sm text-ecopet-gray">{labels[scope]}</p>
-        <p className="mt-2 text-xs text-ecopet-gray">Configure automações no Workflow Center do Gestor EccoPet ou acesse via integrações.</p>
+        <p className="mt-2 text-xs text-ecopet-gray">{t("pnl.personaPanels.configureAutomacoesNoWorkflowCenter")}</p>
       </CardContent>
     </Card>
   );

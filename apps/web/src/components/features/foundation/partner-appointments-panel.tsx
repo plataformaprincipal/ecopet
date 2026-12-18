@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 type Appointment = { id: string; status: string; scheduledAt: string; pet?: { name: string }; service?: { name: string } };
 
 export function PartnerAppointmentsPanel({ appointmentId }: { appointmentId?: string }) {
+  const { t } = useTranslation();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [appointment, setAppointment] = useState<Appointment | null>(null);
   const [loading, setLoading] = useState(true);
@@ -39,7 +42,7 @@ export function PartnerAppointmentsPanel({ appointmentId }: { appointmentId?: st
     else setError(data.error?.message ?? "Erro");
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("fnd.partnerAppointmentsPanel.carregando")}</p>;
   if (error) return <p className="text-red-600">{error}</p>;
 
   if (appointmentId && appointment) {
@@ -47,16 +50,16 @@ export function PartnerAppointmentsPanel({ appointmentId }: { appointmentId?: st
       <Card>
         <CardContent className="space-y-3 p-4 text-sm">
           <p><strong>Status:</strong> {appointment.status}</p>
-          <p><strong>Pet:</strong> {appointment.pet?.name}</p>
-          <p><strong>Serviço:</strong> {appointment.service?.name}</p>
+          <p><strong>{t("fnd.partnerAppointmentsPanel.pet")}</strong> {appointment.pet?.name}</p>
+          <p><strong>{t("fnd.partnerAppointmentsPanel.servico")}</strong> {appointment.service?.name}</p>
           <p><strong>Data:</strong> {new Date(appointment.scheduledAt).toLocaleString("pt-BR")}</p>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => updateStatus("CONFIRMED")}>Confirmar</Button>
-            <Button size="sm" variant="outline" onClick={() => updateStatus("CANCELLED")}>Cancelar</Button>
+            <Button size="sm" onClick={() => updateStatus("CONFIRMED")}>{t("fnd.partnerAppointmentsPanel.confirmar")}</Button>
+            <Button size="sm" variant="outline" onClick={() => updateStatus("CANCELLED")}>{t("fnd.partnerAppointmentsPanel.cancelar")}</Button>
             <Button size="sm" variant="outline" onClick={() => updateStatus("COMPLETED")}>Concluir</Button>
-            <Button size="sm" variant="outline" onClick={() => updateStatus("NO_SHOW")}>Não compareceu</Button>
+            <Button size="sm" variant="outline" onClick={() => updateStatus("NO_SHOW")}>{t("fnd.partnerAppointmentsPanel.naoCompareceu")}</Button>
           </div>
-          <Button asChild variant="outline"><Link href="/dashboard/partner/appointments">Voltar</Link></Button>
+          <Button asChild variant="outline"><Link href="/dashboard/partner/appointments">{t("fnd.partnerAppointmentsPanel.voltar")}</Link></Button>
         </CardContent>
       </Card>
     );
@@ -66,7 +69,7 @@ export function PartnerAppointmentsPanel({ appointmentId }: { appointmentId?: st
     <div className="space-y-4">
       {appointments.length === 0 ? (
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhum agendamento encontrado.
+          {t("fnd.partnerAppointmentsPanel.nenhumAgendamentoEncontrado")}
         </p>
       ) : appointments.map((a) => (
         <Card key={a.id}>
@@ -75,11 +78,11 @@ export function PartnerAppointmentsPanel({ appointmentId }: { appointmentId?: st
               <p className="font-medium">{a.service?.name} — {a.pet?.name}</p>
               <p className="text-muted-foreground">{a.status} · {new Date(a.scheduledAt).toLocaleString("pt-BR")}</p>
             </div>
-            <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/appointments/${a.id}`}>Ver</Link></Button>
+            <Button asChild size="sm" variant="outline"><Link href={`/dashboard/partner/appointments/${a.id}`}>{t("fnd.partnerAppointmentsPanel.ver")}</Link></Button>
           </CardContent>
         </Card>
       ))}
-      <Button asChild variant="outline"><Link href="/dashboard/partner">Voltar</Link></Button>
+      <Button asChild variant="outline"><Link href="/dashboard/partner">{t("fnd.partnerAppointmentsPanel.voltar")}</Link></Button>
     </div>
   );
 }

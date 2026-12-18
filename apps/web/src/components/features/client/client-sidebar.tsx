@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -26,16 +28,17 @@ const SECONDARY_ITEMS = CLIENT_NAV_ITEMS.filter((item) => {
 });
 
 export function ClientSidebar({ userName }: ClientSidebarProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   return (
     <aside className="hidden w-72 shrink-0 border-r border-ecopet-gray/12 bg-white/90 backdrop-blur-xl dark:border-white/10 dark:bg-ecopet-dark/90 lg:flex lg:flex-col">
       <div className="border-b border-ecopet-gray/12 px-5 py-6 dark:border-white/10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ecopet-green">
-          Área do Cliente
+          {t("cli.clientSidebar.areaDoCliente")}
         </p>
         <h2 className="mt-1 truncate font-display text-lg font-semibold text-ecopet-dark dark:text-white">
-          Olá, {userName.split(" ")[0]}
+          {t("cli.clientSidebar.ola")} {userName.split(" ")[0]}
         </h2>
       </div>
 
@@ -46,9 +49,9 @@ export function ClientSidebar({ userName }: ClientSidebarProps) {
         <PrimaryDesktopNav context="clientPt" orientation="vertical" />
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Mais funcionalidades do cliente">
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label={t("cli.clientSidebar.maisFuncionalidadesDoCliente")}>
         <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ecopet-gray/80 dark:text-white/45">
-          Mais
+          {t("cli.clientSidebar.mais")}
         </p>
         {SECONDARY_ITEMS.map((item) => {
           const active = isClientNavActive(pathname, item.href);

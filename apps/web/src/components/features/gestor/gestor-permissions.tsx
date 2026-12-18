@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { fetchRbacRoles, fetchInternalUsers, fetchGestorInvites, createGestorInvite } from "@/lib/gestor/api";
 import { GestorError, GestorLoading } from "./gestor-shell";
@@ -19,6 +21,7 @@ interface RbacRole {
 }
 
 export function GestorPermissionsPanel() {
+  const { t } = useTranslation();
   const [roles, setRoles] = useState<RbacRole[]>([]);
   const [users, setUsers] = useState<{ id: string; name: string; email: string; username?: string; department?: { name: string } }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,12 +64,12 @@ export function GestorPermissionsPanel() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Convidar usuário interno</CardTitle>
+          <CardTitle className="text-base">{t("etc.gestorPermissions.convidarUsuarioInterno")}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleInvite} className="grid gap-3 sm:grid-cols-2">
             <Input placeholder="Nome" value={inviteForm.name} onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })} required />
-            <Input placeholder="E-mail" type="email" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} required />
+            <Input placeholder={t("etc.gestorPermissions.eMail")} type="email" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} required />
             <select
               className="rounded-lg border px-3 py-2 text-sm sm:col-span-2 dark:bg-ecopet-dark-card"
               value={inviteForm.roleCode}
@@ -85,7 +88,7 @@ export function GestorPermissionsPanel() {
       </Card>
 
       <section>
-        <h3 className="mb-3 font-display font-bold">Usuários internos EccoPet</h3>
+        <h3 className="mb-3 font-display font-bold">{t("etc.gestorPermissions.usuariosInternosEccopet")}</h3>
         <div className="space-y-2">
           {users.map((u) => (
             <div key={u.id} className="flex items-center justify-between rounded-xl border p-3 text-sm">
@@ -100,7 +103,7 @@ export function GestorPermissionsPanel() {
       </section>
 
       <section>
-        <h3 className="mb-3 font-display font-bold">Cargos & Matriz de Permissões</h3>
+        <h3 className="mb-3 font-display font-bold">{t("etc.gestorPermissions.cargosMatrizDePermissoes")}</h3>
         <div className="space-y-4">
       {roles.map((role) => (
         <article key={role.id} className="card-premium rounded-[16px] border border-ecopet-gray/10 p-4">

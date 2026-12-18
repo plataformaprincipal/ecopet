@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/shared/legal/legal-page-layout";
 
@@ -36,5 +37,5 @@ const SECTIONS = [
 ];
 
 export default function LegalPrivacidadePage() {
-  return <LegalPageLayout title="Política de Privacidade" updatedAt="18 de julho de 2026" sections={SECTIONS} />;
+  return <LegalPageLayout title={<T k="etc.page.politicaDePrivacidade" />} updatedAt="18 de julho de 2026" sections={SECTIONS} />;
 }

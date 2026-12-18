@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import {
   User, Shield, Bell, Eye, Plug,
@@ -43,11 +45,12 @@ function Toggle({ defaultChecked }: { defaultChecked?: boolean }) {
 }
 
 export function SettingsHub() {
+  const { t } = useTranslation();
   const [active, setActive] = useState("conta");
 
   return (
     <>
-      <AppHeader title="Seus Dados" />
+      <AppHeader title={t("fnd.settingsHub.seusDados")} />
       <main className="relative mx-auto max-w-5xl flex-1 p-4 lg:p-6">
         <EcopetWatermark className="fixed" />
 
@@ -64,42 +67,42 @@ export function SettingsHub() {
             {active === "seguranca" && (
               <Card className="card-premium">
                 <CardContent className="p-6">
-                  <h2 className="heading-3 mb-4">Segurança</h2>
+                  <h2 className="heading-3 mb-4">{t("fnd.settingsHub.seguranca")}</h2>
                   <AccessMethodsPanel />
                   <div className="mt-6 border-t border-ecopet-gray/10 pt-4 dark:border-white/10" />
                   <SettingRow
-                    label="Autenticação em dois fatores (2FA)"
+                    label={t("fnd.settingsHub.autenticacaoEmDoisFatores2fa")}
                     value="Em preparação"
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />
                   <p className="mb-3 text-xs text-ecopet-gray">
-                    O 2FA ainda não está disponível. Quando o backend estiver pronto, esta opção será habilitada.
+                    {t("fnd.settingsHub.o2faAindaNaoEsta")}
                   </p>
                   <SettingRow
-                    label="Sessões ativas"
+                    label={t("fnd.settingsHub.sessoesAtivas")}
                     value="Em preparação"
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />
-                  <SettingRow label="Dispositivos confiáveis" value="Em preparação" />
+                  <SettingRow label={t("fnd.settingsHub.dispositivosConfiaveis")} value="Em preparação" />
                   <SettingRow
-                    label="Histórico de acessos"
+                    label={t("fnd.settingsHub.historicoDeAcessos")}
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />
                   <div className="mt-6 border-t border-ecopet-gray/10 pt-4 dark:border-white/10">
-                    <h3 className="mb-2 text-sm font-semibold text-ecopet-dark dark:text-white">Sessão</h3>
-                    <p className="mb-3 text-sm text-ecopet-gray">Encerre sua sessão neste dispositivo.</p>
+                    <h3 className="mb-2 text-sm font-semibold text-ecopet-dark dark:text-white">{t("fnd.settingsHub.sessao")}</h3>
+                    <p className="mb-3 text-sm text-ecopet-gray">{t("fnd.settingsHub.encerreSuaSessaoNesteDispositivo")}</p>
                     <LogoutButton />
                   </div>
                 </CardContent>
@@ -110,8 +113,8 @@ export function SettingsHub() {
               <Card className="card-premium">
                 <CardContent className="p-6">
                   <h2 className="heading-3 mb-4">Privacidade & LGPD</h2>
-                  <SettingRow label="Visibilidade do perfil" value="Amigos e seguidores" />
-                  <SettingRow label="Permissões de dados" action={<Toggle defaultChecked />} />
+                  <SettingRow label={t("fnd.settingsHub.visibilidadeDoPerfil")} value="Amigos e seguidores" />
+                  <SettingRow label={t("fnd.settingsHub.permissoesDeDados")} action={<Toggle defaultChecked />} />
                   <SettingRow label="Consentimentos LGPD" value="Atualizados" action={<Button variant="outline" size="sm">Revisar</Button>} />
                   <SettingRow label="Exportar meus dados" action={<Button variant="outline" size="sm">Solicitar</Button>} />
                 </CardContent>
@@ -123,15 +126,15 @@ export function SettingsHub() {
             {active === "integracoes" && (
               <Card className="card-premium">
                 <CardContent className="p-6">
-                  <h2 className="heading-3 mb-4">Integrações</h2>
+                  <h2 className="heading-3 mb-4">{t("fnd.settingsHub.integracoes")}</h2>
                   <p className="mb-4 text-sm text-ecopet-gray">
-                    Conexões com redes externas ainda estão em preparação. Nada é conectado por estes botões.
+                    {t("fnd.settingsHub.conexoesComRedesExternasAinda")}
                   </p>
                   <SettingRow
                     label="Instagram"
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />
@@ -139,7 +142,7 @@ export function SettingsHub() {
                     label="Google Calendar"
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />
@@ -147,7 +150,7 @@ export function SettingsHub() {
                     label="Apple Health"
                     action={
                       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                        Em preparação
+                        {t("fnd.settingsHub.emPreparacao")}
                       </span>
                     }
                   />

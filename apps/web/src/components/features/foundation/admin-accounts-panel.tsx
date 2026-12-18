@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -64,6 +66,7 @@ function EmptyState({ message }: { message: string }) {
 }
 
 export function AdminAccountsPanel({ mode }: { mode: "all" | "partners" | "ongs" }) {
+  const { t } = useTranslation();
   const [partners, setPartners] = useState<PartnerRow[]>([]);
   const [ongs, setOngs] = useState<OngRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -117,23 +120,23 @@ export function AdminAccountsPanel({ mode }: { mode: "all" | "partners" | "ongs"
   }
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Carregando solicitações...</p>;
+    return <p className="text-sm text-muted-foreground">{t("fnd.adminAccountsPanel.carregandoSolicitacoes")}</p>;
   }
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         <Button asChild variant={mode === "all" ? "default" : "outline"} size="sm">
-          <Link href="/dashboard/admin/accounts">Visão geral</Link>
+          <Link href="/dashboard/admin/accounts">{t("fnd.adminAccountsPanel.visaoGeral")}</Link>
         </Button>
         <Button asChild variant={mode === "partners" ? "default" : "outline"} size="sm">
-          <Link href="/dashboard/admin/accounts/partners">Parceiros</Link>
+          <Link href="/dashboard/admin/accounts/partners">{t("fnd.adminAccountsPanel.parceiros")}</Link>
         </Button>
         <Button asChild variant={mode === "ongs" ? "default" : "outline"} size="sm">
           <Link href="/dashboard/admin/accounts/ongs">ONGs</Link>
         </Button>
         <Button asChild variant="outline" size="sm">
-          <Link href="/dashboard/admin">Voltar ao painel</Link>
+          <Link href="/dashboard/admin">{t("fnd.adminAccountsPanel.voltarAoPainel")}</Link>
         </Button>
       </div>
 
@@ -142,7 +145,7 @@ export function AdminAccountsPanel({ mode }: { mode: "all" | "partners" | "ongs"
       {(mode === "all" || mode === "partners") && (
         <Card>
           <CardHeader>
-            <CardTitle>Parceiros pendentes</CardTitle>
+            <CardTitle>{t("fnd.adminAccountsPanel.parceirosPendentes")}</CardTitle>
             <CardDescription>
               {partners.length === 0
                 ? "Nenhum parceiro aguardando aprovação."
@@ -156,14 +159,14 @@ export function AdminAccountsPanel({ mode }: { mode: "all" | "partners" | "ongs"
               partners.map((p) => (
                 <div key={p.id} className="rounded-lg border p-4 text-sm space-y-2">
                   <p><strong>{p.partnerProfile?.businessName ?? p.name}</strong></p>
-                  <p>Razão social: {p.partnerProfile?.legalName}</p>
+                  <p>{t("fnd.adminAccountsPanel.razaoSocial")} {p.partnerProfile?.legalName}</p>
                   <p>CNPJ: {p.partnerProfile?.cnpj}</p>
                   <p>Categoria: {p.partnerProfile?.category}</p>
-                  <p>E-mail: {p.email}</p>
+                  <p>{t("fnd.adminAccountsPanel.eMail")} {p.email}</p>
                   <p>Telefone: {p.phone ?? "—"}</p>
                   <p>Cidade/UF: {p.partnerProfile?.city}/{p.partnerProfile?.state}</p>
                   <Input
-                    placeholder="Motivo (obrigatório para rejeição)"
+                    placeholder={t("fnd.adminAccountsPanel.motivoObrigatorioParaRejeicao")}
                     value={reasonById[p.id] ?? ""}
                     onChange={(e) => setReasonById((prev) => ({ ...prev, [p.id]: e.target.value }))}
                   />
@@ -202,13 +205,13 @@ export function AdminAccountsPanel({ mode }: { mode: "all" | "partners" | "ongs"
               ongs.map((o) => (
                 <div key={o.id} className="rounded-lg border p-4 text-sm space-y-2">
                   <p><strong>{o.ongProfile?.ongName ?? o.name}</strong></p>
-                  <p>Responsável: {o.ongProfile?.responsibleName}</p>
+                  <p>{t("fnd.adminAccountsPanel.responsavel")} {o.ongProfile?.responsibleName}</p>
                   <p>CNPJ: {o.ongProfile?.cnpj}</p>
-                  <p>E-mail: {o.email}</p>
+                  <p>{t("fnd.adminAccountsPanel.eMail")} {o.email}</p>
                   <p>Telefone: {o.phone ?? "—"}</p>
                   <p>Cidade/UF: {o.ongProfile?.city}/{o.ongProfile?.state}</p>
                   <Input
-                    placeholder="Motivo (obrigatório para rejeição)"
+                    placeholder={t("fnd.adminAccountsPanel.motivoObrigatorioParaRejeicao")}
                     value={reasonById[o.id] ?? ""}
                     onChange={(e) => setReasonById((prev) => ({ ...prev, [o.id]: e.target.value }))}
                   />

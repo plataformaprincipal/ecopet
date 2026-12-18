@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Tractor, Fuel, Wrench, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatAgroCurrency } from "@/lib/agro/config";
@@ -11,6 +13,7 @@ interface MachineCardProps {
 }
 
 export function MachineCard({ machine }: MachineCardProps) {
+  const { t } = useTranslation();
   return (
     <article className="rounded-2xl border border-ecopet-gray/10 p-4 dark:bg-white/5">
       <div className="flex items-start justify-between">
@@ -35,7 +38,7 @@ export function MachineCard({ machine }: MachineCardProps) {
       </div>
       <p className="mt-2 text-sm text-ecopet-gray">Custo operacional: {formatAgroCurrency(machine.operationalCost)}/dia</p>
       {machine.failureRisk > 50 && (
-        <p className="mt-2 text-xs text-red-600">IA: Manutenção preditiva recomendada</p>
+        <p className="mt-2 text-xs text-red-600">{t("etc.machineCard.iaManutencaoPreditivaRecomendada")}</p>
       )}
     </article>
   );

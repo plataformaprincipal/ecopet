@@ -54,7 +54,7 @@ export function ClientOverviewModule() {
     <div className="space-y-6">
       {hasInsights && <AIInsightsPanel insights={CLIENT_AI_INSIGHTS.slice(0, 2)} title="Resumo inteligente" />}
       {hasDigitalLife && (
-      <ProfileSection title="Vida digital do pet" description="Timeline, conquistas e recompensas">
+      <ProfileSection title={t("cli.clientModules.vidaDigitalDoPet")} description="Timeline, conquistas e recompensas">
         <div className="grid gap-4 sm:grid-cols-3 mb-4">
           <div className="rounded-[16px] border border-ecopet-yellow/30 bg-ecopet-yellow/5 p-4 text-center">
             <Star className="mx-auto h-6 w-6 text-ecopet-yellow" />
@@ -90,7 +90,7 @@ export function ClientOverviewModule() {
       </ProfileSection>
       )}
       {hasSocialStats && (
-      <ProfileSection title="Atividade social" action={{ label: "Ver feed", href: "/feed" }}>
+      <ProfileSection title="Atividade social" action={{ label: t("cli2.clientModules.verFeed"), href: "/feed" }}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {CLIENT_SOCIAL_STATS.map((s) => (
             <div key={s.label} className="rounded-xl bg-ecopet-gray/5 p-3 text-center">
@@ -109,7 +109,7 @@ export function ClientOverviewModule() {
 export function ClientSocialModule() {
   const { t } = useTranslation();
   return (
-    <ProfileSection title="Área Social" description="Feed, stories, comunidades e interações">
+    <ProfileSection title={t("cli.clientModules.areaSocial")} description={t("cli.clientModules.feedStoriesComunidadesEInteracoes")}>
       {CLIENT_SOCIAL_FEED.length === 0 ? (
         <EmptyState icon={FileText} title={t("empty.posts.title")} description={t("empty.posts.description")} />
       ) : (
@@ -120,8 +120,9 @@ export function ClientSocialModule() {
 }
 
 export function PetCentral() {
+  const { t } = useTranslation();
   return (
-    <ProfileSection title="Central dos Pets" description="Saúde, rotina e IA por animal" action={{ label: "Meu Pet", href: "/meu-pet" }}>
+    <ProfileSection title={t("cli.clientModules.centralDosPets")} description={t("cli.clientModules.saudeRotinaEIaPor")} action={{ label: t("cli2.clientModules.meuPet"), href: "/meu-pet" }}>
       <div className="grid gap-4 sm:grid-cols-2">
         {CLIENT_PETS.map((pet) => (
           <div key={pet.id} className="overflow-hidden rounded-2xl border border-ecopet-green/20 bg-white dark:bg-white/5">
@@ -142,15 +143,15 @@ export function PetCentral() {
                 <Badge className="bg-ecopet-green/10 text-ecopet-green"><Heart className="mr-1 h-3 w-3" />{pet.healthStatus}</Badge>
               </div>
               <Link href="/meu-pet" className="mt-3 block">
-                <Button variant="outline" size="sm" className="w-full">Abrir prontuário</Button>
+                <Button variant="outline" size="sm" className="w-full">{t("cli.clientModules.abrirProntuario")}</Button>
               </Link>
             </div>
           </div>
         ))}
         <Link href="/onboarding/pet" className="flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-dashed border-ecopet-green/30 p-6 text-center transition-colors hover:bg-ecopet-green/5">
           <PawPrint className="h-10 w-10 text-ecopet-green" />
-          <p className="mt-2 font-semibold">Cadastrar pet</p>
-          <Button size="sm" className="mt-3"><Plus className="h-4 w-4" /> Novo pet</Button>
+          <p className="mt-2 font-semibold">{t("cli.clientModules.cadastrarPet")}</p>
+          <Button size="sm" className="mt-3"><Plus className="h-4 w-4" /> {t("cli.clientModules.novoPet")}</Button>
         </Link>
       </div>
     </ProfileSection>
@@ -158,22 +159,24 @@ export function PetCentral() {
 }
 
 export function ClientIntelligentModule() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
-      <ProfileSection title="Painel Inteligente do Cliente" description="Insights, hábitos e bem-estar">
+      <ProfileSection title="Painel Inteligente do Cliente" description={t("cli.clientModules.insightsHabitosEBemEstar")}>
         <SmartWidgets widgets={CLIENT_INTELLIGENT_WIDGETS} columns={3} />
       </ProfileSection>
       <AnalyticsChartMock title="Gastos mensais (R$)" data={CLIENT_CHART_DATA} valuePrefix="R$ " />
-      <AIInsightsPanel insights={CLIENT_AI_INSIGHTS} title="IA EccoPet — Recomendações personalizadas" />
+      <AIInsightsPanel insights={CLIENT_AI_INSIGHTS} title={t("cli.clientModules.iaEccopetRecomendacoesPersonalizadas")} />
     </div>
   );
 }
 
 export function ClientFinancialModule() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-6">
       <WalletPanel />
-      <ProfileSection title="Meus pedidos" description="Acompanhamento de entrega e retirada">
+      <ProfileSection title={t("cli.clientModules.meusPedidos")} description={t("cli.clientModules.acompanhamentoDeEntregaERetirada")}>
         <OrderTrackingPanel />
       </ProfileSection>
     </div>
@@ -181,16 +184,18 @@ export function ClientFinancialModule() {
 }
 
 export function ClientServicesModule() {
+  const { t } = useTranslation();
   return (
-    <ProfileSection title="Serviços contratados" action={{ label: "Marketplace", href: "/marketplace/servicos" }}>
+    <ProfileSection title={t("cli.clientModules.servicosContratados")} action={{ label: "Marketplace", href: "/marketplace/servicos" }}>
       <ProfileList items={CLIENT_SERVICES} />
     </ProfileSection>
   );
 }
 
 export function ClientSettingsModule() {
+  const { t } = useTranslation();
   return (
-    <ProfileSection title="Configurações" action={{ label: "Abrir configurações", href: "/configuracoes" }}>
+    <ProfileSection title={t("cli.clientModules.configuracoes")} action={{ label: t("cli2.clientModules.abrirConfiguracoes"), href: "/configuracoes" }}>
       <ProfileList items={CLIENT_SETTINGS} />
     </ProfileSection>
   );
@@ -213,7 +218,7 @@ export function ClientQuotesModule() {
   const { t } = useTranslation();
   const quotes = getQuotesForClient();
   return (
-    <ProfileSection title="Meus orçamentos" action={{ label: "Ver todos", href: "/marketplace/orcamentos" }}>
+    <ProfileSection title={t("cli.clientModules.meusOrcamentos")} action={{ label: t("cli2.clientModules.verTodos"), href: "/marketplace/orcamentos" }}>
       <div className="space-y-4">
         {quotes.length === 0 ? (
           <EmptyState icon={FileText} title={t("empty.quotes.noQuotes")} description={t("empty.quotes.noQuotesHint")} />

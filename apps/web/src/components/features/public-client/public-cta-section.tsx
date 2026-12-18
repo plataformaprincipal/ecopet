@@ -1,10 +1,11 @@
+import type React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { signupUrl } from "@/lib/public-client/nav";
 
 type PublicCTASectionProps = {
-  title: string;
-  description: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;

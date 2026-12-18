@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/layouts/app-header";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ type CaseRow = {
 };
 
 export default function PartnerTeleconsultaPage() {
+  const { t } = useTranslation();
   const [cases, setCases] = useState<CaseRow[]>([]);
   const [hasCrmv, setHasCrmv] = useState(false);
   const [msg, setMsg] = useState("");
@@ -57,12 +60,12 @@ export default function PartnerTeleconsultaPage() {
 
   return (
     <>
-      <AppHeader title="Painel clínico" />
+      <AppHeader title={t("etc.page.painelClinico")} />
       <main className="mx-auto max-w-4xl flex-1 space-y-4 p-4 lg:p-8">
         <p className="text-sm text-muted-foreground">
-          Emissão final exige CRMV cadastrado. Rascunho de IA nunca é documento profissional.
+          {t("etc.page.emissaoFinalExigeCrmvCadastrado")}
         </p>
-        {!hasCrmv ? <p className="text-sm text-red-600 dark:text-red-400">Cadastre seu CRMV para assumir casos e emitir laudos.</p> : null}
+        {!hasCrmv ? <p className="text-sm text-red-600 dark:text-red-400">{t("etc.page.cadastreSeuCrmvParaAssumir")}</p> : null}
         <textarea className="w-full rounded-md border bg-background p-2 text-sm" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
         {msg ? <p className="text-sm">{msg}</p> : null}
         {cases.map((c) => (

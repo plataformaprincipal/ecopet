@@ -56,6 +56,9 @@ jobs:
       - run: npm run migrate:deploy
         working-directory: packages/database
 
+      # O pacote @ecopet/database exporta tipos de dist/: sem build, o type-check do web falha.
+      - run: npm run build -w @ecopet/database
+
       - run: npm run type-check
 
       - run: npm run lint
@@ -68,9 +71,16 @@ jobs:
 
       - run: npm run test:sync-env
 
+      - run: npm run test:ai:guest -w @ecopet/web
+
+      - run: npm run test:alerts -w @ecopet/web
+      - run: npm run test:automations -w @ecopet/web
+
+      - run: npm run test:order-emails -w @ecopet/web
+
       - name: Start web server
         run: |
-          AUTH_TEST_EXPOSE_OTP=1 PHONE_SMS_RECOVERY_ENABLED=1 AUTH_RATE_LIMIT_RELAXED=1 AUTH_TEST_RESET_RATE_LIMIT=1 npm run start -w @ecopet/web &
+          ECOPET_STABLE_TEST_SERVER=1 AUTH_TEST_EXPOSE_OTP=1 PHONE_SMS_RECOVERY_ENABLED=1 AUTH_RATE_LIMIT_RELAXED=1 AUTH_TEST_RESET_RATE_LIMIT=1 npm run start -w @ecopet/web &
           npx wait-on http://localhost:3000/api/health --timeout 180000
 
       - name: Foundation + security suites

@@ -10,6 +10,7 @@ import { COMMERCIAL_EVENT, postOrderCommercialEvent } from "@/lib/commerce-chat/
 import { cancelQuote, findQuoteByOrderId } from "@/lib/commerce-chat/quotes";
 import { assertOrderTransition } from "@/lib/commerce/order-state-machine";
 import { createInternalNotification } from "@/lib/notifications/internal";
+import { sendOrderStatusEmail } from "@/lib/mail/order-status-email";
 
 function approvedPayments<T extends { status: string }>(payments: T[]) {
   return payments.filter((p) => p.status === "APPROVED" || p.status === "PARTIALLY_REFUNDED");
@@ -51,6 +52,7 @@ export async function partnerAcceptOrder(params: { orderId: string; partnerId: s
     actionUrl: `/dashboard/client/orders/${order.id}`,
     data: { orderId: order.id, status: "CONFIRMED" },
   });
+  void sendOrderStatusEmail({ orderId: order.id, kind: "ACCEPTED" });
   return updated;
 }
 
@@ -86,8 +88,11 @@ export async function partnerRejectOrder(params: { orderId: string; partnerId: s
       event: COMMERCIAL_EVENT.CANCELLED,
       actorId: params.partnerId,
     });
+    void sendOrderStatusEmail({ orderId: order.id, kind: "CANCELLED", wasPaid: false, reason });
     return { mode: "cancelled" as const, orderId: order.id };
   }
+
+  void sendOrderStatusEmail({ orderId: order.id, kind: "CANCELLED", wasPaid: true, reason });
 
   await postOrderCommercialEvent({
     orderId: order.id,

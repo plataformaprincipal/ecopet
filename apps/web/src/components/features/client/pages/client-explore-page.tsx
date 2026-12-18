@@ -81,20 +81,20 @@ export function ClientExplorePage() {
         else next.delete(productId);
         return next;
       });
-      setFeedback(json.data.favorited ? "Adicionado aos favoritos." : "Removido dos favoritos.");
+      setFeedback(json.data.favorited ? "Adicionado aos favoritos." : t("cli2.clientExplorePage.removidoDosFavoritos"));
     } else {
-      setFeedback(json.error?.message ?? "Erro ao favoritar.");
+      setFeedback(json.error?.message ?? t("cli2.clientExplorePage.erroAoFavoritar"));
     }
   }
 
   const categories: PublicCategoryItem[] = useMemo(
     () => [
-      { id: "pet-shops", label: "Pet shops", href: "#", icon: Store, count: data?.counts.partners },
-      { id: "banho-tosa", label: "Banho e tosa", href: "#", icon: Scissors, count: data?.counts.services },
-      { id: "veterinarios", label: "Veterinários", href: "#", icon: Stethoscope },
-      { id: "adocao", label: "Adoção", href: "/adocao", icon: Heart, count: data?.counts.adoptions },
-      { id: "produtos", label: "Produtos", href: "/cliente/marketplace", icon: Package, count: data?.counts.products },
-      { id: "servicos", label: "Serviços", href: "/servicos", icon: Wrench, count: data?.counts.services },
+      { id: "pet-shops", label: t("cli2.clientExplorePage.petShops2"), href: "#", icon: Store, count: data?.counts.partners },
+      { id: "banho-tosa", label: t("cli2.clientExplorePage.banhoETosa"), href: "#", icon: Scissors, count: data?.counts.services },
+      { id: "veterinarios", label: t("cli2.clientExplorePage.veterinarios"), href: "#", icon: Stethoscope },
+      { id: "adocao", label: t("cli2.clientExplorePage.adocao"), href: "/adocao", icon: Heart, count: data?.counts.adoptions },
+      { id: "produtos", label: t("cli2.clientExplorePage.produtos2"), href: "/cliente/marketplace", icon: Package, count: data?.counts.products },
+      { id: "servicos", label: t("cli2.clientExplorePage.servicos"), href: "/servicos", icon: Wrench, count: data?.counts.services },
     ],
     [data?.counts]
   );
@@ -106,10 +106,10 @@ export function ClientExplorePage() {
     <div className="space-y-8">
       <ClientPageHeader
         title="Explorar"
-        description="Parceiros, serviços, produtos e ONGs verificados. Favorite produtos e inicie conversas."
+        description={t("cli.clientExplorePage.parceirosServicosProdutosEOngs")}
       />
 
-      <PublicSearchBar value={query} onChange={setQuery} placeholder="Buscar no ecossistema..." />
+      <PublicSearchBar value={query} onChange={setQuery} placeholder={t("cli.clientExplorePage.buscarNoEcossistema")} />
       <ClientFeedback message={feedback} />
 
       <PublicCategoryGrid items={categories} activeId={category} onSelect={setCategory} />
@@ -119,8 +119,8 @@ export function ClientExplorePage() {
       ) : !hasResults ? (
         <ClientEmptyState
           icon={ShoppingBag}
-          title="Nenhum resultado"
-          description="Ajuste os filtros ou tente outra busca."
+          title={t("cli.clientExplorePage.nenhumResultado")}
+          description={t("cli.clientExplorePage.ajusteOsFiltrosOuTente")}
           actionLabel="Ver marketplace"
           actionHref="/cliente/marketplace"
         />
@@ -128,7 +128,7 @@ export function ClientExplorePage() {
         <div className="space-y-10">
           {(data?.partners.length ?? 0) > 0 && (
             <section>
-              <h2 className="mb-4 text-lg font-semibold">Parceiros aprovados</h2>
+              <h2 className="mb-4 text-lg font-semibold">{t("cli.clientExplorePage.parceirosAprovados")}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {data!.partners.map((p) => (
                   <div
@@ -141,7 +141,7 @@ export function ClientExplorePage() {
                     </div>
                     <div className="flex gap-2">
                       <Button asChild size="sm" variant="outline">
-                        <Link href={`/parceiros/${p.id}`}>Ver loja</Link>
+                        <Link href={`/parceiros/${p.id}`}>{t("cli.clientExplorePage.verLoja")}</Link>
                       </Button>
                       <StartConversationButton
                         size="sm"
@@ -159,7 +159,7 @@ export function ClientExplorePage() {
 
           {(data?.services.length ?? 0) > 0 && (
             <section>
-              <h2 className="mb-4 text-lg font-semibold">Serviços</h2>
+              <h2 className="mb-4 text-lg font-semibold">{t("cli.clientExplorePage.servicos")}</h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {data!.services.map((s) => (
                   <Link
@@ -183,7 +183,7 @@ export function ClientExplorePage() {
 
           {(data?.products.length ?? 0) > 0 && (
             <section>
-              <h2 className="mb-4 text-lg font-semibold">Produtos</h2>
+              <h2 className="mb-4 text-lg font-semibold">{t("cli.clientExplorePage.produtos")}</h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {data!.products.map((p) => (
                   <div
@@ -194,13 +194,13 @@ export function ClientExplorePage() {
                     <p className="text-emerald-700">{formatPrice(p.price)}</p>
                     <div className="mt-3 flex gap-2">
                       <Button asChild size="sm" variant="outline">
-                        <Link href={`/marketplace/produto/${p.id}`}>Ver</Link>
+                        <Link href={`/marketplace/produto/${p.id}`}>{t("cli.clientExplorePage.ver")}</Link>
                       </Button>
                       <Button
                         size="sm"
                         variant={favoriteIds.has(p.id) ? "default" : "ghost"}
                         onClick={() => toggleFavorite(p.id)}
-                        aria-label={favoriteIds.has(p.id) ? "Remover favorito" : "Favoritar"}
+                        aria-label={favoriteIds.has(p.id) ? t("cli2.clientExplorePage.removerFavorito") : "Favoritar"}
                       >
                         <Heart className={`h-4 w-4 ${favoriteIds.has(p.id) ? "fill-current" : ""}`} />
                       </Button>

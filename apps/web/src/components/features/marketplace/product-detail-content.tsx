@@ -49,7 +49,7 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
   }, [id]);
 
   if (loading) return <MarketplaceGridSkeleton count={1} />;
-  if (!product) return <p className="text-ecopet-gray">Produto não encontrado.</p>;
+  if (!product) return <p className="text-ecopet-gray">{t("mkt.productDetailContent.produtoNaoEncontrado")}</p>;
 
   const discount = discountPct(product.price, product.comparePrice);
   const fav = isFavoriteProduct(product.id);
@@ -57,7 +57,7 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
   return (
     <div>
       <Link href="/marketplace/produtos" className="mb-4 inline-flex items-center gap-1 text-sm text-ecopet-green">
-        <ChevronLeft className="h-4 w-4" /> Voltar aos produtos
+        <ChevronLeft className="h-4 w-4" /> {t("mkt.productDetailContent.voltarAosProdutos")}
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -80,12 +80,12 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
           <div className="flex flex-wrap gap-2">
             {product.isPromo && discount > 0 && <Badge className="bg-red-500 text-white">-{discount}%</Badge>}
             {product.aiTag && <Badge variant="premium">{AI_TAG_LABELS[product.aiTag]}</Badge>}
-            {!product.inStock && <Badge variant="outline">Esgotado</Badge>}
+            {!product.inStock && <Badge variant="outline">{t("mkt.productDetailContent.esgotado")}</Badge>}
           </div>
           <h1 className="mt-2 font-display text-2xl font-bold lg:text-3xl">{product.name}</h1>
           <div className="mt-2 flex items-center gap-2">
             <RatingStars rating={product.rating} size="md" />
-            <span className="text-sm text-ecopet-gray">({product.reviewCount} avaliações)</span>
+            <span className="text-sm text-ecopet-gray">({t("mkt3.reviewsCount", { count: String(product.reviewCount) })})</span>
           </div>
 
           <div className="mt-4 flex items-baseline gap-3">
@@ -107,26 +107,26 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
           <p className="mt-4 text-ecopet-gray">{product.longDescription ?? product.description}</p>
 
           {product.species && (
-            <p className="mt-2 text-sm"><strong>Espécie:</strong> {product.species.join(", ")}</p>
+            <p className="mt-2 text-sm"><strong>{t("mkt.productDetailContent.especie")}</strong> {product.species.join(", ")}</p>
           )}
           {product.sizes && (
             <p className="text-sm"><strong>Porte:</strong> {product.sizes.join(", ")}</p>
           )}
 
           <div className="mt-4 flex items-center gap-4 text-sm text-ecopet-gray">
-            {product.freeShipping && <span className="flex items-center gap-1"><Truck className="h-4 w-4 text-ecopet-green" /> Frete grátis</span>}
+            {product.freeShipping && <span className="flex items-center gap-1"><Truck className="h-4 w-4 text-ecopet-green" /> {t("mkt.productDetailContent.freteGratis")}</span>}
             {product.inStock && product.deliveryDays != null ? (
-              <span>Entrega em ~{product.deliveryDays} dias</span>
+              <span>{t("mkt.productDetailContent.entregaEm")}{product.deliveryDays} dias</span>
             ) : product.inStock ? (
               <span>Prazo calculado no checkout</span>
             ) : null}
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-xl border" role="group" aria-label="Quantidade">
-              <button type="button" className="px-3 py-2" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Diminuir quantidade">−</button>
+            <div className="flex items-center rounded-xl border" role="group" aria-label={t("mkt.productDetailContent.quantidade")}>
+              <button type="button" className="px-3 py-2" onClick={() => setQty(Math.max(1, qty - 1))} aria-label={t("mkt.productDetailContent.diminuirQuantidade")}>−</button>
               <span className="w-10 text-center font-semibold">{qty}</span>
-              <button type="button" className="px-3 py-2" onClick={() => setQty(qty + 1)} aria-label="Aumentar quantidade">+</button>
+              <button type="button" className="px-3 py-2" onClick={() => setQty(qty + 1)} aria-label={t("mkt.productDetailContent.aumentarQuantidade")}>+</button>
             </div>
             <Button
               className="flex-1"
@@ -141,7 +141,7 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
                 }
               }}
             >
-              <ShoppingCart className="h-5 w-5" /> Adicionar ao carrinho
+              <ShoppingCart className="h-5 w-5" /> {t("mkt.productDetailContent.adicionarAoCarrinho")}
             </Button>
             <Button
               size="lg"
@@ -173,16 +173,16 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
             contextType="PRODUCT"
             contextId={product.id}
             productId={product.id}
-            description={`Solicito orçamento para ${product.name}`}
+            description={t("mkt3.quoteFor", { name: product.name })}
             quantity={qty}
             title={product.name}
-            label="Solicitar orçamento"
-            ariaLabel="Solicitar orçamento"
+            label={t("mkt.productDetailContent.solicitarOrcamento")}
+            ariaLabel={t("mkt.productDetailContent.solicitarOrcamento")}
           />
 
           <div className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
             <Shield className="h-4 w-4 shrink-0 mt-0.5" />
-            Compra protegida EccoPet. Verifique compatibilidade com seu pet antes de medicamentos ou suplementos.
+            {t("mkt.productDetailContent.compraProtegidaEccopetVerifiqueCompatibilidade")}
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
       {product.specs && (
         <Card className="mt-8">
           <CardContent className="p-6">
-            <h3 className="font-bold">Especificações</h3>
+            <h3 className="font-bold">{t("mkt.productDetailContent.especificacoes")}</h3>
             <dl className="mt-3 grid gap-2 sm:grid-cols-2">
               {Object.entries(product.specs).map(([k, v]) => (
                 <div key={k} className="flex justify-between border-b border-ecopet-gray/10 py-2 text-sm">
@@ -220,9 +220,9 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
       )}
 
       <section className="mt-8">
-        <h3 className="mb-4 font-bold">Avaliações ({reviews.length})</h3>
+        <h3 className="mb-4 font-bold">{t("mkt.productDetailContent.avaliacoes")}{reviews.length})</h3>
         {reviews.length === 0 ? (
-          <p className="text-sm text-ecopet-gray">Ainda sem avaliações.</p>
+          <p className="text-sm text-ecopet-gray">{t("mkt.productDetailContent.aindaSemAvaliacoes")}</p>
         ) : (
           <div className="space-y-4">
             {reviews.map((r) => (
@@ -260,7 +260,7 @@ export function ProductDetailContent({ id }: ProductDetailContentProps) {
 
       {related.length > 0 && (
         <section className="mt-8">
-          <h3 className="mb-4 font-bold">Produtos relacionados</h3>
+          <h3 className="mb-4 font-bold">{t("mkt.productDetailContent.produtosRelacionados")}</h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => <ProductCard key={p.id} product={p} compact />)}
           </div>

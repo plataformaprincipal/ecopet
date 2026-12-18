@@ -3,5 +3,17 @@
   "framework": "nextjs",
   "installCommand": "cd ../.. && npm ci",
   "buildCommand": "cd ../.. && npm run build",
-  "regions": ["gru1"]
+  "regions": [
+    "gru1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/payment-alerts",
+      "schedule": "0 11,14,17,20,23 * * *"
+    },
+    {
+      "path": "/api/cron/daily-automations",
+      "schedule": "0 12,21 * * *"
+    }
+  ]
 }

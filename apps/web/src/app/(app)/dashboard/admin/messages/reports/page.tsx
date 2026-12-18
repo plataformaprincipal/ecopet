@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,7 @@ type Report = {
 };
 
 export default function AdminReportsPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [items, setItems] = useState<Report[]>([]);
 
@@ -24,8 +27,8 @@ export default function AdminReportsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-6">
-      <h1 className="text-xl font-bold">Denúncias de mensagens</h1>
-      {items.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma denúncia pendente.</p>}
+      <h1 className="text-xl font-bold">{t("etc.page.denunciasDeMensagens")}</h1>
+      {items.length === 0 && <p className="text-sm text-muted-foreground">{t("etc.page.nenhumaDenunciaPendente")}</p>}
       {items.map((r) => (
         <button
           key={r.id}

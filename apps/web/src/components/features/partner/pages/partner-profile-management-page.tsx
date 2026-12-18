@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { FileText, Send, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,13 +28,14 @@ export function PartnerProfileManagementPage({
   accessLevel,
   verificationStatus,
 }: PartnerProfileManagementPageProps) {
+  const { t } = useTranslation();
   const needsCompletion = accessLevel === "limited";
 
   return (
     <div className="space-y-8">
       <PartnerPageHeader
-        title="Perfil e Gestão"
-        description="Perfil público (o que o cliente vê) e perfil operacional (documentos, pagamentos, equipe). Não misture os dois."
+        title={t("pnl.partnerProfileManagementPage.perfilEGestao")}
+        description={t("pnl.partnerProfileManagementPage.perfilPublicoOQueO")}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <PartnerStatusBadge
@@ -43,7 +46,7 @@ export function PartnerProfileManagementPage({
               <Button asChild size="sm" className="gap-2">
                 <Link href="/conta/em-analise">
                   <Send className="h-4 w-4" />
-                  Enviar para análise
+                  {t("pnl.partnerProfileManagementPage.enviarParaAnalise")}
                 </Link>
               </Button>
             ) : null}
@@ -54,12 +57,12 @@ export function PartnerProfileManagementPage({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 dark:border-white/10 dark:bg-card">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Perfil público</h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Nome, logo, descrição, região aproximada, verificação, produtos, serviços, avaliações e horários visíveis ao cliente.</p>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{t("pnl.partnerProfileManagementPage.perfilPublico")}</h2>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{t("pnl.partnerProfileManagementPage.nomeLogoDescricaoRegiaoAproximada")}</p>
         </div>
         <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 dark:border-white/10 dark:bg-card">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Perfil operacional</h2>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">CNPJ/CPF, documentos, pagamentos, equipe, catálogo, pricing preview e financeiro. Somente o parceiro.</p>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{t("pnl.partnerProfileManagementPage.perfilOperacional")}</h2>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{t("pnl.partnerProfileManagementPage.cnpjCpfDocumentosPagamentosEquipe")}</p>
         </div>
       </div>
 
@@ -99,14 +102,14 @@ export function PartnerProfileManagementPage({
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-card">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">Editar perfil</h2>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">{t("pnl.partnerProfileManagementPage.editarPerfil")}</h2>
             <p className="text-sm text-zinc-500">
-              Atualize endereço, horários, descrição e dados da empresa.
+              {t("pnl.partnerProfileManagementPage.atualizeEnderecoHorariosDescricaoE")}
             </p>
           </div>
           {needsCompletion ? (
             <Button asChild variant="outline" size="sm">
-              <Link href="/conta/em-analise">Completar cadastro</Link>
+              <Link href="/conta/em-analise">{t("pnl.partnerProfileManagementPage.completarCadastro")}</Link>
             </Button>
           ) : null}
         </div>

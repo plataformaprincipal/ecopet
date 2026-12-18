@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarClock, Clock, Plus, Star, Wrench } from "lucide-react";
@@ -45,6 +47,7 @@ function formatDate(iso: string) {
 }
 
 export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) {
+  const { t } = useTranslation();
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [appointments, setAppointments] = useState<AppointmentRow[]>([]);
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
@@ -82,26 +85,26 @@ export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) 
   return (
     <div className="space-y-6">
       <PartnerPageHeader
-        title="Agenda e Serviços"
-        description="Gerencie serviços, agendamentos recebidos, solicitações pendentes e histórico de atendimentos."
+        title={t("pnl.partnerAgendaServicesPage.agendaEServicos")}
+        description={t("pnl.partnerAgendaServicesPage.gerencieServicosAgendamentosRecebidosSolicitacoes")}
         actions={
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="outline" className="gap-2">
               <Link href="/dashboard/partner/availability">
                 <Clock className="h-4 w-4" />
-                Gerenciar horários
+                {t("pnl.partnerAgendaServicesPage.gerenciarHorarios")}
               </Link>
             </Button>
             <Button asChild size="sm" variant="outline" className="gap-2">
               <Link href="/dashboard/partner/appointments">
                 <CalendarClock className="h-4 w-4" />
-                Ver agenda
+                {t("pnl.partnerAgendaServicesPage.verAgenda")}
               </Link>
             </Button>
             <Button asChild size="sm" className="gap-2">
               <Link href="/dashboard/partner/services/new">
                 <Plus className="h-4 w-4" />
-                Novo serviço
+                {t("pnl.partnerAgendaServicesPage.novoServico")}
               </Link>
             </Button>
           </div>
@@ -153,8 +156,8 @@ export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) 
         services.length === 0 ? (
           <PartnerEmptyState
             icon={Wrench}
-            title="Nenhum serviço cadastrado"
-            description="Cadastre serviços para receber agendamentos de clientes EccoPet."
+            title={t("pnl.partnerAgendaServicesPage.nenhumServicoCadastrado")}
+            description={t("pnl.partnerAgendaServicesPage.cadastreServicosParaReceberAgendamentos")}
             actionLabel="Novo serviço"
             actionHref="/dashboard/partner/services/new"
           />
@@ -183,8 +186,8 @@ export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) 
         pending.length === 0 && upcoming.length === 0 ? (
           <PartnerEmptyState
             icon={CalendarClock}
-            title="Nenhum agendamento"
-            description="Quando clientes agendarem seus serviços, eles aparecerão aqui."
+            title={t("pnl.partnerAgendaServicesPage.nenhumAgendamento")}
+            description={t("pnl.partnerAgendaServicesPage.quandoClientesAgendaremSeusServicos")}
             actionLabel="Ver agenda completa"
             actionHref="/dashboard/partner/appointments"
           />
@@ -217,8 +220,8 @@ export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) 
         history.length === 0 ? (
           <PartnerEmptyState
             icon={CalendarClock}
-            title="Sem histórico de atendimentos"
-            description="Atendimentos concluídos, cancelados ou no-show aparecerão aqui."
+            title={t("pnl.partnerAgendaServicesPage.semHistoricoDeAtendimentos")}
+            description={t("pnl.partnerAgendaServicesPage.atendimentosConcluidosCanceladosOuNo")}
           />
         ) : (
           <div className="space-y-3">
@@ -240,8 +243,8 @@ export function PartnerAgendaServicesPage({ partnerId }: { partnerId: string }) 
       ) : reviews.length === 0 ? (
         <PartnerEmptyState
           icon={Star}
-          title="Nenhuma avaliação recebida"
-          description="Avaliações de clientes sobre seus serviços aparecerão aqui."
+          title={t("pnl.partnerAgendaServicesPage.nenhumaAvaliacaoRecebida")}
+          description={t("pnl.partnerAgendaServicesPage.avaliacoesDeClientesSobreSeus")}
         />
       ) : (
         <div className="space-y-3">

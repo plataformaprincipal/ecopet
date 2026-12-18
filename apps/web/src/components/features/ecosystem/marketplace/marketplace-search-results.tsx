@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { PartnerSearchCard } from "./partner-search-card";
 import { PartnerProductsPreview } from "./partner-products-preview";
 import { PartnerServicesPreview } from "./partner-services-preview";
@@ -25,6 +27,7 @@ export function MarketplaceSearchResults({
   partners,
   view = "grouped",
 }: MarketplaceSearchResultsProps) {
+  const { t } = useTranslation();
   if (view === "products") {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -52,10 +55,10 @@ export function MarketplaceSearchResults({
   return (
     <Tabs defaultValue="grouped" className="space-y-6">
       <TabsList className="flex-wrap">
-        <TabsTrigger value="grouped">Por parceiro ({groups.length})</TabsTrigger>
-        <TabsTrigger value="all-products">Todos produtos ({products.length})</TabsTrigger>
-        <TabsTrigger value="all-services">Todos serviços ({services.length})</TabsTrigger>
-        <TabsTrigger value="all-partners">Todos parceiros ({partners.length})</TabsTrigger>
+        <TabsTrigger value="grouped">{t("pnl.marketplaceSearchResults.porParceiro")}{groups.length})</TabsTrigger>
+        <TabsTrigger value="all-products">{t("pnl.marketplaceSearchResults.todosProdutos")}{products.length})</TabsTrigger>
+        <TabsTrigger value="all-services">{t("pnl.marketplaceSearchResults.todosServicos")}{services.length})</TabsTrigger>
+        <TabsTrigger value="all-partners">{t("pnl.marketplaceSearchResults.todosParceiros")}{partners.length})</TabsTrigger>
       </TabsList>
 
       <TabsContent value="grouped" className="space-y-8">

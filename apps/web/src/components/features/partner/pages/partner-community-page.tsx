@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { PenSquare, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ type PartnerCommunityPageProps = {
 };
 
 export function PartnerCommunityPage({ partnerId, accessLevel }: PartnerCommunityPageProps) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<"ecosystem" | "mine">("ecosystem");
   const [refreshKey, setRefreshKey] = useState(0);
   const canPublish = accessLevel === "full";
@@ -23,7 +26,7 @@ export function PartnerCommunityPage({ partnerId, accessLevel }: PartnerCommunit
     <div className="space-y-6">
       <PartnerPageHeader
         title="Comunidade EccoPet"
-        description="Feed do ecossistema pet. Conecte-se com clientes, ONGs e parceiros — publique, comente, curta, salve e compartilhe."
+        description={t("pnl.partnerCommunityPage.feedDoEcossistemaPetConecte")}
         actions={
           canPublish ? (
             <Button
@@ -32,7 +35,7 @@ export function PartnerCommunityPage({ partnerId, accessLevel }: PartnerCommunit
               onClick={() => document.getElementById("partner-post-composer")?.scrollIntoView({ behavior: "smooth" })}
             >
               <PenSquare className="h-4 w-4" />
-              Criar publicação
+              {t("pnl.partnerCommunityPage.criarPublicacao")}
             </Button>
           ) : null
         }
@@ -66,7 +69,7 @@ export function PartnerCommunityPage({ partnerId, accessLevel }: PartnerCommunit
               : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400"
           }`}
         >
-          Minhas publicações
+          {t("pnl.partnerCommunityPage.minhasPublicacoes")}
         </button>
       </div>
 
@@ -76,8 +79,7 @@ export function PartnerCommunityPage({ partnerId, accessLevel }: PartnerCommunit
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white/60 p-4 text-sm text-zinc-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400">
-          Publicações estarão disponíveis após a aprovação da sua conta. Enquanto isso, acompanhe o
-          feed do ecossistema.
+          {t("pnl.partnerCommunityPage.publicacoesEstaraoDisponiveisAposA")}
         </div>
       )}
 

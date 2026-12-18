@@ -62,7 +62,7 @@ export function PublicPostCard({ post }: PublicPostCardProps) {
 
       {mainImage ? (
         <div className="relative aspect-[4/5] bg-zinc-100 dark:bg-zinc-800">
-          <Image src={mainImage} alt="" fill className="object-cover" sizes="(max-width:768px) 100vw, 640px" />
+          <Image src={mainImage} alt={t("a11y.postImageBy", { name: post.author.name })} fill className="object-cover" sizes="(max-width:768px) 100vw, 640px" />
         </div>
       ) : null}
 

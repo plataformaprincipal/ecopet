@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
@@ -22,6 +24,7 @@ export function MarketplaceOverlay({
   placement?: "center" | "bottom";
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -75,7 +78,7 @@ export function MarketplaceOverlay({
         <button
           type="button"
           className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--ep-fg-muted)] hover:bg-[var(--ep-bg-muted)]"
-          aria-label="Fechar"
+          aria-label={t("pnl.marketplaceOverlay.fechar")}
           onClick={onClose}
         >
           <X className="h-4 w-4" aria-hidden />

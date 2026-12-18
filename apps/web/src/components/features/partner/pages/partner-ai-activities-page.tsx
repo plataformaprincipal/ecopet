@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -32,6 +34,7 @@ function formatDate(iso: string) {
 }
 
 export function PartnerAIActivitiesPage() {
+  const { t } = useTranslation();
   const [summary, setSummary] = useState<PartnerDashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -59,9 +62,9 @@ export function PartnerAIActivitiesPage() {
       <div className="space-y-6">
         <PartnerPageHeader
           title="Minhas Atividades com IA"
-          description="Painel inteligente com resumo das suas movimentações e recomendações."
+          description={t("pnl.partnerAiActivitiesPage.painelInteligenteComResumoDas")}
         />
-        <p className="text-sm text-zinc-500">Não foi possível carregar o painel.</p>
+        <p className="text-sm text-zinc-500">{t("pnl.partnerAiActivitiesPage.naoFoiPossivelCarregarO")}</p>
       </div>
     );
   }
@@ -70,7 +73,7 @@ export function PartnerAIActivitiesPage() {
     <div className="space-y-8">
       <PartnerPageHeader
         title="Minhas Atividades com IA"
-        description="Resumo das últimas movimentações e recomendações baseadas nos seus dados reais. Integração com IA avançada em preparação."
+        description={t("pnl.partnerAiActivitiesPage.resumoDasUltimasMovimentacoesE")}
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-700 dark:text-violet-300">
             <Sparkles className="h-3.5 w-3.5" />
@@ -101,11 +104,11 @@ export function PartnerAIActivitiesPage() {
 
       <section className="space-y-4">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
-          Recomendações inteligentes
+          {t("pnl.partnerAiActivitiesPage.recomendacoesInteligentes")}
         </h2>
         {summary.insights.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500 dark:border-white/10">
-            Tudo em ordem. Nenhuma recomendação pendente com base nos seus dados atuais.
+            {t("pnl.partnerAiActivitiesPage.tudoEmOrdemNenhumaRecomendacao")}
           </p>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
@@ -134,9 +137,9 @@ export function PartnerAIActivitiesPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Pedidos recentes</h2>
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">{t("pnl.partnerAiActivitiesPage.pedidosRecentes")}</h2>
           {summary.recentOrders.length === 0 ? (
-            <p className="text-sm text-zinc-500">Nenhum pedido recente.</p>
+            <p className="text-sm text-zinc-500">{t("pnl.partnerAiActivitiesPage.nenhumPedidoRecente")}</p>
           ) : (
             summary.recentOrders.map((order) => (
               <Link
@@ -156,7 +159,7 @@ export function PartnerAIActivitiesPage() {
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Agendamentos recentes</h2>
           {summary.recentAppointments.length === 0 ? (
-            <p className="text-sm text-zinc-500">Nenhum agendamento recente.</p>
+            <p className="text-sm text-zinc-500">{t("pnl.partnerAiActivitiesPage.nenhumAgendamentoRecente")}</p>
           ) : (
             summary.recentAppointments.map((apt) => (
               <Link
@@ -174,7 +177,7 @@ export function PartnerAIActivitiesPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Alertas de estoque</h2>
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">{t("pnl.partnerAiActivitiesPage.alertasDeEstoque")}</h2>
           {summary.lowStockProducts.length === 0 ? (
             <p className="text-sm text-zinc-500">Estoque dentro do normal.</p>
           ) : (
@@ -195,10 +198,10 @@ export function PartnerAIActivitiesPage() {
         <section className="space-y-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-white">
             <Star className="h-4 w-4 text-amber-400" />
-            Avaliações recebidas
+            {t("pnl.partnerAiActivitiesPage.avaliacoesRecebidas")}
           </h2>
           {summary.recentReviews.length === 0 ? (
-            <p className="text-sm text-zinc-500">Nenhuma avaliação recente.</p>
+            <p className="text-sm text-zinc-500">{t("pnl.partnerAiActivitiesPage.nenhumaAvaliacaoRecente")}</p>
           ) : (
             summary.recentReviews.map((review) => (
               <div

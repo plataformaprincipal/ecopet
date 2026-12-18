@@ -1,9 +1,10 @@
+import type React from "react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type PublicPageHeaderProps = {
-  title: string;
-  description?: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   actions?: ReactNode;
   className?: string;
 };

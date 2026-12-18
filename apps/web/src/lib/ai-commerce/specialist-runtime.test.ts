@@ -85,7 +85,7 @@ describe("PAID default", () => {
   it("não libera execução gratuita por padrão", () => {
     assert.equal(isAiMonetizationFree({}), false);
     const landing = readSrc("components/features/ai-commerce/landing.tsx");
-    assert.ok(landing.includes("Adicionar ao carrinho"));
+    assert.ok(landing.includes("aic2.landing.adicionarAoCarrinho"));
   });
 });
 

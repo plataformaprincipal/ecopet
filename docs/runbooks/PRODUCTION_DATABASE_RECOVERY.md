@@ -14,7 +14,7 @@
 | Retenção | Conforme plano (documentar dias no inventário) |
 | RPO alvo piloto | ≤ 24h (mínimo); ideal ≤ 1h com PITR |
 | RTO alvo piloto | ≤ 4h para restore isolado + cutover controlado |
-| Drill | **P1 aberto** — ver `docs/FASE_3_5_BACKUP_RESTORE_DRILL.md` |
+| Drill | **P1 aberto** — ver `docs/arquivo/fases/FASE_3_5_BACKUP_RESTORE_DRILL.md` |
 
 ---
 

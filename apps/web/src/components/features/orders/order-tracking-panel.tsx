@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Package, Truck, MapPin, QrCode, Clock, CheckCircle2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,6 +26,7 @@ const STATUS_LABELS: Record<string, string> = {
 const PICKUP_METHODS = ["PICKUP_LOCAL", "PICKUP_SCHEDULED"];
 
 export function OrderTrackingPanel() {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -42,9 +45,9 @@ export function OrderTrackingPanel() {
 
   useEffect(() => { load(); }, []);
 
-  if (loading) return <p className="text-sm text-ecopet-gray">Carregando pedidos...</p>;
+  if (loading) return <p className="text-sm text-ecopet-gray">{t("fnd.orderTrackingPanel.carregandoPedidos")}</p>;
   if (error) return <p className="text-sm text-red-500">{error}</p>;
-  if (orders.length === 0) return <p className="text-sm text-ecopet-gray">Nenhum pedido encontrado.</p>;
+  if (orders.length === 0) return <p className="text-sm text-ecopet-gray">{t("fnd.orderTrackingPanel.nenhumPedidoEncontrado")}</p>;
 
   return (
     <div className="space-y-4">
@@ -56,6 +59,7 @@ export function OrderTrackingPanel() {
 }
 
 function OrderCard({ order, onPickup }: { order: Order; onPickup: () => void }) {
+  const { t } = useTranslation();
   const isPickup = PICKUP_METHODS.includes(order.deliveryMethod);
   const [confirming, setConfirming] = useState(false);
 
@@ -73,7 +77,7 @@ function OrderCard({ order, onPickup }: { order: Order; onPickup: () => void }) 
     <Card>
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <CardTitle className="text-base">Pedido #{order.orderNumber}</CardTitle>
+          <CardTitle className="text-base">{t("fnd.orderTrackingPanel.pedido")}{order.orderNumber}</CardTitle>
           <span className="rounded-full bg-ecopet-green/10 px-3 py-1 text-xs font-semibold text-ecopet-green">
             {STATUS_LABELS[order.status] ?? order.status}
           </span>
@@ -91,7 +95,7 @@ function OrderCard({ order, onPickup }: { order: Order; onPickup: () => void }) 
 
         {isPickup && order.pickupInstructions && (
           <div className="rounded-xl border border-ecopet-green/20 bg-ecopet-green/5 p-4 text-sm">
-            <p className="flex items-center gap-2 font-semibold"><MapPin className="h-4 w-4" />Retirada no local</p>
+            <p className="flex items-center gap-2 font-semibold"><MapPin className="h-4 w-4" />{t("fnd.orderTrackingPanel.retiradaNoLocal")}</p>
             <p className="caption-text mt-1">{order.pickupInstructions}</p>
             {order.pickupQrCode && (
               <div className="mt-3 flex items-center gap-2 rounded-lg bg-white p-2 font-mono text-xs break-all">
@@ -110,12 +114,12 @@ function OrderCard({ order, onPickup }: { order: Order; onPickup: () => void }) 
         {!isPickup && order.estimatedDelivery && (
           <p className="flex items-center gap-1 text-sm caption-text">
             <Clock className="h-4 w-4" />
-            Previsão: {new Date(order.estimatedDelivery).toLocaleDateString("pt-BR")}
+            {t("fnd.orderTrackingPanel.previsao")} {new Date(order.estimatedDelivery).toLocaleDateString("pt-BR")}
           </p>
         )}
 
         <div className="border-t pt-3">
-          <p className="caption-text mb-2 font-semibold">Histórico</p>
+          <p className="caption-text mb-2 font-semibold">{t("fnd.orderTrackingPanel.historico")}</p>
           <div className="space-y-1">
             {order.statusHistory.map((h) => (
               <div key={h.id} className="flex items-center gap-2 text-xs">

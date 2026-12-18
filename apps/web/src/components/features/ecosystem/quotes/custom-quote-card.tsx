@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Calendar, Clock, Check, X, MessageSquare, ShoppingCart, AlertTriangle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +37,7 @@ function isExpiringSoon(validUntil: string) {
 }
 
 export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, onAddToCart, compact }: CustomQuoteCardProps) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(!compact);
   const status = STATUS_LABELS[quote.status];
   const expiring = isExpiringSoon(quote.validUntil);
@@ -60,7 +63,7 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
         {expiring && (
           <div className="flex items-center gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-700">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            Orçamento expira em {new Date(quote.validUntil).toLocaleDateString("pt-BR")}
+            {t("pnl.customQuoteCard.orcamentoExpiraEm")} {new Date(quote.validUntil).toLocaleDateString("pt-BR")}
           </div>
         )}
 
@@ -74,11 +77,11 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
           </div>
           <div className="rounded-xl bg-ecopet-gray/5 p-3 text-center dark:bg-white/5">
             <Clock className="mx-auto h-4 w-4 text-ecopet-green" />
-            <p className="mt-1 text-xs text-ecopet-gray">Execução até</p>
+            <p className="mt-1 text-xs text-ecopet-gray">{t("pnl.customQuoteCard.execucaoAte")}</p>
             <p className="text-sm font-semibold">{new Date(quote.executionDeadline).toLocaleDateString("pt-BR")}</p>
           </div>
           <div className="rounded-xl bg-ecopet-green/10 p-3 text-center">
-            <p className="text-xs text-ecopet-gray">Emissão</p>
+            <p className="text-xs text-ecopet-gray">{t("pnl.customQuoteCard.emissao")}</p>
             <p className="text-sm font-semibold">{new Date(quote.issuedAt).toLocaleDateString("pt-BR")}</p>
           </div>
         </div>
@@ -87,7 +90,7 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <h4 className="mb-2 text-xs font-semibold uppercase text-ecopet-green">Incluído</h4>
+                <h4 className="mb-2 text-xs font-semibold uppercase text-ecopet-green">{t("pnl.customQuoteCard.incluido")}</h4>
                 <ul className="space-y-1 text-sm">
                   {quote.includedItems.map((item) => (
                     <li key={item} className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-emerald-500" /> {item}</li>
@@ -95,7 +98,7 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
                 </ul>
               </div>
               <div>
-                <h4 className="mb-2 text-xs font-semibold uppercase text-ecopet-gray">Não incluído</h4>
+                <h4 className="mb-2 text-xs font-semibold uppercase text-ecopet-gray">{t("pnl.customQuoteCard.naoIncluido")}</h4>
                 <ul className="space-y-1 text-sm text-ecopet-gray">
                   {quote.excludedItems.map((item) => (
                     <li key={item} className="flex items-center gap-2"><X className="h-3.5 w-3.5" /> {item}</li>
@@ -105,7 +108,7 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
             </div>
 
             <div className="rounded-xl bg-ecopet-gray/5 p-3 text-sm dark:bg-white/5">
-              <p className="font-semibold">Condições</p>
+              <p className="font-semibold">{t("pnl.customQuoteCard.condicoes")}</p>
               <p className="mt-1 text-ecopet-gray">{quote.conditions}</p>
               {quote.notes && <p className="mt-2 text-ecopet-gray"><strong>Obs:</strong> {quote.notes}</p>}
             </div>
@@ -113,7 +116,7 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
             {quote.history && quote.history.length > 0 && (
               <div>
                 <h4 className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-ecopet-gray">
-                  <History className="h-3.5 w-3.5" /> Histórico
+                  <History className="h-3.5 w-3.5" /> {t("pnl.customQuoteCard.historico")}
                 </h4>
                 <div className="space-y-1">
                   {quote.history.map((h, i) => (
@@ -127,13 +130,13 @@ export function CustomQuoteCard({ quote, onAccept, onReject, onRequestChange, on
 
         <div className="flex flex-wrap gap-2 border-t border-ecopet-gray/10 pt-4">
           {canAddToCart && onAddToCart && (
-            <Button size="sm" onClick={() => onAddToCart(quote.id)}><ShoppingCart className="h-4 w-4" /> Adicionar ao carrinho</Button>
+            <Button size="sm" onClick={() => onAddToCart(quote.id)}><ShoppingCart className="h-4 w-4" /> {t("pnl.customQuoteCard.adicionarAoCarrinho")}</Button>
           )}
           {quote.status === "sent" && onAccept && (
             <Button size="sm" variant="default" onClick={() => onAccept(quote.id)}><Check className="h-4 w-4" /> Aceitar</Button>
           )}
           {quote.status === "sent" && onRequestChange && (
-            <Button size="sm" variant="outline" onClick={() => onRequestChange(quote.id)}><MessageSquare className="h-4 w-4" /> Solicitar alteração</Button>
+            <Button size="sm" variant="outline" onClick={() => onRequestChange(quote.id)}><MessageSquare className="h-4 w-4" /> {t("pnl.customQuoteCard.solicitarAlteracao")}</Button>
           )}
           {quote.status === "sent" && onReject && (
             <Button size="sm" variant="ghost" className="text-red-500" onClick={() => onReject(quote.id)}><X className="h-4 w-4" /> Recusar</Button>

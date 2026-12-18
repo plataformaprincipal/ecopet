@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Package, Pause, Play, Plus, Trash2, Pencil } from "lucide-react";
@@ -38,6 +40,7 @@ function formatPrice(value: number) {
 }
 
 export function PartnerMarketplacePage() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<"mine" | "platform">("mine");
   const [myProducts, setMyProducts] = useState<ProductRow[]>([]);
   const [platformProducts, setPlatformProducts] = useState<ProductRow[]>([]);
@@ -98,13 +101,13 @@ export function PartnerMarketplacePage() {
   return (
     <div className="space-y-6">
       <PartnerPageHeader
-        title="Vitrine e Marketplace"
-        description="Gerencie seus produtos cadastrados e explore o catálogo oficial EccoPet disponível para parceiros."
+        title={t("pnl.partnerMarketplacePage.vitrineEMarketplace")}
+        description={t("pnl.partnerMarketplacePage.gerencieSeusProdutosCadastradosE")}
         actions={
           <Button asChild size="sm" className="gap-2">
             <Link href="/dashboard/partner/products/new">
               <Plus className="h-4 w-4" />
-              Cadastrar produto
+              {t("pnl.partnerMarketplacePage.cadastrarProduto")}
             </Link>
           </Button>
         }
@@ -230,7 +233,7 @@ export function PartnerMarketplacePage() {
                     </div>
                   ) : (
                     <Button asChild variant="outline" size="sm" className="w-full">
-                      <Link href={`/marketplace/produto/${product.id}`}>Ver no marketplace</Link>
+                      <Link href={`/marketplace/produto/${product.id}`}>{t("pnl.partnerMarketplacePage.verNoMarketplace")}</Link>
                     </Button>
                   )}
                 </div>

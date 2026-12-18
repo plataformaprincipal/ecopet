@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { LogIn, UserPlus, KeyRound, Shield, Heart, Calendar, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,8 +32,8 @@ export function PublicProfileGate() {
   return (
     <div className="space-y-10">
       <PublicPageHeader
-        title="Sua conta EccoPet"
-        description="Crie uma conta gratuita para acessar Meu Pet, pedidos, agenda e personalização completa do ecossistema."
+        title={<T k="fnd.publicProfileGate.suaContaEccopet" />}
+        description={<T k="fnd.publicProfileGate.crieUmaContaGratuitaPara" />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -52,13 +53,13 @@ export function PublicProfileGate() {
         <Button asChild size="lg" className="gap-2">
           <Link href="/login">
             <LogIn className="h-4 w-4" aria-hidden />
-            Entrar
+            <T k="fnd.publicProfileGate.entrar" />
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline" className="gap-2">
           <Link href="/cadastro">
             <UserPlus className="h-4 w-4" aria-hidden />
-            Criar conta
+            <T k="fnd.publicProfileGate.criarConta" />
           </Link>
         </Button>
         <Button asChild variant="ghost" className="gap-2">
@@ -70,8 +71,8 @@ export function PublicProfileGate() {
       </div>
 
       <PublicCTASection
-        title="Pronto para começar?"
-        description="Cadastre-se em minutos e desbloqueie Meu Pet, marketplace completo e acompanhamento personalizado."
+        title={<T k="fnd.publicProfileGate.prontoParaComecar" />}
+        description={<T k="fnd.publicProfileGate.cadastreSeEmMinutosE" />}
         primaryLabel="Criar conta grátis"
         primaryHref="/cadastro"
         secondaryLabel="Já tenho conta"

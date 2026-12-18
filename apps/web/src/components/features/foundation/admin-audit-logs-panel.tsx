@@ -1,11 +1,14 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function AdminAuditLogsPanel() {
+  const { t } = useTranslation();
   const [logs, setLogs] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,15 +23,15 @@ export function AdminAuditLogsPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Carregando histórico...</p>;
+  if (loading) return <p>{t("fnd.adminAuditLogsPanel.carregandoHistorico")}</p>;
   if (error) return <p className="text-red-600">{error}</p>;
 
   return (
     <div className="space-y-4">
-      <Button asChild variant="outline"><Link href="/dashboard/admin">Voltar</Link></Button>
+      <Button asChild variant="outline"><Link href="/dashboard/admin">{t("fnd.adminAuditLogsPanel.voltar")}</Link></Button>
       {logs.length === 0 ? (
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhum registro de auditoria encontrado.
+          {t("fnd.adminAuditLogsPanel.nenhumRegistroDeAuditoriaEncontrado")}
         </p>
       ) : (
         logs.map((log) => (

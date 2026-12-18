@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Sparkles, TrendingUp, Users, ShoppingBag, AlertTriangle, Ticket } from "lucide-react";
 import { AnalyticsCards } from "@/components/features/profile/shared/analytics-cards";
@@ -9,6 +11,7 @@ import { GestorError, GestorLoading } from "./gestor-shell";
 import { formatMpPrice } from "@/lib/marketplace/config";
 
 export function GestorDashboard() {
+  const { t } = useTranslation();
   const [data, setData] = useState<GestorDashboardMetrics | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -49,7 +52,7 @@ export function GestorDashboard() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <AIInsightsPanel
-          title="IA EccoPet — Insights automáticos"
+          title={t("etc.gestorDashboard.iaEccopetInsightsAutomaticos")}
           subtitle="Análise operacional em tempo real"
           insights={data.aiInsights.map((i) => ({
             id: i.id,
@@ -60,12 +63,12 @@ export function GestorDashboard() {
           }))}
         />
         <div className="card-premium rounded-[16px] border border-ecopet-gray/10 p-5">
-          <h3 className="font-display font-bold">Operações</h3>
+          <h3 className="font-display font-bold">{t("etc.gestorDashboard.operacoes")}</h3>
           <dl className="mt-4 space-y-3 text-sm">
-            <div className="flex justify-between"><dt className="text-ecopet-gray">Denúncias pendentes</dt><dd className="font-semibold">{data.operations.pendingReports}</dd></div>
-            <div className="flex justify-between"><dt className="text-ecopet-gray">Integrações com erro</dt><dd className="font-semibold text-red-500">{data.integrations.errors ?? 0}</dd></div>
-            <div className="flex justify-between"><dt className="text-ecopet-gray">Retenção semanal</dt><dd className="font-semibold">{data.social.retention ?? 0}%</dd></div>
-            <div className="flex justify-between"><dt className="text-ecopet-gray">Integrações ativas</dt><dd className="font-semibold">{data.integrations.active}</dd></div>
+            <div className="flex justify-between"><dt className="text-ecopet-gray">{t("etc.gestorDashboard.denunciasPendentes")}</dt><dd className="font-semibold">{data.operations.pendingReports}</dd></div>
+            <div className="flex justify-between"><dt className="text-ecopet-gray">{t("etc.gestorDashboard.integracoesComErro")}</dt><dd className="font-semibold text-red-500">{data.integrations.errors ?? 0}</dd></div>
+            <div className="flex justify-between"><dt className="text-ecopet-gray">{t("etc.gestorDashboard.retencaoSemanal")}</dt><dd className="font-semibold">{data.social.retention ?? 0}%</dd></div>
+            <div className="flex justify-between"><dt className="text-ecopet-gray">{t("etc.gestorDashboard.integracoesAtivas")}</dt><dd className="font-semibold">{data.integrations.active}</dd></div>
           </dl>
         </div>
       </div>

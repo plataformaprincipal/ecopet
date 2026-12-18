@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { AppHeader } from "@/components/layouts/app-header";
@@ -9,6 +11,7 @@ import type { PetDetail } from "@/lib/pets/types";
 import { useCurrentUser } from "@/hooks/use-current-user";
 
 function PetProfileContent() {
+  const { t } = useTranslation();
   const params = useParams();
   const router = useRouter();
   const id = String(params.id);
@@ -24,13 +27,13 @@ function PetProfileContent() {
       .catch(() => setError("Pet não encontrado ou sem permissão."));
   }, [token, id]);
 
-  if (userLoading) return <main className="p-8 text-center text-sm">Carregando...</main>;
+  if (userLoading) return <main className="p-8 text-center text-sm">{t("etc.page.carregando4")}</main>;
   if (!token) {
     router.push("/login");
     return null;
   }
   if (error) return <main className="p-8 text-center text-red-500">{error}</main>;
-  if (!pet) return <main className="p-8 text-center text-sm">Carregando pet...</main>;
+  if (!pet) return <main className="p-8 text-center text-sm">{t("etc.page.carregandoPet")}</main>;
 
   return (
     <>
@@ -43,8 +46,9 @@ function PetProfileContent() {
 }
 
 export default function PetProfilePage() {
+  const { t } = useTranslation();
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm">Carregando...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-sm">{t("etc.page.carregando4")}</div>}>
       <PetProfileContent />
     </Suspense>
   );

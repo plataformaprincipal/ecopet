@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useRef } from "react";
 import { Paperclip, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,7 @@ export function MessageAttachmentUploader({
   onRemove: () => void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -61,7 +64,7 @@ export function MessageAttachmentUploader({
       {pending && (
         <div className="flex max-w-[12rem] items-center gap-1 rounded-md bg-muted px-2 py-1 text-xs">
           <span className="truncate">{pending.file.name}</span>
-          <button type="button" onClick={onRemove} aria-label="Remover anexo">
+          <button type="button" onClick={onRemove} aria-label={t("fnd.messageAttachmentUploader.removerAnexo")}>
             <X className="h-3 w-3" />
           </button>
         </div>

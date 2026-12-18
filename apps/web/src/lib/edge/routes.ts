@@ -20,6 +20,7 @@ export const PUBLIC_EXACT = new Set([
   "/privacy",
   "/politica-de-privacidade",
   "/unauthorized",
+  "/contato",
   "/legal/privacidade",
   "/legal/termos",
   "/legal/cliente/termos",
@@ -37,7 +38,7 @@ export const PUBLIC_EXACT = new Set([
   "/legal/exclusao-de-conta",
 ]);
 
-export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/conta/"] as const;
+export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/conta/", "/cidades"] as const;
 
 export function isPublicMarketplacePath(pathname: string): boolean {
   if (pathname === "/marketplace") return true;
@@ -76,6 +77,7 @@ export function isPublicClientPath(pathname: string): boolean {
   if (pathname === "/eccopet/checkout") return true;
   if (/^\/eccopet\/(vet|triagem|relatorio|exames|vision|nutri|peso|dental|behavior|vacina|med|checkup|health-profile|lab)$/.test(pathname)) return true;
   if (pathname === "/eccopet/assistente") return true;
+  if (pathname === "/eccopet/plano") return true;
   if (pathname === "/ia") return true;
   if (pathname === "/adocao" || pathname.startsWith("/adocao/")) return true;
   if (pathname === "/adoption" || pathname.startsWith("/adoption/")) return true;

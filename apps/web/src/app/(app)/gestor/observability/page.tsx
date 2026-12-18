@@ -1,10 +1,11 @@
+import { T } from "@/components/shared/i18n/t";
 import { GestorPageHeader } from "@/components/features/gestor/gestor-shell";
 import { ObservabilityPanel } from "@/components/features/platform/gestor-centers";
 
 export default function GestorObservabilityPage() {
   return (
     <>
-      <GestorPageHeader title="Observabilidade" description="Monitoramento técnico da plataforma EccoPet" />
+      <GestorPageHeader title="Observabilidade" description={<T k="etc.page.monitoramentoTecnicoDaPlataformaEccopet" />} />
       <ObservabilityPanel />
     </>
   );

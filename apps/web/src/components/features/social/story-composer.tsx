@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Loader2, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ type Props = {
 };
 
 export function StoryComposer({ open, onClose, onPublished }: Props) {
+  const { t } = useTranslation();
   const { requireAuth, isAuthenticated } = useAuthGate();
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -37,7 +40,7 @@ export function StoryComposer({ open, onClose, onPublished }: Props) {
       return;
     }
     if (!file) {
-      setError("Adicione uma imagem ou vídeo.");
+      setError(t("cli2.storyComposer.adicioneUmaImagemOuVideo"));
       return;
     }
     setPending(true);
@@ -57,7 +60,7 @@ export function StoryComposer({ open, onClose, onPublished }: Props) {
       });
       const json = await res.json();
       if (!res.ok || json.success === false) {
-        throw new Error(json.error?.message ?? "Não foi possível publicar o story.");
+        throw new Error(json.error?.message ?? t("cli2.storyComposer.naoFoiPossivelPublicarO"));
       }
       onPublished?.();
       onClose();
@@ -65,7 +68,7 @@ export function StoryComposer({ open, onClose, onPublished }: Props) {
       setFilePreview(null);
       setCaption("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Não foi possível publicar o story.");
+      setError(err instanceof Error ? err.message : t("cli2.storyComposer.naoFoiPossivelPublicarO"));
     } finally {
       setPending(false);
     }
@@ -75,19 +78,19 @@ export function StoryComposer({ open, onClose, onPublished }: Props) {
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal aria-label="Seu story">
       <div className="w-full max-w-md rounded-2xl bg-[var(--ep-bg-elevated)] p-4 text-[var(--ep-fg)] shadow-xl">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Seu story</h2>
-          <button type="button" onClick={onClose} aria-label="Fechar">
+          <h2 className="text-sm font-semibold">{t("cli.storyComposer.seuStory")}</h2>
+          <button type="button" onClick={onClose} aria-label={t("cli.storyComposer.fechar")}>
             <X className="h-5 w-5" />
           </button>
         </div>
         <label className={cn("flex min-h-[180px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[var(--ep-border)] bg-[var(--ep-bg)]", filePreview && "overflow-hidden")}>
           {filePreview ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={filePreview} alt="Pré-visualização" className="max-h-64 w-full object-contain" />
+            <img src={filePreview} alt={t("cli.storyComposer.preVisualizacao")} className="max-h-64 w-full object-contain" />
           ) : (
             <>
               <Plus className="h-8 w-8 text-ecopet-green" />
-              <span className="mt-2 text-xs text-[var(--ep-fg-muted)]">Adicionar mídia</span>
+              <span className="mt-2 text-xs text-[var(--ep-fg-muted)]">{t("cli.storyComposer.adicionarMidia")}</span>
             </>
           )}
           <input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" className="sr-only" onChange={(e) => void handleFile(e)} />
@@ -103,7 +106,7 @@ export function StoryComposer({ open, onClose, onPublished }: Props) {
         {error ? <p className="mt-2 text-xs text-red-600">{error}</p> : null}
         <div className="mt-3 flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancelar
+            {t("cli.storyComposer.cancelar")}
           </Button>
           <Button type="button" disabled={pending || !file} onClick={() => void publish()}>
             {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Publicar"}

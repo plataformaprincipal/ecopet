@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -71,6 +73,7 @@ export function ClientOrdersPanel({ mode = "list", orderId }: { mode?: "list" | 
 }
 
 export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" | "detail"; orderId?: string }) {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState("");
@@ -138,21 +141,21 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
     else setError(data.error?.message ?? "Erro");
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("pnl.ordersPanels.carregando")}</p>;
 
   if (mode === "detail") {
-    if (!order) return <p className="text-sm">Pedido não encontrado.</p>;
+    if (!order) return <p className="text-sm">{t("pnl.ordersPanels.pedidoNaoEncontrado")}</p>;
     const next = PARTNER_NEXT[order.status] ?? [];
     const awaiting = order.status === "PAID" || order.status === "PENDING_CONFIRMATION";
     return (
       <Card>
         <CardContent className="space-y-3 p-4 text-sm">
-          <p><strong>Pedido:</strong> #{order.orderNumber}</p>
+          <p><strong>{t("pnl.ordersPanels.pedido")}</strong> #{order.orderNumber}</p>
           <p><strong>Status:</strong> {operationalLabel(order.status)}</p>
-          <p><strong>Total:</strong> R$ {Number(order.total).toFixed(2)}</p>
+          <p><strong>{t("pnl.ordersPanels.total")}</strong> R$ {Number(order.total).toFixed(2)}</p>
           {order.sellerAcceptBy && awaiting ? (
             <p className="rounded-lg bg-[var(--surface-muted)] px-3 py-2">
-              Responda até {new Date(order.sellerAcceptBy).toLocaleString("pt-BR")}
+              {t("pnl.ordersPanels.respondaAte")} {new Date(order.sellerAcceptBy).toLocaleString("pt-BR")}
             </p>
           ) : null}
           {order.paymentMethod && (
@@ -163,7 +166,7 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
           ))}
           {awaiting ? (
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" onClick={accept}>Aceitar pedido</Button>
+              <Button size="sm" onClick={accept}>{t("pnl.ordersPanels.aceitarPedido")}</Button>
               <select
                 className="rounded-md border bg-transparent px-2 py-1 text-xs"
                 value={rejectReason}
@@ -180,8 +183,8 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
               {["SHIPPED", "OUT_FOR_DELIVERY"].some((s) => next.includes(s)) ? (
                 <div className="grid gap-2 sm:grid-cols-3">
                   <input className="rounded-md border px-2 py-1 text-xs" placeholder="Transportadora" value={carrierName} onChange={(e) => setCarrierName(e.target.value)} />
-                  <input className="rounded-md border px-2 py-1 text-xs" placeholder="Código de rastreio" value={trackingCode} onChange={(e) => setTrackingCode(e.target.value)} />
-                  <input className="rounded-md border px-2 py-1 text-xs" placeholder="URL de rastreio" value={trackingUrl} onChange={(e) => setTrackingUrl(e.target.value)} />
+                  <input className="rounded-md border px-2 py-1 text-xs" placeholder={t("pnl.ordersPanels.codigoDeRastreio")} value={trackingCode} onChange={(e) => setTrackingCode(e.target.value)} />
+                  <input className="rounded-md border px-2 py-1 text-xs" placeholder={t("pnl.ordersPanels.urlDeRastreio")} value={trackingUrl} onChange={(e) => setTrackingUrl(e.target.value)} />
                 </div>
               ) : null}
               <div className="flex flex-wrap gap-2">
@@ -194,7 +197,7 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
             </div>
           )}
           {error && <p className="text-red-600">{error}</p>}
-          <Button asChild variant="ghost"><Link href="/dashboard/partner/orders">Voltar</Link></Button>
+          <Button asChild variant="ghost"><Link href="/dashboard/partner/orders">{t("pnl.ordersPanels.voltar")}</Link></Button>
         </CardContent>
       </Card>
     );
@@ -212,7 +215,7 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
   const filtered = orders.filter((row) => partnerOrderTab(row.status) === tab);
 
   if (orders.length === 0) {
-    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum pedido encontrado.</p>;
+    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumPedidoEncontrado")}</p>;
   }
 
   return (
@@ -225,7 +228,7 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
         ))}
       </div>
       {filtered.length === 0 ? (
-        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum pedido nesta aba.</p>
+        <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumPedidoNestaAba")}</p>
       ) : filtered.map((o) => (
         <Card key={o.id}>
           <CardContent className="flex justify-between p-4 text-sm">
@@ -242,6 +245,7 @@ export function PartnerOrdersPanel({ mode = "list", orderId }: { mode?: "list" |
 }
 
 export function PartnerInventoryPanel() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
@@ -266,9 +270,9 @@ export function PartnerInventoryPanel() {
     if (data.success) load();
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("pnl.ordersPanels.carregando")}</p>;
   if (products.length === 0) {
-    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum produto cadastrado.</p>;
+    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumProdutoCadastrado")}</p>;
   }
 
   return (
@@ -295,6 +299,7 @@ export function PartnerInventoryPanel() {
 type Product = { id: string; name: string; approvalStatus: string; status: string; stock: number; seller?: { partnerProfile?: { businessName?: string } } };
 
 function AftercareForm({ orderId }: { orderId: string }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<(typeof AFTERCARE_REASONS)[number]>("REFUND");
   const [description, setDescription] = useState("");
@@ -315,7 +320,7 @@ function AftercareForm({ orderId }: { orderId: string }) {
   return (
     <div className="space-y-2">
       <Button size="sm" variant="outline" onClick={() => setOpen((v) => !v)}>
-        Preciso de ajuda
+        {t("pnl.ordersPanels.precisoDeAjuda")}
       </Button>
       {open ? (
         <div className="space-y-2 rounded-xl border p-3">
@@ -324,8 +329,8 @@ function AftercareForm({ orderId }: { orderId: string }) {
               <option key={item} value={item}>{AFTERCARE_REASON_LABEL[item]}</option>
             ))}
           </select>
-          <textarea className="w-full rounded-md border px-2 py-1 text-xs" rows={3} placeholder="Descreva o ocorrido" value={description} onChange={(e) => setDescription(e.target.value)} />
-          <Button size="sm" onClick={submit}>Enviar solicitação</Button>
+          <textarea className="w-full rounded-md border px-2 py-1 text-xs" rows={3} placeholder={t("pnl.ordersPanels.descrevaOOcorrido")} value={description} onChange={(e) => setDescription(e.target.value)} />
+          <Button size="sm" onClick={submit}>{t("pnl.ordersPanels.enviarSolicitacao")}</Button>
         </div>
       ) : null}
       {msg ? <p className="text-xs text-muted-foreground">{msg}</p> : null}
@@ -336,6 +341,7 @@ function AftercareForm({ orderId }: { orderId: string }) {
 type Review = { id: string; rating: number; comment?: string; moderationStatus: string; service?: { name: string } };
 
 export function AdminProductsPanel() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -357,9 +363,9 @@ export function AdminProductsPanel() {
     load();
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("pnl.ordersPanels.carregando")}</p>;
   if (products.length === 0) {
-    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum produto cadastrado.</p>;
+    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumProdutoCadastrado")}</p>;
   }
 
   return (
@@ -387,6 +393,7 @@ export function AdminProductsPanel() {
 }
 
 export function AdminOrdersPanel() {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -397,9 +404,9 @@ export function AdminOrdersPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("pnl.ordersPanels.carregando")}</p>;
   if (orders.length === 0) {
-    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhum pedido encontrado.</p>;
+    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumPedidoEncontrado")}</p>;
   }
 
   return (
@@ -417,6 +424,7 @@ export function AdminOrdersPanel() {
 }
 
 export function AdminReviewsPanel() {
+  const { t } = useTranslation();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -438,9 +446,9 @@ export function AdminReviewsPanel() {
     load();
   }
 
-  if (loading) return <p className="text-sm">Carregando...</p>;
+  if (loading) return <p className="text-sm">{t("pnl.ordersPanels.carregando")}</p>;
   if (reviews.length === 0) {
-    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nenhuma avaliação encontrada.</p>;
+    return <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">{t("pnl.ordersPanels.nenhumaAvaliacaoEncontrada")}</p>;
   }
 
   return (

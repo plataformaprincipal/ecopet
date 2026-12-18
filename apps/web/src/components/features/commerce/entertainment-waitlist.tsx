@@ -1,9 +1,12 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export function EntertainmentWaitlist() {
+  const { t } = useTranslation();
   const [msg, setMsg] = useState("");
   const [status, setStatus] = useState("PRICE_PENDING");
 
@@ -35,7 +38,7 @@ export function EntertainmentWaitlist() {
         Status: {status} · billing_enabled=false · preço não inventado.
       </p>
       <Button variant="outline" onClick={() => void join()}>
-        Registrar interesse (sem cobrança)
+        {t("fnd.entertainmentWaitlist.registrarInteresseSemCobranca")}
       </Button>
       {msg ? <p className="text-sm text-muted-foreground">{msg}</p> : null}
     </div>

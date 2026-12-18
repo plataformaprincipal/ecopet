@@ -64,9 +64,9 @@ export function AgroFarmsContent() {
           <Badge variant="premium">{selected.productivityIndex}% produtividade</Badge>
         </div>
         <div className="grid gap-4 sm:grid-cols-4">
-          <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold text-ecopet-green">{formatHa(selected.totalAreaHa)}</p><p className="text-xs text-ecopet-gray">Área total</p></div>
+          <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold text-ecopet-green">{formatHa(selected.totalAreaHa)}</p><p className="text-xs text-ecopet-gray">{t("etc.agroFarmsContent.areaTotal")}</p></div>
           <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold">{selected.sensorCount}</p><p className="text-xs text-ecopet-gray">Sensores</p></div>
-          <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold">{selected.robotCount}</p><p className="text-xs text-ecopet-gray">Robôs</p></div>
+          <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold">{selected.robotCount}</p><p className="text-xs text-ecopet-gray">{t("etc.agroFarmsContent.robos")}</p></div>
           <div className="rounded-xl border p-3 text-center"><p className="text-2xl font-bold">{selected.livestockCount}</p><p className="text-xs text-ecopet-gray">Rebanho</p></div>
         </div>
         <RealtimeMapMock />
@@ -74,7 +74,7 @@ export function AgroFarmsContent() {
           <EmptyState icon={Sprout} title={t("empty.items.description")} description={t("empty.agro.noPlots")} />
         ) : (
           <section>
-            <h2 className="mb-3 font-semibold">Talhões</h2>
+            <h2 className="mb-3 font-semibold">{t("etc.agroFarmsContent.talhoes")}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {plots.map((p) => (
                 <div key={p.id} className="rounded-xl border p-4">
@@ -87,7 +87,7 @@ export function AgroFarmsContent() {
             </div>
           </section>
         )}
-        <ProductionChartMock title="Produtividade histórica" data={[]} />
+        <ProductionChartMock title={t("etc.agroFarmsContent.produtividadeHistorica")} data={[]} />
         <div className="grid gap-4 lg:grid-cols-2">
           <section>
             <h2 className="mb-3 font-semibold">Sensores</h2>
@@ -98,7 +98,7 @@ export function AgroFarmsContent() {
             )}
           </section>
           <section>
-            <h2 className="mb-3 font-semibold">Robôs</h2>
+            <h2 className="mb-3 font-semibold">{t("etc.agroFarmsContent.robos")}</h2>
             {robots.length === 0 ? (
               <p className="text-sm text-ecopet-gray">{t("empty.agro.noRobots")}</p>
             ) : (
@@ -114,7 +114,7 @@ export function AgroFarmsContent() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="font-display text-xl font-bold">Fazendas cadastradas</h1>
-        <Button><Plus className="h-4 w-4" /> Nova fazenda</Button>
+        <Button><Plus className="h-4 w-4" /> {t("etc.agroFarmsContent.novaFazenda")}</Button>
       </div>
       {farms.length === 0 ? (
         <EmptyState icon={Sprout} title={t("empty.agro.noFarms")} description={t("empty.agro.noFarmsHint")} />

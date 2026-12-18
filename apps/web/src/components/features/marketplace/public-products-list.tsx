@@ -1,5 +1,8 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+import type { TranslationKey } from "@/lib/i18n/types";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,12 +12,12 @@ import { Input } from "@/components/ui/input";
 import { firstProductImageUrl, resolveProductAlt } from "@/lib/catalog/images";
 
 const CATEGORY_OPTIONS = [
-  { value: "", label: "Todas as categorias" },
-  { value: "ACCESSORIES", label: "Acessórios" },
-  { value: "FOOD", label: "Rações" },
-  { value: "HYGIENE", label: "Higiene" },
-  { value: "TOYS", label: "Brinquedos" },
-  { value: "HEALTH", label: "Saúde" },
+  { value: "", label: "mkt3.cat.all" },
+  { value: "ACCESSORIES", label: "mkt3.cat.accessories" },
+  { value: "FOOD", label: "mkt3.cat.food" },
+  { value: "HYGIENE", label: "mkt3.cat.hygiene" },
+  { value: "TOYS", label: "mkt3.cat.toys" },
+  { value: "HEALTH", label: "mkt3.cat.health" },
 ];
 
 type Product = {
@@ -33,6 +36,7 @@ type Product = {
 };
 
 export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: string }) {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [q, setQ] = useState("");
   const [category, setCategory] = useState("");
@@ -61,16 +65,16 @@ export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: 
       body: JSON.stringify({ productId, quantity: 1 }),
     });
     const data = await res.json();
-    if (data.success) setCartMsg("Produto adicionado ao carrinho.");
-    else setCartMsg(data.error?.message ?? "Faça login para adicionar ao carrinho.");
+    if (data.success) setCartMsg(t("mkt2.publicProductsList.produtoAdicionadoAoCarrinho"));
+    else setCartMsg(data.error?.message ?? t("mkt2.publicProductsList.facaLoginParaAdicionarAo"));
   }
 
-  if (loading) return <p className="text-sm">Carregando produtos...</p>;
+  if (loading) return <p className="text-sm">{t("mkt.publicProductsList.carregandoProdutos")}</p>;
 
   return (
     <div className="space-y-4">
       <div className="grid gap-2 sm:grid-cols-2">
-        <Input placeholder="Buscar produtos..." value={q} onChange={(e) => setQ(e.target.value)} />
+        <Input placeholder={t("mkt.publicProductsList.buscarProdutos")} value={q} onChange={(e) => setQ(e.target.value)} />
         <select
           className="rounded border px-3 py-2 text-sm"
           value={category}
@@ -78,7 +82,7 @@ export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: 
         >
           {CATEGORY_OPTIONS.map((c) => (
             <option key={c.value || "all"} value={c.value}>
-              {c.label}
+              {t(c.label as TranslationKey)}
             </option>
           ))}
         </select>
@@ -86,7 +90,7 @@ export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: 
       {cartMsg && <p className="text-sm text-muted-foreground">{cartMsg}</p>}
       {products.length === 0 ? (
         <p className="rounded border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          Nenhum produto disponível.
+          {t("mkt.publicProductsList.nenhumProdutoDisponivel")}
         </p>
       ) : (
         products.map((p) => {
@@ -118,10 +122,10 @@ export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: 
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button asChild size="sm" variant="outline">
-                    <Link href={`${detailBase}/${p.id}`}>Ver detalhes</Link>
+                    <Link href={`${detailBase}/${p.id}`}>{t("mkt.publicProductsList.verDetalhes")}</Link>
                   </Button>
                   <Button size="sm" disabled={p.stock <= 0} onClick={() => addToCart(p.id)}>
-                    Carrinho
+                    {t("mkt.publicProductsList.carrinho")}
                   </Button>
                 </div>
               </CardContent>
@@ -130,7 +134,7 @@ export function PublicProductsList({ detailBase = "/produtos" }: { detailBase?: 
         })
       )}
       <Button asChild variant="ghost">
-        <Link href="/carrinho">Ir ao carrinho</Link>
+        <Link href="/carrinho">{t("mkt.publicProductsList.irAoCarrinho")}</Link>
       </Button>
     </div>
   );

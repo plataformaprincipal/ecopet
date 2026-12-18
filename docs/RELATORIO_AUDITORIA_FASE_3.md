@@ -42,7 +42,7 @@
 | `apps/api/src/services/internal-bots-service.ts` | 9 robôs estruturais |
 | `apps/api/src/services/email-providers.ts` | SMTP/Resend/SendGrid/SES/console |
 | `apps/web/src/components/ui/feature-unavailable.tsx` | Mensagens padronizadas |
-| `docs/CHECKLIST_TESTES_FASE_3.md` | Testes manuais guiados |
+| `docs/arquivo/fases/CHECKLIST_TESTES_FASE_3.md` | Testes manuais guiados |
 | `docs/PREPARACAO_HOSPEDAGEM_FASE_3.md` | Checklist de deploy |
 | `docs/RELATORIO_AUDITORIA_FASE_3.md` | Este relatório |
 
@@ -124,7 +124,7 @@
 
 ## Próximos passos
 
-1. Executar `docs/CHECKLIST_TESTES_FASE_3.md` com todos os perfis
+1. Executar `docs/arquivo/fases/CHECKLIST_TESTES_FASE_3.md` com todos os perfis
 2. Configurar ambiente homolog conforme `docs/PREPARACAO_HOSPEDAGEM_FASE_3.md`
 3. Conectar e-mail real e testar fluxo de senha
 4. Fase financeira: gateway de pagamento

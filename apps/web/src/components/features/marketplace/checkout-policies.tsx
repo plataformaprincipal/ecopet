@@ -1,3 +1,4 @@
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 
 export function CheckoutPolicies({ className }: { className?: string }) {
@@ -11,21 +12,18 @@ export function CheckoutPolicies({ className }: { className?: string }) {
       </h3>
       <ul className="mt-2 space-y-1.5 text-xs text-muted-foreground">
         <li>
-          <strong className="text-[var(--ep-fg)]">Troca:</strong> produtos físicos seguem o Código de
-          Defesa do Consumidor e a política do vendedor.
+          <strong className="text-[var(--ep-fg)]">Arrependimento:</strong> <T k="pnl.checkoutPolicies.vocePodeDesistirEmAte" />
         </li>
         <li>
-          <strong className="text-[var(--ep-fg)]">Reembolso:</strong> pedidos não utilizados ou
-          canceláveis são analisados pelo vendedor e pelo Mercado Pago.
+          <strong className="text-[var(--ep-fg)]">Defeito:</strong> <T k="pnl.checkoutPolicies.reclameEmAte30Dias" />
         </li>
         <li>
-          <strong className="text-[var(--ep-fg)]">Cancelamento:</strong> disponível em Meus pedidos
-          enquanto o pedido ainda não foi enviado ou concluído.
+          <strong className="text-[var(--ep-fg)]">Cancelamento:</strong> <T k="pnl.checkoutPolicies.emMeusPedidosEnquantoO" />
         </li>
       </ul>
       <p className="mt-2 text-xs">
         <Link href="/legal/cliente/trocas" className="text-ecopet-green underline">
-          Trocas e devoluções
+          <T k="pnl.checkoutPolicies.trocasEDevolucoes" />
         </Link>
         {" · "}
         <Link href="/legal/cliente/cancelamento" className="text-ecopet-green underline">

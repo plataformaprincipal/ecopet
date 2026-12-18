@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Heart, PawPrint, Plus } from "lucide-react";
 import { PetSpecies } from "@prisma/client";
@@ -59,6 +61,7 @@ type OngAdoptionsPageProps = {
 };
 
 export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("animais");
   const [listings, setListings] = useState<SerializedOngListing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -225,13 +228,13 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
   return (
     <div className="space-y-6">
       <OngPageHeader
-        title="Adoções e Animais"
-        description="Cadastre e gerencie animais disponíveis, acompanhe solicitações e histórico de adoções."
+        title={t("pnl.ongAdoptionsPage.adocoesEAnimais")}
+        description={t("pnl.ongAdoptionsPage.cadastreEGerencieAnimaisDisponiveis")}
         actions={
           canManage ? (
             <Button size="sm" className="gap-2" onClick={openCreate}>
               <Plus className="h-4 w-4" />
-              Cadastrar animal
+              {t("pnl.ongAdoptionsPage.cadastrarAnimal")}
             </Button>
           ) : null
         }
@@ -278,16 +281,16 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
           {!canManage ? (
             <OngEmptyState
               icon={PawPrint}
-              title="Cadastro disponível após aprovação"
-              description="Após a análise da sua conta, você poderá cadastrar animais para adoção pública."
+              title={t("pnl.ongAdoptionsPage.cadastroDisponivelAposAprovacao")}
+              description={t("pnl.ongAdoptionsPage.aposAAnaliseDaSua")}
               actionLabel="Completar perfil"
               actionHref="/ong/perfil-gestao"
             />
           ) : activeListings.length === 0 ? (
             <OngEmptyState
               icon={PawPrint}
-              title="Nenhum animal cadastrado"
-              description="Cadastre animais com fotos, descrição e requisitos para divulgação."
+              title={t("pnl.ongAdoptionsPage.nenhumAnimalCadastrado")}
+              description={t("pnl.ongAdoptionsPage.cadastreAnimaisComFotosDescricao")}
               actionLabel="Cadastrar animal"
               onAction={openCreate}
             />
@@ -311,7 +314,7 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
                     className="text-red-600 hover:text-red-700"
                     onClick={() => void deleteListing(listing.id, listing.name)}
                   >
-                    Remover
+                    {t("pnl.ongAdoptionsPage.remover")}
                   </Button>
                 </div>
               ))}
@@ -325,8 +328,8 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
           {pendingListings.length === 0 ? (
             <OngEmptyState
               icon={Heart}
-              title="Nenhuma solicitação em andamento"
-              description="Animais com status em análise aparecem aqui. Interessados podem entrar em contato via mensagens."
+              title={t("pnl.ongAdoptionsPage.nenhumaSolicitacaoEmAndamento")}
+              description={t("pnl.ongAdoptionsPage.animaisComStatusEmAnalise")}
               actionHref="/dashboard/messages"
               actionLabel="Ver mensagens"
             />
@@ -345,8 +348,8 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
           {historyListings.length === 0 ? (
             <OngEmptyState
               icon={Heart}
-              title="Nenhuma adoção concluída"
-              description="Quando um animal for adotado, ele aparecerá no histórico."
+              title={t("pnl.ongAdoptionsPage.nenhumaAdocaoConcluida")}
+              description={t("pnl.ongAdoptionsPage.quandoUmAnimalForAdotado")}
             />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -385,7 +388,7 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
                   </option>
                 ))}
               </select>
-              <Input placeholder="Raça" value={form.breed} onChange={(e) => setForm((f) => ({ ...f, breed: e.target.value }))} />
+              <Input placeholder={t("pnl.ongAdoptionsPage.raca")} value={form.breed} onChange={(e) => setForm((f) => ({ ...f, breed: e.target.value }))} />
               <Input placeholder="Idade aproximada" value={form.age} onChange={(e) => setForm((f) => ({ ...f, age: e.target.value }))} />
               <select
                 className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-card"
@@ -401,7 +404,7 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
               </select>
               <Input placeholder="Sexo" value={form.sex} onChange={(e) => setForm((f) => ({ ...f, sex: e.target.value }))} />
               <Input
-                placeholder="Condição de saúde"
+                placeholder={t("pnl.ongAdoptionsPage.condicaoDeSaude")}
                 value={form.healthCondition}
                 onChange={(e) => setForm((f) => ({ ...f, healthCondition: e.target.value }))}
               />
@@ -429,19 +432,19 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
               </div>
               <textarea
                 className="min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-card"
-                placeholder="URLs das fotos (uma por linha)"
+                placeholder={t("pnl.ongAdoptionsPage.urlsDasFotosUmaPor")}
                 value={form.photos}
                 onChange={(e) => setForm((f) => ({ ...f, photos: e.target.value }))}
               />
               <textarea
                 className="min-h-[100px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-card"
-                placeholder="Descrição *"
+                placeholder={t("pnl.ongAdoptionsPage.descricao")}
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               />
               <textarea
                 className="min-h-[60px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-card"
-                placeholder="Requisitos para adoção"
+                placeholder={t("pnl.ongAdoptionsPage.requisitosParaAdocao")}
                 value={form.requirementsText}
                 onChange={(e) => setForm((f) => ({ ...f, requirementsText: e.target.value }))}
               />
@@ -452,15 +455,15 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
                   setForm((f) => ({ ...f, displayStatus: e.target.value as OngAnimalDisplayStatus }))
                 }
               >
-                <option value="disponivel">Disponível</option>
-                <option value="em_analise">Em análise</option>
+                <option value="disponivel">{t("pnl.ongAdoptionsPage.disponivel")}</option>
+                <option value="em_analise">{t("pnl.ongAdoptionsPage.emAnalise")}</option>
                 <option value="adotado">Adotado</option>
-                <option value="indisponivel">Indisponível</option>
+                <option value="indisponivel">{t("pnl.ongAdoptionsPage.indisponivel")}</option>
               </select>
             </div>
             <div className="mt-6 flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setFormOpen(false)} disabled={saving}>
-                Cancelar
+                {t("pnl.ongAdoptionsPage.cancelar")}
               </Button>
               <Button type="button" onClick={() => void submitForm()} disabled={saving}>
                 {saving ? "Salvando..." : "Salvar"}
@@ -479,17 +482,17 @@ export function OngAdoptionsPage({ accessLevel }: OngAdoptionsPageProps) {
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value as OngAnimalDisplayStatus)}
             >
-              <option value="disponivel">Disponível</option>
-              <option value="em_analise">Em análise</option>
+              <option value="disponivel">{t("pnl.ongAdoptionsPage.disponivel")}</option>
+              <option value="em_analise">{t("pnl.ongAdoptionsPage.emAnalise")}</option>
               <option value="adotado">Adotado</option>
-              <option value="indisponivel">Indisponível</option>
+              <option value="indisponivel">{t("pnl.ongAdoptionsPage.indisponivel")}</option>
             </select>
             <div className="mt-4 flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setStatusModalId(null)}>
-                Cancelar
+                {t("pnl.ongAdoptionsPage.cancelar")}
               </Button>
               <Button type="button" onClick={() => void saveStatus()} disabled={saving}>
-                Confirmar
+                {t("pnl.ongAdoptionsPage.confirmar")}
               </Button>
             </div>
           </div>

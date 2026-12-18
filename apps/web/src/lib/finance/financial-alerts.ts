@@ -5,6 +5,18 @@ import { logStructured } from "@/lib/observability/logger";
 import { captureSecurityEvent } from "@/lib/observability/error-capture";
 import { writeIntegrationLog } from "@/lib/integrations/log";
 import { writeAuditLog } from "@/lib/audit-log";
+import { notifyOwner } from "@/lib/alerts/owner-alerts";
+
+const ALERT_TITLES: Record<FinancialAlertCode, string> = {
+  WEBHOOK_SIGNATURE_FAILURE: "Webhook do Mercado Pago com assinatura inválida",
+  LEDGER_POST_FAILURE: "Falha ao lançar pagamento no razão financeiro",
+  RECONCILIATION_MISMATCH: "Divergência na conciliação com o Mercado Pago",
+  PROVIDER_5XX: "Mercado Pago respondendo com erro 5xx",
+  DB_UNAVAILABLE: "Banco de dados indisponível",
+  PAYOUT_DOUBLE_SPEND: "Possível repasse duplicado",
+  UNEXPECTED_NEGATIVE_BALANCE: "Saldo negativo inesperado",
+  PROVIDER_AMOUNT_MISMATCH: "Valor pago diferente do valor do pedido",
+};
 
 export type FinancialAlertSeverity = "P0" | "P1" | "P2";
 
@@ -73,6 +85,21 @@ export async function emitFinancialAlert(params: {
       500
     ),
   }).catch(() => undefined);
+
+  // P0/P1: avisa o dono (e-mail e/ou Telegram), agrupando repetições por código.
+  if (params.severity !== "P2") {
+    const details = Object.entries(safeMeta)
+      .slice(0, 8)
+      .map(([k, v]) => `${k}=${String(v)}`)
+      .join(" · ");
+    await notifyOwner({
+      severity: params.severity,
+      title: ALERT_TITLES[params.code] ?? params.code,
+      message: `${params.message.slice(0, 240)}${details ? `\n${details}` : ""}\nRef: ${fingerprint}`,
+      dedupeKey: `finance:${params.code}`,
+      actionPath: "/admin/mercado-pago/orders",
+    }).catch(() => undefined);
+  }
 
   await writeAuditLog({
     action: "SYNC",

@@ -1,7 +1,7 @@
 /**
  * Testes Etapa 8 — Carrinho (visitante pode adicionar; checkout exige autenticação)
  */
-import { PrismaClient, ProductCatalogStatus } from "@prisma/client";
+import { AccountStatus, PrismaClient, ProductCatalogStatus, UserRole, VerificationStatus } from "@prisma/client";
 
 const WEB = process.env.WEB_URL || "http://localhost:3000";
 const prisma = new PrismaClient();
@@ -83,18 +83,48 @@ async function loginClient(ts) {
   return email;
 }
 
+/** Vendedor aprovado + MP conectado (simulado) + produto publicado, para o banco vazio do CI. */
+async function createSellableFixture(ts) {
+  const seller = await prisma.user.create({
+    data: {
+      email: `seller.cart.${ts}@test.ecopet.local`,
+      name: "Loja Carrinho Teste",
+      role: UserRole.PARTNER,
+      accountStatus: AccountStatus.ACTIVE,
+      partnerProfile: {
+        create: {
+          businessName: "Loja Carrinho Teste",
+          legalName: "Loja Carrinho Teste LTDA",
+          category: "Pet Shop",
+          address: "Rua A, 100",
+          city: "São Paulo",
+          state: "SP",
+          verificationStatus: VerificationStatus.APPROVED,
+          approvedAt: new Date(),
+        },
+      },
+    },
+  });
+  await prisma.partnerMpConnection.create({
+    data: { partnerId: seller.id, status: "CONNECTED", mpUserId: `test-${ts}`, connectedAt: new Date() },
+  });
+  return prisma.product.create({
+    data: {
+      sellerId: seller.id,
+      name: `Ração Teste Carrinho ${ts}`,
+      description: "Produto de teste do carrinho",
+      price: 49.9,
+      stock: 20,
+      status: ProductCatalogStatus.ACTIVE,
+      approvalStatus: "APPROVED",
+    },
+  });
+}
+
 async function main() {
   await resetAuthRateLimit();
 
-  const product = await prisma.product.findFirst({
-    where: {
-      status: ProductCatalogStatus.ACTIVE,
-      approvalStatus: "APPROVED",
-      stock: { gt: 2 },
-      deletedAt: null,
-    },
-  });
-  assert(product, "precisa de produto ACTIVE com estoque");
+  const product = await createSellableFixture(Date.now());
 
   jar.clear();
   const visitorAdd = await req("/api/cart/items", {
@@ -117,7 +147,7 @@ async function main() {
     body: JSON.stringify({
       deliveryMethod: "PICKUP_LOCAL",
       phone: "11999999999",
-      address: { street: "Rua Teste", city: "São Paulo", state: "SP" },
+      address: { street: "Rua Teste", number: "10", city: "São Paulo", state: "SP", zipCode: "01310-100" },
     }),
   });
   assert(
@@ -163,11 +193,18 @@ async function main() {
       method: "POST",
       body: JSON.stringify({ productId: other.id, quantity: 1 }),
     });
-    // 409 = multi-partner rule; 404 = outro seller não público/aprovado (também bloqueia).
-    assert(
-      [400, 404, 409, 422].includes(multi.status),
-      `multi partner blocked (got ${multi.status})`
-    );
+    // Carrinho universal: vários vendedores são aceitos e o checkout separa um pagamento por vendedor.
+    // 404/409 continuam válidos quando o outro vendedor não está publicado/habilitado.
+    if (multi.status === 200 || multi.status === 201) {
+      const multiCart = await req("/api/cart");
+      const groups = multiCart.data.data?.groups ?? multiCart.data.data?.cart?.groups ?? multiCart.data.data?.paymentGroups;
+      const items = multiCart.data.data?.cart?.items ?? [];
+      const sellers = new Set(items.map((i) => i.sellerId));
+      assert(sellers.size >= 2, "carrinho com dois vendedores mantém os dois itens");
+      if (Array.isArray(groups)) assert(groups.length >= 2, "itens separados por vendedor");
+    } else {
+      assert([400, 404, 409, 422].includes(multi.status), `outro vendedor → ${multi.status}`);
+    }
   }
 
   console.log("✓ test:foundation:cart passou");

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -74,18 +76,18 @@ function loadMpSdk(): Promise<void> {
   });
 }
 
-function mapCardPayError(message: string) {
+function mapCardPayError(message: string, t: ReturnType<typeof useTranslation>["t"]) {
   const text = message.toLowerCase();
   if (text.includes("bin") || text.includes("card") || text.includes("token") || text.includes("cvv") || text.includes("invalid")) {
-    return "Dados do cartão inválidos.";
+    return t("mkt2.mercadoPagoCheckout.dadosDoCartaoInvalidos");
   }
   if (text.includes("recus") || text.includes("rejected") || text.includes("issuer")) {
-    return "Pagamento recusado pelo emissor.";
+    return t("mkt2.mercadoPagoCheckout.pagamentoRecusado");
   }
   if (text.includes("não foi criado") || text.includes("not created") || text.includes("mp_")) {
-    return "O pagamento não foi criado. Nenhuma cobrança foi realizada.";
+    return t("mkt2.mercadoPagoCheckout.oPagamentoNaoFoiCriado");
   }
-  return message || "O pagamento não foi criado. Nenhuma cobrança foi realizada.";
+  return message || t("mkt2.mercadoPagoCheckout.oPagamentoNaoFoiCriado");
 }
 
 /**
@@ -102,6 +104,7 @@ export function MercadoPagoCheckout({
   onPaid,
   onCancel,
 }: Props) {
+  const { t } = useTranslation();
   const [config, setConfig] = useState<MpConfig | null>(null);
   const [method, setMethod] = useState<"card" | "pix" | "boleto">(initialMethod);
   const [orderId, setOrderId] = useState(orderIdProp ?? "");
@@ -156,7 +159,7 @@ export function MercadoPagoCheckout({
         const res = await fetch("/api/checkout/mercado-pago/config", { credentials: "include" });
         const json = await res.json();
         if (!res.ok || !json.success) {
-          throw new Error(json.error?.message ?? "Configuração indisponível");
+          throw new Error(json.error?.message ?? t("mkt2.mercadoPagoCheckout.configuracaoIndisponivel"));
         }
         await loadMpSdk();
         const methodsRes = await fetch("/api/checkout/mercado-pago/payment-methods", {
@@ -200,7 +203,7 @@ export function MercadoPagoCheckout({
 
   const resolveOrderId = useCallback(async () => {
     if (orderId) return orderId;
-    if (!ensureOrder) throw new Error("Pedido indisponível para pagamento.");
+    if (!ensureOrder) throw new Error(t("mkt2.mercadoPagoCheckout.pedidoIndisponivelParaPagamento"));
     const created = await ensureOrder();
     setOrderId(created.id);
     return created.id;
@@ -284,7 +287,7 @@ export function MercadoPagoCheckout({
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message ?? "Falha no pagamento");
+        throw new Error(json.error?.message ?? t("mkt2.mercadoPagoCheckout.falhaNoPagamento"));
       }
       return json.data as PayResult;
     },
@@ -300,21 +303,21 @@ export function MercadoPagoCheckout({
     setError("");
     try {
       if (installmentsLoading) {
-        throw new Error("Aguarde o cálculo das parcelas.");
+        throw new Error(t("mkt2.mercadoPagoCheckout.aguardeOCalculoDasParcelas"));
       }
       if (installmentsUnavailable || installmentOptions.length === 0) {
-        throw new Error("Calcule as parcelas antes de pagar.");
+        throw new Error(t("mkt2.mercadoPagoCheckout.calculeAsParcelasAntesDe"));
       }
       const selected = installmentOptions.find((opt) => opt.installments === card.installments);
       if (!selected) {
-        throw new Error("Selecione uma parcela válida.");
+        throw new Error(t("mkt2.mercadoPagoCheckout.selecioneUmaParcelaValida"));
       }
-      if (!window.MercadoPago) throw new Error("SDK Mercado Pago não carregado");
+      if (!window.MercadoPago) throw new Error(t("mkt2.mercadoPagoCheckout.sdkMercadoPagoNaoCarregado"));
       const mp = new window.MercadoPago(config.publicKey, { locale: "pt-BR" });
       const bin = card.cardNumber.replace(/\D/g, "").slice(0, 6);
       const methods = await mp.getPaymentMethods({ bin });
       const pm = methods.results?.[0];
-      if (!pm?.id) throw new Error("Bandeira do cartão não identificada");
+      if (!pm?.id) throw new Error(t("mkt2.mercadoPagoCheckout.bandeiraDoCartaoNaoIdentificada"));
 
       const token = await mp.createCardToken({
         cardNumber: card.cardNumber.replace(/\D/g, ""),
@@ -357,7 +360,7 @@ export function MercadoPagoCheckout({
       onPaid(paid);
     } catch (err) {
       setCardPhase("rejected");
-      setError(err instanceof Error ? mapCardPayError(err.message) : "Dados do cartão inválidos.");
+      setError(err instanceof Error ? mapCardPayError(err.message, t) : t("mkt2.mercadoPagoCheckout.dadosDoCartaoInvalidos"));
     } finally {
       setSubmitting(false);
       submitLock.current = false;
@@ -372,7 +375,7 @@ export function MercadoPagoCheckout({
     try {
       if (alt === "boleto") {
         if (!boleto.firstName.trim() || !boleto.lastName.trim() || boleto.identificationNumber.replace(/\D/g, "").length < 11) {
-          throw new Error("Informe nome, sobrenome e CPF do pagador para emitir o boleto.");
+          throw new Error(t("mkt2.mercadoPagoCheckout.informeNomeSobrenomeECpf"));
         }
       }
       const liveOrderId = await resolveOrderId();
@@ -392,7 +395,7 @@ export function MercadoPagoCheckout({
       setResult(paid);
       const status = String(paid.status).toUpperCase();
       if (["REJECTED", "CANCELLED", "EXPIRED", "ERROR"].includes(status)) {
-        setError("O pagamento não foi criado. Nenhuma cobrança foi realizada.");
+        setError(t("mkt2.mercadoPagoCheckout.oPagamentoNaoFoiCriado"));
         return;
       }
       if (alt === "pix") {
@@ -410,7 +413,7 @@ export function MercadoPagoCheckout({
   if (loading) {
     return (
       <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-        Carregando checkout seguro…
+        {t("mkt.mercadoPagoCheckout.carregandoCheckoutSeguro")}
       </p>
     );
   }
@@ -418,10 +421,10 @@ export function MercadoPagoCheckout({
   if (!config) {
     return (
       <div role="alert" className="space-y-2 text-sm text-red-600">
-        <p>{error || "Checkout online indisponível."}</p>
+        <p>{error || t("mkt2.mercadoPagoCheckout.checkoutOnlineIndisponivel")}</p>
         {onCancel ? (
           <Button type="button" variant="outline" size="sm" onClick={onCancel}>
-            Voltar
+            {t("mkt.mercadoPagoCheckout.voltar")}
           </Button>
         ) : null}
       </div>
@@ -434,10 +437,10 @@ export function MercadoPagoCheckout({
         <div>
           <p className="text-sm font-medium">
             {method === "pix"
-              ? "Pix — aprovação rápida"
+              ? t("mkt2.mercadoPagoCheckout.pixAprovacaoRapida")
               : method === "boleto"
-                ? "Boleto bancário"
-                : "Cartão de crédito"}
+                ? t("mkt2.mercadoPagoCheckout.boletoBancario")
+                : t("mkt2.mercadoPagoCheckout.cartaoDeCredito")}
           </p>
           <p className="text-xs text-muted-foreground">
             Mercado Pago · R$ {amount.toFixed(2)}
@@ -445,16 +448,16 @@ export function MercadoPagoCheckout({
         </div>
         {onCancel ? (
           <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
-            Cancelar
+            {t("mkt.mercadoPagoCheckout.cancelar")}
           </Button>
         ) : null}
       </div>
 
       {!methodLocked ? (
-      <div className="flex gap-2" role="tablist" aria-label="Método de pagamento online">
+      <div className="flex gap-2" role="tablist" aria-label={t("mkt.mercadoPagoCheckout.metodoDePagamentoOnline")}>
         {(
           [
-            ["card", "Cartão"],
+            ["card", t("mkt2.mercadoPagoCheckout.cartao")],
             ["pix", "PIX"],
             ["boleto", "Boleto"],
           ] as const
@@ -511,7 +514,7 @@ export function MercadoPagoCheckout({
               : result.mpOrder?.qrCode
                 ? "Aguardando pagamento / Processando"
                 : result.mpOrder?.ticketUrl || result.mpOrder?.digitableLine
-                  ? "Aguardando compensação"
+                  ? t("mkt2.mercadoPagoCheckout.aguardandoCompensacao")
                   : cardPhase === "approved"
                     ? "Aprovado"
                     : cardPhase === "rejected"
@@ -523,7 +526,7 @@ export function MercadoPagoCheckout({
           </p>
           {result.mpOrder?.qrCode ? (
             pixExpired ? (
-              <p className="font-medium text-red-600">Pix expirado. Nenhuma cobrança foi confirmada.</p>
+              <p className="font-medium text-red-600">{t("mkt.mercadoPagoCheckout.pixExpiradoNenhumaCobrancaFoi")}</p>
             ) : (
               <PaymentCountdown
                 endsAt={pixEndsAt ?? Date.now() + PIX_WAIT_MS}
@@ -535,7 +538,7 @@ export function MercadoPagoCheckout({
             <BoletoDueStatus dueAt={result.mpOrder?.expiration ?? null} />
           ) : result.mpOrder?.expiration ? (
             <p className="text-xs text-muted-foreground">
-              Expiração: {new Date(result.mpOrder.expiration).toLocaleString("pt-BR")}
+              {t("mkt.mercadoPagoCheckout.expiracao")} {new Date(result.mpOrder.expiration).toLocaleString("pt-BR")}
             </p>
           ) : null}
           {result.mpOrder?.qrCodeBase64 && !pixExpired ? (
@@ -555,10 +558,10 @@ export function MercadoPagoCheckout({
                 variant="outline"
                 onClick={() => void navigator.clipboard.writeText(result.mpOrder?.qrCode || "")}
               >
-                Copiar código Pix
+                {t("mkt.mercadoPagoCheckout.copiarCodigoPix")}
               </Button>
               <p className="text-xs text-muted-foreground">
-                Aguardando pagamento. O pedido só será marcado como pago após confirmação do Mercado Pago.
+                {t("mkt.mercadoPagoCheckout.aguardandoPagamentoOPedidoSo")}
               </p>
               {orderId ? (
                 <CheckoutPaymentPoller
@@ -578,7 +581,7 @@ export function MercadoPagoCheckout({
           ) : null}
           {result.mpOrder?.digitableLine ? (
             <div className="space-y-2">
-              <p className="text-xs text-muted-foreground">Linha digitável</p>
+              <p className="text-xs text-muted-foreground">{t("mkt.mercadoPagoCheckout.linhaDigitavel")}</p>
               <p className="break-all font-mono text-xs">{result.mpOrder.digitableLine}</p>
               <Button
                 type="button"
@@ -586,12 +589,12 @@ export function MercadoPagoCheckout({
                 variant="outline"
                 onClick={() => void navigator.clipboard.writeText(result.mpOrder?.digitableLine || "")}
               >
-                Copiar linha digitável
+                {t("mkt.mercadoPagoCheckout.copiarLinhaDigitavel")}
               </Button>
             </div>
           ) : null}
           {result.mpOrder?.barcode && result.mpOrder.barcode !== result.mpOrder.digitableLine ? (
-            <p className="break-all font-mono text-xs">Código de barras: {result.mpOrder.barcode}</p>
+            <p className="break-all font-mono text-xs">{t("mkt.mercadoPagoCheckout.codigoDeBarras")} {result.mpOrder.barcode}</p>
           ) : null}
           {result.mpOrder?.ticketUrl ? (
             <div className="flex flex-wrap gap-3">
@@ -601,7 +604,7 @@ export function MercadoPagoCheckout({
                 rel="noopener noreferrer"
                 className="inline-block underline"
               >
-                Abrir boleto
+                {t("mkt.mercadoPagoCheckout.abrirBoleto")}
               </a>
               <a
                 href={result.mpOrder.ticketUrl}
@@ -618,7 +621,7 @@ export function MercadoPagoCheckout({
             <CheckoutPaymentPoller orderId={orderId} paymentId={result.paymentId} deadlineMs={7 * 24 * 60 * 60 * 1000} />
           ) : null}
           <Button type="button" className="w-full" onClick={() => onPaid(result)} disabled={pixExpired}>
-            Continuar
+            {t("mkt.mercadoPagoCheckout.continuar")}
           </Button>
         </div>
       ) : null}
@@ -627,7 +630,7 @@ export function MercadoPagoCheckout({
         <form onSubmit={handleCardPay} className="space-y-3" noValidate>
           <div>
             <label htmlFor="mp-card-number" className="mb-1 block text-sm font-medium">
-              Número do cartão
+              {t("mkt.mercadoPagoCheckout.numeroDoCartao")}
             </label>
             <Input
               id="mp-card-number"
@@ -641,7 +644,7 @@ export function MercadoPagoCheckout({
           </div>
           <div>
             <label htmlFor="mp-card-name" className="mb-1 block text-sm font-medium">
-              Nome no cartão
+              {t("mkt.mercadoPagoCheckout.nomeNoCartao")}
             </label>
             <Input
               id="mp-card-name"
@@ -655,7 +658,7 @@ export function MercadoPagoCheckout({
           <div className="grid grid-cols-3 gap-2">
             <div>
               <label htmlFor="mp-exp-m" className="mb-1 block text-sm font-medium">
-                Mês
+                {t("mkt.mercadoPagoCheckout.mes")}
               </label>
               <Input
                 id="mp-exp-m"
@@ -700,7 +703,7 @@ export function MercadoPagoCheckout({
           </div>
           <div>
             <label htmlFor="mp-doc" className="mb-1 block text-sm font-medium">
-              CPF do titular
+              {t("mkt.mercadoPagoCheckout.cpfDoTitular")}
             </label>
             <Input
               id="mp-doc"
@@ -730,7 +733,7 @@ export function MercadoPagoCheckout({
                   </option>
                 ))
               ) : (
-                <option value={1}>1x de R$ {amount.toFixed(2)}</option>
+                <option value={1}>{t("mkt.mercadoPagoCheckout.1xDeR")} {amount.toFixed(2)}</option>
               )}
             </select>
             {installmentsLoading ? (
@@ -739,7 +742,7 @@ export function MercadoPagoCheckout({
               </p>
             ) : installmentsUnavailable ? (
               <p className="mt-1 text-xs text-muted-foreground">
-                Parcelas temporariamente indisponíveis.{" "}
+                {t("mkt.mercadoPagoCheckout.parcelasTemporariamenteIndisponiveis")}{" "}
                 <button
                   type="button"
                   className="text-ecopet-green underline"
@@ -748,17 +751,17 @@ export function MercadoPagoCheckout({
                     setInstallmentsNonce((n) => n + 1);
                   }}
                 >
-                  Tentar novamente
+                  {t("mkt.mercadoPagoCheckout.tentarNovamente")}
                 </button>
               </p>
             ) : (
               <p className="mt-1 text-xs text-muted-foreground">
-                Opções oficiais do Mercado Pago (não hardcoded).
+                {t("mkt.mercadoPagoCheckout.opcoesOficiaisDoMercadoPago")}
               </p>
             )}
           </div>
           <p className="text-xs text-muted-foreground">
-            Pagamento processado com segurança pelo Mercado Pago. Dados do cartão não são armazenados pela EccoPet.
+            {t("mkt.mercadoPagoCheckout.pagamentoProcessadoComSegurancaPelo")}
           </p>
           <Button type="submit" disabled={submitting || installmentsLoading || installmentsUnavailable} className="w-full" aria-busy={submitting}>
             {submitting ? (
@@ -775,7 +778,7 @@ export function MercadoPagoCheckout({
 
       {method === "pix" && !result ? (
         <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">Pix — aprovação rápida.</p>
+          <p className="text-sm text-muted-foreground">{t("mkt.mercadoPagoCheckout.pixAprovacaoRapida")}</p>
           <Button
             type="button"
             className="w-full"
@@ -796,7 +799,7 @@ export function MercadoPagoCheckout({
           }}
         >
           <p className="text-xs text-muted-foreground">
-            O boleto permanece em “Aguardando compensação”. O pedido não é marcado como pago na emissão.
+            {t("mkt.mercadoPagoCheckout.oBoletoPermaneceEmAguardando")}
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div>
@@ -826,7 +829,7 @@ export function MercadoPagoCheckout({
           </div>
           <div>
             <label htmlFor="mp-boleto-cpf" className="mb-1 block text-sm font-medium">
-              CPF do pagador
+              {t("mkt.mercadoPagoCheckout.cpfDoPagador")}
             </label>
             <Input
               id="mp-boleto-cpf"

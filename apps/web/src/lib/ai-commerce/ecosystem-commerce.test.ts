@@ -75,13 +75,13 @@ describe("ecossistema comercial 13/13", () => {
     const composer = readSrc("components/features/client/home-ai-composer.tsx");
     assert.ok(home.indexOf("HomeAiComposer") < home.indexOf("Resumo"));
     assert.match(composer, /\/api\/ai\/chat\/stream/);
-    assert.match(composer, /Pergunte qualquer coisa sobre seu pet/);
+    assert.match(composer, /homeAiComposer\.pergunteQualquerCoisaSobreSeu/);
     assert.match(composer, /\/marketplace\/emergencia/);
   });
 
   it("loja /eccopet agrupa os 13 sem misturar Marketplace Saúde", () => {
     const landing = readSrc("components/features/ai-commerce/landing.tsx");
-    assert.match(landing, /13 especialistas de IA/);
+    assert.match(landing, /aic\.landing\.13EspecialistasDeIaUm/);
     assert.match(landing, /Mais usados/);
     assert.match(landing, /Nutrição e bem-estar/);
     assert.doesNotMatch(landing, /Bubis/);
@@ -96,12 +96,13 @@ describe("Marketplace Saúde e EccoPet Saúde", () => {
     const catalog = readSrc("components/features/marketplace/marketplace-catalog.tsx");
     const rail = readSrc("components/features/marketplace/marketplace-saude-rail.tsx");
     assert.match(catalog, /MarketplaceSaudeRail/);
-    assert.match(rail, /SAÚDE ECCOPET/);
-    assert.match(rail, /Plano de Saúde Pet|PLANO DE SAÚDE PET/);
-    assert.match(rail, /EMERGÊNCIA VETERINÁRIA/);
+    // Textos vêm do i18n (pt-BR/en/es).
+    assert.match(rail, /mkt\.saude\.title/);
+    assert.match(rail, /mkt\.saude\.planTitle/);
+    assert.match(rail, /mkt\.saude\.emergencyTitle/);
     assert.match(rail, /\/marketplace\/saude/);
     assert.match(rail, /\/marketplace\/emergencia/);
-    assert.match(rail, /Preciso de ajuda agora/);
+    assert.match(rail, /mkt\.saude\.emergencyCta/);
     assert.doesNotMatch(rail, /AI_ECCOVET/);
   });
 
@@ -129,7 +130,7 @@ describe("Bubis e veterinário humano", () => {
     assert.match(page, /BubisChat/);
     assert.match(chat, /AI_ECCOVET_TRIAGE/);
     assert.match(chat, /\/api\/ai-commerce\/executions/);
-    assert.match(chat, /Assistente veterinária virtual/);
+    assert.match(chat, /bubisChat\.assistenteVeterinariaVirtualDaEccopet/);
     assert.match(chat, /não sou médica-veterinária humana/);
     assert.match(chat, /emergency24h=true/);
     assert.match(chat, /shouldInterruptInterview/);

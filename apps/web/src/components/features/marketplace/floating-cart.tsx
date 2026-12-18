@@ -11,7 +11,7 @@ export function FloatingCart() {
 
   return (
     <Button
-      className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full shadow-lg lg:hidden"
+      className="ep-float-cart h-12 w-12 rounded-full shadow-lg lg:hidden"
       onClick={() => {
         void refresh();
         setCartOpen(true);

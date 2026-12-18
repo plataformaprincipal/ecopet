@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Sparkles } from "lucide-react";
@@ -9,6 +11,7 @@ import { PARTNER_ERP_MODULE_CONFIG } from "@/lib/partner/erp/module-config";
 import { ALL_PARTNER_AI_ASSISTANTS } from "@/lib/partner/erp/ops-service";
 
 export function PartnerIaErpPage() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const initialAssistant = searchParams.get("assistant") ?? "admin";
   const [assistantId, setAssistantId] = useState(initialAssistant);
@@ -59,7 +62,7 @@ export function PartnerIaErpPage() {
           <h2 className="font-semibold">Assistentes IA</h2>
         </div>
         {configured === false ? (
-          <p className="text-sm text-amber-700 dark:text-amber-400">IA ainda não configurada.</p>
+          <p className="text-sm text-amber-700 dark:text-amber-400">{t("pnl.partnerIaErpPage.iaAindaNaoConfigurada")}</p>
         ) : (
           <>
             <div className="mb-3 flex flex-wrap gap-2">
@@ -82,7 +85,7 @@ export function PartnerIaErpPage() {
               onChange={(e) => setMessage(e.target.value)}
             />
             <Button onClick={() => void send()} disabled={loading || !message.trim()}>
-              Enviar via Orchestrator
+              {t("pnl.partnerIaErpPage.enviarViaOrchestrator")}
             </Button>
             {error ? <p className="mt-2 text-sm text-rose-600">{error}</p> : null}
             {reply ? <p className="mt-3 rounded-xl bg-zinc-50 p-3 text-sm dark:bg-white/5">{reply}</p> : null}

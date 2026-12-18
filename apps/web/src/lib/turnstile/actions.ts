@@ -9,6 +9,7 @@ export const TURNSTILE_ACTIONS = {
   REGISTER_NGO: "register_ngo",
   PASSWORD_RECOVERY: "password_recovery",
   CONTACT_FORM: "contact_form",
+  CITY_INTEREST: "city_interest",
   SUPPORT_TICKET: "support_ticket",
   PUBLIC_REPORT: "public_report",
   LOGIN_RISK: "login_risk",

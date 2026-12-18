@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, XCircle, Lock } from "lucide-react";
@@ -22,6 +24,7 @@ interface StrengthCheck {
 }
 
 export function GestorChangePasswordForm() {
+  const { t } = useTranslation();
   const router = useRouter();
   const token = useAppStore((s) => s.apiToken);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -101,7 +104,7 @@ export function GestorChangePasswordForm() {
     <Card className="mx-auto max-w-lg border-ecopet-green/30">
       <CardHeader className="text-center">
         <Lock className="mx-auto h-12 w-12 text-ecopet-green" />
-        <CardTitle className="font-display text-xl">Definir Nova Senha</CardTitle>
+        <CardTitle className="font-display text-xl">{t("etc.gestorChangePassword.definirNovaSenha")}</CardTitle>
         <p className="text-sm text-ecopet-gray">
           {requiresEmailCode
             ? "Informe a senha atual, valide o código por e-mail e defina a nova senha."
@@ -113,21 +116,21 @@ export function GestorChangePasswordForm() {
           <Input type="password" placeholder="Senha atual" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
           {requiresEmailCode && (
             <div className="flex gap-2">
-              <Input placeholder="Código do e-mail" value={emailCode} onChange={(e) => setEmailCode(e.target.value)} required={requiresEmailCode} />
+              <Input placeholder={t("etc.gestorChangePassword.codigoDoEMail")} value={emailCode} onChange={(e) => setEmailCode(e.target.value)} required={requiresEmailCode} />
               <Button type="button" variant="outline" onClick={handleRequestCode} disabled={!currentPassword}>
                 {codeSent ? "Reenviar" : "Enviar código"}
               </Button>
             </div>
           )}
-          {devCode && <p className="text-xs text-ecopet-yellow">Dev: código = {devCode}</p>}
+          {devCode && <p className="text-xs text-ecopet-yellow">{t("etc.gestorChangePassword.devCodigo")} {devCode}</p>}
           <Input
             type="password"
-            placeholder="Nova senha"
+            placeholder={t("etc.gestorChangePassword.novaSenha")}
             value={newPassword}
             onChange={(e) => { setNewPassword(e.target.value); checkStrength(e.target.value); }}
             required
           />
-          <Input type="password" placeholder="Confirmar nova senha" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+          <Input type="password" placeholder={t("etc.gestorChangePassword.confirmarNovaSenha")} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
 
           {strength && (
             <div className="space-y-2">

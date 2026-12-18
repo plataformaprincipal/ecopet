@@ -429,6 +429,7 @@ export function CartPanel() {
 }
 
 export function PublicProductDetail() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = String(params.productId);
   const [product, setProduct] = useState<Record<string, unknown> | null>(null);
@@ -454,11 +455,11 @@ export function PublicProductDetail() {
         body: JSON.stringify({ productId: id, quantity: qty }),
       });
       const data = await res.json();
-      setMsg(data.success ? "Adicionado ao carrinho." : data.error?.message ?? "Erro");
+      setMsg(data.success ? t("mkt2.cartPanel.adicionadoAoCarrinho") : data.error?.message ?? t("mkt2.cartPanel.erro"));
     });
   }
 
-  if (!product) return <p>Carregando...</p>;
+  if (!product) return <p>{t("mkt.cartPanel.carregando")}</p>;
 
   const images = product.images as string[] | undefined;
   const imageUrl = firstProductImageUrl(images);
@@ -485,8 +486,8 @@ export function PublicProductDetail() {
           <p className="font-medium">R$ {Number(product.price).toFixed(2)}</p>
           <p className="text-sm">Estoque: {Number(product.stock)}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-xl border" role="group" aria-label="Quantidade">
-              <button type="button" className="px-3 py-2" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Diminuir quantidade">
+            <div className="flex items-center rounded-xl border" role="group" aria-label={t("mkt.cartPanel.quantidade")}>
+              <button type="button" className="px-3 py-2" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={t("mkt.cartPanel.diminuirQuantidade")}>
                 −
               </button>
               <span className="w-10 text-center font-semibold">{qty}</span>
@@ -494,18 +495,18 @@ export function PublicProductDetail() {
                 type="button"
                 className="px-3 py-2"
                 onClick={() => setQty((q) => Math.min(Math.max(1, Number(product.stock) || 1), q + 1))}
-                aria-label="Aumentar quantidade"
+                aria-label={t("mkt.cartPanel.aumentarQuantidade")}
               >
                 +
               </button>
             </div>
             <Button onClick={() => void addToCart()} disabled={Number(product.stock) <= 0}>
-              Adicionar ao carrinho
+              {t("mkt.cartPanel.adicionarAoCarrinho")}
             </Button>
           </div>
           {msg && <p className="text-sm">{msg}</p>}
           <Button asChild variant="ghost">
-            <Link href="/produtos">Voltar</Link>
+            <Link href="/produtos">{t("mkt.cartPanel.voltar")}</Link>
           </Button>
         </CardContent>
       </Card>

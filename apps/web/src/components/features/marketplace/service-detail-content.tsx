@@ -49,7 +49,7 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
   }, [id]);
 
   if (loading) return <div className="animate-pulse h-96 rounded-2xl bg-ecopet-gray/10" />;
-  if (!service) return <p className="text-ecopet-gray">Serviço não encontrado.</p>;
+  if (!service) return <p className="text-ecopet-gray">{t("mkt.serviceDetailContent.servicoNaoEncontrado")}</p>;
 
   const fav = isFavoriteService(service.id);
 
@@ -57,13 +57,13 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
     <>
     <div>
       <Link href="/marketplace/servicos" className="mb-4 inline-flex items-center gap-1 text-sm text-ecopet-green">
-        <ChevronLeft className="h-4 w-4" /> Voltar aos serviços
+        <ChevronLeft className="h-4 w-4" /> {t("mkt.serviceDetailContent.voltarAosServicos")}
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="relative aspect-video overflow-hidden rounded-2xl bg-gray-100">
           <Image src={service.image} alt={serviceImageAlt(service.name)} fill className="object-cover" priority />
-          {service.emergency && <Badge className="absolute left-3 top-3 bg-red-500 text-white">Emergência</Badge>}
+          {service.emergency && <Badge className="absolute left-3 top-3 bg-red-500 text-white">{t("mkt.serviceDetailContent.emergencia")}</Badge>}
         </div>
 
         <div>
@@ -76,17 +76,17 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
           <p className="mt-4 text-3xl font-extrabold text-ecopet-green">{formatMpPrice(service.price)}</p>
           {["VET_CONSULTATION", "VETERINARY", "EXAMS", "SURGERY", "EMERGENCY_24H"].includes(service.category) ? (
             <p className="mt-1 text-sm text-ecopet-gray">
-              Referência comercial. O estabelecimento é responsável pelo preço profissional. Cirurgias e exames complexos exigem orçamento — não é preço final garantido.
+              {t("mkt.serviceDetailContent.referenciaComercialOEstabelecimentoE")}
             </p>
           ) : (
-            <p className="mt-1 text-sm text-ecopet-gray">A partir do preço informado pelo prestador.</p>
+            <p className="mt-1 text-sm text-ecopet-gray">{t("mkt.serviceDetailContent.aPartirDoPrecoInformado")}</p>
           )}
           <p className="mt-1 text-xs text-ecopet-gray" data-testid="service-booking-fee">
             Taxa de agendamento EccoPet: {formatBrlFromCents(OFFICIAL_RULES.serviceBookingFeeCents)} — exibida no resumo antes do pagamento.
           </p>
           {service.emergency ? (
             <p className="mt-1 text-xs text-ecopet-gray" data-testid="service-urgent-fee">
-              Roteamento urgente: {formatBrlFromCents(OFFICIAL_RULES.serviceUrgentFeeCents)} — cobrado somente em atendimento emergencial elegível, não por marcar urgência.
+              {t("mkt3.urgentFee", { fee: formatBrlFromCents(OFFICIAL_RULES.serviceUrgentFeeCents) })}
             </p>
           ) : null}
           <p className="mt-4 text-ecopet-gray">{service.description}</p>
@@ -94,7 +94,7 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> ~{service.durationMin} min</span>
             <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> {service.partner.location}</span>
-            {service.homeService && <span className="flex items-center gap-1"><Home className="h-4 w-4" /> Domicílio</span>}
+            {service.homeService && <span className="flex items-center gap-1"><Home className="h-4 w-4" /> {t("mkt.serviceDetailContent.domicilio")}</span>}
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
 
           {service.availableDates && service.availableDates.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-semibold">Datas disponíveis</h3>
+              <h3 className="text-sm font-semibold">{t("mkt.serviceDetailContent.datasDisponiveis")}</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {service.availableDates.map((d) => (
                   <button
@@ -167,10 +167,10 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
               contextType="SERVICE"
               contextId={service.id}
               serviceId={service.id}
-              description={`Solicito orçamento para ${service.name}`}
+              description={t("mkt3.quoteFor", { name: service.name })}
               title={service.name}
-              label="Solicitar orçamento"
-              ariaLabel="Solicitar orçamento"
+              label={t("mkt.serviceDetailContent.solicitarOrcamento")}
+              ariaLabel={t("mkt.serviceDetailContent.solicitarOrcamento")}
             />
             <Button size="lg" variant="outline" className={cn(fav && "text-red-500")} onClick={() => toggleFavoriteService(service.id)}>
               <Heart className={cn("h-5 w-5", fav && "fill-red-500")} />
@@ -178,7 +178,7 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
           </div>
 
           <Link href="/marketplace/personalizados" className="mt-3 block">
-            <Button variant="ghost" className="w-full">Solicitar orçamento personalizado</Button>
+            <Button variant="ghost" className="w-full">{t("mkt.serviceDetailContent.solicitarOrcamentoPersonalizado")}</Button>
           </Link>
         </div>
       </div>
@@ -191,9 +191,9 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
       </Card>
 
       <section className="mt-8">
-        <h3 className="mb-4 font-bold">Avaliações</h3>
+        <h3 className="mb-4 font-bold">{t("mkt.serviceDetailContent.avaliacoes")}</h3>
         {reviews.length === 0 ? (
-          <p className="text-sm text-ecopet-gray">Sem avaliações ainda.</p>
+          <p className="text-sm text-ecopet-gray">{t("mkt.serviceDetailContent.semAvaliacoesAinda")}</p>
         ) : (
           reviews.map((r) => (
             <div key={r.id} className="mb-3 rounded-xl border p-4">
@@ -213,7 +213,7 @@ export function ServiceDetailContent({ id }: ServiceDetailContentProps) {
 
       {related.length > 0 && (
         <section className="mt-8">
-          <h3 className="mb-4 font-bold">Serviços relacionados</h3>
+          <h3 className="mb-4 font-bold">{t("mkt.serviceDetailContent.servicosRelacionados")}</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {related.map((s) => <ServiceCard key={s.id} service={s} compact />)}
           </div>

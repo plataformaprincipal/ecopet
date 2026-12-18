@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Instagram, MessageCircle, Globe, ShoppingBag, Link2, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +23,7 @@ interface ExternalMetricsCardProps {
 }
 
 export function ExternalMetricsCard({ source, name, connected, lastSync, metrics }: ExternalMetricsCardProps) {
+  const { t } = useTranslation();
   const Icon = SOURCE_ICONS[source];
 
   return (
@@ -48,7 +51,7 @@ export function ExternalMetricsCard({ source, name, connected, lastSync, metrics
       </div>
 
       {connected && lastSync && (
-        <p className="mt-2 text-[10px] text-ecopet-gray">Última sync: {lastSync}</p>
+        <p className="mt-2 text-[10px] text-ecopet-gray">{t("pnl.externalMetricsCard.ultimaSync")} {lastSync}</p>
       )}
 
       {connected && (

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { CloudSun, Droplets, Wind, Thermometer, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { WeatherForecast } from "@/lib/agro/types";
@@ -9,6 +11,7 @@ interface WeatherPanelProps {
 }
 
 export function WeatherPanel({ weather }: WeatherPanelProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -34,7 +37,7 @@ export function WeatherPanel({ weather }: WeatherPanelProps) {
         </div>
       </div>
       <div>
-        <h4 className="mb-2 text-sm font-semibold">Previsão 5 dias</h4>
+        <h4 className="mb-2 text-sm font-semibold">{t("etc.weatherPanel.previsao5Dias")}</h4>
         <div className="flex gap-2 overflow-x-auto pb-2">
           {weather.forecast.map((d) => (
             <div key={d.day} className="min-w-[80px] shrink-0 rounded-xl border border-ecopet-gray/10 p-3 text-center text-xs">
@@ -48,7 +51,7 @@ export function WeatherPanel({ weather }: WeatherPanelProps) {
       </div>
       {weather.alerts.length > 0 && (
         <div>
-          <h4 className="mb-2 flex items-center gap-1 text-sm font-semibold"><AlertTriangle className="h-4 w-4 text-amber-500" /> Alertas por talhão</h4>
+          <h4 className="mb-2 flex items-center gap-1 text-sm font-semibold"><AlertTriangle className="h-4 w-4 text-amber-500" /> {t("etc.weatherPanel.alertasPorTalhao")}</h4>
           <div className="space-y-2">
             {weather.alerts.map((a, i) => (
               <div key={i} className="rounded-xl bg-amber-500/10 p-3 text-sm">

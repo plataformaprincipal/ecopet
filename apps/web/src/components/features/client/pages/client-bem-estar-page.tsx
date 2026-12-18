@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Heart, AlertTriangle } from "lucide-react";
 import { ClientPageHeader } from "../client-page-header";
@@ -15,6 +17,7 @@ const LEVEL_COLORS: Record<string, string> = {
 };
 
 export function ClientBemEstarPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ClientWellnessPanel | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -39,18 +42,18 @@ export function ClientBemEstarPage() {
   if (data.factors.length === 0) {
     return (
       <div className="space-y-6">
-        <ClientPageHeader title="Bem-estar" description="Índice holístico de saúde e rotina." />
-        <ClientEmptyState icon={Heart} title="Cadastre um pet" description="O índice de bem-estar é calculado com base nos dados reais dos seus pets." />
+        <ClientPageHeader title="Bem-estar" description={t("cli.clientBemEstarPage.indiceHolisticoDeSaudeE")} />
+        <ClientEmptyState icon={Heart} title={t("cli.clientBemEstarPage.cadastreUmPet")} description={t("cli.clientBemEstarPage.oIndiceDeBemEstar")} />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <ClientPageHeader title="Bem-estar" description="Saúde, vacinas, peso, rotina, alimentação, atividade e sono." />
+      <ClientPageHeader title="Bem-estar" description={t("cli.clientBemEstarPage.saudeVacinasPesoRotinaAlimentacao")} />
 
       <div className="rounded-2xl border border-zinc-200/80 bg-gradient-to-br from-emerald-50 to-white p-6 dark:border-white/10 dark:from-emerald-950/20 dark:to-zinc-900/60">
-        <p className="text-sm text-zinc-500">Índice de bem-estar</p>
+        <p className="text-sm text-zinc-500">{t("cli.clientBemEstarPage.indiceDeBemEstar")}</p>
         <p className="text-5xl font-bold text-zinc-900 dark:text-white">{data.index}</p>
         <p className={`mt-1 text-sm font-medium capitalize ${LEVEL_COLORS[data.level] ?? ""}`}>{data.level}</p>
       </div>

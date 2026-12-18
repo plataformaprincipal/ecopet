@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { GestorPageHeader, GestorLoading, GestorError } from "@/components/features/gestor/gestor-shell";
 import { api } from "@/lib/api";
@@ -16,6 +18,7 @@ interface Integration {
 }
 
 export default function GestorIntegrationsPage() {
+  const { t } = useTranslation();
   const [items, setItems] = useState<Integration[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,10 +36,10 @@ export default function GestorIntegrationsPage() {
 
   return (
     <>
-      <GestorPageHeader title="Integrações" description="Redes sociais, WhatsApp, ERP, CRM — conectar, monitorar e auditar" />
+      <GestorPageHeader title={t("etc.page.integracoes")} description="Redes sociais, WhatsApp, ERP, CRM — conectar, monitorar e auditar" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.length === 0 ? (
-          <p className="text-ecopet-gray col-span-full">Nenhuma integração cadastrada ainda.</p>
+          <p className="text-ecopet-gray col-span-full">{t("etc.page.nenhumaIntegracaoCadastradaAinda")}</p>
         ) : items.map((i) => (
           <article key={i.id} className="card-premium rounded-[16px] border p-4">
             <div className="flex items-center justify-between">

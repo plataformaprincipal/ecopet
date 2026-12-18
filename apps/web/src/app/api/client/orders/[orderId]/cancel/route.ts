@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { apiSuccess, apiFailure } from "@/lib/api-response";
 import { requireClient } from "@/lib/auth/require-auth";
 import { createInternalNotification } from "@/lib/notifications/internal";
+import { sendOrderStatusEmail } from "@/lib/mail/order-status-email";
 import { cancelPendingMercadoPagoPayment } from "@/lib/mercado-pago/cancellations";
 
 type RouteContext = { params: Promise<{ orderId: string }> };
@@ -78,6 +79,8 @@ export async function PATCH(_req: Request, context: RouteContext) {
       include: { items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
     });
   });
+
+  void sendOrderStatusEmail({ orderId, kind: "CANCELLED", wasPaid: false, reason: "a seu pedido" });
 
   if (order.partnerId) {
     await createInternalNotification({

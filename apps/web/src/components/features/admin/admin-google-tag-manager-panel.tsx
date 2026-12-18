@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,7 @@ const SECTIONS: { id: GtmGovernanceSection; label: string }[] = [
 ];
 
 export function AdminGoogleTagManagerPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<GtmGovernanceReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -143,8 +146,8 @@ export function AdminGoogleTagManagerPanel() {
   return (
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
-        title="Google Tag Manager — Centro de Governança"
-        description="Tags, Data Layer, consentimento, health e inventário EccoPet — sem duplicar o warehouse do GTM."
+        title={t("adm.adminGoogleTagManagerPanel.googleTagManagerCentroDe")}
+        description={t("adm.adminGoogleTagManagerPanel.tagsDataLayerConsentimentoHealth")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Integrações", href: "/admin/integracoes" },
@@ -159,7 +162,7 @@ export function AdminGoogleTagManagerPanel() {
             <Link href="/admin/integracoes/google-analytics">GA4 Ops</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/bi/google-analytics">BI Aquisição</Link>
+            <Link href="/admin/bi/google-analytics">{t("adm.adminGoogleTagManagerPanel.biAquisicao")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -170,14 +173,14 @@ export function AdminGoogleTagManagerPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminGoogleTagManagerPanel.carregando")}</p> : null}
 
       {data ? (
         <>
           <Card>
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-3">
-                Visão Geral
+                {t("adm.adminGoogleTagManagerPanel.visaoGeral")}
                 <AdminStatusBadge status={data.overview.status} />
                 <AdminStatusBadge status={data.health.status} />
               </CardTitle>
@@ -196,8 +199,8 @@ export function AdminGoogleTagManagerPanel() {
               <Metric label="Carga" value={data.overview.loadContainer ? "ativa" : "off"} />
               <Metric label="Debug" value={data.overview.debug ? "on" : "off"} />
               <Metric label="GA4" value={data.overview.gaStatus} />
-              <Metric label="Último sync" value={data.overview.lastSyncAt ?? "—"} />
-              <Metric label="Último erro" value={data.overview.lastErrorCode ?? "—"} />
+              <Metric label={t("adm.adminGoogleTagManagerPanel.ultimoSync")} value={data.overview.lastSyncAt ?? "—"} />
+              <Metric label={t("adm.adminGoogleTagManagerPanel.ultimoErro2")} value={data.overview.lastErrorCode ?? "—"} />
               <Metric label="Avg ms" value={data.overview.avgResponseMs ?? "—"} />
               <Metric
                 label="Conectado"
@@ -222,7 +225,7 @@ export function AdminGoogleTagManagerPanel() {
           {section === "overview" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Anti-duplicação</CardTitle>
+                <CardTitle>{t("adm.adminGoogleTagManagerPanel.antiDuplicacao")}</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
                 <p>{data.overview.antiDuplicationNote}</p>
@@ -236,8 +239,7 @@ export function AdminGoogleTagManagerPanel() {
               <CardHeader>
                 <CardTitle>Backend GTM Ops</CardTitle>
                 <CardDescription>
-                  Status, health, config operacional, teste controlado e cache — sem API remota do
-                  GTM.
+                  {t("adm.adminGoogleTagManagerPanel.statusHealthConfigOperacionalTeste")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 text-sm">
@@ -289,7 +291,7 @@ export function AdminGoogleTagManagerPanel() {
                     ) : null}
                     {backend.dedup ? (
                       <>
-                        <dt className="text-muted-foreground">Deduplicação</dt>
+                        <dt className="text-muted-foreground">{t("adm.adminGoogleTagManagerPanel.deduplicacao")}</dt>
                         <dd>{backend.dedup}</dd>
                       </>
                     ) : null}
@@ -304,9 +306,7 @@ export function AdminGoogleTagManagerPanel() {
                   </dl>
                 ) : (
                   <p className="text-xs text-muted-foreground">
-                    Sem dados — execute Status ou Health. Catálogo: GET /api/admin/gtm/events ·
-                    Auditoria: GET /api/admin/gtm/audit · Diagnóstico: GET
-                    /api/admin/gtm/diagnostics.
+                    {t("adm.adminGoogleTagManagerPanel.semDadosExecuteStatusOu")}
                   </p>
                 )}
               </CardContent>
@@ -317,7 +317,7 @@ export function AdminGoogleTagManagerPanel() {
             <div className="space-y-4">
               <Card>
                 <CardHeader>
-                  <CardTitle>Cobertura de instrumentação</CardTitle>
+                  <CardTitle>{t("adm.adminGoogleTagManagerPanel.coberturaDeInstrumentacao")}</CardTitle>
                   <CardDescription>{data.coverage.strategy}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
@@ -338,8 +338,8 @@ export function AdminGoogleTagManagerPanel() {
                     {data.coverage.notInstrumentedSample.slice(0, 12).join(", ") || "—"}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Métricas runtime do pipeline (consent/dedupe): abra o console e inspecione{" "}
-                    <code>window.__ecopetGtmMetrics</code> — não há warehouse fictício.
+                    {t("adm.adminGoogleTagManagerPanel.metricasRuntimeDoPipelineConsent")}{" "}
+                    <code>window.__ecopetGtmMetrics</code> {t("adm.adminGoogleTagManagerPanel.naoHaWarehouseFicticio")}
                   </p>
                 </CardContent>
               </Card>
@@ -362,7 +362,7 @@ export function AdminGoogleTagManagerPanel() {
                   </div>
                   <p className="text-xs text-muted-foreground">{data.dataLayer.discardedNote}</p>
                   <div>
-                    <p className="mb-2 font-medium">Por módulo (catálogo)</p>
+                    <p className="mb-2 font-medium">{t("adm.adminGoogleTagManagerPanel.porModuloCatalogo")}</p>
                     <BarList
                       items={data.dataLayer.byModule.slice(0, 12).map((m) => ({
                         label: m.module,
@@ -371,11 +371,10 @@ export function AdminGoogleTagManagerPanel() {
                     />
                   </div>
                   <div>
-                    <p className="mb-2 font-medium">Últimas amostras (ops)</p>
+                    <p className="mb-2 font-medium">{t("adm.adminGoogleTagManagerPanel.ultimasAmostrasOps")}</p>
                     {data.dataLayer.recentSamples.length === 0 ? (
                       <p className="text-xs text-muted-foreground">
-                        Nenhuma amostra ainda. Use Debug no browser ou POST
-                        /api/admin/gtm/datalayer-sample.
+                        {t("adm.adminGoogleTagManagerPanel.nenhumaAmostraAindaUseDebug")}
                       </p>
                     ) : (
                       <ul className="space-y-1 text-xs">
@@ -443,9 +442,9 @@ export function AdminGoogleTagManagerPanel() {
                   }))}
                 />
                 <p className="text-xs text-muted-foreground">
-                  País/cidade/dispositivo/navegador: volumes live no GA Data API —{" "}
+                  {t("adm.adminGoogleTagManagerPanel.paisCidadeDispositivoNavegadorVolumes")}{" "}
                   <Link href={data.bi.relatedBiHref} className="underline">
-                    abrir BI GA4
+                    {t("adm.adminGoogleTagManagerPanel.abrirBiGa4")}
                   </Link>
                   .
                 </p>
@@ -456,11 +455,11 @@ export function AdminGoogleTagManagerPanel() {
           {section === "modules" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Módulos EccoPet</CardTitle>
+                <CardTitle>{t("adm.adminGoogleTagManagerPanel.modulosEccopet")}</CardTitle>
                 <CardDescription>
                   <input
                     className="mt-2 w-full max-w-sm rounded-md border px-3 py-1.5 text-sm"
-                    placeholder="Filtrar módulo / evento…"
+                    placeholder={t("adm.adminGoogleTagManagerPanel.filtrarModuloEvento")}
                     value={moduleFilter}
                     onChange={(e) => setModuleFilter(e.target.value)}
                   />
@@ -513,7 +512,7 @@ export function AdminGoogleTagManagerPanel() {
           {section === "diagnostics" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Diagnóstico</CardTitle>
+                <CardTitle>{t("adm.adminGoogleTagManagerPanel.diagnostico")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <p>
@@ -530,7 +529,7 @@ export function AdminGoogleTagManagerPanel() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-muted-foreground">Nenhum problema crítico detectado.</p>
+                  <p className="text-muted-foreground">{t("adm.adminGoogleTagManagerPanel.nenhumProblemaCriticoDetectado")}</p>
                 )}
                 <ul className="list-inside list-disc text-xs text-muted-foreground">
                   {data.diagnostics.notes.map((n) => (
@@ -588,7 +587,7 @@ export function AdminGoogleTagManagerPanel() {
               <CardContent className="space-y-2 text-sm">
                 <p>Flag debug: {data.debug.debugFlag ? "on" : "off"}</p>
                 <p className="text-muted-foreground">{data.debug.previewHint}</p>
-                <p className="text-xs">Último erro: {data.debug.lastErrorCode ?? "—"}</p>
+                <p className="text-xs">{t("adm.adminGoogleTagManagerPanel.ultimoErro")} {data.debug.lastErrorCode ?? "—"}</p>
               </CardContent>
             </Card>
           ) : null}
@@ -596,7 +595,7 @@ export function AdminGoogleTagManagerPanel() {
           {section === "exports" ? (
             <Card>
               <CardHeader>
-                <CardTitle>Exportações</CardTitle>
+                <CardTitle>{t("adm.adminGoogleTagManagerPanel.exportacoes")}</CardTitle>
                 <CardDescription>JSON / CSV / Excel(CSV) / PDF(texto)</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
@@ -618,7 +617,7 @@ export function AdminGoogleTagManagerPanel() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {data.alerts.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Nenhum alerta.</p>
+                  <p className="text-sm text-muted-foreground">{t("adm.adminGoogleTagManagerPanel.nenhumAlerta")}</p>
                 ) : (
                   data.alerts.map((a) => (
                     <div key={a.id} className="rounded-md border p-3 text-sm">
@@ -658,12 +657,13 @@ function InventoryCard({
   title: string;
   items: GtmGovernanceReport["tags"];
 }) {
+  const { t } = useTranslation();
   return (
     <Card>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>
-          Inventário de governança EccoPet (recomendado) — não é sync live da API GTM.
+          {t("adm.adminGoogleTagManagerPanel.inventarioDeGovernancaEccopetRecomendado")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useMemo, useState } from "react";
 import { Chip } from "@/components/ui/chip";
 import { Progress } from "@/components/ui/progress";
@@ -44,6 +46,7 @@ function QuestionControl({
   onCommit: (value: unknown) => void;
   onUpload: (files: FileList | null, type: "vision" | "lab") => void;
 }) {
+  const { t } = useTranslation();
   if (question.type === "chips" || question.type === "confirm") {
     return (
       <div className="mt-3 flex flex-wrap gap-2">
@@ -77,7 +80,7 @@ function QuestionControl({
           className="mt-1 rounded-full bg-ecopet-green px-4 py-2 text-sm text-white"
           onClick={() => onCommit(draft.split("|").filter(Boolean))}
         >
-          Continuar
+          {t("aic.smartWizard.continuar")}
         </button>
       </div>
     );
@@ -110,10 +113,10 @@ function QuestionControl({
         )}
         <div className="flex flex-wrap gap-2">
           <Chip selected={false} onClick={() => onCommit("enviado")}>
-            Já enviei
+            {t("aic.smartWizard.jaEnviei")}
           </Chip>
           <Chip selected={false} onClick={() => onCommit("sem arquivo")}>
-            Seguir sem arquivo
+            {t("aic.smartWizard.seguirSemArquivo")}
           </Chip>
         </div>
       </div>
@@ -127,7 +130,7 @@ function QuestionControl({
           className="min-h-24 w-full rounded-[16px] border border-[var(--ep-border)] bg-[var(--ep-bg)] p-3 text-[var(--ep-fg)]"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Escreva aqui"
+          placeholder={t("aic.smartWizard.escrevaAqui")}
         />
       ) : (
         <input
@@ -142,13 +145,14 @@ function QuestionControl({
         disabled={!draft.trim()}
         onClick={() => onCommit(draft.trim())}
       >
-        Enviar
+        {t("aic.smartWizard.enviar")}
       </button>
     </div>
   );
 }
 
 export function SmartInputWizard({ runtime, input, onChange, onUpload, petContext }: Props) {
+  const { t } = useTranslation();
   const protocol = getSpecialistProtocol(runtime.sku);
   const petName = petNameFromContext(petContext, "seu pet");
   const [draft, setDraft] = useState("");
@@ -184,7 +188,7 @@ export function SmartInputWizard({ runtime, input, onChange, onUpload, petContex
   }
 
   if (!protocol) {
-    return <p className="text-sm text-[var(--ep-fg-muted)]">Protocolo do especialista indisponível.</p>;
+    return <p className="text-sm text-[var(--ep-fg-muted)]">{t("aic.smartWizard.protocoloDoEspecialistaIndisponivel")}</p>;
   }
 
   const intro = protocol.intro.replaceAll("{petName}", petName);
@@ -193,7 +197,7 @@ export function SmartInputWizard({ runtime, input, onChange, onUpload, petContex
     <div className="space-y-4">
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-ecopet-green">Entrevista com Dr. Ecco</p>
-        <Progress className="mt-2" value={pct} label="Progresso da anamnese" />
+        <Progress className="mt-2" value={pct} label={t("aic.smartWizard.progressoDaAnamnese")} />
       </div>
 
       <section className="space-y-3 rounded-[18px] border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-5">
@@ -209,7 +213,7 @@ export function SmartInputWizard({ runtime, input, onChange, onUpload, petContex
               <p className="mt-1">{row.prompt}</p>
             </div>
             <div className="ml-8 rounded-[16px] bg-ecopet-green/10 p-3 text-sm">
-              <p className="text-xs text-[var(--ep-fg-muted)]">Você</p>
+              <p className="text-xs text-[var(--ep-fg-muted)]">{t("aic.smartWizard.voce")}</p>
               <p className="mt-1">{formatAnswer(row.answer)}</p>
             </div>
           </div>
@@ -217,7 +221,7 @@ export function SmartInputWizard({ runtime, input, onChange, onUpload, petContex
 
         {interrupted ? (
           <p className="rounded-[16px] border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100">
-            Sinal de atenção identificado em {petName}. Não vou alongar a entrevista — já tenho o suficiente para classificar a urgência.
+            {t("aic.smartWizard.sinalDeAtencaoIdentificadoEm")} {petName}. Não vou alongar a entrevista — já tenho o suficiente para classificar a urgência.
           </p>
         ) : null}
 

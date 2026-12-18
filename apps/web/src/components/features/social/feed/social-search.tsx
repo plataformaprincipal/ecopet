@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -8,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { searchSocial } from "@/lib/social/client-api";
 
 export function SocialSearch() {
+  const { t } = useTranslation();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<{ posts: { id: string; content: string }[]; hashtags: { slug: string; name: string }[]; profiles: { userId: string; displayName: string }[] } | null>(null);
   const [loading, setLoading] = useState(false);
@@ -76,7 +79,7 @@ export function SocialSearch() {
             </section>
           )}
           {!results.posts.length && !results.hashtags.length && !results.profiles.length && (
-            <p className="text-sm text-muted-foreground">Nenhum resultado.</p>
+            <p className="text-sm text-muted-foreground">{t("cli.socialSearch.nenhumResultado")}</p>
           )}
         </div>
       )}

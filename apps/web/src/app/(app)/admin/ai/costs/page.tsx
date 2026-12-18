@@ -1,12 +1,15 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { AdminAiSection } from "@/components/features/admin/admin-ai-section";
 
 export default function AdminAiCostsPage() {
+  const { t } = useTranslation();
   return (
     <AdminAiSection
       title="Custos"
-      description="Controle de tokens e custo estimado por modelo e usuário."
+      description={t("adm.page.controleDeTokensECusto")}
       endpoint="/api/ai/logs?admin=true&limit=50"
       render={(data) => {
         const costs = (data as { costs: { id: string; tokensInput: number; tokensOutput: number; estimatedCost: number; project: string | null; usageDate: string }[] }).costs ?? [];
@@ -25,7 +28,7 @@ export default function AdminAiCostsPage() {
             </div>
             <div className="space-y-2">
               {costs.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Nenhum registro de custo ainda.</p>
+                <p className="text-sm text-muted-foreground">{t("adm.page.nenhumRegistroDeCustoAinda")}</p>
               ) : (
                 costs.map((c) => (
                   <div key={c.id} className="flex justify-between rounded border px-3 py-2 text-sm">

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Cpu, Bot, Plane } from "lucide-react";
@@ -14,6 +16,7 @@ interface FarmCardProps {
 }
 
 export function FarmCard({ farm, compact }: FarmCardProps) {
+  const { t } = useTranslation();
   return (
     <article className="overflow-hidden rounded-2xl border border-ecopet-gray/10 bg-white shadow-sm transition-all hover:shadow-lg dark:bg-white/5">
       <div className="relative h-32 overflow-hidden">
@@ -26,7 +29,7 @@ export function FarmCard({ farm, compact }: FarmCardProps) {
         <p className="flex items-center gap-1 text-xs text-ecopet-gray"><MapPin className="h-3 w-3" /> {farm.location}</p>
         {!compact && (
           <>
-            <p className="mt-2 text-sm text-ecopet-gray">Proprietário: {farm.owner}</p>
+            <p className="mt-2 text-sm text-ecopet-gray">{t("etc.farmCard.proprietario")} {farm.owner}</p>
             <p className="mt-1 text-lg font-bold text-ecopet-green">{formatHa(farm.totalAreaHa)}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs text-ecopet-gray">
               <span className="flex items-center gap-1"><Cpu className="h-3 w-3" /> {farm.sensorCount} sensores</span>
@@ -39,7 +42,7 @@ export function FarmCard({ farm, compact }: FarmCardProps) {
           </>
         )}
         <Link href={`/agro/fazendas?farm=${farm.id}`} className="mt-3 block">
-          <Button size="sm" className="w-full">Ver detalhes</Button>
+          <Button size="sm" className="w-full">{t("etc.farmCard.verDetalhes")}</Button>
         </Link>
       </div>
     </article>

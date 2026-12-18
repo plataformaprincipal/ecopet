@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { cn } from "@/lib/utils";
 import { UnreadBadge } from "@/components/features/messages/unread-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -24,6 +26,7 @@ export function ConversationItemRow({
   active?: boolean;
   onClick: () => void;
 }) {
+  const { t } = useTranslation();
   const other = conversation.participants[0];
   const title = conversation.title || conversation.participants.map((p) => p.name).join(", ") || "Conversa";
 
@@ -52,7 +55,7 @@ export function ConversationItemRow({
             {conversation.lastMessage.senderName}: {conversation.lastMessage.content}
           </p>
         ) : (
-          <p className="mt-0.5 truncate text-xs text-[var(--ep-fg-muted)]">Sem mensagens ainda</p>
+          <p className="mt-0.5 truncate text-xs text-[var(--ep-fg-muted)]">{t("fnd.conversationItem.semMensagensAinda")}</p>
         )}
       </div>
       <UnreadBadge count={conversation.unreadCount} />

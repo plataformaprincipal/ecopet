@@ -63,7 +63,7 @@ export function SuggestedProfilesPanel({ className }: { className?: string }) {
         )}
       </section>
 
-      <section className="rounded-3xl border border-zinc-200/70 bg-white/70 p-4 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/50" aria-label="ONGs em destaque">
+      <section className="rounded-3xl border border-zinc-200/70 bg-white/70 p-4 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/50" aria-label={t("cli.suggestedProfilesPanel.ongsEmDestaque")}>
         <h2 className="mb-3 flex items-center gap-2 font-semibold text-zinc-900 dark:text-white">
           <Building2 className="h-5 w-5 text-ecopet-green" aria-hidden />
           {t("social.panels.featuredNgos")}

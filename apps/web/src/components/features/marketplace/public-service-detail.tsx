@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +15,7 @@ import { fetchWithTimeout } from "@/lib/http/fetch-with-timeout";
 type LoadState = "loading" | "success" | "empty" | "error";
 
 export function PublicServiceDetail() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = String(params.serviceId);
   const { user } = useFoundationSession();
@@ -33,12 +36,12 @@ export function PublicServiceDetail() {
         }
         setService(null);
         setState("empty");
-        setError(d.error?.message ?? "Serviço não encontrado.");
+        setError(d.error?.message ?? t("mkt2.publicServiceDetail.servicoNaoEncontrado"));
       })
       .catch((e) => {
         setService(null);
         setState("error");
-        setError(e instanceof Error ? e.message : "Não foi possível carregar o serviço.");
+        setError(e instanceof Error ? e.message : t("mkt2.publicServiceDetail.naoFoiPossivelCarregarO"));
       });
   }
 
@@ -47,16 +50,16 @@ export function PublicServiceDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (state === "loading") return <p>Carregando...</p>;
+  if (state === "loading") return <p>{t("mkt.publicServiceDetail.carregando")}</p>;
   if (state === "error" || state === "empty" || !service) {
     return (
       <div className="space-y-3 p-6 text-sm">
-        <p className="text-red-600">{error || "Serviço não encontrado."}</p>
+        <p className="text-red-600">{error || t("mkt2.publicServiceDetail.servicoNaoEncontrado")}</p>
         <Button size="sm" variant="outline" onClick={load}>
-          Tentar novamente
+          {t("mkt.publicServiceDetail.tentarNovamente")}
         </Button>
         <Button asChild variant="ghost" size="sm">
-          <Link href="/servicos">Voltar</Link>
+          <Link href="/servicos">{t("mkt.publicServiceDetail.voltar")}</Link>
         </Button>
       </div>
     );
@@ -93,7 +96,7 @@ export function PublicServiceDetail() {
           {Number(service.price) > 0 ? `R$ ${Number(service.price).toFixed(2)}` : "Sob consulta"}
         </p>
         {service.durationMin ? (
-          <p className="text-sm">Duração: {Number(service.durationMin)} minutos</p>
+          <p className="text-sm">{t("mkt.publicServiceDetail.duracao")} {Number(service.durationMin)} minutos</p>
         ) : null}
         {profile && (
           <p className="text-sm text-muted-foreground">
@@ -106,12 +109,12 @@ export function PublicServiceDetail() {
             <Link href={bookHref}>Agendar</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/servicos">Voltar</Link>
+            <Link href="/servicos">{t("mkt.publicServiceDetail.voltar")}</Link>
           </Button>
         </div>
         {!user && (
           <p className="text-xs text-muted-foreground">
-            Faça login para agendar. Visitantes podem visualizar serviços sem cadastro.
+            {t("mkt.publicServiceDetail.facaLoginParaAgendarVisitantes")}
           </p>
         )}
       </CardContent>

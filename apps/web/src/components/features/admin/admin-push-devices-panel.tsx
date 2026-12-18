@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,7 @@ type DeviceRow = {
 };
 
 export function AdminPushDevicesPanel() {
+  const { t } = useTranslation();
   const [devices, setDevices] = useState<DeviceRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +55,7 @@ export function AdminPushDevicesPanel() {
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title="Dispositivos Push"
-        description="Dispositivos FCM ativos — tokens nunca são exibidos."
+        description={t("adm.adminPushDevicesPanel.dispositivosFcmAtivosTokensNunca")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Segurança", href: "/admin/seguranca" },
@@ -77,22 +80,22 @@ export function AdminPushDevicesPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Dispositivos (até 100)</CardTitle>
+          <CardTitle>{t("adm.adminPushDevicesPanel.dispositivosAte100")}</CardTitle>
           <CardDescription>{devices.length} registro(s)</CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           {loading ? (
-            <p className="text-sm text-muted-foreground">Carregando…</p>
+            <p className="text-sm text-muted-foreground">{t("adm.adminPushDevicesPanel.carregando")}</p>
           ) : (
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b">
-                  <th className="py-2 pr-2">Usuário</th>
+                  <th className="py-2 pr-2">{t("adm.adminPushDevicesPanel.usuario")}</th>
                   <th className="py-2 pr-2">Role</th>
                   <th className="py-2 pr-2">Plataforma</th>
                   <th className="py-2 pr-2">Browser</th>
                   <th className="py-2 pr-2">Falhas</th>
-                  <th className="py-2 pr-2">Último sucesso</th>
+                  <th className="py-2 pr-2">{t("adm.adminPushDevicesPanel.ultimoSucesso")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,7 +117,7 @@ export function AdminPushDevicesPanel() {
                 {devices.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-4 text-muted-foreground">
-                      Nenhum dispositivo ativo.
+                      {t("adm.adminPushDevicesPanel.nenhumDispositivoAtivo")}
                     </td>
                   </tr>
                 ) : null}

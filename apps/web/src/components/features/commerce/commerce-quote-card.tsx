@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { CommerceQuote } from "@/lib/messages/client-api";
@@ -21,6 +23,7 @@ export function CommerceQuoteCard({
   onAccept?: () => void;
   onReject?: () => void;
 }) {
+  const { t } = useTranslation();
   const canDecide = isClient && (quote.status === "SENT" || quote.status === "VIEWED" || quote.status === "NEGOTIATING");
   return (
     <Card className="border-ecopet-green/30 bg-card" data-testid="commerce-quote-card">
@@ -42,8 +45,8 @@ export function CommerceQuoteCard({
           ))}
         </ul>
         {quote.discountAmount > 0 ? <p>Desconto: {brl(quote.discountAmount)}</p> : null}
-        {quote.shippingAmount > 0 ? <p>Frete: {brl(quote.shippingAmount)}</p> : null}
-        <p className="font-semibold">Total: {brl(quote.totalAmount)}</p>
+        {quote.shippingAmount > 0 ? <p>{t("fnd.commerceQuoteCard.frete")} {brl(quote.shippingAmount)}</p> : null}
+        <p className="font-semibold">{t("fnd.commerceQuoteCard.total")} {brl(quote.totalAmount)}</p>
         {quote.notes ? <p className="text-xs text-muted-foreground">{quote.notes}</p> : null}
         {quote.rejectionReason ? <p className="text-xs text-red-600">Motivo: {quote.rejectionReason}</p> : null}
         {canDecide ? (

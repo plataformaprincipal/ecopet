@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, Sparkles, ShoppingCart, MapPin, Tag } from "lucide-react";
@@ -20,6 +22,7 @@ import type { MarketplaceProduct, MarketplaceService, MarketplacePartner, AiReco
 import { cn } from "@/lib/utils";
 
 export function MarketplaceHome() {
+  const { t } = useTranslation();
   const { setSearchPanelOpen, setAiModalOpen, setCartOpen, setFilters, addSearchHistory } = useMarketplaceStore();
   const { itemCount: cartItemCount, refresh: refreshCart } = useServerCart();
   const [query, setQuery] = useState("");
@@ -65,10 +68,10 @@ export function MarketplaceHome() {
         <div className="relative z-10 max-w-2xl">
           <Badge className="mb-3 bg-ecopet-yellow text-ecopet-dark">Marketplace EccoPet</Badge>
           <h1 className="font-display text-2xl font-bold lg:text-4xl">
-            Tudo para o seu pet, em um só lugar
+            {t("pnl.marketplaceHome.tudoParaOSeuPet")}
           </h1>
           <p className="mt-2 text-sm text-white/80 lg:text-base">
-            Produtos, serviços, parceiros verificados e recomendações inteligentes da IA EccoPet.
+            {t("pnl.marketplaceHome.produtosServicosParceirosVerificadosE")}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Button variant="secondary" onClick={() => setAiModalOpen(true)}>
@@ -76,7 +79,7 @@ export function MarketplaceHome() {
             </Button>
             <Link href="/marketplace/personalizados">
               <Button variant="outline" className="border-white/30 text-white hover:bg-white/10">
-                Solicitar serviço personalizado
+                {t("pnl.marketplaceHome.solicitarServicoPersonalizado")}
               </Button>
             </Link>
           </div>
@@ -86,22 +89,22 @@ export function MarketplaceHome() {
 
       {/* Search */}
       <section>
-        <h2 className="mb-3 font-display text-lg font-bold">Buscar no Marketplace</h2>
+        <h2 className="mb-3 font-display text-lg font-bold">{t("pnl.marketplaceHome.buscarNoMarketplace")}</h2>
         <div className="flex gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ecopet-gray" />
             <Input
               className="h-12 pl-10"
-              placeholder="Buscar ração, banho, veterinário, hospedagem..."
+              placeholder={t("pnl.marketplaceHome.buscarRacaoBanhoVeterinarioHospedagem")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             />
           </div>
-          <Button size="lg" onClick={handleSearch}>Buscar</Button>
+          <Button size="lg" onClick={handleSearch}>{t("pnl.marketplaceHome.buscar")}</Button>
           <Button size="lg" variant="outline" onClick={() => setSearchPanelOpen(true)}>
             <SlidersHorizontal className="h-5 w-5" />
-            <span className="hidden sm:inline">Filtros</span>
+            <span className="hidden sm:inline">{t("pnl.marketplaceHome.filtros")}</span>
           </Button>
           <Button
             size="lg"
@@ -162,8 +165,8 @@ export function MarketplaceHome() {
 
           <section>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold">Produtos em destaque</h2>
-              <Link href="/marketplace/produtos" className="text-sm font-semibold text-ecopet-green">Ver todos</Link>
+              <h2 className="font-display text-lg font-bold">{t("pnl.marketplaceHome.produtosEmDestaque")}</h2>
+              <Link href="/marketplace/produtos" className="text-sm font-semibold text-ecopet-green">{t("pnl.marketplaceHome.verTodos")}</Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {featuredProducts.map((p) => <ProductCard key={p.id} product={p} />)}
@@ -172,8 +175,8 @@ export function MarketplaceHome() {
 
           <section>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold">Serviços mais procurados</h2>
-              <Link href="/marketplace/servicos" className="text-sm font-semibold text-ecopet-green">Ver todos</Link>
+              <h2 className="font-display text-lg font-bold">{t("pnl.marketplaceHome.servicosMaisProcurados")}</h2>
+              <Link href="/marketplace/servicos" className="text-sm font-semibold text-ecopet-green">{t("pnl.marketplaceHome.verTodos")}</Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {topServices.map((s) => <ServiceCard key={s.id} service={s} />)}
@@ -183,7 +186,7 @@ export function MarketplaceHome() {
           <section>
             <div className="mb-4 flex items-center gap-2">
               <MapPin className="h-5 w-5 text-ecopet-green" />
-              <h2 className="font-display text-lg font-bold">Parceiros próximos</h2>
+              <h2 className="font-display text-lg font-bold">{t("pnl.marketplaceHome.parceirosProximos")}</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {nearbyPartners.map((p) => <PartnerCard key={p.id} partner={p} />)}
@@ -193,7 +196,7 @@ export function MarketplaceHome() {
           <section>
             <div className="mb-4 flex items-center gap-2">
               <Tag className="h-5 w-5 text-red-500" />
-              <h2 className="font-display text-lg font-bold">Ofertas e combos</h2>
+              <h2 className="font-display text-lg font-bold">{t("pnl.marketplaceHome.ofertasECombos")}</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {subs.map((s) => <SubscriptionCard key={s.id} plan={s} />)}

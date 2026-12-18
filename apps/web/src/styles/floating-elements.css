@@ -55,3 +55,11 @@
     right: calc(var(--ep-float-gutter) + var(--ep-float-a11y-size) + var(--ep-float-stack-gap));
   }
 }
+
+/* Carrinho flutuante (mobile): empilhado acima do botão de acessibilidade, nunca sob a barra inferior. */
+.ep-float-cart {
+  position: fixed;
+  z-index: 44;
+  right: var(--ep-float-gutter);
+  bottom: calc(var(--ep-float-bottom-mobile) + var(--ep-float-support-offset));
+}

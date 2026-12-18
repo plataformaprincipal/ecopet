@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/layouts/app-header";
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,7 @@ import { fetchMyProfile, updateMyProfile } from "@/lib/social/client-api";
 import { useFoundationSession } from "@/hooks/use-foundation-session";
 
 export default function MyProfilePage() {
+  const { t } = useTranslation();
   const { user } = useFoundationSession();
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
@@ -32,16 +35,16 @@ export default function MyProfilePage() {
 
   return (
     <>
-      <AppHeader title="Meu perfil público" />
+      <AppHeader title={t("etc.page.meuPerfilPublico")} />
       <main className="mx-auto max-w-lg flex-1 space-y-4 p-4">
-        <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Nome público" />
+        <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder={t("etc.page.nomePublico")} />
         <Textarea value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Bio" rows={4} />
         <Button onClick={save} disabled={saving}>
-          Salvar
+          {t("etc.page.salvar")}
         </Button>
         {user && (
           <p className="text-xs text-muted-foreground">
-            Seu perfil público não exibe e-mail, CPF, telefone ou endereço.
+            {t("etc.page.seuPerfilPublicoNaoExibe")}
           </p>
         )}
       </main>

@@ -1,8 +1,11 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 export function WeightChart({ records }: { records: { weight: number; recordedAt: string }[] }) {
+  const { t } = useTranslation();
   if (records.length === 0) {
-    return <p className="text-sm text-ecopet-gray">Nenhum registro de peso ainda.</p>;
+    return <p className="text-sm text-ecopet-gray">{t("cli.weightChart.nenhumRegistroDePesoAinda")}</p>;
   }
 
   const sorted = [...records].sort(

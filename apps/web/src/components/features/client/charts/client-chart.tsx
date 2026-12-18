@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 type Point = { label: string; value: number };
 
 type Props = {
@@ -13,11 +15,12 @@ type Props = {
 const COLORS = ["#003B16", "#22c55e", "#f59e0b", "#3b82f6", "#a855f7", "#ef4444"];
 
 export function ClientChart({ title, points, type = "bar", valuePrefix = "", className }: Props) {
+  const { t } = useTranslation();
   if (points.length === 0) {
     return (
       <div className={`rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card ${className ?? ""}`}>
         <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">{title}</h3>
-        <p className="mt-2 text-sm text-zinc-500">Sem dados no período.</p>
+        <p className="mt-2 text-sm text-zinc-500">{t("cli.clientChart.semDadosNoPeriodo")}</p>
       </div>
     );
   }

@@ -1,10 +1,13 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { fetchAuditLogs, type AuditLogEntry } from "@/lib/gestor/api";
 import { GestorError, GestorLoading } from "./gestor-shell";
 
 export function GestorAuditPanel() {
+  const { t } = useTranslation();
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,9 +28,9 @@ export function GestorAuditPanel() {
         <thead className="bg-ecopet-gray/5">
           <tr>
             <th className="p-3 text-left">Data</th>
-            <th className="p-3 text-left">Usuário</th>
-            <th className="p-3 text-left">Ação</th>
-            <th className="p-3 text-left">Módulo</th>
+            <th className="p-3 text-left">{t("etc.gestorAudit.usuario")}</th>
+            <th className="p-3 text-left">{t("etc.gestorAudit.acao")}</th>
+            <th className="p-3 text-left">{t("etc.gestorAudit.modulo")}</th>
             <th className="p-3 text-left">Recurso</th>
           </tr>
         </thead>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { supportApi, type SupportTicketItem } from "@/lib/messages/client-api";
 
 export function SupportHub({ admin = false }: { admin?: boolean }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [tickets, setTickets] = useState<SupportTicketItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,13 +42,13 @@ export function SupportHub({ admin = false }: { admin?: boolean }) {
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">{admin ? "Suporte — Admin" : "Meu Suporte"}</h1>
         {!admin && (
-          <Button asChild><Link href="/dashboard/support/new">Novo chamado</Link></Button>
+          <Button asChild><Link href="/dashboard/support/new">{t("fnd.supportHub.novoChamado")}</Link></Button>
         )}
       </div>
-      <Input placeholder="Buscar por assunto..." value={q} onChange={(e) => setQ(e.target.value)} />
-      {loading && <p className="text-sm text-muted-foreground">Carregando...</p>}
+      <Input placeholder={t("fnd.supportHub.buscarPorAssunto")} value={q} onChange={(e) => setQ(e.target.value)} />
+      {loading && <p className="text-sm text-muted-foreground">{t("fnd.supportHub.carregando")}</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
-      {!loading && tickets.length === 0 && <p className="text-sm text-muted-foreground">Nenhum chamado encontrado.</p>}
+      {!loading && tickets.length === 0 && <p className="text-sm text-muted-foreground">{t("fnd.supportHub.nenhumChamadoEncontrado")}</p>}
       <div className="space-y-2">
         {tickets.map((t) => (
           <button
@@ -64,6 +67,7 @@ export function SupportHub({ admin = false }: { admin?: boolean }) {
 }
 
 export function SupportTicketForm() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
@@ -86,11 +90,11 @@ export function SupportTicketForm() {
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-lg space-y-4 p-6">
-      <h1 className="text-xl font-bold">Novo chamado de suporte</h1>
+      <h1 className="text-xl font-bold">{t("fnd.supportHub.novoChamadoDeSuporte")}</h1>
       <Input placeholder="Assunto" value={subject} onChange={(e) => setSubject(e.target.value)} required />
       <textarea
         className="min-h-32 w-full rounded-md border p-3 text-sm"
-        placeholder="Descreva seu problema..."
+        placeholder={t("fnd.supportHub.descrevaSeuProblema")}
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         required
@@ -102,6 +106,7 @@ export function SupportTicketForm() {
 }
 
 export function SupportTicketView({ ticketId, admin = false }: { ticketId: string; admin?: boolean }) {
+  const { t } = useTranslation();
   const [ticket, setTicket] = useState<SupportTicketItem | null>(null);
   const [content, setContent] = useState("");
   const [error, setError] = useState("");
@@ -129,7 +134,7 @@ export function SupportTicketView({ ticketId, admin = false }: { ticketId: strin
     }
   }
 
-  if (!ticket) return <p className="p-6 text-sm">Carregando ticket...</p>;
+  if (!ticket) return <p className="p-6 text-sm">{t("fnd.supportHub.carregandoTicket")}</p>;
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-6">
@@ -138,10 +143,10 @@ export function SupportTicketView({ ticketId, admin = false }: { ticketId: strin
       {admin && (
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={() => supportApi.updateTicket(ticketId, { action: "assign" })}>Assumir</Button>
-          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "IN_PROGRESS" })}>Em análise</Button>
-          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "WAITING_USER" })}>Aguardando usuário</Button>
+          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "IN_PROGRESS" })}>{t("fnd.supportHub.emAnalise")}</Button>
+          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "WAITING_USER" })}>{t("fnd.supportHub.aguardandoUsuario")}</Button>
           <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "RESOLVED" })}>Resolver</Button>
-          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "CLOSED" })}>Fechar</Button>
+          <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "CLOSED" })}>{t("fnd.supportHub.fechar")}</Button>
           <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "OPEN" })}>Reabrir</Button>
           <select
             className="rounded-md border px-2 text-sm"
@@ -157,17 +162,17 @@ export function SupportTicketView({ ticketId, admin = false }: { ticketId: strin
         </div>
       )}
       {!admin && (
-        <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "CLOSED" })}>Fechar chamado</Button>
+        <Button size="sm" variant="outline" onClick={() => supportApi.updateTicket(ticketId, { status: "CLOSED" })}>{t("fnd.supportHub.fecharChamado")}</Button>
       )}
       {ticket.conversation?.id && (
         <Link href={`/dashboard/messages/${ticket.conversation.id}`} className="text-sm text-ecopet-green hover:underline">
-          Abrir conversa do chamado
+          {t("fnd.supportHub.abrirConversaDoChamado")}
         </Link>
       )}
       <form onSubmit={send} className="flex flex-col gap-2">
         <div className="flex gap-2">
           <Input value={content} onChange={(e) => setContent(e.target.value)} placeholder={admin ? "Responder ou nota interna..." : "Responder..."} />
-          <Button type="submit">Enviar</Button>
+          <Button type="submit">{t("fnd.supportHub.enviar")}</Button>
         </div>
         {admin ? (
           <Button
@@ -185,7 +190,7 @@ export function SupportTicketView({ ticketId, admin = false }: { ticketId: strin
               }
             }}
           >
-            Adicionar nota interna (não aparece para o usuário)
+            {t("fnd.supportHub.adicionarNotaInternaNaoAparece")}
           </Button>
         ) : null}
       </form>

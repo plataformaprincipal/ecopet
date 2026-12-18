@@ -67,7 +67,9 @@ export async function createOrGetNativeMarketplaceConversation(params: {
     throw new ChatError(`${target.name} não está com conta ativa.`, "ACCOUNT_NOT_ACTIVE", 403);
   }
 
-  const type: ConversationType = resolveConversationTypeForRoles(creator.role, target.role, "CLIENT_PARTNER");
+  // Cliente ↔ ONG (adoção/doação) vira CLIENT_ONG; antes era forçado CLIENT_PARTNER e a conversa era recusada.
+  const resolvedType = resolveConversationTypeForRoles(creator.role, target.role);
+  const type: ConversationType = resolvedType === "DIRECT" ? "CLIENT_PARTNER" : resolvedType;
   const clientId = creator.role === "CLIENT" ? creator.id : target.role === "CLIENT" ? target.id : creator.id;
   const partnerId = creator.role === "PARTNER" ? creator.id : target.role === "PARTNER" ? target.id : target.id;
 

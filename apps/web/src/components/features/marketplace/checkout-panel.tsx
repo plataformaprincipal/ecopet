@@ -23,6 +23,7 @@ import { analyticsService } from "@/lib/analytics/service";
 import { formatMpPrice } from "@/lib/marketplace/config";
 import { useServerCart } from "@/hooks/use-server-cart";
 import { useTranslation } from "@/providers/i18n-provider";
+import type { TranslationKey } from "@/lib/i18n/types";
 import {
   clearServerCart,
   removeServerCartItem,
@@ -41,9 +42,9 @@ const PAYMENT_METHODS: {
   hint: string;
   icon: typeof CreditCard;
 }[] = [
-  { value: "CARD", label: "CARTÃO", title: "Cartão", hint: "Crédito online, tokenizado pelo Mercado Pago.", icon: CreditCard },
-  { value: "PIX", label: "PIX", title: "Pix", hint: "QR Code com prazo de 5 minutos.", icon: QrCode },
-  { value: "BOLETO", label: "BOLETO", title: "Boleto", hint: "Pago na compensação bancária.", icon: Barcode },
+  { value: "CARD", label: "mkt3.pay.cardLabel", title: "mkt3.pay.cardTitle", hint: "mkt3.pay.cardHint", icon: CreditCard },
+  { value: "PIX", label: "mkt3.pay.pix", title: "mkt3.pay.pix", hint: "mkt3.pay.pixHint", icon: QrCode },
+  { value: "BOLETO", label: "mkt3.pay.boleto", title: "mkt3.pay.boleto", hint: "mkt3.pay.boletoHint", icon: Barcode },
 ];
 
 type CheckoutGroup = {
@@ -114,13 +115,13 @@ export function CheckoutPanel() {
         } else {
           setMpAvailable(false);
           setMpConfigMessage(
-            d.error?.message ?? "Não foi possível carregar a configuração do Mercado Pago."
+            d.error?.message ?? t("mkt2.checkoutPanel.naoFoiPossivelCarregarA")
           );
         }
       })
       .catch(() => {
         setMpAvailable(false);
-        setMpConfigMessage("Não foi possível carregar a configuração do Mercado Pago.");
+        setMpConfigMessage(t("mkt2.checkoutPanel.naoFoiPossivelCarregarA"));
       });
   }, []);
 
@@ -155,7 +156,7 @@ export function CheckoutPanel() {
       setCart(next);
       await resetUnpaidSnapshot();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Não foi possível atualizar a quantidade.");
+      setError(e instanceof Error ? e.message : t("mkt2.checkoutPanel.naoFoiPossivelAtualizarA"));
     } finally {
       setBusyId(null);
     }
@@ -171,7 +172,7 @@ export function CheckoutPanel() {
       await resetUnpaidSnapshot();
       setToast("Item removido.");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Não foi possível remover o item.");
+      setError(e instanceof Error ? e.message : t("mkt2.checkoutPanel.naoFoiPossivelRemoverO"));
     } finally {
       setBusyId(null);
     }
@@ -195,7 +196,7 @@ export function CheckoutPanel() {
   const ensureOrder = useCallback(async () => {
     if (pendingOrder) return pendingOrder;
     if (!payerEmail.trim()) {
-      throw new Error("Faça login com um e-mail válido para pagar online.");
+      throw new Error(t("mkt2.checkoutPanel.facaLoginComUmE"));
     }
     setSaving(true);
     setError("");
@@ -231,7 +232,7 @@ export function CheckoutPanel() {
     if (!data.success) {
       const fields = (data.error?.fields ?? {}) as Record<string, string>;
       setFieldErrors(fields);
-      throw new Error(data.error?.message ?? "Não foi possível criar o pedido. Tente novamente.");
+      throw new Error(data.error?.message ?? t("mkt2.checkoutPanel.naoFoiPossivelCriarO"));
     }
     setIdempotencyKey(crypto.randomUUID());
     const sessionGroups = (data.data.groups ?? []) as CheckoutGroup[];
@@ -288,9 +289,9 @@ export function CheckoutPanel() {
   if (!cart || (items.length === 0 && !pendingOrder)) {
     return (
       <p className="rounded-2xl border border-dashed border-[var(--ep-border)] px-4 py-8 text-center text-sm text-muted-foreground">
-        Carrinho vazio.{" "}
+        {t("mkt.checkoutPanel.carrinhoVazio")}{" "}
         <Link href="/produtos" className="underline">
-          Ver produtos
+          {t("mkt.checkoutPanel.verProdutos")}
         </Link>
       </p>
     );
@@ -299,9 +300,9 @@ export function CheckoutPanel() {
   if (Boolean(cart.blockedCount) && Number(cart.blockedCount) > 0 && !pendingOrder) {
     return (
       <p className="text-sm text-red-600">
-        Há itens no carrinho que precisam de correção antes do pagamento.{" "}
+        {t("mkt.checkoutPanel.haItensNoCarrinhoQue")}{" "}
         <Link href="/carrinho" className="underline">
-          Voltar ao carrinho
+          {t("mkt.checkoutPanel.voltarAoCarrinho")}
         </Link>
       </p>
     );
@@ -321,16 +322,16 @@ export function CheckoutPanel() {
             <CardContent className="space-y-4 p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold">Seu pedido</h2>
-                  <p className="sr-only">Resumo do pedido</p>
+                  <h2 className="text-lg font-semibold">{t("mkt.checkoutPanel.seuPedido")}</h2>
+                  <p className="sr-only">{t("mkt.checkoutPanel.resumoDoPedido")}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button asChild variant="outline" size="sm">
-                    <Link href="/carrinho">Editar carrinho</Link>
+                    <Link href="/carrinho">{t("mkt.checkoutPanel.editarCarrinho")}</Link>
                   </Button>
                   {items.length > 0 && !checkoutLocked ? (
                     <Button type="button" variant="ghost" size="sm" onClick={() => setClearOpen(true)}>
-                      Limpar carrinho
+                      {t("mkt.checkoutPanel.limparCarrinho")}
                     </Button>
                   ) : null}
                 </div>
@@ -347,7 +348,7 @@ export function CheckoutPanel() {
               {paidGroups.length > 0 && pendingGroups.length > 0 ? (
                 <div className="space-y-1 rounded-xl border border-[var(--ep-border)] bg-[var(--surface-muted)] px-3 py-2 text-sm">
                   <p>
-                    Pagamento concluído:{" "}
+                    {t("mkt.checkoutPanel.pagamentoConcluido")}{" "}
                     {paidGroups.map((g) => `${g.sellerName} — ${formatMpPrice(g.amount)}`).join(" · ")}
                   </p>
                   <p>
@@ -383,7 +384,7 @@ export function CheckoutPanel() {
             <>
               <Card className="rounded-2xl border-[var(--ep-border)] shadow-sm">
                 <CardContent className="space-y-4 p-5">
-                  <h2 className="text-lg font-semibold">Dados de entrega</h2>
+                  <h2 className="text-lg font-semibold">{t("mkt.checkoutPanel.dadosDeEntrega")}</h2>
                   <div>
                     <label htmlFor="checkout-phone" className="mb-1 block text-sm font-medium">
                       Telefone
@@ -435,13 +436,13 @@ export function CheckoutPanel() {
                   />
                   <div>
                     <label htmlFor="checkout-notes" className="mb-1 block text-sm font-medium">
-                      Observações
+                      {t("mkt.checkoutPanel.observacoes")}
                     </label>
                     <textarea
                       id="checkout-notes"
                       className="w-full rounded-xl border border-[var(--ep-border)] bg-transparent px-3 py-2 text-sm"
                       rows={2}
-                      placeholder="Ponto de referência, horário preferido..."
+                      placeholder={t("mkt.checkoutPanel.pontoDeReferenciaHorarioPreferido")}
                       value={form.notes}
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     />
@@ -465,7 +466,7 @@ export function CheckoutPanel() {
                       variant="outline"
                       onClick={() => paymentRef.current?.scrollIntoView({ behavior: "smooth" })}
                     >
-                      Continuar pagamentos pendentes
+                      {t("mkt.checkoutPanel.continuarPagamentosPendentes")}
                     </Button>
                   ) : null}
                   {mpAvailable === false ? (
@@ -473,7 +474,7 @@ export function CheckoutPanel() {
                       className="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200"
                       role="alert"
                     >
-                      {mpConfigMessage || "Configuração do Mercado Pago indisponível neste momento."}
+                      {mpConfigMessage || t("mkt2.checkoutPanel.configuracaoDoMercadoPagoIndisponivel")}
                     </p>
                   ) : (
                     <>
@@ -495,9 +496,9 @@ export function CheckoutPanel() {
                               aria-pressed={selected}
                             >
                               <Icon className="mx-auto mb-2 h-5 w-5" aria-hidden />
-                              <span className="block text-base font-bold tracking-wide">{opt.title}</span>
-                              <span className="sr-only">{opt.label}</span>
-                              <span className="mt-1 block text-xs text-muted-foreground">{opt.hint}</span>
+                              <span className="block text-base font-bold tracking-wide">{t(opt.title as TranslationKey)}</span>
+                              <span className="sr-only">{t(opt.label as TranslationKey)}</span>
+                              <span className="mt-1 block text-xs text-muted-foreground">{t(opt.hint as TranslationKey)}</span>
                             </button>
                           );
                         })}
@@ -584,14 +585,14 @@ export function CheckoutPanel() {
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--ep-border)] bg-[var(--card)]/95 px-4 py-3 backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <div>
-              <p className="text-xs text-muted-foreground">TOTAL</p>
+              <p className="text-xs text-muted-foreground">{t("mkt.checkoutPanel.total")}</p>
               <p className="text-base font-semibold">{formatMpPrice(checkoutGrandTotal + (shipping ?? 0))}</p>
             </div>
             <Button
               type="button"
               onClick={() => paymentRef.current?.scrollIntoView({ behavior: "smooth" })}
             >
-              Continuar pagamento
+              {t("mkt.checkoutPanel.continuarPagamento")}
             </Button>
           </div>
         </div>
@@ -600,15 +601,15 @@ export function CheckoutPanel() {
       <Dialog open={clearOpen} onOpenChange={setClearOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Deseja remover todos os itens do carrinho?</DialogTitle>
+            <DialogTitle>{t("mkt.checkoutPanel.desejaRemoverTodosOsItens")}</DialogTitle>
             <DialogDescription>{t("cart.clearConfirmBody")}</DialogDescription>
           </DialogHeader>
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setClearOpen(false)}>
-              Cancelar
+              {t("mkt.checkoutPanel.cancelar")}
             </Button>
             <Button type="button" variant="destructive" disabled={clearing} onClick={() => void clearAll()}>
-              Limpar carrinho
+              {t("mkt.checkoutPanel.limparCarrinho")}
             </Button>
           </div>
         </DialogContent>
@@ -628,6 +629,7 @@ function CheckoutFinanceSummary(props: {
   saving: boolean;
   error: string;
 }) {
+  const { t } = useTranslation();
   const payToday = props.checkoutGrandTotal + (props.shipping ?? 0);
   return (
     <Card className="rounded-2xl border-[var(--ep-border)] shadow-sm">
@@ -645,7 +647,7 @@ function CheckoutFinanceSummary(props: {
         ) : null}
         {props.shipping != null && Number.isFinite(props.shipping) ? (
           <p className="flex justify-between text-sm">
-            <span>Frete</span>
+            <span>{t("mkt.checkoutPanel.frete")}</span>
             <span>{formatMpPrice(props.shipping)}</span>
           </p>
         ) : null}
@@ -655,12 +657,12 @@ function CheckoutFinanceSummary(props: {
         </p>
         {props.hasSubscription ? (
           <p className="flex justify-between text-sm text-muted-foreground">
-            <span>Cobrança mensal/anual recorrente</span>
+            <span>{t("mkt.checkoutPanel.cobrancaMensalAnualRecorrente")}</span>
             <span>{formatMpPrice(props.recurringTotal)}</span>
           </p>
         ) : null}
         <p className="flex justify-between border-t border-[var(--ep-border)] pt-3 font-semibold">
-          <span>Total geral</span>
+          <span>{t("mkt.checkoutPanel.totalGeral")}</span>
           <span className="text-eccopet-green">{formatMpPrice(payToday)}</span>
         </p>
         {props.showGroupAmount ? (
@@ -670,20 +672,19 @@ function CheckoutFinanceSummary(props: {
           </p>
         ) : null}
         <p className="text-xs text-muted-foreground">
-          Frete, desconto e total são recalculados no servidor. O pedido só fica pago após
-          confirmação do Mercado Pago.
+          {t("mkt.checkoutPanel.freteDescontoETotalSao")}
         </p>
         <p className="text-xs text-muted-foreground">
-          Pagamento processado com segurança pelo Mercado Pago.
+          {t("mkt.checkoutPanel.pagamentoProcessadoComSegurancaPelo")}
         </p>
-        {props.saving ? <p className="text-xs text-muted-foreground">Preparando pedido…</p> : null}
+        {props.saving ? <p className="text-xs text-muted-foreground">{t("mkt.checkoutPanel.preparandoPedido")}</p> : null}
         {props.error ? (
           <p id="checkout-error" className="text-sm text-red-600" role="alert" aria-live="polite">
             {props.error}
           </p>
         ) : null}
         <Button asChild variant="ghost" className="px-0">
-          <Link href="/carrinho">Voltar ao carrinho</Link>
+          <Link href="/carrinho">{t("mkt.checkoutPanel.voltarAoCarrinho")}</Link>
         </Button>
       </CardContent>
     </Card>

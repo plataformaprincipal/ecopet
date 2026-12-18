@@ -1,12 +1,14 @@
+import type React from "react";
+import { T } from "@/components/shared/i18n/t";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signupUrl } from "@/lib/public-client/nav";
 
 type PublicHeroProps = {
-  title: string;
-  subtitle: string;
-  badge?: string;
+  title: React.ReactNode;
+  subtitle: React.ReactNode;
+  badge?: React.ReactNode;
 };
 
 export function PublicHero({ title, subtitle, badge }: PublicHeroProps) {
@@ -25,7 +27,7 @@ export function PublicHero({ title, subtitle, badge }: PublicHeroProps) {
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild size="lg">
-          <Link href={signupUrl()}>Criar conta</Link>
+          <Link href={signupUrl()}><T k="fnd.publicHero.criarConta" /></Link>
         </Button>
         <Button asChild variant="outline" size="lg">
           <Link href="/explorar">

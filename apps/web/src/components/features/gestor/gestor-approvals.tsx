@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +9,7 @@ import { fetchApprovals, reviewApproval, type ApprovalRequest } from "@/lib/gest
 import { GestorError, GestorLoading } from "./gestor-shell";
 
 export function GestorApprovalsPanel() {
+  const { t } = useTranslation();
   const [items, setItems] = useState<ApprovalRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +35,7 @@ export function GestorApprovalsPanel() {
   return (
     <div className="space-y-4">
       {items.length === 0 ? (
-        <p className="text-ecopet-gray">Nenhuma aprovação pendente.</p>
+        <p className="text-ecopet-gray">{t("etc.gestorApprovals.nenhumaAprovacaoPendente")}</p>
       ) : items.map((item) => (
         <article key={item.id} className="card-premium rounded-[16px] border border-ecopet-gray/10 p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">

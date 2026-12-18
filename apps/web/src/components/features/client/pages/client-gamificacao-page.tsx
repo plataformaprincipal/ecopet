@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Award, Medal, Trophy, Zap } from "lucide-react";
 import { ClientPageHeader } from "../client-page-header";
@@ -7,6 +9,7 @@ import { ClientPageSkeleton } from "../client-skeleton";
 import type { ClientGamificationPanel } from "@/lib/client/gamification-panel";
 
 export function ClientGamificacaoPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ClientGamificationPanel | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -32,11 +35,11 @@ export function ClientGamificacaoPage() {
 
   return (
     <div className="space-y-6">
-      <ClientPageHeader title="Gamificação" description="Missões, conquistas, níveis e desafios." />
+      <ClientPageHeader title={t("cli.clientGamificacaoPage.gamificacao")} description={t("cli.clientGamificacaoPage.missoesConquistasNiveisEDesafios")} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-          <p className="text-xs text-zinc-500">Nível</p>
+          <p className="text-xs text-zinc-500">{t("cli.clientGamificacaoPage.nivel")}</p>
           <p className="text-3xl font-bold">{data.profile.level}</p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
             <div className="h-full rounded-full bg-violet-500" style={{ width: `${progress}%` }} />
@@ -57,7 +60,7 @@ export function ClientGamificacaoPage() {
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
         <div className="mb-3 flex items-center gap-2">
           <Zap className="h-5 w-5 text-amber-500" aria-hidden />
-          <h2 className="font-semibold">Missões</h2>
+          <h2 className="font-semibold">{t("cli.clientGamificacaoPage.missoes")}</h2>
         </div>
         <ul className="space-y-2">
           {data.missions.map((m) => (
@@ -78,7 +81,7 @@ export function ClientGamificacaoPage() {
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
         <div className="mb-3 flex items-center gap-2">
           <Award className="h-5 w-5 text-emerald-600" aria-hidden />
-          <h2 className="font-semibold">Conquistas e badges</h2>
+          <h2 className="font-semibold">{t("cli.clientGamificacaoPage.conquistasEBadges")}</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           {data.badges.map((b) => (

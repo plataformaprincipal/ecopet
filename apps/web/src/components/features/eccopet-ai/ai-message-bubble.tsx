@@ -121,7 +121,7 @@ export function AIMessageBubble({
                   className="inline-flex items-center gap-1 text-xs text-[var(--ep-fg-muted)] hover:text-[var(--ep-fg)]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                  Gerar novamente
+                  {t("etc.aiMessageBubble.gerarNovamente")}
                 </button>
               ) : null}
             </div>

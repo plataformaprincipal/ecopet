@@ -1,8 +1,12 @@
 /**
  * EccoPet E2E minimo — 11 cenarios de aceite (API-first).
- * Sem credenciais externas: pagamento permanece pendente.
+ * Sem credenciais externas: o checkout recusa com 503 (Mercado Pago não configurado)
+ * e os passos que dependem do pedido são pulados; com gateway, o fluxo completo roda.
  */
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
 
 const password = "Ecopet@Forte2026";
 const ts = Date.now();
@@ -30,6 +34,10 @@ async function login(request: APIRequestContext, email: string) {
   const res = await request.post("/api/auth/login", { data: { email, password } });
   expect(res.status(), `login ${email}`).toBe(200);
 }
+
+test.afterAll(async () => {
+  await prisma.$disconnect();
+});
 
 test.describe.serial("EccoPet E2E foundation flow", () => {
   let productId = "";
@@ -79,9 +87,24 @@ test.describe.serial("EccoPet E2E foundation flow", () => {
     });
     expect(res.status()).toBe(201);
     const body = await res.json();
-    expect(body.data?.user?.accountStatus).toBe("ACTIVE");
+    // Parceiro entra PENDENTE até aprovação do admin.
+    expect(body.data?.user?.accountStatus).toBe("PENDING");
     partnerUserId = body.data?.user?.id;
     expect(partnerUserId).toBeTruthy();
+
+    // Simula a aprovação do admin e a conexão do Mercado Pago (sem tokens reais).
+    await prisma.user.update({
+      where: { id: partnerUserId },
+      data: {
+        accountStatus: "ACTIVE",
+        partnerProfile: { update: { verificationStatus: "APPROVED", approvedAt: new Date() } },
+      },
+    });
+    await prisma.partnerMpConnection.upsert({
+      where: { partnerId: partnerUserId },
+      create: { partnerId: partnerUserId, status: "CONNECTED", mpUserId: `e2e-${ts}`, connectedAt: new Date() },
+      update: { status: "CONNECTED", mpUserId: `e2e-${ts}`, connectedAt: new Date() },
+    });
   });
 
   test("3. cadastro ONG", async ({ request }) => {
@@ -153,11 +176,16 @@ test.describe.serial("EccoPet E2E foundation flow", () => {
         deliveryMethod: "PICKUP_LOCAL",
         paymentMethod: "PIX",
         phone: phone(ts + 3),
-        address: { street: "Rua A", city: "Sao Paulo", state: "SP" },
+        address: { street: "Rua A", number: "100", city: "Sao Paulo", state: "SP", zipCode: "01310-100" },
       },
     });
-    expect([200, 201]).toContain(res.status());
     const body = await res.json();
+    if (res.status() === 503) {
+      // Sem gateway: recusa segura, sem pedido criado.
+      expect(body?.error?.code).toBe("NOT_CONFIGURED");
+      return;
+    }
+    expect([200, 201]).toContain(res.status());
     orderId = body.data?.order?.id;
     expect(orderId).toBeTruthy();
     const payStatus = body.data?.order?.paymentStatus;
@@ -165,6 +193,7 @@ test.describe.serial("EccoPet E2E foundation flow", () => {
   });
 
   test("8. parceiro ve pedido", async ({ request }) => {
+    test.skip(!orderId, "sem gateway de pagamento no ambiente: nenhum pedido criado");
     await login(request, partnerEmail);
     const res = await request.get("/api/partner/orders");
     expect(res.status()).toBe(200);
@@ -173,6 +202,7 @@ test.describe.serial("EccoPet E2E foundation flow", () => {
   });
 
   test("9. parceiro atualiza status", async ({ request }) => {
+    test.skip(!orderId, "sem gateway de pagamento no ambiente: nenhum pedido criado");
     await login(request, partnerEmail);
     const res = await request.patch(`/api/partner/orders/${orderId}/status`, {
       data: { status: "CONFIRMED" },

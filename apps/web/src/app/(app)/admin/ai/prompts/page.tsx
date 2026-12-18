@@ -1,13 +1,16 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { AdminAiSection } from "@/components/features/admin/admin-ai-section";
 import { Badge } from "@/components/ui/badge";
 
 export default function AdminAiPromptsPage() {
+  const { t } = useTranslation();
   return (
     <AdminAiSection
       title="Prompts"
-      description="Registry versionado de prompts por agente e categoria."
+      description={t("adm.page.registryVersionadoDePromptsPor")}
       endpoint="/api/ai/prompts"
       render={(data) => {
         const prompts = (data as { prompts: { key: string; name: string; version: string; category: string; isActive: boolean }[] }).prompts ?? [];

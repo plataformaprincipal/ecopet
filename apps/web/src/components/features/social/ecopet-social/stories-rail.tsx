@@ -72,7 +72,7 @@ export function StoriesRail({ className }: { className?: string }) {
         type="button"
         onClick={() => requireAuth(() => setComposerOpen(true))}
         className="flex shrink-0 flex-col items-center gap-1.5"
-        aria-label="Adicionar story"
+        aria-label={t("cli.storiesRail.adicionarStory")}
       >
         <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-ecopet-green/15 to-ecopet-yellow/15 ring-2 ring-dashed ring-ecopet-green/40">
           <Plus className="h-6 w-6 text-ecopet-green" aria-hidden />

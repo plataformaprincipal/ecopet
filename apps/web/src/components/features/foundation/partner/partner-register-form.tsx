@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -129,6 +131,7 @@ function stepLabels(
 }
 
 export function PartnerRegisterForm({ embedded }: { embedded?: boolean }) {
+  const { t: tr } = useTranslation();
   const router = useRouter();
   const { t, tv, tpwError, tApi, validation: v, p } = usePartnerRegisterCopy();
   const [step, setStep] = useState<StepId>("type");
@@ -868,7 +871,7 @@ export function PartnerRegisterForm({ embedded }: { embedded?: boolean }) {
                 </select>
               </div>
               <Field label={p.fields.accountHolder} id="partner-holder" value={form.accountHolder} onChange={(v) => patch({ accountHolder: v })} required tv={tv} />
-              <Field label="Código do banco" id="partner-bank-code" value={form.bankCode} onChange={(v) => patch({ bankCode: v })} tv={tv} />
+              <Field label={tr("fnd.partnerRegisterForm.codigoDoBanco")} id="partner-bank-code" value={form.bankCode} onChange={(v) => patch({ bankCode: v })} tv={tv} />
               <Field label={p.fields.accountHolderDoc} id="partner-holder-doc" value={form.accountHolderDocument} onChange={(v) => patch({ accountHolderDocument: v })} tv={tv} />
             </div>
           )}

@@ -1,18 +1,21 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { AdminAiSection } from "@/components/features/admin/admin-ai-section";
 import { AIEmptyState } from "@/components/features/ai/ai-empty-state";
 
 export default function AdminAiConversationsPage() {
+  const { t } = useTranslation();
   return (
     <AdminAiSection
       title="Conversas"
-      description="Histórico de conversas da plataforma AI."
+      description={t("adm.page.historicoDeConversasDaPlataforma")}
       endpoint="/api/ai/history?limit=30"
       render={(data) => {
         const sessions = (data as { sessions: unknown[] }).sessions ?? [];
         if (sessions.length === 0) {
-          return <AIEmptyState title="Nenhuma conversa" description="Conversas aparecerão após uso do chat com provedor configurado." />;
+          return <AIEmptyState title={t("adm.page.nenhumaConversa")} description={t("adm.page.conversasApareceraoAposUsoDo")} />;
         }
         return (
           <div className="space-y-2">

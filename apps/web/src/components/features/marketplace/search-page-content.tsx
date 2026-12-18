@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, Scale } from "lucide-react";
@@ -14,6 +16,7 @@ import type { MarketplaceProduct, MarketplaceService, MarketplacePartner } from 
 import { Badge } from "@/components/ui/badge";
 
 export function SearchPageContent() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
   const compareMode = searchParams.get("compare") === "1";
@@ -47,7 +50,7 @@ export function SearchPageContent() {
         price: snap.price,
         rating: snap.rating,
         location: snap.location ?? "—",
-        type: c.type === "product" ? "Produto" : "Serviço",
+        type: c.type === "product" ? t("mkt2.searchPageContent.produto") : t("mkt2.searchPageContent.servico"),
         ai: "—",
       };
     }).filter(Boolean);
@@ -61,14 +64,14 @@ export function SearchPageContent() {
           <table className="w-full min-w-[500px] text-sm">
             <thead>
               <tr className="border-b">
-                <th className="p-3 text-left">Critério</th>
+                <th className="p-3 text-left">{t("mkt.searchPageContent.criterio")}</th>
                 {rows.map((r, i) => <th key={i} className="p-3 text-left">{r?.name}</th>)}
               </tr>
             </thead>
             <tbody>
               {["type", "price", "rating", "location", "ai"].map((field) => (
                 <tr key={field} className="border-b">
-                  <td className="p-3 font-medium capitalize">{field === "ai" ? "IA EccoPet" : field === "price" ? "Preço" : field === "rating" ? "Avaliação" : field === "location" ? "Localização" : "Tipo"}</td>
+                  <td className="p-3 font-medium capitalize">{field === "ai" ? t("mkt3.field.ai") : field === "price" ? t("mkt3.field.price") : field === "rating" ? t("mkt3.field.rating") : field === "location" ? t("mkt3.field.location") : t("mkt3.field.type")}</td>
                   {rows.map((r, i) => (
                     <td key={i} className="p-3">
                       {field === "price" ? formatMpPrice(r!.price) : field === "rating" ? r!.rating : String((r as Record<string, string | number>)[field] ?? "—")}
@@ -88,7 +91,7 @@ export function SearchPageContent() {
       <div className="mb-4 flex items-center gap-2">
         <Search className="h-5 w-5 text-ecopet-green" />
         <h2 className="font-display text-lg font-bold">
-          {q ? `Resultados para "${q}"` : "Busca no Marketplace"}
+          {q ? `Resultados para "${q}"` : t("mkt2.searchPageContent.buscaNoMarketplace")}
         </h2>
         {!loading && <Badge>{total} resultados · {groups.length} parceiros</Badge>}
       </div>
@@ -96,7 +99,7 @@ export function SearchPageContent() {
       {loading ? (
         <MarketplaceGridSkeleton />
       ) : total === 0 ? (
-        <EmptyState icon={Search} title="Nenhum resultado" description="Tente outros termos ou ajuste os filtros." />
+        <EmptyState icon={Search} title={t("mkt.searchPageContent.nenhumResultado")} description={t("mkt.searchPageContent.tenteOutrosTermosOuAjuste")} />
       ) : (
         <MarketplaceSearchResults
           groups={groups}

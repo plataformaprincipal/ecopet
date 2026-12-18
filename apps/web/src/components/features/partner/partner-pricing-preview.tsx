@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { formatBrlFromCents, quoteToDisplay } from "@/lib/pricing/display";
 import { OFFICIAL_RULES } from "@/lib/pricing/official-rules";
@@ -13,6 +15,7 @@ type Props = {
 };
 
 export function PartnerPricingPreview({ kind, baseAmount, sku, clinic }: Props) {
+  const { t } = useTranslation();
   const [quote, setQuote] = useState<PricingQuote | null>(null);
   const [error, setError] = useState("");
 
@@ -54,7 +57,7 @@ export function PartnerPricingPreview({ kind, baseAmount, sku, clinic }: Props) 
       data-testid="partner-pricing-preview"
     >
       {clinic ? (
-        <p className="mb-1 font-medium">Preço de referência EccoPet — não é tabela obrigatória.</p>
+        <p className="mb-1 font-medium">{t("pnl.partnerPricingPreview.precoDeReferenciaEccopetNao")}</p>
       ) : null}
       {kind === "PRODUCT" ? (
         <p>
@@ -72,9 +75,9 @@ export function PartnerPricingPreview({ kind, baseAmount, sku, clinic }: Props) 
       {error ? <p className="text-red-600">{error}</p> : null}
       {display ? (
         <ul className="mt-2 space-y-0.5 text-xs">
-          <li>Seu preço: {yourPrice}</li>
+          <li>{t("pnl.partnerPricingPreview.seuPreco")} {yourPrice}</li>
           <li>Cliente paga: {display.customerPays}</li>
-          <li>Comissão: {display.eccopetCommission}</li>
+          <li>{t("pnl.partnerPricingPreview.comissao")} {display.eccopetCommission}</li>
           {kind !== "PRODUCT" ? <li>Booking fee: {display.bookingFee}</li> : <li>Taxa fixa: {display.fixedFee}</li>}
           <li>Payout estimado: {display.payoutEstimate} (Estimativa, não liquidado)</li>
         </ul>

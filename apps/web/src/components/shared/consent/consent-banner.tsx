@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/providers/i18n-provider";
 import {
   acceptAllConsent,
   acceptNecessaryOnly,
@@ -24,6 +25,7 @@ const DEFAULT_EXCLUDE = ["/admin", "/api", "/dashboard"];
  * Reutilizável; ponte CMP via applyExternalCmpConsent.
  */
 export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [customize, setCustomize] = useState(false);
   const [draft, setDraft] = useState<ConsentSettings>({
@@ -66,18 +68,17 @@ export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) 
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-banner-title"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80 md:p-5"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80 pr-20 md:p-5 md:pr-24"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-4">
         <div>
           <h2 id="consent-banner-title" className="text-base font-semibold tracking-tight">
-            Privacidade e cookies
+            {t("consent.title")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Usamos cookies essenciais para o funcionamento do EccoPet. Analytics e publicidade só
-            com o seu consentimento (LGPD / Consent Mode v2).{" "}
+            {t("consent.text")}{" "}
             <Link href="/legal/cookies" className="underline underline-offset-2">
-              Política de cookies
+              {t("consent.policy")}
             </Link>
           </p>
         </div>
@@ -86,10 +87,10 @@ export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) 
           <div className="grid gap-2 text-sm sm:grid-cols-2">
             {(
               [
-                ["analytics_storage", "Analytics"],
-                ["ad_storage", "Anúncios (storage)"],
-                ["ad_user_data", "Dados de anúncio"],
-                ["ad_personalization", "Personalização"],
+                ["analytics_storage", "consent.analytics"],
+                ["ad_storage", "consent.adStorage"],
+                ["ad_user_data", "consent.adUserData"],
+                ["ad_personalization", "consent.adPersonalization"],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex items-center gap-2">
@@ -103,7 +104,7 @@ export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) 
                     }))
                   }
                 />
-                {label}
+                {t(label)}
               </label>
             ))}
           </div>
@@ -111,18 +112,18 @@ export function ConsentBanner({ excludePathPrefixes = DEFAULT_EXCLUDE }: Props) 
 
         <div className="flex flex-wrap gap-2">
           <Button type="button" size="sm" onClick={onAcceptAll}>
-            Aceitar todos
+            {t("consent.acceptAll")}
           </Button>
           <Button type="button" size="sm" variant="outline" onClick={onNecessary}>
-            Apenas essenciais
+            {t("consent.necessaryOnly")}
           </Button>
           {customize ? (
             <Button type="button" size="sm" variant="secondary" onClick={onSaveCustom}>
-              Salvar preferências
+              {t("consent.save")}
             </Button>
           ) : (
             <Button type="button" size="sm" variant="ghost" onClick={() => setCustomize(true)}>
-              Personalizar
+              {t("consent.customize")}
             </Button>
           )}
         </div>

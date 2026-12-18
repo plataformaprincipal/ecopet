@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PawPrint } from "lucide-react";
@@ -8,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function OnboardingPetPage() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   return (
@@ -18,14 +21,14 @@ export default function OnboardingPetPage() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ecopet-green/10">
             <PawPrint className="h-8 w-8 text-ecopet-green" />
           </div>
-          <CardTitle className="mt-4">Cadastre seu primeiro pet</CardTitle>
+          <CardTitle className="mt-4">{t("etc.page.cadastreSeuPrimeiroPet")}</CardTitle>
           <CardDescription>
-            Complete o perfil do seu companheiro para desbloquear prontuário, IA e recomendações personalizadas.
+            {t("etc.page.completeOPerfilDoSeu")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <Button className="w-full" asChild>
-            <Link href="/meu-pet?new=1">Cadastrar pet agora</Link>
+            <Link href="/meu-pet?new=1">{t("etc.page.cadastrarPetAgora")}</Link>
           </Button>
           <Button variant="outline" className="w-full" onClick={() => router.push("/dashboard")}>
             Fazer isso depois

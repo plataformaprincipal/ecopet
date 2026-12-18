@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +20,7 @@ const SUGGESTIONS = [
 ];
 
 export function ErpAssistantDrawer() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(false);
@@ -51,7 +54,7 @@ export function ErpAssistantDrawer() {
           <div className="flex h-full w-full max-w-lg flex-col bg-white shadow-xl dark:bg-card">
             <div className="flex items-center justify-between border-b p-4">
               <h2 className="font-semibold">Assistente Executivo EccoPet</h2>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Fechar">
+              <button type="button" onClick={() => setOpen(false)} aria-label={t("adm.erpAssistantDrawer.fechar")}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -63,7 +66,7 @@ export function ErpAssistantDrawer() {
                 }}
                 className="flex gap-2"
               >
-                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pergunte sobre a operação…" />
+                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("adm.erpAssistantDrawer.pergunteSobreAOperacao")} />
                 <Button type="submit" disabled={loading}>
                   {loading ? "…" : "Perguntar"}
                 </Button>

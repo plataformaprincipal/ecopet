@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { DollarSign, PiggyBank, Sparkles, TrendingUp, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ function money(v: number) {
 }
 
 export function ClientFinanceiroPage() {
+  const { t } = useTranslation();
   const [data, setData] = useState<ClientFinancePanel | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -33,7 +36,7 @@ export function ClientFinanceiroPage() {
       ]);
       const finJson = await finRes.json();
       const statusJson = await statusRes.json();
-      if (!finRes.ok || finJson.success === false) throw new Error(finJson.error?.message ?? "Erro ao carregar");
+      if (!finRes.ok || finJson.success === false) throw new Error(finJson.error?.message ?? t("cli2.clientFinanceiroPage.erroAoCarregar"));
       setData(finJson.data.finance as ClientFinancePanel);
       if (statusJson.success) setAiConfigured(statusJson.data.configured as boolean);
       const b = (finJson.data.finance as ClientFinancePanel).budget.monthly;
@@ -73,10 +76,10 @@ export function ClientFinanceiroPage() {
       });
       const json = await res.json();
       if (!res.ok || json.success === false) {
-        setAiReply(json.error?.message ?? "IA ainda não configurada.");
+        setAiReply(json.error?.message ?? t("cli2.clientFinanceiroPage.iaAindaNaoConfigurada"));
         return;
       }
-      setAiReply(json.data.content ?? "Sem resposta.");
+      setAiReply(json.data.content ?? t("cli2.clientFinanceiroPage.semResposta"));
     } finally {
       setAiLoading(false);
     }
@@ -86,9 +89,9 @@ export function ClientFinanceiroPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Financeiro" description="Gastos, orçamento e previsões." />
+        <ClientPageHeader title="Financeiro" description={t("cli.clientFinanceiroPage.gastosOrcamentoEPrevisoes")} />
         <p className="text-sm text-rose-600" role="alert">{error}</p>
-        <Button onClick={load}>Tentar novamente</Button>
+        <Button onClick={load}>{t("cli.clientFinanceiroPage.tentarNovamente")}</Button>
       </div>
     );
   }
@@ -101,31 +104,31 @@ export function ClientFinanceiroPage() {
       <ClientPageHeader title="Financeiro pessoal" description={`Resumo de ${data.month.label}`} />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Metric icon={Wallet} label="Gastos do mês" value={money(data.spentThisMonth)} />
-        <Metric icon={TrendingUp} label="Previsão próximo mês" value={money(data.forecastNextMonth)} />
-        <Metric icon={PiggyBank} label="Orçamento restante" value={data.budget.remaining != null ? money(data.budget.remaining) : "—"} />
+        <Metric icon={Wallet} label={t("cli.clientFinanceiroPage.gastosDoMes")} value={money(data.spentThisMonth)} />
+        <Metric icon={TrendingUp} label={t("cli.clientFinanceiroPage.previsaoProximoMes")} value={money(data.forecastNextMonth)} />
+        <Metric icon={PiggyBank} label={t("cli.clientFinanceiroPage.orcamentoRestante")} value={data.budget.remaining != null ? money(data.budget.remaining) : "—"} />
         <Metric icon={DollarSign} label="Reembolsos" value={money(data.refunds.total)} />
       </div>
 
       {!hasSpend ? (
         <ClientEmptyState
           icon={Wallet}
-          title="Sem movimentação financeira"
-          description="Suas compras, consultas e serviços aparecerão aqui quando houver registros."
+          title={t("cli.clientFinanceiroPage.semMovimentacaoFinanceira")}
+          description={t("cli.clientFinanceiroPage.suasComprasConsultasEServicos")}
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           <ClientChart title="Gastos mensais" points={data.monthlyHistory.map((m) => ({ label: m.label, value: m.amount }))} type="line" valuePrefix="R$ " />
           <ClientChart title="Por categoria" points={data.spentByCategory.map((c) => ({ label: c.label, value: c.amount }))} valuePrefix="R$ " />
-          <ClientChart title="Por pet" points={data.spentByPet.map((p) => ({ label: p.petName, value: p.amount }))} valuePrefix="R$ " />
+          <ClientChart title={t("cli.clientFinanceiroPage.porPet")} points={data.spentByPet.map((p) => ({ label: p.petName, value: p.amount }))} valuePrefix="R$ " />
         </div>
       )}
 
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/10 dark:bg-card">
-        <h2 className="font-semibold">Orçamento mensal</h2>
+        <h2 className="font-semibold">{t("cli.clientFinanceiroPage.orcamentoMensal")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Input type="number" min={0} placeholder="Ex: 500" value={budgetInput} onChange={(e) => setBudgetInput(e.target.value)} className="max-w-[200px]" />
-          <Button onClick={saveBudget}>Salvar orçamento</Button>
+          <Button onClick={saveBudget}>{t("cli.clientFinanceiroPage.salvarOrcamento")}</Button>
         </div>
         {data.budget.percentUsed != null ? (
           <p className="mt-2 text-sm text-zinc-500">{data.budget.percentUsed.toFixed(0)}% do orçamento utilizado</p>
@@ -138,11 +141,11 @@ export function ClientFinanceiroPage() {
           <h2 className="font-semibold">IA Financeira</h2>
         </div>
         {!aiConfigured ? (
-          <p className="text-sm text-amber-700 dark:text-amber-400">IA ainda não configurada.</p>
+          <p className="text-sm text-amber-700 dark:text-amber-400">{t("cli.clientFinanceiroPage.iaAindaNaoConfigurada")}</p>
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
-              {["Quanto gastei este mês?", "Onde posso economizar?", "Qual pet gera mais custo?", "Quanto gastei com medicamentos?", "Qual previsão do próximo mês?"].map((q) => (
+              {[t("cli2.clientFinanceiroPage.quantoGasteiEsteMes"), "Onde posso economizar?", t("cli2.clientFinanceiroPage.qualPetGeraMaisCusto"), "Quanto gastei com medicamentos?", t("cli2.clientFinanceiroPage.qualPrevisaoDoProximoMes")].map((q) => (
                 <Button key={q} size="sm" variant="outline" disabled={aiLoading} onClick={() => void askFinance(q)}>{q}</Button>
               ))}
             </div>

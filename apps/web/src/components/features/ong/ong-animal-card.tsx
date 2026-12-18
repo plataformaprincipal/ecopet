@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import Link from "next/link";
 import { MapPin, PawPrint } from "lucide-react";
 import { SPECIES_LABELS } from "@/lib/pets/labels";
@@ -33,6 +35,7 @@ export function OngAnimalCard({
   onViewInterested,
   canManage = true,
 }: OngAnimalCardProps) {
+  const { t } = useTranslation();
   const displayStatus = listing.displayStatus as OngAnimalDisplayStatus;
   const photo = listing.photos[0];
 
@@ -84,7 +87,7 @@ export function OngAnimalCard({
             ) : null}
             {onViewInterested ? (
               <Button type="button" variant="ghost" size="sm" onClick={onViewInterested}>
-                Ver interessados
+                {t("pnl.ongAnimalCard.verInteressados")}
               </Button>
             ) : null}
           </div>

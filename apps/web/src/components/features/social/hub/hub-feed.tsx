@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +33,7 @@ const HUB_FILTERS: HubFilter[] = [
 ];
 
 export function HubFeed() {
+  const { t } = useTranslation();
   const [active, setActive] = useState<HubFilter>(HUB_FILTERS[0]);
   const [posts, setPosts] = useState<ApiSocialPost[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -59,7 +62,7 @@ export function HubFeed() {
           setCursor(data.nextCursor);
         }
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Erro ao carregar o feed.");
+        setError(e instanceof Error ? e.message : t("cli2.hubFeed.erroAoCarregarOFeed"));
       } finally {
         setLoading(false);
       }
@@ -82,13 +85,13 @@ export function HubFeed() {
   return (
     <div className="space-y-4">
       <header className="space-y-1">
-        <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">Comunidade Pet</h1>
-        <p className="text-sm text-zinc-500">Compartilhe momentos, descubra histórias e conecte-se.</p>
+        <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">{t("cli.hubFeed.comunidadePet")}</h1>
+        <p className="text-sm text-zinc-500">{t("cli.hubFeed.compartilheMomentosDescubraHistoriasE")}</p>
       </header>
 
       <PostComposer onPublished={() => load(active, true)} />
 
-      <div className="sticky top-16 z-10 -mx-1 flex gap-2 overflow-x-auto rounded-2xl bg-white/80 px-1 py-2 backdrop-blur-md dark:bg-zinc-900/70" role="tablist" aria-label="Filtros do feed">
+      <div className="sticky top-16 z-10 -mx-1 flex gap-2 overflow-x-auto rounded-2xl bg-white/80 px-1 py-2 backdrop-blur-md dark:bg-zinc-900/70" role="tablist" aria-label={t("cli.hubFeed.filtrosDoFeed")}>
         {HUB_FILTERS.map((f) => (
           <button
             key={f.id}
@@ -111,7 +114,7 @@ export function HubFeed() {
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">
           {error}
           <Button variant="outline" size="sm" className="ml-2" onClick={() => load(active, true)}>
-            Tentar novamente
+            {t("cli.hubFeed.tentarNovamente")}
           </Button>
         </div>
       ) : null}
@@ -124,8 +127,8 @@ export function HubFeed() {
       ) : posts.length === 0 ? (
         <EmptyStatePremium
           icon={Users}
-          title="Nenhuma publicação ainda"
-          description="Seja o primeiro a compartilhar um momento do seu pet com a comunidade."
+          title={t("cli.hubFeed.nenhumaPublicacaoAinda")}
+          description={t("cli.hubFeed.sejaOPrimeiroACompartilhar")}
           actionLabel="Explorar"
           actionHref="/explorar"
         />
@@ -147,7 +150,7 @@ export function HubFeed() {
           {cursor ? (
             <Button variant="outline" className="w-full rounded-xl" disabled={loading} onClick={() => load(active, false)}>
               <RefreshCw className="mr-2 h-4 w-4" aria-hidden />
-              {loading ? "Carregando..." : "Carregar mais"}
+              {loading ? t("cli2.hubFeed.carregando") : t("cli2.hubFeed.carregarMais")}
             </Button>
           ) : null}
         </div>

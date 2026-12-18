@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -10,14 +12,14 @@ export function PartnerMpConnectButton({
   oauthConfigured: boolean;
   endpoint?: string;
 }) {
+  const { t } = useTranslation();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   if (!oauthConfigured) {
     return (
       <p className="text-sm text-muted-foreground">
-        Integração de vendedor Mercado Pago ainda não está habilitada na plataforma (OAuth). O
-        status permanece desconectado até a EccoPet configurar CLIENT_ID/SECRET no servidor.
+        {t("pnl.partnerMpConnectButton.integracaoDeVendedorMercadoPago")}
       </p>
     );
   }

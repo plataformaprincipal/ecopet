@@ -24,8 +24,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const immersive = isImmersivePath(pathname);
 
+  // Enquanto a sessão carrega, páginas públicas já usam a barra pública:
+  // evita mostrar a barra lateral "Carregando" para o visitante.
   const usePublicShell =
-    isPublicMarketplacePath(pathname) && mode === "unauthenticated" && !immersive;
+    isPublicMarketplacePath(pathname) && mode !== "authenticated" && !immersive;
 
   const usePublicClientShell =
     mode === "unauthenticated" &&

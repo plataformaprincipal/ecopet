@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PetAiTimeline } from "./pet-timeline";
@@ -30,6 +32,7 @@ function ageLabel(birthDate: string | null | undefined) {
 }
 
 export function PetHealthProfilePanel({ petId }: { petId: string }) {
+  const { t } = useTranslation();
   const [tab, setTab] = useState("Visão geral");
   const [data, setData] = useState<Dossier | null>(null);
   useEffect(() => {
@@ -58,7 +61,7 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
   return (
     <section className="rounded-2xl border border-black/5 p-5 dark:border-white/10">
       <header>
-        <p className="text-xs uppercase tracking-wide text-ecopet-green">Perfil de saúde</p>
+        <p className="text-xs uppercase tracking-wide text-ecopet-green">{t("aic.healthProfile.perfilDeSaude")}</p>
         <h2 className="mt-1 text-2xl font-semibold">{pet?.name ?? "Pet"}</h2>
         <p className="text-sm text-muted-foreground">
           {[pet?.breed || pet?.species, ageLabel(pet?.birthDate)].filter(Boolean).join(" • ")}
@@ -81,8 +84,8 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
           <p>Vacinas: {data.cards.vaccines}</p>
           <p>Medicamentos: {data.cards.medications}</p>
           <p>Exames: {data.cards.exams}</p>
-          <p>Último EccoVet: {data.cards.lastVet ? new Date(data.cards.lastVet).toLocaleDateString("pt-BR") : "—"}</p>
-          <p>Último Checkup: {data.cards.lastCheckup ? new Date(data.cards.lastCheckup).toLocaleDateString("pt-BR") : "—"}</p>
+          <p>{t("aic.healthProfile.ultimoEccovet")} {data.cards.lastVet ? new Date(data.cards.lastVet).toLocaleDateString("pt-BR") : "—"}</p>
+          <p>{t("aic.healthProfile.ultimoCheckup")} {data.cards.lastCheckup ? new Date(data.cards.lastCheckup).toLocaleDateString("pt-BR") : "—"}</p>
         </div>
       )}
       {tab === "Linha do Tempo" && <PetAiTimeline petId={petId} />}
@@ -105,7 +108,7 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
               {v.name} · {new Date(v.date).toLocaleDateString("pt-BR")}
             </li>
           ))}
-          {!data?.vaccines.length && <li className="text-muted-foreground">Sem vacinas cadastradas.</li>}
+          {!data?.vaccines.length && <li className="text-muted-foreground">{t("aic.healthProfile.semVacinasCadastradas")}</li>}
         </ul>
       )}
       {tab === "Medicações" && (
@@ -115,7 +118,7 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
               {m.name} {m.dosage ? `· ${m.dosage}` : ""}
             </li>
           ))}
-          {!data?.medications.length && <li className="text-muted-foreground">Sem medicamentos cadastrados.</li>}
+          {!data?.medications.length && <li className="text-muted-foreground">{t("aic.healthProfile.semMedicamentosCadastrados")}</li>}
         </ul>
       )}
       {tab === "Exames" && (
@@ -125,7 +128,7 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
               {e.type} · {new Date(e.date).toLocaleDateString("pt-BR")}
             </li>
           ))}
-          {!data?.exams.length && <li className="text-muted-foreground">Sem exames cadastrados.</li>}
+          {!data?.exams.length && <li className="text-muted-foreground">{t("aic.healthProfile.semExamesCadastrados")}</li>}
         </ul>
       )}
       {tab === "Análises IA" && (
@@ -145,19 +148,19 @@ export function PetHealthProfilePanel({ petId }: { petId: string }) {
         </ul>
       )}
       {tab === "Nutrição" && (
-        <p className="mt-4 text-sm text-muted-foreground">Alimentação e restrições entram pelo EccoNutri AI e pelo cadastro do pet.</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t("aic.healthProfile.alimentacaoERestricoesEntramPelo")}</p>
       )}
       {tab === "Dental" && (
-        <p className="mt-4 text-sm text-muted-foreground">Análises orais confirmadas aparecem aqui após você adicioná-las ao perfil.</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t("aic.healthProfile.analisesOraisConfirmadasAparecemAqui")}</p>
       )}
       {tab === "Comportamento" && (
-        <p className="mt-4 text-sm text-muted-foreground">Registros ABC confirmados pelo tutor entram no histórico longitudinal.</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t("aic.healthProfile.registrosAbcConfirmadosPeloTutor")}</p>
       )}
       {tab === "Documentos" && (
         <p className="mt-4 text-sm">
-          Exporte o dossiê em{" "}
+          {t("aic.healthProfile.exporteODossieEm")}{" "}
           <Link href="/minha-conta/ia" className="text-ecopet-green hover:underline">
-            Meus serviços de IA
+            {t("aic.healthProfile.meusServicosDeIa")}
           </Link>
           .
         </p>

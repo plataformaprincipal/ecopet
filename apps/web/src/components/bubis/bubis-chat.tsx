@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -31,6 +33,7 @@ const CHIPS = [
 ];
 
 export function BubisChat() {
+  const { t } = useTranslation();
   const router = useRouter();
   const runtime = getCapabilityRuntime("AI_ECCOVET_TRIAGE");
   const protocol = getSpecialistProtocol("AI_ECCOVET_TRIAGE");
@@ -203,15 +206,14 @@ export function BubisChat() {
         <BubisAvatar state={interrupted ? "alert" : busy ? "typing" : "normal"} />
         <div>
           <p className="font-semibold">Bubis</p>
-          <p className="text-sm text-[var(--ep-fg-muted)]">Assistente veterinária virtual da EccoPet</p>
-          <p className="text-xs text-ecopet-green">● Online · Triagem veterinária por inteligência artificial</p>
+          <p className="text-sm text-[var(--ep-fg-muted)]">{t("fnd.bubisChat.assistenteVeterinariaVirtualDaEccopet")}</p>
+          <p className="text-xs text-ecopet-green">{t("fnd.bubisChat.onlineTriagemVeterinariaPorInteligencia")}</p>
         </div>
       </header>
 
       <div className="mt-4 flex-1 space-y-3 overflow-y-auto pb-28">
         <div className="rounded-[18px] bg-[var(--ep-bg-elevated)] p-4 text-sm leading-relaxed">
-          Olá, eu sou a Bubis, assistente veterinária virtual da EccoPet. Vou fazer uma triagem rápida para entender o que
-          está acontecendo com {petName}. Se eu identificar sinais de emergência, vou avisar imediatamente e ajudar você a
+          {t("fnd.bubisChat.olaEuSouABubis")} {petName}. Se eu identificar sinais de emergência, vou avisar imediatamente e ajudar você a
           buscar atendimento veterinário. Eu não sou médica-veterinária humana e não possuo CRMV.
         </div>
 
@@ -220,9 +222,9 @@ export function BubisChat() {
             className="w-full rounded-2xl border border-[var(--ep-border)] px-3 py-2 text-sm"
             value={petId}
             onChange={(e) => setPetId(e.target.value)}
-            aria-label="Pet"
+            aria-label={t("fnd.bubisChat.pet")}
           >
-            <option value="">Selecionar pet</option>
+            <option value="">{t("fnd.bubisChat.selecionarPet")}</option>
             {pets.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name} · {p.breed || p.species}
@@ -231,7 +233,7 @@ export function BubisChat() {
           </select>
         ) : pets ? (
           <Button asChild>
-            <Link href="/onboarding/pet?callbackUrl=%2Fmarketplace%2Femergencia">Cadastrar pet</Link>
+            <Link href="/onboarding/pet?callbackUrl=%2Fmarketplace%2Femergencia">{t("fnd.bubisChat.cadastrarPet")}</Link>
           </Button>
         ) : (
           <p className="text-sm text-[var(--ep-fg-muted)]">{petsError || "Carregando pets…"}</p>
@@ -267,14 +269,14 @@ export function BubisChat() {
         {interrupted ? (
           <div className="rounded-[18px] border border-red-300 bg-red-50 p-4 text-sm dark:border-red-900 dark:bg-red-950/40" role="alert">
             <p className="font-semibold">Atendimento urgente recomendado</p>
-            <p className="mt-1">Os sinais informados podem exigir avaliação veterinária imediata.</p>
+            <p className="mt-1">{t("fnd.bubisChat.osSinaisInformadosPodemExigir")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button onClick={() => void searchVets()}>Falar com veterinário</Button>
+              <Button onClick={() => void searchVets()}>{t("fnd.bubisChat.falarComVeterinario")}</Button>
               <Button variant="outline" onClick={() => void searchVets()}>
                 Encontrar atendimento presencial
               </Button>
               <Button variant="outline" onClick={() => void analyze()}>
-                Continuar com Bubis
+                {t("fnd.bubisChat.continuarComBubis")}
               </Button>
             </div>
           </div>
@@ -285,7 +287,7 @@ export function BubisChat() {
             <UrgencyBanner output={output} />
             <ModuleResultBody kind="triage" output={output} />
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => void searchVets()}>Falar com veterinário</Button>
+              <Button onClick={() => void searchVets()}>{t("fnd.bubisChat.falarComVeterinario")}</Button>
               <Button asChild variant="outline">
                 <Link href="/marketplace/servicos?emergency24h=true">Encontrar atendimento presencial</Link>
               </Button>
@@ -307,13 +309,13 @@ export function BubisChat() {
                 ) : null}
                 {vet.specialty ? <p className="text-xs">{vet.specialty}</p> : null}
                 {vet.openToday === true ? (
-                  <p className="mt-1 text-xs text-ecopet-green">Agenda do parceiro indica aberto hoje</p>
+                  <p className="mt-1 text-xs text-ecopet-green">{t("fnd.bubisChat.agendaDoParceiroIndicaAberto")}</p>
                 ) : null}
                 {vet.price != null ? (
                   <p className="mt-1">{vet.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
                 ) : null}
                 <Button asChild size="sm" className="mt-2">
-                  <Link href={vet.href}>Ver atendimento</Link>
+                  <Link href={vet.href}>{t("fnd.bubisChat.verAtendimento")}</Link>
                 </Button>
               </li>
             ))}
@@ -336,7 +338,7 @@ export function BubisChat() {
         <div className="sticky bottom-20 z-20 space-y-2 bg-[var(--ep-bg)]/95 pb-1 backdrop-blur-sm sm:bottom-4">
           {executionId ? (
             <Button className="w-full" loading={busy} disabled={busy || !ready} onClick={() => void analyze()}>
-              Gerar classificação de urgência
+              {t("fnd.bubisChat.gerarClassificacaoDeUrgencia")}
             </Button>
           ) : null}
           <form
@@ -351,13 +353,13 @@ export function BubisChat() {
           >
             <input
               className="min-h-11 flex-1 rounded-full border border-[var(--ep-border)] bg-[var(--ep-bg)] px-4 text-sm"
-              placeholder="Descreva o que está acontecendo agora…"
+              placeholder={t("fnd.bubisChat.descrevaOQueEstaAcontecendo")}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              aria-label="Mensagem para a Bubis"
+              aria-label={t("fnd.bubisChat.mensagemParaABubis")}
               data-testid="bubis-composer"
             />
-            <Button type="submit" aria-label="Enviar" disabled={busy}>
+            <Button type="submit" aria-label={t("fnd.bubisChat.enviar")} disabled={busy}>
               <Send className="h-4 w-4" />
             </Button>
           </form>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,6 +33,7 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 export function AdminAiFoundationPanel() {
+  const { t } = useTranslation();
   const { status, loading, error, refresh } = useAI();
   const { data: health, loading: healthLoading, run: runHealth } = useAIHealth();
   const [section, setSection] = useState<Section>("overview");
@@ -84,9 +87,9 @@ export function AdminAiFoundationPanel() {
     <div className="space-y-6 p-4 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Fundação IA</h2>
+          <h2 className="text-lg font-semibold">{t("adm.adminAiFoundationPanel.fundacaoIa")}</h2>
           <p className="text-sm text-muted-foreground">
-            Cliente singleton, health, sanitização e smoke test — sem expandir assistentes de domínio.
+            {t("adm.adminAiFoundationPanel.clienteSingletonHealthSanitizacaoE")}
           </p>
         </div>
         <Button type="button" variant="outline" onClick={() => void refresh()} disabled={loading}>
@@ -103,7 +106,7 @@ export function AdminAiFoundationPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-3">
-            Visão Geral
+            {t("adm.adminAiFoundationPanel.visaoGeral")}
             <AdminStatusBadge
               status={status?.configured ? "READY" : "NOT_CONFIGURED"}
             />
@@ -142,7 +145,7 @@ export function AdminAiFoundationPanel() {
             {!loading && status ? (
               <ul className="list-inside list-disc space-y-1">
                 <li>Configurado: {status.configured ? "sim" : "não"}</li>
-                <li>Modelo padrão: {status.defaultModel}</li>
+                <li>{t("adm.adminAiFoundationPanel.modeloPadrao")} {status.defaultModel}</li>
                 <li>Project: {status.projectIdMasked ?? "não definido"}</li>
               </ul>
             ) : null}
@@ -158,7 +161,7 @@ export function AdminAiFoundationPanel() {
               {health ? <AdminStatusBadge status={health.status} /> : null}
             </CardTitle>
             <CardDescription>
-              Latência: {health?.latencyMs ?? "—"} ms
+              {t("adm.adminAiFoundationPanel.latencia")} {health?.latencyMs ?? "—"} ms
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -190,19 +193,18 @@ export function AdminAiFoundationPanel() {
           <CardHeader>
             <CardTitle>{section === "models" ? "Modelos" : "Configuração"}</CardTitle>
             <CardDescription>
-              Fonte: env (`OPENAI_MODEL`, embeddings, timeout, retries). Sem edição de secrets no
-              painel.
+              {t("adm.adminAiFoundationPanel.fonteEnvOpenaiModelEmbeddings")}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground space-y-2">
             <p>Modelo: {status?.defaultModel ?? "—"}</p>
             <p>
-              Catálogo completo e agents:{" "}
+              {t("adm.adminAiFoundationPanel.catalogoCompletoEAgents")}{" "}
               <a className="underline" href="/admin/ai/models">
                 /admin/ai/models
               </a>
             </p>
-            <p className="text-xs">OPENAI_API_KEY / PROJECT_ID só via Vercel / .env.</p>
+            <p className="text-xs">{t("adm.adminAiFoundationPanel.openaiApiKeyProjectId")}</p>
           </CardContent>
         </Card>
       ) : null}
@@ -210,7 +212,7 @@ export function AdminAiFoundationPanel() {
       {section === "diagnostics" ? (
         <Card>
           <CardHeader>
-            <CardTitle>Diagnóstico</CardTitle>
+            <CardTitle>{t("adm.adminAiFoundationPanel.diagnostico")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
             <p className="text-red-600">{diagnostics?.errors?.join(" · ") || "Sem erros"}</p>
@@ -232,7 +234,7 @@ export function AdminAiFoundationPanel() {
             <CardTitle>{section === "logs" ? "Logs" : "Uso"}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Ver painéis existentes:{" "}
+            {t("adm.adminAiFoundationPanel.verPaineisExistentes")}{" "}
             <a className="underline" href="/admin/ai/logs">
               Logs
             </a>{" "}
@@ -240,7 +242,7 @@ export function AdminAiFoundationPanel() {
             <a className="underline" href="/admin/ai/costs">
               Custos / uso
             </a>
-            . Fundação não duplica warehouse de prompts.
+            {t("adm.adminAiFoundationPanel.fundacaoNaoDuplicaWarehouseDe")}
           </CardContent>
         </Card>
       ) : null}
@@ -250,7 +252,7 @@ export function AdminAiFoundationPanel() {
           <CardHeader>
             <CardTitle>Teste controlado</CardTitle>
             <CardDescription>
-              Chamada mínima (`max_tokens=8`, resposta “OK”). Rate limit aplicado.
+              {t("adm.adminAiFoundationPanel.chamadaMinimaMaxTokens8")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">

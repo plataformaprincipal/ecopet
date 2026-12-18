@@ -1,4 +1,11 @@
-import { AI_COMMERCE_SKUS, canonicalAiCommerceSku, type AiCommerceSku } from "./flags";
+import {
+  AI_COMMERCE_SKUS,
+  AI_FREE_MONTHLY_USES,
+  AI_PLAN_MONTHLY_USES,
+  AI_PLAN_SKU,
+  canonicalAiCommerceSku,
+  type AiCommerceSku,
+} from "./flags";
 import { getSpecialistProtocol } from "./specialist-protocols";
 
 export type AiBillingType = "ONE_TIME" | "SUBSCRIPTION" | "ACTIVATION";
@@ -562,8 +569,60 @@ export const AI_STORE_FILTERS = [
   "Documentos",
 ] as const;
 
+/**
+ * Plano único EccoPet AI (dez/2026): libera as 13 ferramentas para todos os pets da conta,
+ * com franquia de usos por 30 dias. Fica fora de AI_COMMERCE_PRODUCTS (a vitrine das 13 ferramentas).
+ */
+export const AI_PLAN_PRODUCT: AiCommerceProductDef = {
+  sku: AI_PLAN_SKU as unknown as AiCommerceSku,
+  slug: "plano" as AiCommerceProductDef["slug"],
+  name: "Plano EccoPet AI",
+  tag: "Todas as ferramentas",
+  category: "Plano",
+  group: "acompanhamento",
+  filters: ["Todos"],
+  shortDescription: `As 13 ferramentas da EccoPet AI para todos os seus pets, com até ${AI_PLAN_MONTHLY_USES} usos a cada 30 dias.`,
+  ctaLabel: "Usar ferramentas",
+  longDescription:
+    "Um plano só para avaliação, triagem, exames, nutrição, peso, comportamento, vacinas, medicamentos, checkup e documentos. Resultados orientativos; não substitui o veterinário.",
+  capabilityId: "eccopet.plan",
+  promptVersion: "plan-v1",
+  billingType: "SUBSCRIPTION",
+  usageLimit: AI_PLAN_MONTHLY_USES,
+  unitLabel: "plano de 30 dias",
+  included: [
+    "As 13 ferramentas da EccoPet AI",
+    `Até ${AI_PLAN_MONTHLY_USES} usos a cada 30 dias, somando todas as ferramentas`,
+    "Vale para todos os pets da conta",
+    "Relatórios em PDF e histórico no pet",
+    "Sem renovação automática: você decide se renova",
+  ],
+  avgFillMinutes: null,
+  maxImages: null,
+  maxFiles: null,
+  hasWorkbook: false,
+  href: "/eccopet/plano",
+  workspaceHref: () => "/eccopet",
+  reportTitle: "Plano EccoPet AI",
+  faqs: [
+    { q: "O que está incluído?", a: `As 13 ferramentas, com até ${AI_PLAN_MONTHLY_USES} usos a cada 30 dias, para todos os pets da conta.` },
+    { q: "Renova sozinho?", a: "Não. O plano vale 30 dias e você decide se compra de novo." },
+    { q: "E se eu não assinar?", a: `Todo tutor com conta tem ${AI_FREE_MONTHLY_USES} usos grátis por mês. Também dá para comprar ferramentas avulsas.` },
+    { q: "Substitui o veterinário?", a: "Não. Os resultados são orientativos. Em sinais de alerta, procure atendimento." },
+  ],
+  forWhom: ["Quem acompanha a saúde do pet todo mês", "Quem tem mais de um pet", "Quem usa várias ferramentas"],
+  howItWorks: ["Assine o plano", "Escolha a ferramenta e o pet", "Use até a franquia do período"],
+  limitations: ["Não diagnostica", "Não prescreve", "Não substitui emergência"],
+  exampleResult: "Acesso às 13 ferramentas durante 30 dias.",
+  workspaceKind: "assessment",
+  priceSource: "DOCUMENT",
+  priceReference: "AI-PLAN-2026-12",
+  sourceSection: "Decisão do dono (dez/2026): plano único R$ 29,90",
+};
+
 export function getProductDefBySku(sku: string): AiCommerceProductDef | undefined {
   const canonical = canonicalAiCommerceSku(sku);
+  if (canonical === AI_PLAN_SKU) return AI_PLAN_PRODUCT;
   return AI_COMMERCE_PRODUCTS.find((p) => p.sku === canonical);
 }
 

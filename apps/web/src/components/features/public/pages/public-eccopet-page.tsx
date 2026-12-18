@@ -1,11 +1,14 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Sparkles } from "lucide-react";
 import { AIToolCard } from "../ai-tool-card";
 import { ECCOPET_AI_DISCLAIMER, ECCOPET_TOOLS } from "@/lib/public/eccopet-tools";
 
 export function PublicEccoPetPage() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   return (
@@ -18,11 +21,10 @@ export function PublicEccoPetPage() {
             EccoPet · IA
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
-            Inteligência para cuidar melhor do seu pet
+            {t("fnd.publicEccopetPage.inteligenciaParaCuidarMelhorDo")}
           </h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Consulte produtos, serviços, adoções e organize a rotina do seu pet conversando com a
-            EccoPet AI — com transparência e responsabilidade.
+            {t("fnd.publicEccopetPage.consulteProdutosServicosAdocoesE")}
           </p>
         </div>
       </header>

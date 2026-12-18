@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import { FileText, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,7 @@ function fmt(iso: string | null) {
 }
 
 export function ClientDocumentsPage() {
+  const { t } = useTranslation();
   const [docs, setDocs] = useState<PetDoc[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -60,10 +63,10 @@ export function ClientDocumentsPage() {
   if (error) {
     return (
       <div className="space-y-4">
-        <ClientPageHeader title="Documentos" description="Documentos dos seus pets." />
+        <ClientPageHeader title="Documentos" description={t("cli.clientDocumentsPage.documentosDosSeusPets")} />
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30" role="alert">
           {error}
-          <Button variant="outline" size="sm" className="ml-3" onClick={load}>Tentar novamente</Button>
+          <Button variant="outline" size="sm" className="ml-3" onClick={load}>{t("cli.clientDocumentsPage.tentarNovamente")}</Button>
         </div>
       </div>
     );
@@ -73,14 +76,14 @@ export function ClientDocumentsPage() {
     <div className="space-y-6">
       <ClientPageHeader
         title="Documentos"
-        description="Carteira de vacinação, exames, receitas, laudos e comprovantes."
+        description={t("cli.clientDocumentsPage.carteiraDeVacinacaoExamesReceitas")}
       />
 
       {docs.length === 0 ? (
         <ClientEmptyState
           icon={FileText}
-          title="Nenhum documento"
-          description="Os documentos adicionados aos seus pets aparecerão aqui."
+          title={t("cli.clientDocumentsPage.nenhumDocumento")}
+          description={t("cli.clientDocumentsPage.osDocumentosAdicionadosAosSeus")}
           actionLabel="Ver meus pets"
           actionHref="/cliente/pets"
         />
@@ -91,7 +94,7 @@ export function ClientDocumentsPage() {
               <tr>
                 <th className="px-4 py-3">Documento</th>
                 <th className="px-4 py-3">Tipo</th>
-                <th className="px-4 py-3">Pet</th>
+                <th className="px-4 py-3">{t("cli.clientDocumentsPage.pet")}</th>
                 <th className="px-4 py-3">Data</th>
                 <th className="px-4 py-3"></th>
               </tr>
@@ -110,7 +113,7 @@ export function ClientDocumentsPage() {
                   <td className="px-4 py-3 text-right">
                     {d.url ? (
                       <Link href={d.url} target="_blank" className="inline-flex items-center gap-1 text-emerald-700 hover:underline dark:text-emerald-400">
-                        Abrir <ExternalLink className="h-3.5 w-3.5" />
+                        {t("cli.clientDocumentsPage.abrir")} <ExternalLink className="h-3.5 w-3.5" />
                       </Link>
                     ) : (
                       <span className="text-zinc-400">—</span>

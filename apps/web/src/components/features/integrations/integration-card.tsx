@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useState } from "react";
 import { Plug, Settings, FileText, Link2, Unlink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ interface IntegrationCardProps {
 }
 
 export function IntegrationCard({ integration }: IntegrationCardProps) {
+  const { t } = useTranslation();
   const [showConfig, setShowConfig] = useState(false);
   const categoryLabel = INTEGRATION_CATEGORIES.find((c) => c.id === integration.category)?.label ?? integration.category;
 
@@ -49,7 +52,7 @@ export function IntegrationCard({ integration }: IntegrationCardProps) {
         {integration.syncedData.length > 0 && (
           <p className="mt-2 caption-text">Dados: {integration.syncedData.join(", ")}</p>
         )}
-        <p className="caption-text">Responsável: {integration.responsible}</p>
+        <p className="caption-text">{t("pnl.integrationCard.responsavel")} {integration.responsible}</p>
 
         <div className="mt-4 flex flex-wrap gap-2 border-t border-ecopet-gray/10 pt-3 dark:border-white/10">
           {integration.status === "connected" ? (

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useRef, useState } from "react";
 import { EcoPetAIButton } from "@/components/features/ai/ecopet-ai-button";
 import { AIPrivacyNotice } from "@/components/features/ai/ai-privacy-notice";
@@ -20,7 +22,9 @@ type Props = {
   onConversationId?: (id: string) => void;
 };
 
-export function EcoPetAIChat({ locale = "pt-BR", petId, conversationId, onConversationId }: Props) {
+export function EcoPetAIChat({ locale: localeProp, petId, conversationId, onConversationId }: Props) {
+  const { t, locale: uiLocale } = useTranslation();
+  const locale = localeProp ?? uiLocale;
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -107,7 +111,7 @@ export function EcoPetAIChat({ locale = "pt-BR", petId, conversationId, onConver
         aria-relevant="additions"
       >
         {messages.length === 0 && !loading && !unavailable && (
-          <p className="text-sm text-muted-foreground">Envie uma mensagem para começar.</p>
+          <p className="text-sm text-muted-foreground">{t("fnd.ecopetAiChat.envieUmaMensagemParaComecar")}</p>
         )}
         {messages.map((m) => (
           <div
@@ -149,14 +153,14 @@ export function EcoPetAIChat({ locale = "pt-BR", petId, conversationId, onConver
         {loading ? (
           <EcoPetAIButton
             onClick={() => abortRef.current?.abort()}
-            label="Cancelar"
+            label={t("etc.ecopetAiChat.cancelar")}
             className="rounded-xl bg-muted px-3 py-2 text-sm text-foreground"
           >
-            Cancelar
+            {t("fnd.ecopetAiChat.cancelar")}
           </EcoPetAIButton>
         ) : (
           <EcoPetAIButton onClick={() => void send()} disabled={!input.trim() || unavailable}>
-            Enviar
+            {t("fnd.ecopetAiChat.enviar")}
           </EcoPetAIButton>
         )}
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import { Bot, Sparkles, RefreshCw, TrendingUp, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +22,7 @@ interface AdvisoryHubProps {
 }
 
 export function AdvisoryHub({ variant }: AdvisoryHubProps) {
+  const { t } = useTranslation();
   const [dashboard, setDashboard] = useState<AdvisoryDashboard | null>(null);
   const [marketplace, setMarketplace] = useState<{ id: string; name: string; category: string; price: number }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,7 +63,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
   useEffect(() => { load(); }, []);
 
   if (loading) {
-    return <div className="rounded-[16px] border p-8 text-center text-sm text-ecopet-gray">Carregando {title}...</div>;
+    return <div className="rounded-[16px] border p-8 text-center text-sm text-ecopet-gray">{t("etc.advisoryHub.carregando")} {title}...</div>;
   }
 
   if (error) {
@@ -68,7 +71,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
       <Card>
         <CardContent className="p-6">
           <p className="text-sm text-red-500">{error}</p>
-          <p className="caption-text mt-2">Este módulo é exclusivo para perfis de Parceiro e ONG com assinatura ativa.</p>
+          <p className="caption-text mt-2">{t("etc.advisoryHub.esteModuloEExclusivoPara")}</p>
         </CardContent>
       </Card>
     );
@@ -81,7 +84,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-xl font-bold text-ecopet-green">{title}</h2>
-          <p className="caption-text">IA · IoT · Robôs · Analytics · Dashboards</p>
+          <p className="caption-text">{t("etc.advisoryHub.iaIotRobosAnalyticsDashboards")}</p>
         </div>
         <Button onClick={handleGenerate} disabled={generating} className="gap-2">
           <Sparkles className="h-4 w-4" />
@@ -101,7 +104,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Bot className="h-5 w-5" />Central de Robôs de Assessoria</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Bot className="h-5 w-5" />{t("etc.advisoryHub.centralDeRobosDeAssessoria")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -131,7 +134,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
           description: i.description,
           priority: i.priority as "high" | "medium" | "low",
         }))}
-        title="IA da Assessoria"
+        title={t("etc.advisoryHub.iaDaAssessoria")}
         subtitle="Problemas detectados, melhorias e planos de ação"
       />
 
@@ -156,8 +159,7 @@ export function AdvisoryHub({ variant }: AdvisoryHubProps) {
         <CardContent className="flex items-start gap-3 p-4">
           <AlertTriangle className="h-5 w-5 shrink-0 text-ecopet-yellow" />
           <p className="text-sm text-ecopet-gray">
-            Monitoramento IoT, robôs físicos e drones integram-se via módulo de Integrações.
-            A assessoria consolida dados operacionais, financeiros e de qualidade em tempo real.
+            {t("etc.advisoryHub.monitoramentoIotRobosFisicosE")}
           </p>
         </CardContent>
       </Card>

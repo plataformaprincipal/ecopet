@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -24,6 +26,7 @@ import type { AgroDashboardStats, AiAgroRecommendation, AgroAlert, AgroRobot, Ag
 import { formatAgroCurrency, formatHa } from "@/lib/agro/config";
 
 export function AgroHomeContent() {
+  const { t } = useTranslation();
   const setAiChatOpen = useAgroStore((s) => s.setAiChatOpen);
   const [stats, setStats] = useState<AgroDashboardStats | null>(null);
   const [recs, setRecs] = useState<AiAgroRecommendation[]>([]);
@@ -41,15 +44,15 @@ export function AgroHomeContent() {
         <div className="relative z-10 max-w-2xl">
           <p className="text-sm font-semibold text-ecopet-yellow">EccoPet Agro Inteligente</p>
           <h1 className="mt-2 font-display text-2xl font-bold lg:text-4xl">
-            Agricultura de precisão com IA, IoT, robôs e drones
+            {t("etc.agroDashboardContent.agriculturaDePrecisaoComIa")}
           </h1>
           <p className="mt-3 text-sm text-white/80">
-            Plataforma integrada de monitoramento, automação, análise preditiva e gestão produtiva — conectada ao ecossistema EccoPet.
+            {t("etc.agroDashboardContent.plataformaIntegradaDeMonitoramentoAutomacao")}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Link href="/agro/dashboard"><Button variant="secondary">Abrir Dashboard</Button></Link>
+            <Link href="/agro/dashboard"><Button variant="secondary">{t("etc.agroDashboardContent.abrirDashboard")}</Button></Link>
             <Button variant="outline" className="border-white/30 text-white hover:bg-white/10" onClick={() => setAiChatOpen(true)}>
-              <Sparkles className="h-4 w-4" /> Perguntar à IA Agro
+              <Sparkles className="h-4 w-4" /> {t("etc.agroDashboardContent.perguntarAIaAgro")}
             </Button>
           </div>
         </div>
@@ -59,9 +62,9 @@ export function AgroHomeContent() {
       {stats && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <AgroStatCard label="Fazendas" value={stats.farmsCount} icon={MapPin} />
-          <AgroStatCard label="Área monitorada" value={formatHa(stats.monitoredAreaHa)} icon={Radio} />
+          <AgroStatCard label={t("etc.agroDashboardContent.areaMonitorada")} value={formatHa(stats.monitoredAreaHa)} icon={Radio} />
           <AgroStatCard label="Sensores online" value={stats.sensorsOnline} icon={Cpu} trend="De 8 total" />
-          <AgroStatCard label="Robôs ativos" value={stats.robotsActive} icon={Bot} />
+          <AgroStatCard label={t("etc.agroDashboardContent.robosAtivos")} value={stats.robotsActive} icon={Bot} />
           <AgroStatCard label="Alertas críticos" value={stats.criticalAlerts} icon={AlertTriangle} variant="critical" />
         </div>
       )}
@@ -95,6 +98,7 @@ export function AgroHomeContent() {
 }
 
 export function AgroDashboardContent() {
+  const { t } = useTranslation();
   const [stats, setStats] = useState<AgroDashboardStats | null>(null);
   const [recs, setRecs] = useState<AiAgroRecommendation[]>([]);
   const [alerts, setAlerts] = useState<AgroAlert[]>([]);
@@ -118,15 +122,15 @@ export function AgroDashboardContent() {
     <div className="space-y-8">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <AgroStatCard label="Fazendas cadastradas" value={stats.farmsCount} icon={MapPin} />
-        <AgroStatCard label="Área monitorada" value={formatHa(stats.monitoredAreaHa)} icon={Radio} />
-        <AgroStatCard label="Produção estimada" value={`${(stats.estimatedProduction / 1000).toFixed(1)}k t`} icon={TrendingUp} trend="+8% vs safra anterior" variant="success" />
+        <AgroStatCard label={t("etc.agroDashboardContent.areaMonitorada")} value={formatHa(stats.monitoredAreaHa)} icon={Radio} />
+        <AgroStatCard label={t("etc.agroDashboardContent.producaoEstimada")} value={`${(stats.estimatedProduction / 1000).toFixed(1)}k t`} icon={TrendingUp} trend="+8% vs safra anterior" variant="success" />
         <AgroStatCard label="Sensores online" value={`${stats.sensorsOnline}/8`} icon={Cpu} />
-        <AgroStatCard label="Robôs ativos" value={stats.robotsActive} icon={Bot} />
+        <AgroStatCard label={t("etc.agroDashboardContent.robosAtivos")} value={stats.robotsActive} icon={Bot} />
         <AgroStatCard label="Drones ativos" value={stats.dronesActive} icon={Plane} />
         <AgroStatCard label="Alertas críticos" value={stats.criticalAlerts} icon={AlertTriangle} variant="critical" />
-        <AgroStatCard label="Eficiência operacional" value={`${stats.operationalEfficiency}%`} icon={Zap} variant="success" />
+        <AgroStatCard label={t("etc.agroDashboardContent.eficienciaOperacional")} value={`${stats.operationalEfficiency}%`} icon={Zap} variant="success" />
         <AgroStatCard label="Custo/hectare" value={formatAgroCurrency(stats.costPerHectare)} icon={DollarSign} />
-        <AgroStatCard label="Previsão safra" value={`${stats.harvestForecast.toLocaleString()} sc`} icon={Wheat} />
+        <AgroStatCard label={t("etc.agroDashboardContent.previsaoSafra")} value={`${stats.harvestForecast.toLocaleString()} sc`} icon={Wheat} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -135,24 +139,24 @@ export function AgroDashboardContent() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <ProductionChartMock title="Produtividade por mês (sc/ha)" />
+        <ProductionChartMock title={t("etc.agroDashboardContent.produtividadePorMesScHa")} />
         <ProductionChartMock title="Custo por hectare (R$)" />
       </div>
 
       <AIRecommendationPanel recommendations={recs} />
 
       <section>
-        <h2 className="mb-4 font-display text-lg font-bold">Alertas críticos</h2>
+        <h2 className="mb-4 font-display text-lg font-bold">{t("etc.agroDashboardContent.alertasCriticos")}</h2>
         <AlertCenter alerts={alerts.filter(a => a.priority === "critical" || a.priority === "high").slice(0, 4)} compact />
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section>
-          <h2 className="mb-4 font-semibold">Robôs em operação</h2>
+          <h2 className="mb-4 font-semibold">{t("etc.agroDashboardContent.robosEmOperacao")}</h2>
           <div className="space-y-3">{robots.filter(r => r.status === "active").slice(0, 2).map(r => <RobotCard key={r.id} robot={r} />)}</div>
         </section>
         <section>
-          <h2 className="mb-4 font-semibold">Drones em voo</h2>
+          <h2 className="mb-4 font-semibold">{t("etc.agroDashboardContent.dronesEmVoo")}</h2>
           <div className="space-y-3">{drones.filter(d => d.status === "flying").map(d => <DroneCard key={d.id} drone={d} />)}</div>
         </section>
       </div>

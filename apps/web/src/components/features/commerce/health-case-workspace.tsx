@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,7 @@ type CaseRow = {
 type Pro = { userId: string; name: string; crmv: string; crmvState: string | null };
 
 export function HealthCaseWorkspace({ skuDefault }: { skuDefault?: string }) {
+  const { t } = useTranslation();
   const [cases, setCases] = useState<CaseRow[]>([]);
   const [pets, setPets] = useState<Array<{ id: string; name: string }>>([]);
   const [pros, setPros] = useState<Pro[]>([]);
@@ -117,16 +120,16 @@ export function HealthCaseWorkspace({ skuDefault }: { skuDefault?: string }) {
     <section className="space-y-4" data-testid="health-case-workspace">
       <Card>
         <CardHeader>
-          <CardTitle>Abrir caso clínico</CardTitle>
+          <CardTitle>{t("fnd.healthCaseWorkspace.abrirCasoClinico")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            A IA organiza dados. Laudo/atestado final exige veterinário com CRMV. Teleconsulta habilitada permanece PARTNER_REQUIRED até haver profissional cadastrado.
+            {t("fnd.healthCaseWorkspace.aIaOrganizaDadosLaudo")}
           </p>
           <label className="block text-sm">
-            Pet
+            {t("fnd.healthCaseWorkspace.pet")}
             <select className="mt-1 w-full rounded-md border bg-background p-2" value={petId} onChange={(e) => setPetId(e.target.value)}>
-              <option value="">Selecione</option>
+              <option value="">{t("fnd.healthCaseWorkspace.selecione")}</option>
               {pets.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}
@@ -147,15 +150,15 @@ export function HealthCaseWorkspace({ skuDefault }: { skuDefault?: string }) {
           <textarea
             className="w-full rounded-md border bg-background p-2 text-sm"
             rows={3}
-            placeholder="Sintomas, exames já feitos, dúvidas"
+            placeholder={t("fnd.healthCaseWorkspace.sintomasExamesJaFeitosDuvidas")}
             value={intake}
             onChange={(e) => setIntake(e.target.value)}
           />
           <Button onClick={() => void openCase()} disabled={busy}>
-            Abrir caso
+            {t("fnd.healthCaseWorkspace.abrirCaso")}
           </Button>
           {pros.length === 0 ? (
-            <p className="text-xs text-muted-foreground">Nenhum veterinário com CRMV cadastrado. Agendamento e teleconsulta habilitada continuam PARTNER_REQUIRED.</p>
+            <p className="text-xs text-muted-foreground">{t("fnd.healthCaseWorkspace.nenhumVeterinarioComCrmvCadastrado")}</p>
           ) : (
             <p className="text-xs text-muted-foreground">{pros.length} profissional(is) habilitado(s) disponível(is).</p>
           )}
@@ -177,7 +180,7 @@ export function HealthCaseWorkspace({ skuDefault }: { skuDefault?: string }) {
                 Rascunho IA
               </Button>
               <label className="inline-flex cursor-pointer items-center rounded-md border px-3 py-2 text-sm">
-                Enviar exame
+                {t("fnd.healthCaseWorkspace.enviarExame")}
                 <input
                   type="file"
                   className="hidden"
@@ -221,7 +224,7 @@ export function HealthCaseWorkspace({ skuDefault }: { skuDefault?: string }) {
               ))}
             </ul>
             <Link className="underline" href={`/dashboard/client/pets`}>
-              Ver Health Profile do pet
+              {t("fnd.healthCaseWorkspace.verHealthProfileDoPet")}
             </Link>
           </CardContent>
         </Card>

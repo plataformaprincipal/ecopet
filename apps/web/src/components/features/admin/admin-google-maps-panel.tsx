@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "@/providers/i18n-provider";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -35,6 +37,7 @@ type Diag = {
 };
 
 export function AdminGoogleMapsPanel() {
+  const { t } = useTranslation();
   const [data, setData] = useState<Diag | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -67,7 +70,7 @@ export function AdminGoogleMapsPanel() {
     <div className="space-y-6 p-4 md:p-6">
       <AdminPageHeader
         title="Google Maps Platform"
-        description="Diagnóstico sanitizado — sem disparar chamadas pagas ao abrir o painel."
+        description={t("adm.adminGoogleMapsPanel.diagnosticoSanitizadoSemDispararChamadas")}
         breadcrumbs={[
           { label: "Admin", href: "/admin" },
           { label: "Integrações", href: "/admin/integracoes" },
@@ -79,10 +82,10 @@ export function AdminGoogleMapsPanel() {
             Atualizar
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/localizacoes">Localizações</Link>
+            <Link href="/admin/localizacoes">{t("adm.adminGoogleMapsPanel.localizacoes")}</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/admin/integracoes">Voltar</Link>
+            <Link href="/admin/integracoes">{t("adm.adminGoogleMapsPanel.voltar")}</Link>
           </Button>
         </div>
       </AdminPageHeader>
@@ -93,7 +96,7 @@ export function AdminGoogleMapsPanel() {
         </p>
       ) : null}
 
-      {loading && !data ? <p className="text-sm text-muted-foreground">Carregando…</p> : null}
+      {loading && !data ? <p className="text-sm text-muted-foreground">{t("adm.adminGoogleMapsPanel.carregando")}</p> : null}
 
       {data ? (
         <>
@@ -106,7 +109,7 @@ export function AdminGoogleMapsPanel() {
               <AdminStatusBadge status={data.status.status} />
             </CardHeader>
             <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
-              <p>Chave pública (NEXT_PUBLIC): {data.status.publicKeyConfigured ? "sim" : "não"}</p>
+              <p>{t("adm.adminGoogleMapsPanel.chavePublicaNextPublic")} {data.status.publicKeyConfigured ? "sim" : "não"}</p>
               <p>Chave servidor: {data.status.serverKeyConfigured ? "sim" : "não"}</p>
               <p>Ambiente: {data.status.environment}</p>
               <p>APIs esperadas: {data.status.expectedApis.join(", ")}</p>
@@ -115,17 +118,17 @@ export function AdminGoogleMapsPanel() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Métricas (7 dias)</CardTitle>
+              <CardTitle>{t("adm.adminGoogleMapsPanel.metricas7Dias")}</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm sm:grid-cols-3">
               <p>Uso: {data.metrics.usageLast7d}</p>
               <p>Falhas: {data.metrics.failuresLast7d}</p>
-              <p>Último erro: {data.metrics.lastErrorCode ?? "—"}</p>
-              <p>Endereços com coords: {data.metrics.addressesWithCoords}</p>
-              <p>Endereços sem coords: {data.metrics.addressesPending}</p>
-              <p>Parceiros com coords: {data.metrics.partnersWithCoords}</p>
-              <p>Parceiros aprovados sem coords: {data.metrics.partnersPendingApproved}</p>
-              <p>ONGs com coords: {data.metrics.ongsWithCoords}</p>
+              <p>{t("adm.adminGoogleMapsPanel.ultimoErro")} {data.metrics.lastErrorCode ?? "—"}</p>
+              <p>{t("adm.adminGoogleMapsPanel.enderecosComCoords")} {data.metrics.addressesWithCoords}</p>
+              <p>{t("adm.adminGoogleMapsPanel.enderecosSemCoords")} {data.metrics.addressesPending}</p>
+              <p>{t("adm.adminGoogleMapsPanel.parceirosComCoords")} {data.metrics.partnersWithCoords}</p>
+              <p>{t("adm.adminGoogleMapsPanel.parceirosAprovadosSemCoords")} {data.metrics.partnersPendingApproved}</p>
+              <p>{t("adm.adminGoogleMapsPanel.ongsComCoords")} {data.metrics.ongsWithCoords}</p>
               <p>ONGs aprovadas sem coords: {data.metrics.ongsPendingApproved}</p>
             </CardContent>
           </Card>
