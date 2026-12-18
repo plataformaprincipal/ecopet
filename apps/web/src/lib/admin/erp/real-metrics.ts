@@ -73,7 +73,15 @@ export async function activeAiModels(): Promise<number> {
 export async function expensesInPeriod(p: Period): Promise<number> {
   const [tx, payables] = await Promise.all([
     prisma.financialTransaction.aggregate({ where: { type: "EXPENSE", createdAt: range(p) }, _sum: { amount: true } }),
-    prisma.payable.aggregate({ where: { status: "PAID", dueDate: range(p) }, _sum: { amount: true } }),
+    // Contas pagas (e estornos de contas pagas, com valor negativo) pela data da baixa.
+    prisma.payable.findMany({
+      where: { status: { in: ["PAID", "REVERSED", "REVERSAL"] }, OR: [{ settledAt: range(p) }, { settledAt: null, dueDate: range(p) }] },
+      select: { amount: true, amountCents: true, settledAmountCents: true },
+    }),
   ]);
-  return Math.round(((tx._sum.amount ?? 0) + (payables._sum.amount ?? 0)) * 100) / 100;
+  const payableCents = payables.reduce(
+    (s, r) => s + (r.settledAmountCents ?? r.amountCents ?? Math.round(r.amount * 100)),
+    0
+  );
+  return Math.round((tx._sum.amount ?? 0) * 100 + payableCents) / 100;
 }

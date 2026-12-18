@@ -7002,7 +7002,8 @@
       "executarConciliacao": "Run reconciliation",
       "conciliacaoFinanceira": "Financial reconciliation",
       "comparaPedidosPagamentosEccopetCom": "Compares EccoPet orders/payments with records and finds discrepancies.",
-      "orderidOuPaymentid": "orderId or paymentId"
+      "orderidOuPaymentid": "orderId or paymentId",
+      "contasPagarReceber": "Payables and receivables"
     }
   },
   "local": {
@@ -7324,6 +7325,79 @@
       "apply": "Apply table price",
       "reasonHint": "Write the reason (at least 10 characters) in the reason field above. It is kept in history and audit.",
       "activeVersion": "active"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Accounts payable and receivable",
+      "description": "Real entries stored in the database. Amounts cannot be edited after entry: open items can be canceled and settled items can only be undone by a reversal entry. Everything is audited.",
+      "payable": "Payable",
+      "receivable": "Receivable",
+      "openTotal": "Open",
+      "overdue": "Overdue",
+      "settledMonth": "Settled this month (net of reversals)",
+      "new": "New entry",
+      "descriptionField": "Description",
+      "amount": "Amount (R$)",
+      "dueDate": "Due date",
+      "competence": "Accrual date",
+      "category": "Category",
+      "costCenter": "Cost center",
+      "none": "None",
+      "counterpartyPayable": "Vendor",
+      "counterpartyReceivable": "Payer",
+      "documentRef": "Document / invoice",
+      "attachmentUrl": "Receipt link",
+      "notes": "Notes",
+      "save": "Save entry",
+      "status": "Status",
+      "actions": "Actions",
+      "empty": "No entries yet.",
+      "settle": "Settle",
+      "cancel": "Cancel",
+      "reverse": "Reverse",
+      "paymentMethodPrompt": "Payment method (Pix, bank slip, card, transfer…)",
+      "reasonPrompt": "Reason (at least 10 characters). It is recorded in the audit log.",
+      "error": "Could not complete: {code}",
+      "filterAll": "All",
+      "st": {
+        "OPEN": "Open",
+        "PAID": "Paid",
+        "RECEIVED": "Received",
+        "CANCELED": "Canceled",
+        "REVERSED": "Reversed",
+        "REVERSAL": "Reversal entry"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "IT infrastructure",
+        "IA_E_APIS": "AI and APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Payroll",
+        "SERVICOS_PROFISSIONAIS": "Professional services",
+        "IMPOSTOS": "Taxes",
+        "TARIFAS_PAGAMENTO": "Payment fees",
+        "REPASSE_PARCEIRO": "Partner payout",
+        "ESTORNO_CLIENTE": "Customer refund",
+        "COMISSAO": "Commission",
+        "VENDA_PROPRIA": "Own sale",
+        "ASSINATURA": "Subscription",
+        "PUBLICIDADE": "Advertising",
+        "REEMBOLSO": "Reimbursement",
+        "OUTROS": "Other"
+      },
+      "back": "← Back to Finance"
+    },
+    "cc": {
+      "title": "Cost centers",
+      "code": "Code",
+      "name": "Name",
+      "department": "Department",
+      "add": "Add",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "hint": "Cost centers are never deleted, only deactivated, so older entries keep their reference."
     }
   }
 }

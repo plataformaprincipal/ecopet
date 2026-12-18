@@ -14,6 +14,10 @@ export default function AdminPage() {
           <T k="adm.page.conciliacao" />
         </Link>
         {" · "}
+        <Link href="/admin/financeiro/contas" className="underline">
+          <T k="adm.page.contasPagarReceber" />
+        </Link>
+        {" · "}
         <Link href="/api/admin/financeiro/alerts" className="underline">
           Alertas financeiros
         </Link>

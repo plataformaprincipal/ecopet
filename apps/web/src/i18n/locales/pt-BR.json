@@ -7001,7 +7001,8 @@
       "executarConciliacao": "Executar conciliação",
       "conciliacaoFinanceira": "Conciliação financeira",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagamentos EccoPet com registros e detecta divergências.",
-      "orderidOuPaymentid": "orderId ou paymentId"
+      "orderidOuPaymentid": "orderId ou paymentId",
+      "contasPagarReceber": "Contas a pagar e a receber"
     }
   },
   "local": {
@@ -7323,6 +7324,79 @@
       "apply": "Aplicar preço da tabela",
       "reasonHint": "Escreva o motivo (mínimo 10 caracteres) no campo de motivo acima. Fica no histórico e na auditoria.",
       "activeVersion": "vigente"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Contas a pagar e a receber",
+      "description": "Lançamentos reais gravados no banco. Valor não é editável depois de lançado: conta em aberto pode ser cancelada e conta baixada só sai por estorno (lançamento reverso). Tudo fica na auditoria.",
+      "payable": "A pagar",
+      "receivable": "A receber",
+      "openTotal": "Em aberto",
+      "overdue": "Vencido",
+      "settledMonth": "Baixado no mês (líquido de estornos)",
+      "new": "Novo lançamento",
+      "descriptionField": "Descrição",
+      "amount": "Valor (R$)",
+      "dueDate": "Vencimento",
+      "competence": "Competência",
+      "category": "Categoria",
+      "costCenter": "Centro de custo",
+      "none": "Nenhum",
+      "counterpartyPayable": "Fornecedor",
+      "counterpartyReceivable": "Pagador",
+      "documentRef": "Documento / NF",
+      "attachmentUrl": "Link do comprovante",
+      "notes": "Observações",
+      "save": "Lançar",
+      "status": "Situação",
+      "actions": "Ações",
+      "empty": "Nenhum lançamento ainda.",
+      "settle": "Dar baixa",
+      "cancel": "Cancelar",
+      "reverse": "Estornar",
+      "paymentMethodPrompt": "Forma de pagamento (Pix, boleto, cartão, transferência…)",
+      "reasonPrompt": "Motivo (mínimo 10 caracteres). Fica registrado na auditoria.",
+      "error": "Não foi possível concluir: {code}",
+      "filterAll": "Todas",
+      "st": {
+        "OPEN": "Em aberto",
+        "PAID": "Paga",
+        "RECEIVED": "Recebida",
+        "CANCELED": "Cancelada",
+        "REVERSED": "Estornada",
+        "REVERSAL": "Lançamento de estorno"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "Infraestrutura de TI",
+        "IA_E_APIS": "IA e APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Pessoal",
+        "SERVICOS_PROFISSIONAIS": "Serviços profissionais",
+        "IMPOSTOS": "Impostos",
+        "TARIFAS_PAGAMENTO": "Tarifas de pagamento",
+        "REPASSE_PARCEIRO": "Repasse a parceiro",
+        "ESTORNO_CLIENTE": "Estorno a cliente",
+        "COMISSAO": "Comissão",
+        "VENDA_PROPRIA": "Venda própria",
+        "ASSINATURA": "Assinatura",
+        "PUBLICIDADE": "Publicidade",
+        "REEMBOLSO": "Reembolso",
+        "OUTROS": "Outros"
+      },
+      "back": "← Voltar ao Financeiro"
+    },
+    "cc": {
+      "title": "Centros de custo",
+      "code": "Código",
+      "name": "Nome",
+      "department": "Departamento",
+      "add": "Adicionar",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "activate": "Ativar",
+      "deactivate": "Desativar",
+      "hint": "Centros de custo não são apagados, só desativados, para manter a referência dos lançamentos antigos."
     }
   }
 }

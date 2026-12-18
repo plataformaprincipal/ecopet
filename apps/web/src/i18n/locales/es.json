@@ -7002,7 +7002,8 @@
       "executarConciliacao": "Ejecutar conciliación",
       "conciliacaoFinanceira": "Conciliación financiera",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagos de EccoPet con los registros y detecta diferencias.",
-      "orderidOuPaymentid": "orderId o paymentId"
+      "orderidOuPaymentid": "orderId o paymentId",
+      "contasPagarReceber": "Cuentas por pagar y por cobrar"
     }
   },
   "local": {
@@ -7324,6 +7325,79 @@
       "apply": "Aplicar precio de la tabla",
       "reasonHint": "Escriba el motivo (mínimo 10 caracteres) en el campo de motivo de arriba. Queda en el historial y la auditoría.",
       "activeVersion": "vigente"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Cuentas por pagar y por cobrar",
+      "description": "Asientos reales guardados en la base de datos. El valor no se puede editar después de registrado: una cuenta abierta puede cancelarse y una cuenta liquidada solo se anula con un asiento de reversión. Todo queda en la auditoría.",
+      "payable": "Por pagar",
+      "receivable": "Por cobrar",
+      "openTotal": "Abierto",
+      "overdue": "Vencido",
+      "settledMonth": "Liquidado en el mes (neto de reversiones)",
+      "new": "Nuevo asiento",
+      "descriptionField": "Descripción",
+      "amount": "Valor (R$)",
+      "dueDate": "Vencimiento",
+      "competence": "Competencia",
+      "category": "Categoría",
+      "costCenter": "Centro de costo",
+      "none": "Ninguno",
+      "counterpartyPayable": "Proveedor",
+      "counterpartyReceivable": "Pagador",
+      "documentRef": "Documento / factura",
+      "attachmentUrl": "Enlace del comprobante",
+      "notes": "Observaciones",
+      "save": "Registrar",
+      "status": "Estado",
+      "actions": "Acciones",
+      "empty": "Aún no hay asientos.",
+      "settle": "Liquidar",
+      "cancel": "Cancelar",
+      "reverse": "Revertir",
+      "paymentMethodPrompt": "Forma de pago (Pix, boleto, tarjeta, transferencia…)",
+      "reasonPrompt": "Motivo (mínimo 10 caracteres). Queda registrado en la auditoría.",
+      "error": "No se pudo completar: {code}",
+      "filterAll": "Todas",
+      "st": {
+        "OPEN": "Abierta",
+        "PAID": "Pagada",
+        "RECEIVED": "Cobrada",
+        "CANCELED": "Cancelada",
+        "REVERSED": "Revertida",
+        "REVERSAL": "Asiento de reversión"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "Infraestructura de TI",
+        "IA_E_APIS": "IA y APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Personal",
+        "SERVICOS_PROFISSIONAIS": "Servicios profesionales",
+        "IMPOSTOS": "Impuestos",
+        "TARIFAS_PAGAMENTO": "Tarifas de pago",
+        "REPASSE_PARCEIRO": "Repase a socio",
+        "ESTORNO_CLIENTE": "Reembolso a cliente",
+        "COMISSAO": "Comisión",
+        "VENDA_PROPRIA": "Venta propia",
+        "ASSINATURA": "Suscripción",
+        "PUBLICIDADE": "Publicidad",
+        "REEMBOLSO": "Reembolso",
+        "OUTROS": "Otros"
+      },
+      "back": "← Volver a Finanzas"
+    },
+    "cc": {
+      "title": "Centros de costo",
+      "code": "Código",
+      "name": "Nombre",
+      "department": "Departamento",
+      "add": "Agregar",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "hint": "Los centros de costo no se eliminan, solo se desactivan, para mantener la referencia de los asientos antiguos."
     }
   }
 }
