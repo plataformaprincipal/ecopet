@@ -55,6 +55,7 @@ import {
 import { getErpBiModule } from "@/lib/admin/erp/bi-service";
 import { auditToTimeline, buildAiInsights, normalizeErpResponse, PAID } from "@/lib/admin/erp/enrich";
 import type { ErpModuleResponse } from "@/lib/admin/erp/types";
+import { NOT_AVAILABLE, expensesInPeriod, ownRevenue, partnerMoney } from "@/lib/admin/erp/real-metrics";
 
 type Handler = (filters: GestorFilters) => Promise<ErpModuleResponse>;
 
@@ -108,22 +109,24 @@ async function wrap(moduleId: string, handler: () => Promise<Record<string, unkn
   };
 }
 
-async function getControladoria(filters: GestorFilters): Promise<ErpModuleResponse> {
+async function getControladoria(_filters: GestorFilters): Promise<ErpModuleResponse> {
   const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  const [revenue, expenses, orders] = await Promise.all([
-    prisma.order.aggregate({ where: { createdAt: { gte: monthStart }, status: { in: [...PAID] } }, _sum: { total: true } }),
-    prisma.financialTransaction.aggregate({ where: { type: "EXPENSE", createdAt: { gte: monthStart } }, _sum: { amount: true } }),
+  const [own, exp, partner, orders] = await Promise.all([
+    ownRevenue({ from: monthStart }),
+    expensesInPeriod({ from: monthStart }),
+    partnerMoney({ from: monthStart }),
     prisma.order.count({ where: { createdAt: { gte: monthStart } } }),
   ]);
-  const rev = revenue._sum.total ?? 0;
-  const exp = expenses._sum.amount ?? 0;
-  const margin = rev > 0 ? Math.round(((rev - exp) / rev) * 1000) / 10 : 0;
+  const rev = own.total;
+  const margin = rev > 0 ? Math.round(((rev - exp) / rev) * 1000) / 10 : NOT_AVAILABLE;
+  // Gerencial: receita própria (não GMV). Orçamento só aparece quando houver orçamento cadastrado.
   const kpis = [
-    { key: "revenue", label: "Receita (mês)", value: Math.round(rev * 100) / 100 },
-    { key: "expenses", label: "Despesas (mês)", value: Math.round(exp * 100) / 100 },
-    { key: "margin", label: "Margem (%)", value: margin },
-    { key: "ebitda", label: "EBITDA est.", value: Math.round((rev - exp) * 100) / 100 },
-    { key: "roi", label: "ROI est. (%)", value: exp > 0 ? Math.round((rev / exp) * 100) / 100 : 0 },
+    { key: "revenue", label: "Receita própria (mês)", value: rev },
+    { key: "partner_money", label: "Valores de parceiros (não é receita)", value: Math.round(partner * 100) / 100 },
+    { key: "expenses", label: "Despesas pagas (mês)", value: exp },
+    { key: "margin", label: "Margem gerencial (%)", value: margin },
+    { key: "result", label: "Resultado gerencial (mês)", value: Math.round((rev - exp) * 100) / 100 },
+    { key: "budget", label: "Orçado (orçamento não cadastrado)", value: NOT_AVAILABLE },
     { key: "orders", label: "Pedidos (mês)", value: orders },
   ];
   return wrap("controladoria", async () => ({
@@ -131,16 +134,15 @@ async function getControladoria(filters: GestorFilters): Promise<ErpModuleRespon
     metrics: kpis,
     charts: [
       {
-        id: "budget",
+        id: "result",
         type: "bar" as const,
-        title: "Realizado x Orçado (est.)",
+        title: "Receita própria × despesas (mês)",
         series: [
           {
             name: "Valores",
             points: [
-              { label: "Receita real", value: rev },
-              { label: "Receita orçada", value: rev * 1.1 },
-              { label: "Despesa real", value: exp },
+              { label: "Receita própria", value: rev },
+              { label: "Despesas", value: exp },
             ],
           },
         ],

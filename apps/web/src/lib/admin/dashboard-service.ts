@@ -4,6 +4,7 @@ import type { GestorFilters } from "@/lib/gestor/gestor-filters";
 import { dateRangeWhere, paginationArgs } from "@/lib/gestor/gestor-filters";
 import { getIntegrationHealthReport } from "@/lib/integrations/health";
 import { metricsFromOrderRow, roundMetric } from "@/lib/finance/metrics";
+import { NOT_AVAILABLE, activeAiModels, aiCostUsd, expensesInPeriod, ownRevenue, partnerMoney } from "@/lib/admin/erp/real-metrics";
 
 function startOfMonth(d = new Date()) {
   return new Date(d.getFullYear(), d.getMonth(), 1);
@@ -380,7 +381,7 @@ export async function getAdminFinanceModule(filters: GestorFilters) {
       { key: "pending", label: "Pagamentos pendentes", value: roundMetric(pending?._sum.amount ?? 0) },
       { key: "avg_ticket", label: "Ticket médio (GMV)", value: roundMetric(volume._count._all > 0 ? gmv / volume._count._all : 0) },
       { key: "payout_estimated", label: "Payout estimado", value: roundMetric(partnerEconomic) },
-      { key: "split_ready", label: "Split Mercado Pago", value: 0 },
+      { key: "split_ready", label: "Split Mercado Pago", value: "desligado (repasse manual)" },
       { key: "recon_reconciled", label: "Conciliação casada", value: reconMap.RECONCILED ?? 0 },
       { key: "recon_mismatch", label: "Divergência de valor", value: reconMap.VALUE_MISMATCH ?? 0 },
       { key: "recon_review", label: "Conciliação em revisão", value: reconMap.MANUAL_REVIEW ?? 0 },
@@ -429,7 +430,10 @@ export async function getAdminAccountingModule(filters: GestorFilters) {
   const dateWhere = dateRangeWhere(filters);
   const monthStart = startOfMonth();
 
-  const [monthRevenue, transactions, txCount] = await Promise.all([
+  const [own, partner, expenses, gmvAgg, transactions, txCount] = await Promise.all([
+    ownRevenue({ from: monthStart }),
+    partnerMoney({ from: monthStart }),
+    expensesInPeriod({ from: monthStart }),
     prisma.order.aggregate({ where: { createdAt: { gte: monthStart } }, _sum: { total: true } }),
     prisma.financialTransaction.findMany({
       where: dateWhere,
@@ -440,26 +444,25 @@ export async function getAdminAccountingModule(filters: GestorFilters) {
     prisma.financialTransaction.count({ where: dateWhere }),
   ]);
 
-  const revenue = monthRevenue._sum.total ?? 0;
-  const expenses = transactions.filter((t) => t.type === "EXPENSE").reduce((s, t) => s + t.amount, 0);
-
   return {
     tabs: [
-      { id: "revenue", label: "Receita fiscal" },
+      { id: "revenue", label: "Receita própria" },
       { id: "invoices", label: "Notas fiscais" },
       { id: "expenses", label: "Despesas" },
       { id: "taxes", label: "Impostos" },
       { id: "reports", label: "Relatórios" },
     ],
+    // Gerencial: valores do razão e dos pedidos. Não substitui escrituração contábil oficial.
     metrics: [
-      { key: "monthly_revenue", label: "GMV mensal (não é receita fiscal)", value: Math.round(revenue * 100) / 100 },
-      { key: "tax_base", label: "Base tributável", value: 0 },
-      { key: "invoices_issued", label: "Notas emitidas", value: 0 },
-      { key: "invoices_pending", label: "Notas pendentes", value: 0 },
-      { key: "expenses", label: "Despesas cadastradas", value: Math.round(expenses * 100) / 100 },
-      { key: "profit", label: "Lucro contábil est.", value: Math.round((revenue - expenses) * 100) / 100 },
-      { key: "taxes", label: "Impostos est. (15%)", value: Math.round(revenue * 0.15 * 100) / 100 },
-      { key: "obligations", label: "Obrigações pendentes", value: 0 },
+      { key: "own_revenue", label: "Receita própria EccoPet (mês)", value: own.total },
+      { key: "commission", label: "Comissões de marketplace (mês)", value: Math.round(own.commission * 100) / 100 },
+      { key: "own_sales", label: "Vendas próprias: IA, planos, catálogo (mês)", value: Math.round(own.ownSales * 100) / 100 },
+      { key: "partner_money", label: "Valores de parceiros a repassar (não é receita)", value: Math.round(partner * 100) / 100 },
+      { key: "gmv", label: "GMV (não é receita)", value: Math.round((gmvAgg._sum.total ?? 0) * 100) / 100 },
+      { key: "expenses", label: "Despesas pagas (mês)", value: expenses },
+      { key: "managerial_result", label: "Resultado gerencial (receita própria − despesas)", value: Math.round((own.total - expenses) * 100) / 100 },
+      { key: "invoices", label: "Notas fiscais (NF-e não integrada)", value: NOT_AVAILABLE },
+      { key: "taxes", label: "Impostos (regime tributário não configurado)", value: NOT_AVAILABLE },
     ],
     items: transactions.map((t) => ({
       categoria: t.category,
@@ -470,7 +473,8 @@ export async function getAdminAccountingModule(filters: GestorFilters) {
       status: t.type,
     })),
     pagination: { page: filters.page, limit: filters.limit, total: txCount, pages: Math.ceil(txCount / filters.limit) || 1 },
-    disclaimer: "Módulo fiscal: notas fiscais serão integradas quando o provedor NF-e estiver configurado.",
+    disclaimer:
+      "Demonstrativo gerencial, não oficial. Receita própria vem do razão (comissão e taxa fixa, menos estornos) e das vendas sem parceiro; valores de parceiros ficam separados. Impostos e NF-e só aparecem quando o regime tributário e o provedor de NF-e forem configurados pelo contador.",
   };
 }
 
@@ -506,9 +510,9 @@ export async function getAdminLegalModule(filters: GestorFilters) {
       { id: "demands", label: "Demandas" },
     ],
     metrics: [
-      { key: "contracts", label: "Contratos ativos", value: 0 },
+      { key: "contracts", label: "Contratos ativos (cadastro de contratos não existe)", value: NOT_AVAILABLE },
       { key: "terms_accepted", label: "Termos aceitos", value: await prisma.user.count({ where: { termsAcceptedAt: { not: null } } }) },
-      { key: "demands_open", label: "Demandas abertas", value: 0 },
+      { key: "demands_open", label: "Demandas jurídicas abertas (cadastro não existe)", value: NOT_AVAILABLE },
       { key: "privacy_open", label: "Solicitações LGPD abertas", value: privacyOpen },
       { key: "critical_reports", label: "Reclamações críticas", value: reportsCritical },
       { key: "lgpd_risks", label: "Riscos LGPD", value: privacyOpen },
@@ -572,7 +576,7 @@ export async function getAdminHrModule(filters: GestorFilters) {
       { key: "inactive", label: "Inativos", value: gestorList.filter((g) => g.user.accountStatus !== "ACTIVE").length },
       { key: "departments", label: "Departamentos", value: departments },
       { key: "admins", label: "Acessos internos (admin)", value: admins },
-      { key: "pending", label: "Pendências", value: 0 },
+      { key: "pending", label: "Solicitações de RH (cadastro não existe)", value: NOT_AVAILABLE },
     ],
     items: gestorList.map((g) => ({
       nome: g.user.name,
@@ -657,6 +661,7 @@ export async function getAdminItModule(filters: GestorFilters) {
 
 export async function getAdminInnovationModule(filters: GestorFilters) {
   const monthStart = startOfMonth();
+  const [aiCost, aiModels] = await Promise.all([aiCostUsd({ from: monthStart }), activeAiModels()]);
   const [aiSessions, aiUsers, aiErrors, flags, robots, sessions] = await Promise.all([
     prisma.aiSession.count({ where: { createdAt: { gte: monthStart } } }),
     prisma.aiSession.groupBy({ by: ["userId"], where: { createdAt: { gte: monthStart } } }),
@@ -682,10 +687,10 @@ export async function getAdminInnovationModule(filters: GestorFilters) {
     ],
     metrics: [
       { key: "ai_calls", label: "Chamadas IA no mês", value: aiSessions },
-      { key: "ai_cost", label: "Custo estimado IA", value: Math.round(aiSessions * 0.02 * 100) / 100 },
+      { key: "ai_cost", label: "Custo real de IA no mês (US$)", value: aiCost.usd },
       { key: "ai_users", label: "Usuários usando IA", value: aiUsers.length },
       { key: "ai_errors", label: "Erros de IA", value: aiErrors },
-      { key: "models", label: "Modelos ativos", value: 3 },
+      { key: "models", label: "Modelos ativos cadastrados no Admin", value: aiModels },
       { key: "flags", label: "Features experimentais", value: flags.filter((f) => f.enabled).length },
       { key: "robots", label: "Agentes ativos", value: robots },
     ],
@@ -741,8 +746,8 @@ export async function getAdminMarketingModule(filters: GestorFilters) {
       { key: "emails", label: "E-mails enviados", value: emailsSent },
       { key: "notifications", label: "Notificações enviadas", value: notifications },
       { key: "posts", label: "Posts publicados", value: await prisma.socialPost.count({ where: { ...dateWhere, deletedAt: null } }) },
-      { key: "open_rate", label: "Taxa abertura", value: 0 },
-      { key: "click_rate", label: "Taxa clique", value: 0 },
+      { key: "open_rate", label: "Taxa de abertura (rastreio não ligado)", value: NOT_AVAILABLE },
+      { key: "click_rate", label: "Taxa de clique (rastreio não ligado)", value: NOT_AVAILABLE },
     ],
     items: campaignList.map((c) => ({
       nome: c.title,
@@ -778,7 +783,7 @@ export async function getAdminAdministrativeModule(filters: GestorFilters) {
     ],
     metrics: [
       { key: "tasks_open", label: "Tarefas abertas", value: openTickets + overdueApprovals },
-      { key: "tasks_overdue", label: "Tarefas atrasadas", value: 0 },
+      { key: "tasks_overdue", label: "Tarefas atrasadas (sem prazo cadastrado)", value: NOT_AVAILABLE },
       { key: "approvals", label: "Solicitações pendentes", value: overdueApprovals },
       { key: "tickets", label: "Tickets abertos", value: openTickets },
     ],
