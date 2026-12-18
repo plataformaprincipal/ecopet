@@ -28,8 +28,12 @@ export function computeWeightMath(points: WeightPoint[], currentOverride?: numbe
   const deltaKg = currentKg != null && previousKg != null ? Number((currentKg - previousKg).toFixed(3)) : null;
   const deltaPct = currentKg != null && previousKg != null && previousKg !== 0 ? Number((((currentKg - previousKg) / previousKg) * 100).toFixed(2)) : null;
 
-  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
-  const around30 = [...series].reverse().find((p) => p.date.getTime() <= cutoff) ?? (series.length >= 2 ? series[0] : null);
+  // Janela de 30 dias ancorada na última medição (não no relógio): com Date.now() a própria
+  // medição atual virava a referência quando era antiga, e a tendência saía sempre STABLE.
+  const last = series.at(-1) ?? null;
+  const earlier = series.slice(0, -1);
+  const cutoff = last ? last.date.getTime() - 30 * 24 * 60 * 60 * 1000 : 0;
+  const around30 = [...earlier].reverse().find((p) => p.date.getTime() <= cutoff) ?? earlier[0] ?? null;
   const delta30dKg = currentKg != null && around30 ? Number((currentKg - around30.kg).toFixed(3)) : null;
   const delta30dPct = currentKg != null && around30 && around30.kg !== 0 ? Number((((currentKg - around30.kg) / around30.kg) * 100).toFixed(2)) : null;
 
