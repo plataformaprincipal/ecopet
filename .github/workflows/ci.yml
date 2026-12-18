@@ -80,7 +80,7 @@ jobs:
 
       - name: Start web server
         run: |
-          AUTH_TEST_EXPOSE_OTP=1 PHONE_SMS_RECOVERY_ENABLED=1 AUTH_RATE_LIMIT_RELAXED=1 AUTH_TEST_RESET_RATE_LIMIT=1 npm run start -w @ecopet/web &
+          ECOPET_STABLE_TEST_SERVER=1 AUTH_TEST_EXPOSE_OTP=1 PHONE_SMS_RECOVERY_ENABLED=1 AUTH_RATE_LIMIT_RELAXED=1 AUTH_TEST_RESET_RATE_LIMIT=1 npm run start -w @ecopet/web &
           npx wait-on http://localhost:3000/api/health --timeout 180000
 
       - name: Foundation + security suites

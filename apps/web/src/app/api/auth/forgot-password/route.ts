@@ -21,7 +21,7 @@ import {
   VERIFICATION_PURPOSE_PASSWORD_RESET,
 } from "@/lib/auth/verification-code";
 import { logRecoveryAudit } from "@/lib/auth/recovery-audit";
-import { exposeDevOtp, writeDevOtpFile } from "@/lib/auth/recovery-otp-dev";
+import { exposeDevOtp, isTestOtpExposureAllowed, writeDevOtpFile } from "@/lib/auth/recovery-otp-dev";
 import { sendPasswordRecoveryOtpEmail } from "@/lib/email/password-recovery-email";
 import { getResendApiKey, getResendFromAddress } from "@/lib/email/resend";
 import { getUserEmailLocale } from "@/lib/email/templates";
@@ -148,7 +148,7 @@ export async function POST(request: Request) {
 
       if (!emailResult.sent) {
         // Suites locais com AUTH_TEST_EXPOSE_OTP=1 precisam do OTP sem provedor de e-mail real.
-        if (process.env.AUTH_TEST_EXPOSE_OTP === "1") {
+        if (isTestOtpExposureAllowed()) {
           console.warn(
             "[forgot-password] e-mail não enviado — continuando com OTP de teste:",
             emailResult.errorCode ?? "SEND_FAILED"
@@ -167,7 +167,7 @@ export async function POST(request: Request) {
       if (!smsResult.sent) {
         if (smsResult.devOnly && process.env.NODE_ENV !== "production") {
           console.info(`[forgot-password] SMS dev-only para ${maskPhoneForLog(user.phone)}`);
-        } else if (process.env.AUTH_TEST_EXPOSE_OTP === "1") {
+        } else if (isTestOtpExposureAllowed()) {
           console.warn(
             "[forgot-password] SMS não enviado — continuando com OTP de teste:",
             smsResult.errorCode ?? "SEND_FAILED"

@@ -3,6 +3,7 @@
  */
 import bcrypt from "bcryptjs";
 import { PrismaClient, UserRole, AccountStatus } from "@prisma/client";
+import { autonomousPartnerPayload, clientPayload, individualOngPayload, TEST_PASSWORD } from "./foundation-payloads.mjs";
 
 const WEB = process.env.WEB_URL || "http://localhost:3000";
 const prisma = new PrismaClient();
@@ -39,56 +40,19 @@ async function reqAs(jarName, path, opts = {}) {
   return { status: res.status, data, headers: res.headers, raw: text };
 }
 
-function generateCnpj() {
-  return String(Date.now()).slice(-10).padEnd(14, "0").slice(0, 14);
-}
-
+let seq = 0;
 async function registerAndLogin(jarName, role, email) {
-  const password = "Ecopet@Forte2026";
-  const base = {
-    role,
-    name: `Teste ${role}`,
-    email,
-    password,
-    confirmPassword: password,
-    phone: `11${String(Date.now()).slice(-9)}`,
-  };
-  if (role === "CLIENT") {
-    base.birthDate = "1990-01-15";
-    base.username = `user${String(Date.now()).slice(-10)}`;
-    base.gender = "MASCULINO";
-    base.acceptTerms = true;
-    base.acceptPrivacy = true;
-    base.phone = `119${String(Date.now()).slice(-8)}`;
-  }
-  if (role === "PARTNER") {
-    Object.assign(base, {
-      businessName: "Loja Gestor",
-      legalName: "Loja Gestor LTDA",
-      cnpj: generateCnpj(),
-      category: "Pet Shop",
-      address: "Rua A",
-      city: "SP",
-      state: "SP",
-    });
-  }
-  if (role === "ONG") {
-    Object.assign(base, {
-      ongName: "ONG Gestor",
-      responsibleName: "Resp",
-      cnpj: generateCnpj(),
-      address: "Rua B",
-      city: "SP",
-      state: "SP",
-    });
-  }
+  seq += 1;
+  const ts = Date.now() + seq * 7919;
+  const builders = { CLIENT: clientPayload, PARTNER: autonomousPartnerPayload, ONG: individualOngPayload };
+  const base = builders[role](ts, { email });
   const reg = await reqAs(jarName, "/api/auth/register", { method: "POST", body: JSON.stringify(base) });
-  assert(reg.status === 201, `${role} register`);
+  assert(reg.status === 201, `${role} register → ${reg.status} ${reg.raw.slice(0, 300)}`);
   const login = await reqAs(jarName, "/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password: TEST_PASSWORD }),
   });
-  assert(login.status === 200, `${role} login`);
+  assert(login.status === 200, `${role} login → ${login.status} ${login.raw.slice(0, 200)}`);
 }
 
 async function ensureAdmin(email) {
