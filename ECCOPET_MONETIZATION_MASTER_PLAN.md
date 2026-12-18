@@ -806,6 +806,7 @@ Passos 1–5 e 8 existem e foram testados nas suítes foundation. Passos 6–7 e
 | 2 | Criar e ativar o draft "política 12%" em `/admin/pricing` | Admin |
 | 3 | ~~Decidir preço das 13 ferramentas AI_* e do Plano~~ — dono decidiu: tabela vale para tudo. Falta o Admin aplicar SKU a SKU em `/admin/monetizacao` (ver 3.1). | Admin |
 | 4 | Decidir os 42 SKUs antigos fora da tabela | Dono |
+| 5b | Ativar `POLICY_2026_12` em `/admin/pricing` e, se for o caso, `PARTNER_MANUAL_SETTLEMENT_ENABLED`/`PAYOUTS_ENABLED` (ver seção 13) | Dono |
 | 5 | Repasse manual: confirmar com contador/jurídico o enquadramento de recebimento por conta de terceiros (Banco Central) antes de operar | Dono |
 | 6 | Contratos: veterinários com CRMV, radiologista, seguradora/operadora (Care/Protect, SUSEP), fornecedor IoT, contas de anúncio | Dono |
 | 7 | Mapear benefícios de cada assinatura One/Pro/AI a permissões reais | Etapa 2 |
@@ -861,4 +862,16 @@ Consulta somente leitura no banco de produção:
 - Assinaturas One/Pro (`CatalogSubscription`, `CatalogEntitlement`, `Subscription`, `MembershipSubscription`): **0**. Nenhum cliente pagou por benefício que não é entregue.
 - Os outros 6 pagamentos aprovados são do ambiente de teste (agosto e outubro, ração). Um deles (pedido 6933608) tem pagamento de teste aprovado com o pedido ainda PENDING, mas é inconsistência de teste, sem dinheiro real.
 - Conclusão: não há compra paga inoperante para remediar hoje. O gate da etapa 1 impede que novas compras de SKUs sem entrega aconteçam.
+
+## 13. Pagamentos: 12% sem taxa fixa, 8% emergência e repasse manual
+
+Estado em produção (18/12/2026, leitura): a versão de preço ativa ainda é `BR-2026.08-v1` (taxa fixa de produto R$ 1,49, taxa de agendamento R$ 4,90, urgência R$ 14,90). A regra nova está pronta como preset `POLICY_2026_12` em `/admin/pricing` → "Criar rascunho da política 12%" → revisar → ativar. Ativar muda a comissão cobrada dos parceiros, por isso fica para o Admin, com o OK do dono.
+
+O que mudou no código nesta etapa:
+- **Sem split automático por padrão.** `PARTNER_SETTLEMENT_MODE` ausente = `MANUAL_PAYOUT`: o split do Mercado Pago nunca é montado, mesmo com parceiro conectado e `MP_MARKETPLACE_SPLIT_ENABLED` ligado. Antes, o split entrava sozinho sempre que um parceiro conectasse a conta MP. Para voltar ao split, `PARTNER_SETTLEMENT_MODE=MP_SPLIT`.
+- **Checkout de parceiro externo continua fechado** até `PARTNER_MANUAL_SETTLEMENT_ENABLED=true`, que é uma ativação comercial e exige autorização do dono (a EccoPet passa a receber o valor total e repassar). Hoje ele já estava fechado na prática: há 0 parceiros com Mercado Pago conectado em produção.
+- **No modo manual**, o razão (`FinancialLedgerEntry`) já registra o valor do parceiro em `PARTNER_PAYABLE`, e o repasse segue o fluxo existente: solicitar, aprovar (com outra pessoa), marcar como pago.
+- **Repasse manual desligado.** `PAYOUTS_ENABLED` não existe em produção, então tudo fica bloqueado (padrão seguro). Marcar como pago agora também exige `PAYOUTS_ENABLED`. Em produção também exige o comprovante da transferência (ID PIX/TED), e quem solicitou não pode marcar. Antes, "marcar pago" não verificava a chave e gravava referência "sandbox".
+- **Testes:** finanças 88/88. `test:checkout` (8 falhas) e `test:mercado-pago` (3 falhas) já falhavam antes desta mudança, com as mesmas falhas, e não estão no CI. Ficam como pendência.
+- **Repasse existente em produção:** 1, de R$ 87,50, de agosto/2026, ligado aos pedidos de teste.
 

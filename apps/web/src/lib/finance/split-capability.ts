@@ -30,6 +30,34 @@ export type SplitCapability = {
   reasons: string[];
 };
 
+/**
+ * Política de liquidação com parceiros (dono, 18/12/2026): repasse MANUAL pelo Admin,
+ * sem split automático como regra geral. MP_SPLIT só com PARTNER_SETTLEMENT_MODE=MP_SPLIT.
+ *
+ * Em MANUAL_PAYOUT a EccoPet recebe o valor total e registra o valor do parceiro em
+ * PARTNER_PAYABLE; o checkout de parceiros externos só abre com
+ * PARTNER_MANUAL_SETTLEMENT_ENABLED=true (ativação comercial que exige autorização do dono).
+ */
+export type PartnerSettlementMode = "MANUAL_PAYOUT" | "MP_SPLIT";
+
+export function partnerSettlementMode(source: Record<string, string | undefined> = process.env): PartnerSettlementMode {
+  return source.PARTNER_SETTLEMENT_MODE?.trim().toUpperCase() === "MP_SPLIT" ? "MP_SPLIT" : "MANUAL_PAYOUT";
+}
+
+export function manualSettlementCheckoutEnabled(source: Record<string, string | undefined> = process.env): boolean {
+  return envFlag(source, "PARTNER_MANUAL_SETTLEMENT_ENABLED");
+}
+
+/** Pedido de parceiro externo pode ser cobrado? (split pronto no modo MP_SPLIT, ou repasse manual liberado). */
+export function partnerSettlementAvailable(
+  capability: Pick<SplitCapability, "splitReady" | "topology">,
+  source: Record<string, string | undefined> = process.env
+): boolean {
+  if (capability.topology === "ONE_ORDER_MULTI_PARTNER") return false;
+  if (partnerSettlementMode(source) === "MP_SPLIT") return capability.splitReady;
+  return manualSettlementCheckoutEnabled(source);
+}
+
 export type PartnerSplitConnectionInput = {
   status: string;
   mpUserId: string | null;
@@ -151,7 +179,12 @@ export function evaluateMarketplaceSplit(params: {
     reasons.push("application_fee inválida para o valor do pedido.");
   }
 
+  const manualMode = partnerSettlementMode(source) === "MANUAL_PAYOUT";
+  if (manualMode) {
+    reasons.push("PARTNER_SETTLEMENT_MODE=MANUAL_PAYOUT — política sem split automático; repasse manual pelo Admin.");
+  }
   const splitReady =
+    !manualMode &&
     sellerOAuthConfigured &&
     marketplaceSplitEnvEnabled &&
     usable.ok &&

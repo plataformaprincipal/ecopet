@@ -16,6 +16,7 @@ import { mapMpLegacyPaymentStatusToInternal, mapMpOrderStatusToInternal } from "
 import { applyInternalPaymentStatus } from "@/lib/mercado-pago/apply-payment-status";
 import type { CreateMpOrderRequest } from "@/lib/mercado-pago/types";
 import { metricsFromOrderRow } from "@/lib/finance/metrics";
+import { partnerSettlementAvailable } from "@/lib/finance/split-capability";
 import {
   createSplitMarketplacePayment,
   resolveOrderMarketplaceSplit,
@@ -86,7 +87,7 @@ export async function createMercadoPagoCheckoutOrder(input: CreateCheckoutOrderI
   });
   const split = splitEval.capability;
   const splitRequired = await sellerRequiresMarketplaceSplit(order.partnerId);
-  if (splitRequired && !split.splitReady) {
+  if (splitRequired && !partnerSettlementAvailable(split)) {
     throw new Error("SELLER_SPLIT_UNAVAILABLE");
   }
 

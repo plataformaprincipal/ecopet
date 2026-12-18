@@ -114,7 +114,7 @@ describe("checkout LIVE Mercado Pago — TEST nunca entra", () => {
     assert.ok(src.includes("createMercadoPagoOrder"));
     assert.ok(src.includes("SELLER_SPLIT_UNAVAILABLE"));
     assert.ok(src.includes("sellerRequiresMarketplaceSplit"));
-    assert.ok(src.includes("splitRequired && !split.splitReady"));
+    assert.ok(src.includes("splitRequired && !partnerSettlementAvailable(split)"));
     assert.equal(src.includes("MERCADO_PAGO_TEST_ACCESS_TOKEN"), false);
     assert.equal(src.includes("test-credentials"), false);
     assert.equal(src.includes("test-client"), false);
@@ -125,7 +125,7 @@ describe("checkout LIVE Mercado Pago — TEST nunca entra", () => {
     assert.ok(src.includes("COD_NOT_ALLOWED"));
     assert.ok(src.includes("SELLER_SPLIT_UNAVAILABLE"));
     assert.ok(src.includes("requiresExternalSellerGate"));
-    assert.ok(src.includes("splitRequired && !splitEval.capability.splitReady"));
+    assert.ok(src.includes("splitRequired && !partnerSettlementAvailable(splitEval.capability)"));
     assert.ok(src.includes("isMercadoPagoCheckoutAvailable"));
     assert.equal(src.includes("PIX na entrega"), false);
   });
@@ -209,7 +209,7 @@ describe("checkout LIVE split — sem desvio silencioso para a EccoPet", () => {
     assert.equal(catalog.includes("SELLER_SPLIT_UNAVAILABLE"), false);
     const pay = readSrc("src/lib/mercado-pago/create-checkout-order.ts");
     assert.ok(pay.includes("createMercadoPagoOrder"));
-    assert.ok(pay.includes("splitRequired && !split.splitReady"));
+    assert.ok(pay.includes("splitRequired && !partnerSettlementAvailable(split)"));
   });
 
   it("carrinho trata seller EccoPet/ADMIN como disponível sem MP CONNECTED", () => {
