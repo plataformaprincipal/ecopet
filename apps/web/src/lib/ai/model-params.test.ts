@@ -59,3 +59,21 @@ test("fetch adaptado reescreve o corpo enviado", async () => {
   assert.equal(parsed.max_completion_tokens, 10);
   assert.equal(parsed.temperature, undefined);
 });
+
+test("fetch adaptado cai para o modelo reserva quando o modelo novo recusa", async () => {
+  const bodies: Record<string, unknown>[] = [];
+  const f = createModelAwareFetch((async (_i: unknown, init?: RequestInit) => {
+    const b = JSON.parse(init?.body as string);
+    bodies.push(b);
+    return new Response("{}", { status: b.model === "gpt-6-luna" ? 400 : 200 });
+  }) as typeof fetch);
+  const res = await f("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    body: JSON.stringify({ model: "gpt-6-luna", max_tokens: 10, temperature: 0.5 }),
+  });
+  assert.equal(res.status, 200);
+  assert.equal(bodies.length, 2);
+  assert.equal(bodies[1].model, "gpt-4o-mini");
+  assert.equal(bodies[1].max_tokens, 10);
+  assert.equal(bodies[1].temperature, 0.5);
+});

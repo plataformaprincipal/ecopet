@@ -678,6 +678,15 @@ export const ENV_REGISTRY: EnvVarDefinition[] = [
     example: "none",
   },
   {
+    name: "OPENAI_FALLBACK_MODEL",
+    tier: "optional",
+    scopes: ["web"],
+    environments: ["Production", "Preview"],
+    purpose: "Modelo reserva quando o OPENAI_MODEL recusa a requisição (400/404). Padrão gpt-4o-mini.",
+    usedIn: ["apps/web/src/lib/ai/model-params.ts"],
+    example: "gpt-4o-mini",
+  },
+  {
     name: "OPENAI_EMBEDDING_MODEL",
     tier: "optional",
     scopes: ["web"],
