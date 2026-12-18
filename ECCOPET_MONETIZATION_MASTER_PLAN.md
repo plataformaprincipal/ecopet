@@ -776,7 +776,7 @@ Passos 1–5 e 8 existem e foram testados nas suítes foundation. Passos 6–7 e
 
 | # | Pendência | Dono |
 |---|---|---|
-| 1 | Aplicar a migração `20261218200000_monetization_registry` em produção (aditiva). Até lá o Admin mostra os estados da auditoria em modo leitura e o gate usa a auditoria. | Claude, após OK do dono |
+| 1 | ~~Aplicar a migração `20261218200000_monetization_registry` em produção~~ — feito em 18/12/2026 com OK do dono (Supabase `ecopet`, tabelas com RLS ligado). | Feito |
 | 2 | Criar e ativar o draft "política 12%" em `/admin/pricing` | Admin |
 | 3 | Decidir preço das 13 ferramentas AI_* e do Plano (tabela × atual) | Dono |
 | 4 | Decidir os 42 SKUs antigos fora da tabela | Dono |
@@ -792,7 +792,7 @@ Passos 1–5 e 8 existem e foram testados nas suítes foundation. Passos 6–7 e
 
 | Etapa | Escopo | Estado |
 |---|---|---|
-| 1 | Plano mestre, tabela comercial cadastrada, catálogo único com 15 estados, gate de venda, Test Lab, atestados, matriz CSV/XLSX/PDF, comissão 12%/8% como versão ativável | Concluída no código (PR desta etapa); migração em produção pendente |
+| 1 | Plano mestre, tabela comercial cadastrada, catálogo único com 15 estados, gate de venda, Test Lab, atestados, matriz CSV/XLSX/PDF, comissão 12%/8% como versão ativável | Concluída no código (PR #4); migração aplicada em produção em 18/12/2026 |
 | 2 | Assinaturas One/Pro/AI com benefícios reais, fila assíncrona, central de documentos, repasse manual (tela) | A fazer |
 | 3 | Credits (carteira), Dr. Ecco completo (31 ofertas), Emergency | A fazer |
 | 4 | Intelligence, Studio, Meu Pet, Rede social premium, Ads (inventário real) | A fazer |
@@ -805,7 +805,7 @@ Rodar em `apps/web` um script tsx que importe `allSkuProfiles()` de `lib/monetiz
 ## 10. Percentual real (fim da etapa 1, 18/12/2026)
 
 - SKUs cadastrados no registro único: **413** (195 da tabela + 218 antigos), 100% com executor, integrações, requisitos, entregáveis, regra de reembolso e estado.
-- Homologados pelo Test Lab: **0** (a migração ainda não está em produção; nenhuma execução real rodou lá).
+- Homologados pelo Test Lab: **0** (tabelas já existem em produção; nenhuma execução real rodou lá ainda).
 - À venda: **43**, todos herdados (27 MKT + 14 AI_* + 2 ofertas MKP de produtos), com aprovação formal pendente.
 - Bloqueados para venda: **370** (antes: 108 SKUs eram vendáveis sem homologação).
 - Ofertas da tabela com executor já existente no código (prontas para teste ou ativas): **21 de 195** (2 de marketplace, 12 Dr. Ecco cobertas por ferramentas AI_*, orientações de emergência gratuitas, 3 planos gratuitos, 4 recursos gratuitos de ONGs).
