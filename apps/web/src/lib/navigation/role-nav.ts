@@ -17,6 +17,7 @@ import {
   Wrench,
   Sparkles,
   Coins,
+  Bot,
 } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n/types";
 import type { AppRole } from "@/lib/permissions";
@@ -55,6 +56,7 @@ const CLIENT_MAIN: RoleNavItem[] = [
     icon: Sparkles,
     match: ["/eccopet", "/ia", "/cliente/ia", "/cliente/assistente", "/client/eccopet"],
   },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot, match: ["/agent"] },
   {
     href: "/cliente/perfil",
     labelKey: "nav.profile",
@@ -99,6 +101,7 @@ const PARTNER_MAIN: RoleNavItem[] = [
     icon: Wrench,
     match: ["/parceiro/agenda-servicos", "/dashboard/partner/services", "/dashboard/partner/appointments"],
   },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot, match: ["/agent"] },
   {
     href: "/parceiro/perfil-gestao",
     labelKey: "nav.profile",
@@ -120,6 +123,7 @@ const ONG_MAIN: RoleNavItem[] = [
   { href: "/ong/comunidade", labelKey: "nav.community", icon: UsersRound, match: ["/ong/comunidade"] },
   { href: "/ong/adocoes", labelKey: "nav.adoption", icon: Heart, match: ["/ong/adocoes", "/adocao"] },
   { href: "/ong/atividades-ia", labelKey: "nav.aiActivities", icon: Sparkles, match: ["/ong/atividades-ia"] },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot, match: ["/agent"] },
   { href: "/ong/perfil-gestao", labelKey: "nav.profile", icon: User, match: ["/ong/perfil-gestao", "/dashboard/ong/profile", "/perfil"] },
 ];
 
@@ -139,6 +143,7 @@ const ADMIN_MAIN: RoleNavItem[] = [
     match: ["/dashboard/admin/integrations", "/gestor/integrations"],
   },
   { href: "/dashboard/admin/orders", labelKey: "nav.orders", icon: ClipboardList, match: ["/dashboard/admin/orders"] },
+  { href: "/admin/agent", labelKey: "nav.agent", icon: Bot, match: ["/admin/agent", "/agent"] },
   { href: "/perfil", labelKey: "nav.profile", icon: User, match: ["/perfil"] },
 ];
 

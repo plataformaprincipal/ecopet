@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { EcopetSymbol } from "@/components/shared/brand/ecopet-symbol";
 import { Button } from "@/components/ui/button";
+import { VoiceMicButton } from "@/components/features/voice/voice-mic-button";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/providers/i18n-provider";
 import { useAuthSession } from "@/hooks/use-auth-session";
@@ -401,6 +402,13 @@ export function EcopetAIAssistant() {
                     disabled={loading || unavailable}
                     className="flex-1 rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-60"
                   />
+                  {status === "authenticated" ? (
+                    <VoiceMicButton
+                      module="chat-voice"
+                      disabled={loading || unavailable}
+                      onText={(text) => setMessage((v) => (v.trim() ? `${v.trim()} ${text}` : text))}
+                    />
+                  ) : null}
                   <Button size="icon" onClick={() => void send()} disabled={loading || unavailable || !message.trim()}>
                     <Send className="h-4 w-4" />
                   </Button>

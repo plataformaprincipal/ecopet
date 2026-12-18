@@ -7,11 +7,12 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/providers/i18n-provider";
 import { AIFeedbackButtons } from "@/components/features/ai/ai-feedback-buttons";
 import { AIConfirmationCard } from "./ai-confirmation-card";
+import { SpeakButton } from "@/components/features/voice/speak-button";
 import { AIStructuredResults } from "./ai-structured-results";
 import type { AIMessage } from "./types";
 
 /** Lightweight markdown: paragraphs, **bold**, and "- " bullet lists. */
-function renderRich(content: string) {
+export function renderRich(content: string) {
   const lines = content.split("\n");
   const blocks: React.ReactNode[] = [];
   let list: string[] = [];
@@ -162,6 +163,7 @@ export function AIMessageBubble({
               messageId={message.id}
               contentToCopy={message.content}
             />
+            <SpeakButton text={message.content} module="chat-voice" />
             {showRegenerate && onRegenerate ? (
               <button
                 type="button"

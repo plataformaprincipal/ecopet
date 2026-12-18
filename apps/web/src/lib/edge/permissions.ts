@@ -52,6 +52,7 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/notificacoes",
     "/ia",
     "/eccopet",
+    "/agent",
     "/agenda",
     "/health",
     "/iot",
@@ -96,6 +97,7 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/configuracoes",
     "/pedidos",
     "/eccopet",
+    "/agent",
     "/conta",
   ],
   ONG: [
@@ -119,10 +121,12 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/social/mensagens",
     "/configuracoes",
     "/eccopet",
+    "/agent",
     "/conta",
   ],
   ADMIN: [
     "/gestor",
+    "/agent",
     "/admin",
     "/dashboard",
     "/dashboard/admin",
