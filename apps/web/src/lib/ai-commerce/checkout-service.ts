@@ -9,7 +9,8 @@ import { writeAuditLog } from "@/lib/audit-log";
 import { createInternalNotification } from "@/lib/notifications/internal";
 import { emailOrderEvent } from "@/lib/mail/event-dispatch";
 import { getUserEmailLocale } from "@/lib/email/templates";
-import { AI_COMMERCE_ITEM_TYPE, assertAiPaidCheckoutEnabled, isAiCommerceSku } from "./flags";
+import { AI_COMMERCE_ITEM_TYPE, assertAiPaidCheckoutEnabled, canonicalAiCommerceSku, isAiCommerceSku } from "./flags";
+import { checkSkuSellable } from "@/lib/monetization/gate";
 import { quoteAiSku } from "./pricing";
 import { getProductDefBySku } from "./catalog";
 import { assertPetOwned } from "./entitlement-service";
@@ -66,6 +67,7 @@ export async function checkoutAiFromCart(params: {
     platformFeeAmount: number;
     pricingVersion: string;
     snapshot: Record<string, unknown>;
+    terms: { priceVersionId: string | null; billingType: string; usageLimit: number };
   }> = [];
 
   for (const item of aiItems) {
@@ -76,6 +78,10 @@ export async function checkoutAiFromCart(params: {
     await assertPetOwned(params.userId, item.petId);
     const def = getProductDefBySku(item.sku);
     if (!def) throw new AiCommerceError("SKU_UNKNOWN", "Ferramenta não encontrada.", 404);
+    const gate = await checkSkuSellable(canonicalAiCommerceSku(item.sku));
+    if (!gate.sellable) {
+      throw new AiCommerceError("NOT_PURCHASABLE", "Esta ferramenta não está disponível para compra.", 409);
+    }
     const { quote, resolved } = await quoteAiSku({ sku: item.sku, quantity: item.quantity });
     if (!resolved.purchasable || quote.blockedReasons.length) {
       throw new AiCommerceError(
@@ -99,6 +105,11 @@ export async function checkoutAiFromCart(params: {
       platformFeeAmount: (quote.eccopetCommissionCents + quote.fixedFeeCents) / 100,
       pricingVersion: quote.pricingVersion,
       snapshot: quote.snapshot,
+      terms: {
+        priceVersionId: resolved.priceVersionId,
+        billingType: resolved.billingType,
+        usageLimit: resolved.usageLimit,
+      },
     });
   }
 
@@ -167,7 +178,8 @@ export async function checkoutAiFromCart(params: {
             pricingVersion: line.pricingVersion,
             sku: line.sku,
             petId: line.petId,
-            metadata: { capabilityId: getProductDefBySku(line.sku)?.capabilityId },
+            // Condições congeladas na compra: mudança futura de preço/franquia não altera este pedido.
+            metadata: { capabilityId: getProductDefBySku(line.sku)?.capabilityId, terms: line.terms },
           })),
         },
         statusHistory: {

@@ -166,14 +166,30 @@ export async function approvePartnerPayout(params: {
   return { ok: true, payoutId: updated.id, status: updated.status };
 }
 
-/** Marca pago em sandbox — ação administrativa auditada. Sem transferência real. */
+/**
+ * Marca o repasse como pago — ação administrativa auditada. O sistema não transfere dinheiro:
+ * o Admin faz a transferência fora e registra o comprovante (obrigatório em produção).
+ */
 export async function markPartnerPayoutPaidSandbox(params: {
   payoutId: string;
   paidById: string;
   externalReference?: string;
 }): Promise<PayoutResult> {
+  // Repasse manual fica desligado até autorização expressa do dono (PAYOUTS_ENABLED).
+  if (!getFinancialFlags().PAYOUTS_ENABLED) {
+    return { ok: false, code: "PAYOUTS_DISABLED", message: "PAYOUTS_ENABLED=false" };
+  }
+  const production = process.env.VERCEL_ENV === "production";
+  const reference = params.externalReference?.trim() || null;
+  // Em produção não existe "pago sandbox": exige o comprovante da transferência feita fora do sistema.
+  if (production && (!reference || reference.length < 6)) {
+    return { ok: false, code: "PAYMENT_PROOF_REQUIRED", message: "Informe o comprovante (ID da transferência PIX/TED)." };
+  }
   const payout = await prisma.partnerPayout.findUnique({ where: { id: params.payoutId } });
   if (!payout) return { ok: false, code: "NOT_FOUND", message: "Payout não encontrado" };
+  if (payout.requestedById === params.paidById) {
+    return { ok: false, code: "SELF_APPROVAL_FORBIDDEN", message: "Quem solicitou o repasse não pode marcá-lo como pago" };
+  }
   if (payout.status === "PAID") {
     return { ok: true, payoutId: payout.id, status: "PAID", alreadyExists: true };
   }
@@ -189,7 +205,7 @@ export async function markPartnerPayoutPaidSandbox(params: {
         paidAt: new Date(),
         processedAt: new Date(),
         paidById: params.paidById,
-        externalReference: params.externalReference ?? `sandbox:${payout.id}`,
+        externalReference: reference ?? `sandbox:${payout.id}`,
       },
     });
     await tx.financialLedgerEntry.updateMany({
@@ -206,7 +222,7 @@ export async function markPartnerPayoutPaidSandbox(params: {
     resourceId: payout.id,
     actorId: params.paidById,
     observation: "payout.paid",
-    entityAfter: { sandbox: true },
+    entityAfter: { sandbox: !production, externalReference: reference },
   }).catch(() => undefined);
 
   return { ok: true, payoutId: updated.id, status: updated.status };

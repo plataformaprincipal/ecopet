@@ -2,7 +2,8 @@ import "server-only";
 import { createHash } from "crypto";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
-import { getProductDefBySku, isActivationSku, isRecurringSku } from "./catalog";
+import { getProductDefBySku } from "./catalog";
+import type { PurchasedTerms } from "./purchased-terms";
 
 const PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -16,14 +17,18 @@ export async function grantAccessForPaidItem(params: {
   paymentId: string | null;
   quantity: number;
   productId: string | null;
+  /** Condições gravadas no item do pedido; pedidos antigos sem elas seguem o catálogo em código. */
+  terms?: PurchasedTerms | null;
 }) {
   const def = getProductDefBySku(params.sku);
   const quantity = Math.max(1, params.quantity);
-  const usageLimit = Math.max(1, (def?.usageLimit ?? 1) * quantity);
+  const billingType = params.terms?.billingType ?? def?.billingType ?? "ONE_TIME";
+  const perUnit = params.terms?.usageLimit ?? def?.usageLimit ?? 1;
+  const usageLimit = Math.max(1, perUnit * quantity);
   const now = new Date();
 
   let subscriptionId: string | null = null;
-  if (def && isRecurringSku(def.sku)) {
+  if (def && billingType === "SUBSCRIPTION") {
     const sub = await params.tx.aISubscription.create({
       data: {
         userId: params.userId,
@@ -41,7 +46,7 @@ export async function grantAccessForPaidItem(params: {
     subscriptionId = sub.id;
   }
 
-  const status = def && isActivationSku(def.sku) ? "ACTIVE" : "AVAILABLE";
+  const status = def && billingType === "ACTIVATION" ? "ACTIVE" : "AVAILABLE";
   const entitlement = await params.tx.aIEntitlement.create({
     data: {
       userId: params.userId,
@@ -61,7 +66,7 @@ export async function grantAccessForPaidItem(params: {
     },
   });
 
-  if (def && isActivationSku(def.sku)) {
+  if (def && billingType === "ACTIVATION") {
     await params.tx.petHealthProfile.upsert({
       where: { petId: params.petId },
       create: {

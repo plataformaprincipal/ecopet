@@ -29,6 +29,9 @@ const ALLOWED_PATHS = new Set([
   path.normalize("lib/production-guard.ts"),
   // Test-only doubles; guarded with NODE_ENV=test and never imported by production routes.
   path.normalize("lib/integrations/fakes/index.ts"),
+  // Enum de modalidades do Test Lab (política de monetização): "MOCK_TEST" é um rótulo de
+  // classificação de teste exigido pela política, não dado fictício. Nenhum mock é executado.
+  path.normalize("lib/monetization/types.ts"),
 ]);
 
 const IGNORE_DIRS = new Set(["node_modules", ".next"]);

@@ -19,6 +19,7 @@ import { consumeCouponInCheckout, quoteCouponInTx } from "@/lib/commerce/apply-c
 import { PricingError, serverQuoteProduct, quoteToOrderFloats, couponToEngineInput } from "@/lib/pricing/service";
 import { linesAfterDiscount } from "@/lib/commerce-chat/quotes-math";
 import { isMercadoPagoCheckoutAvailable } from "@/lib/mercado-pago/config";
+import { partnerSettlementAvailable } from "@/lib/finance/split-capability";
 import { resolveOrderMarketplaceSplit } from "@/lib/mercado-pago/marketplace-split";
 import { isSellerSellable, listSellablePartnerIdSet } from "@/lib/seller/eligibility";
 import { requiresExternalSellerGate } from "@/lib/seller/platform";
@@ -224,7 +225,7 @@ export async function checkoutFromCart(params: {
     amount,
     applicationFeeAmount: snap.platformFeeAmount,
   });
-  if (splitRequired && !splitEval.capability.splitReady) {
+  if (splitRequired && !partnerSettlementAvailable(splitEval.capability)) {
     throw new Error("SELLER_SPLIT_UNAVAILABLE");
   }
 
@@ -495,7 +496,7 @@ async function checkoutQuoteFromCart(params: {
     amount: total,
     applicationFeeAmount: snap.platformFeeAmount,
   });
-  if (splitRequired && !quoteSplit.capability.splitReady) {
+  if (splitRequired && !partnerSettlementAvailable(quoteSplit.capability)) {
     throw new Error("SELLER_SPLIT_UNAVAILABLE");
   }
 

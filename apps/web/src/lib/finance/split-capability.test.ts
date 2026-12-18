@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   evaluateMarketplaceSplit,
+  manualSettlementCheckoutEnabled,
+  partnerSettlementAvailable,
+  partnerSettlementMode,
   evaluateSplitCapability,
   marketplaceParamsForOrdersApi,
   proportionalApplicationFee,
@@ -32,6 +35,7 @@ describe("split capability", () => {
       source: {
         MERCADO_PAGO_CLIENT_ID: "app",
         MERCADO_PAGO_CLIENT_SECRET: "secret",
+        PARTNER_SETTLEMENT_MODE: "MP_SPLIT",
         MP_MARKETPLACE_SPLIT_ENABLED: "1",
       },
       partnerConnection: { status: "CONNECTED", mpUserId: "123456" },
@@ -49,6 +53,7 @@ describe("split capability", () => {
       source: {
         MERCADO_PAGO_CLIENT_ID: "app",
         MERCADO_PAGO_CLIENT_SECRET: "secret",
+        PARTNER_SETTLEMENT_MODE: "MP_SPLIT",
         MP_MARKETPLACE_SPLIT_ENABLED: "1",
       },
       partnerConnection: { status: "NOT_CONNECTED", mpUserId: null },
@@ -64,6 +69,7 @@ describe("split capability", () => {
       source: {
         MERCADO_PAGO_CLIENT_ID: "app",
         MERCADO_PAGO_CLIENT_SECRET: "secret",
+        PARTNER_SETTLEMENT_MODE: "MP_SPLIT",
         MP_MARKETPLACE_SPLIT_ENABLED: "1",
       },
       partnerConnection: { status: "CONNECTED", mpUserId: "123456" },
@@ -80,6 +86,7 @@ describe("split capability", () => {
       source: {
         MERCADO_PAGO_CLIENT_ID: "app",
         MERCADO_PAGO_CLIENT_SECRET: "secret",
+        PARTNER_SETTLEMENT_MODE: "MP_SPLIT",
       },
       partnerConnection: { status: "CONNECTED", mpUserId: "123456" },
       applicationFeeAmount: 12.5,
@@ -93,6 +100,7 @@ describe("split capability", () => {
       source: {
         MERCADO_PAGO_CLIENT_ID: "app",
         MERCADO_PAGO_CLIENT_SECRET: "secret",
+        PARTNER_SETTLEMENT_MODE: "MP_SPLIT",
         MP_MARKETPLACE_SPLIT_ENABLED: "0",
       },
       partnerConnection: { status: "CONNECTED", mpUserId: "123456" },
@@ -107,5 +115,36 @@ describe("split capability", () => {
       proportionalApplicationFee({ originalAmount: 100, refundAmount: 50, applicationFee: 10 }),
       5
     );
+  });
+
+  it("política do dono: sem PARTNER_SETTLEMENT_MODE o modo é repasse manual e nunca há split", () => {
+    const source = {
+      MERCADO_PAGO_CLIENT_ID: "app",
+      MERCADO_PAGO_CLIENT_SECRET: "secret",
+      MP_MARKETPLACE_SPLIT_ENABLED: "1",
+    };
+    assert.equal(partnerSettlementMode(source), "MANUAL_PAYOUT");
+    const cap = evaluateMarketplaceSplit({
+      source,
+      partnerConnection: { status: "CONNECTED", mpUserId: "123456" },
+      applicationFeeAmount: 12,
+      transactionAmount: 100,
+    });
+    assert.equal(cap.splitReady, false);
+    assert.equal(cap.mpProduct, "orders_api_platform_collector");
+    assert.ok(cap.reasons.some((r) => r.includes("MANUAL_PAYOUT")));
+  });
+
+  it("repasse manual: checkout de parceiro fica fechado até liberação explícita", () => {
+    const cap = { splitReady: false, topology: "ONE_ORDER_ONE_PARTNER" as const };
+    assert.equal(manualSettlementCheckoutEnabled({}), false);
+    assert.equal(partnerSettlementAvailable(cap, {}), false);
+    assert.equal(partnerSettlementAvailable(cap, { PARTNER_MANUAL_SETTLEMENT_ENABLED: "true" }), true);
+    assert.equal(
+      partnerSettlementAvailable({ splitReady: false, topology: "ONE_ORDER_MULTI_PARTNER" }, { PARTNER_MANUAL_SETTLEMENT_ENABLED: "true" }),
+      false
+    );
+    assert.equal(partnerSettlementAvailable(cap, { PARTNER_SETTLEMENT_MODE: "MP_SPLIT", PARTNER_MANUAL_SETTLEMENT_ENABLED: "true" }), false);
+    assert.equal(partnerSettlementAvailable({ ...cap, splitReady: true }, { PARTNER_SETTLEMENT_MODE: "MP_SPLIT" }), true);
   });
 });

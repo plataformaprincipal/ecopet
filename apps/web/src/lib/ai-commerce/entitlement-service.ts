@@ -5,6 +5,7 @@ import { AI_AUDIT, writeAiCommerceAudit } from "./audit";
 import { getProductDefBySku } from "./catalog";
 import { AiCommerceError } from "./errors";
 import { grantAccessForPaidItem } from "./subscription-service";
+import { purchasedTermsFromMetadata } from "./purchased-terms";
 import { AI_ENTITLEMENT_SOURCE_FREE_BETA, isAiMonetizationFree, isAiToolSku } from "./flags";
 
 async function resolveOwnedPetId(
@@ -55,6 +56,7 @@ export async function grantEntitlementsForPaidOrder(orderId: string, paymentId?:
           paymentId: paymentId ?? order.payments.find((p) => p.status === "APPROVED")?.id ?? null,
           quantity: item.quantity,
           productId: product?.id ?? null,
+          terms: purchasedTermsFromMetadata(item.metadata),
         });
       } catch (error) {
         const code = (error as { code?: string } | null)?.code;

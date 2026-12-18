@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCatalogBySku } from "@/lib/pricing/catalog";
 import { quotePricing } from "@/lib/pricing";
 import { resolveActivePricingVersion } from "@/lib/pricing/service";
-import { AI_COMMERCE_PRODUCTS, getProductDefBySku } from "./catalog";
+import { AI_COMMERCE_PRODUCTS, getProductDefBySku, type AiCommerceProductDef } from "./catalog";
 import {
   areAiCommercePricesConfirmed,
   isAiCommerceEnabled,
@@ -21,7 +21,15 @@ export type ResolvedAiPrice = {
   source: string;
   commercialPending: boolean;
   purchasable: boolean;
+  /** Condições vendidas nesta versão de preço (fallback: catálogo em código). */
+  billingType: AiCommerceProductDef["billingType"];
+  usageLimit: number;
 };
+
+/** Definição com as condições da versão de preço vigente (para textos e vitrine). */
+export function withPriceTerms(def: AiCommerceProductDef, price: Pick<ResolvedAiPrice, "billingType" | "usageLimit">): AiCommerceProductDef {
+  return { ...def, billingType: price.billingType, usageLimit: price.usageLimit };
+}
 
 export async function resolveAiProductPrice(sku: string): Promise<ResolvedAiPrice> {
   const def = getProductDefBySku(sku);
@@ -31,7 +39,12 @@ export async function resolveAiProductPrice(sku: string): Promise<ResolvedAiPric
     where: { sku },
     include: {
       prices: {
-        where: { active: true, OR: [{ endsAt: null }, { endsAt: { gt: new Date() } }] },
+        // Versão agendada (startsAt no futuro) só vale a partir da data de vigência.
+        where: {
+          active: true,
+          startsAt: { lte: new Date() },
+          OR: [{ endsAt: null }, { endsAt: { gt: new Date() } }],
+        },
         orderBy: { version: "desc" },
         take: 1,
       },
@@ -60,6 +73,8 @@ export async function resolveAiProductPrice(sku: string): Promise<ResolvedAiPric
     source,
     commercialPending,
     purchasable,
+    billingType: (dbPrice?.billingType as AiCommerceProductDef["billingType"] | null) ?? def.billingType,
+    usageLimit: dbPrice?.usageLimit ?? def.usageLimit,
   };
 }
 
@@ -102,7 +117,7 @@ export async function listPublicCatalog() {
   const rows = await Promise.all(
     AI_COMMERCE_PRODUCTS.map(async (def) => {
       const price = await resolveAiProductPrice(def.sku);
-      return { ...def, price };
+      return { ...withPriceTerms(def, price), price };
     })
   );
   return rows;
