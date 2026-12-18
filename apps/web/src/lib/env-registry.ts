@@ -669,6 +669,15 @@ export const ENV_REGISTRY: EnvVarDefinition[] = [
     example: "gpt-4o-mini",
   },
   {
+    name: "OPENAI_REASONING_EFFORT",
+    tier: "optional",
+    scopes: ["web"],
+    environments: ["Production", "Preview"],
+    purpose: "Esforço de raciocínio para modelos gpt-5/gpt-6/o* (none|low|medium|high). Padrão none.",
+    usedIn: ["apps/web/src/lib/ai/model-params.ts"],
+    example: "none",
+  },
+  {
     name: "OPENAI_EMBEDDING_MODEL",
     tier: "optional",
     scopes: ["web"],
