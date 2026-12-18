@@ -27,6 +27,26 @@ export const OFFICIAL_RULES: PricingPolicyRules = {
   chargebackPolicyCode: "POL-CHARGEBACK-V1",
 };
 
+/** SKUs de atendimento emergencial veterinário (comissão específica). */
+export const EMERGENCY_VET_SKUS = ["SAU-004", "SAU-005", "EMG-01", "EMG-02", "EMG-03", "EMG-05"] as const;
+
+/**
+ * Política comercial premium (tabela de 18/12/2026, decisão do dono):
+ * 12% sobre produtos e serviços do marketplace, sem taxa fixa, sem taxa de
+ * agendamento/urgência; 8% em atendimentos emergenciais. Vale para todo produto
+ * ou serviço do marketplace, inclusive os não descritos na tabela.
+ * Entra em vigor só quando o Admin cria e ativa a versão (preset POLICY_2026_12).
+ */
+export const POLICY_2026_12_RULES: PricingPolicyRules = {
+  ...OFFICIAL_RULES,
+  productCommissionPercentBps: 1200,
+  productFixedFeeCents: 0,
+  serviceCommissionPercentBps: 1200,
+  serviceBookingFeeCents: 0,
+  serviceUrgentFeeCents: 0,
+  emergencyCommissionPercentBps: 800,
+};
+
 export const CALCULATION_ORDER = [
   "1. resolve PricingVersion",
   "2. resolve SKU / pricing mode",

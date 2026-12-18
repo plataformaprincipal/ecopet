@@ -3,6 +3,7 @@ import { officialActiveVersion } from "@/lib/pricing/catalog";
 import { resolveActivePricingVersion } from "@/lib/pricing/service";
 import { ENTERTAINMENT_SKU, catalogForSku, familyOfSku, getCommercialProduct, publicStatus } from "./products";
 import type { PricingQuote } from "@/lib/pricing/types";
+import { checkSkuSellable } from "@/lib/monetization/gate";
 
 export type CatalogQuoteRow = {
   sku: string;
@@ -81,6 +82,8 @@ export async function quoteCatalogSku(sku: string, opts?: { billingCycle?: "mont
     urgentEligible: Boolean(item.urgentEligible),
   });
   const status = publicStatus(item, sku);
+  // Política de monetização: só vende SKU homologado e aprovado (ACTIVE).
+  const gate = await checkSkuSellable(item.sku);
   return {
     sku: item.sku,
     name: product?.name ?? item.name,
@@ -101,7 +104,7 @@ export async function quoteCatalogSku(sku: string, opts?: { billingCycle?: "mont
     billingCycle: annual ? "year" : item.billingCycle ?? null,
     pricingVersion: quote.pricingVersion,
     quote,
-    purchasable: quote.purchasable && status === "PURCHASABLE",
+    purchasable: quote.purchasable && status === "PURCHASABLE" && gate.sellable,
   } satisfies CatalogQuoteRow;
 }
 

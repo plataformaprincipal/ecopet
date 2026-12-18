@@ -76,6 +76,8 @@ export type PricingPolicyRules = {
   pspPayer: "PARTNER" | "PLATFORM";
   /** Provisão de planejamento sobre receita própria EccoPet. */
   taxProvisionBps: number;
+  /** Política premium 18/12/2026: comissão de atendimentos emergenciais veterinários (bps). */
+  emergencyCommissionPercentBps?: number;
   floorSaasAiBps: number;
   floorSubscriptionBps: number;
   floorAdsFeeBps: number;

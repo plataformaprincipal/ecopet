@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit-log";
 import { officialActiveVersion } from "@/lib/pricing/catalog";
 import { invalidatePricingCache } from "@/lib/pricing/service";
-import { OFFICIAL_RULES } from "@/lib/pricing/official-rules";
+import { OFFICIAL_RULES, POLICY_2026_12_RULES } from "@/lib/pricing/official-rules";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,8 @@ const createSchema = z.object({
   version: z.string().min(3).max(64),
   country: z.string().length(2).default("BR"),
   duplicateFromId: z.string().optional(),
+  /** POLICY_2026_12 = comissão única 12% sem taxa fixa, 8% emergência (tabela premium 18/12/2026). */
+  rulesPreset: z.enum(["POLICY_2026_12"]).optional(),
   validFrom: z.string().datetime().optional(),
 });
 
@@ -34,12 +36,20 @@ export async function POST(req: Request) {
   const parsed = createSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("VALIDATION", "Payload inválido.", 400);
 
+  // Preset de política sem origem explícita: copia a versão ACTIVE (itens e regras
+  // por SKU), trocando só as regras gerais. Evita ativar uma versão sem catálogo.
   const source = parsed.data.duplicateFromId
     ? await prisma.pricingVersion.findUnique({
         where: { id: parsed.data.duplicateFromId },
         include: { items: true, rules: true },
       })
-    : null;
+    : parsed.data.rulesPreset
+      ? await prisma.pricingVersion.findFirst({
+          where: { country: parsed.data.country.toUpperCase(), status: "ACTIVE" },
+          orderBy: { validFrom: "desc" },
+          include: { items: true, rules: true },
+        })
+      : null;
 
   const created = await prisma.pricingVersion.create({
     data: {
@@ -50,7 +60,10 @@ export async function POST(req: Request) {
       validFrom: parsed.data.validFrom ? new Date(parsed.data.validFrom) : new Date(),
       sourceDocument: source?.sourceDocument ?? "Planejamento Financeiro e Orçamentário",
       sourceSection: source?.sourceSection,
-      rulesJson: source?.rulesJson ?? OFFICIAL_RULES,
+      rulesJson:
+        parsed.data.rulesPreset === "POLICY_2026_12"
+          ? POLICY_2026_12_RULES
+          : (source?.rulesJson ?? OFFICIAL_RULES),
       items: source
         ? {
             create: source.items.map((item) => ({

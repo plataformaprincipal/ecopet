@@ -6715,7 +6715,8 @@
       "criarDraft": "Crear borrador",
       "aVersaoActiveNaoE": "La versión ACTIVE no se edita directamente. Los cambios importantes requieren una nueva versión.",
       "fonteUnicaDeVerdadeComercial": "Fuente única de verdad comercial. La versión ACTIVE no se edita en el lugar.",
-      "skuOuNome": "SKU o nombre"
+      "skuOuNome": "SKU o nombre",
+      "criarDraftPolitica12": "Crear borrador de la política 12% (sin tasa fija, 8% emergencia)"
     },
     "adminAiShell": {
       "infraestruturaDesacopladaProntaParaOpenai": "Infraestructura desacoplada, lista para OpenAI, Claude y Gemini.",
@@ -7094,5 +7095,209 @@
     "freeGuest": "Crea tu cuenta y obtén {total} usos gratis al mes en cualquier herramienta.",
     "seePlan": "Conocer el Plan EccoPet AI",
     "bannerTitle": "3 usos gratis al mes + plan completo por R$ 29,90"
+  },
+  "mon": {
+    "state": {
+      "DRAFT": "Borrador",
+      "CATALOG_ONLY": "Solo catálogo",
+      "IN_DEVELOPMENT": "En desarrollo",
+      "INTEGRATION_REQUIRED": "Integración necesaria",
+      "CREDENTIALS_REQUIRED": "Credenciales necesarias",
+      "CONTRACT_REQUIRED": "Contrato necesario",
+      "LEGAL_REVIEW_REQUIRED": "Revisión jurídica necesaria",
+      "READY_FOR_TEST": "Listo para prueba",
+      "TESTING": "En prueba",
+      "TEST_FAILED": "Prueba fallida",
+      "HOMOLOGATED": "Homologado",
+      "PENDING_ADMIN_APPROVAL": "Pendiente de aprobación del Admin",
+      "ACTIVE": "Activo (a la venta)",
+      "SUSPENDED": "Suspendido",
+      "DISCONTINUED": "Descontinuado"
+    },
+    "exec": {
+      "INTERNAL_NATIVE": "Sistema interno",
+      "INTERNAL_AI": "IA interna",
+      "EXTERNAL_API": "API externa",
+      "MCP_AGENT": "Agente MCP",
+      "AUTOMATION_WORKFLOW": "Automatización",
+      "HUMAN_PROVIDER": "Proveedor humano",
+      "HYBRID_EXECUTION": "Ejecución híbrida",
+      "DIGITAL_CONTENT": "Contenido digital",
+      "PHYSICAL_FULFILLMENT": "Entrega física",
+      "SUBSCRIPTION_ENTITLEMENT": "Suscripción y permisos"
+    },
+    "result": {
+      "PASSED": "Aprobado",
+      "FAILED": "Fallido",
+      "PARTIAL": "Parcial",
+      "BLOCKED": "Bloqueado",
+      "NOT_TESTED": "No probado"
+    },
+    "modality": {
+      "MOCK_TEST": "Prueba simulada",
+      "UNIT_TEST": "Verificación interna",
+      "INTEGRATION_TEST": "Prueba de integración",
+      "SANDBOX_TEST": "Prueba en sandbox",
+      "REAL_EXECUTION_TEST": "Ejecución real",
+      "END_TO_END_TEST": "Prueba de punta a punta",
+      "PRODUCTION_VERIFICATION": "Verificación en producción"
+    },
+    "int": {
+      "MERCADO_PAGO": "Mercado Pago",
+      "OPENAI": "OpenAI",
+      "EMAIL": "Correo",
+      "STORAGE": "Almacenamiento de archivos",
+      "MAPS": "Mapas",
+      "SELLER_MP_OAUTH": "Mercado Pago del socio",
+      "TELEHEALTH_VIDEO": "Video de teleatención",
+      "INSURER_API": "API de la aseguradora",
+      "IOT_VENDOR": "Proveedor IoT",
+      "ADS_META": "Meta Ads",
+      "ADS_GOOGLE": "Google Ads",
+      "ADS_TIKTOK": "TikTok Ads",
+      "LOGISTICS": "Logística y envío",
+      "SPEECH_TO_TEXT": "Transcripción de audio",
+      "VIDEO_GENERATION": "Generación de video"
+    },
+    "req": {
+      "SELLER_MP_CONNECTED": "Vendedor con Mercado Pago conectado",
+      "PROVIDER_APPROVED": "Socio aprobado",
+      "LICENSED_VET_CRMV": "Veterinario con CRMV",
+      "RADIOLOGIST": "Radiólogo veterinario",
+      "INSURER_CONTRACT": "Contrato con aseguradora",
+      "SUSEP_LEGAL_REVIEW": "Revisión jurídica (SUSEP)",
+      "IOT_SUPPLIER_CONTRACT": "Contrato con proveedor IoT",
+      "ADS_ACCOUNT_ACCESS": "Acceso a cuentas de anuncios",
+      "API_KEYS_PORTAL": "Portal de claves de API",
+      "PLAN_BENEFITS_MAPPED": "Beneficios del plan mapeados",
+      "HUMAN_REVIEW": "Revisión humana",
+      "COMMERCIAL_TABLE_PRICE": "Precio de la tabla comercial"
+    },
+    "del": {
+      "PHYSICAL_GOODS": "Producto físico",
+      "SERVICE_APPOINTMENT": "Servicio agendado",
+      "AI_REPORT_PDF": "Informe PDF",
+      "AI_WORKBOOK_XLSX": "Hoja XLSX",
+      "STRUCTURED_RESULT": "Resultado estructurado",
+      "SUBSCRIPTION_ACCESS": "Acceso por suscripción",
+      "HEALTH_CASE": "Caso clínico",
+      "PROFESSIONAL_DOCUMENT": "Documento profesional",
+      "POLICY_DOCUMENT": "Póliza",
+      "CAMPAIGN": "Campaña",
+      "CREATIVE_ASSETS": "Piezas creativas",
+      "DEVICE_DATA": "Datos del dispositivo",
+      "API_ACCESS": "Acceso a la API"
+    },
+    "col": {
+      "sku": "SKU",
+      "product": "Producto",
+      "price": "Precio",
+      "executor": "Ejecutor",
+      "integration": "Integración",
+      "deliverables": "Entregables",
+      "cost": "Costo",
+      "margin": "Margen",
+      "payment": "Pago",
+      "execution": "Ejecución",
+      "delivery": "Entrega",
+      "refund": "Reembolso",
+      "test": "Prueba",
+      "homologation": "Homologación",
+      "status": "Estado"
+    },
+    "cycle": {
+      "once": "único",
+      "month": "mes",
+      "year": "año",
+      "session": "sesión",
+      "event": "evento",
+      "hour": "hora",
+      "free": "gratuito",
+      "partner": "precio del socio",
+      "period": "por período",
+      "campaign": "por campaña"
+    },
+    "source": {
+      "TABLE": "Tabla comercial premium (18/12/2026)",
+      "LEGACY": "Catálogo anterior (BR-2026.08-v1)"
+    },
+    "matrix": {
+      "reference": "referencia",
+      "ready": "lista",
+      "pending": "pendiente",
+      "defined": "definida",
+      "grandfathered": "heredado, aprobación formal pendiente",
+      "grandfatheredApproved": "heredado, aprobado el"
+    },
+    "export": {
+      "csv": "Exportar CSV",
+      "xlsx": "Exportar XLSX",
+      "pdf": "Exportar PDF",
+      "sheet": "Matriz de monetización",
+      "title": "EccoPet · Matriz de monetización por SKU",
+      "generated": "Generado el"
+    },
+    "panel": {
+      "title": "Monetización y homologación",
+      "description": "Catálogo único de SKU: solo se vende lo homologado en el Test Lab y aprobado por un Admin.",
+      "loadError": "No se pudo cargar el catálogo.",
+      "notMigrated": "Las tablas del registro aún no existen en la base. Los estados vienen de la auditoría y no se pueden cambiar hasta aplicar la migración.",
+      "total": "SKU registrados",
+      "sellable": "A la venta",
+      "grandfathered": "Heredados sin aprobación formal",
+      "blocked": "Bloqueados para venta",
+      "search": "Buscar SKU o producto",
+      "allExecutors": "Todos los ejecutores",
+      "loading": "Cargando…",
+      "formalApprovalPending": "aprobación formal pendiente"
+    },
+    "sku": {
+      "loadError": "No se pudo cargar el SKU.",
+      "saved": "Registrado.",
+      "overview": "Ficha del SKU",
+      "source": "Origen",
+      "annual": "Precio anual",
+      "commission": "Comisión EccoPet",
+      "ownRevenue": "Ingreso propio o según contrato",
+      "requirements": "Requisitos",
+      "executorRef": "Ejecutor en el código",
+      "supersededBy": "Sustituido por la oferta",
+      "replaces": "Sustituye los SKU",
+      "grandfatheredNote": "Ya se vendía antes de la política. Sigue a la venta para no interrumpir la operación, pero necesita aprobación formal registrada.",
+      "approvedAt": "Aprobado por el Admin el",
+      "lifecycle": "Estado comercial",
+      "lifecycleHelp": "Solo el Test Lab homologa. Activar exige una prueba aprobada en los últimos 30 días y un motivo. Suspender y descontinuar también piden motivo.",
+      "reason": "Motivo u observación (obligatorio para activar, suspender, descontinuar y atestar)",
+      "formalApprove": "Registrar aprobación formal",
+      "history": "Historial y auditoría",
+      "noHistory": "Sin eventos registrados."
+    },
+    "lab": {
+      "title": "EccoPet Test Lab",
+      "help": "La verificación interna revisa catálogo, precio, credenciales, requisitos y ejecutor sin llamadas externas. La ejecución real corre el ejecutor de verdad (puede consumir créditos de OpenAI). Solo la ejecución real aprobada homologa el SKU.",
+      "runInternal": "Ejecutar verificación interna",
+      "runReal": "Ejecutar con ejecución real"
+    },
+    "attest": {
+      "title": "Comprobación documental",
+      "help": "Contratos, licencias y revisiones no tienen verificación automática. Escriba en el campo de motivo dónde está el documento (mínimo 10 caracteres) y regístrelo. Queda en el historial con su usuario.",
+      "button": "Atestar: {req}"
+    },
+    "err": {
+      "ACTOR_REQUIRED": "Inicie sesión como Admin.",
+      "TRANSITION_NOT_ALLOWED": "Ese cambio de estado no está permitido.",
+      "TEST_LAB_ONLY": "Solo el Test Lab puede definir ese estado.",
+      "ALREADY_ACTIVE": "El SKU ya está activo.",
+      "REASON_REQUIRED": "Indique el motivo.",
+      "NOT_HOMOLOGATED": "El SKU aún no fue homologado.",
+      "TEST_EVIDENCE_STALE": "Ejecute el Test Lab de nuevo: la última prueba aprobada tiene más de 30 días o no existe.",
+      "REGISTRY_NOT_MIGRATED": "El registro aún no existe en la base (migración pendiente).",
+      "SKU_UNKNOWN": "SKU no encontrado.",
+      "INVALID_BODY": "Datos inválidos.",
+      "NOT_A_REQUIREMENT": "Ese requisito no aplica a este SKU.",
+      "UNAUTHORIZED": "Sesión expirada. Vuelva a entrar.",
+      "FORBIDDEN": "Acceso solo para Admin.",
+      "ERROR": "No se pudo completar."
+    }
   }
 }

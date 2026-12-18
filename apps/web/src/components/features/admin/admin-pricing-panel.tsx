@@ -116,7 +116,7 @@ export function AdminPricingPanel() {
     }
   }
 
-  async function createDraft() {
+  async function createDraft(rulesPreset?: "POLICY_2026_12") {
     setBusy(true);
     setError("");
     try {
@@ -124,7 +124,7 @@ export function AdminPricingPanel() {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ version: draftName }),
+        body: JSON.stringify(rulesPreset ? { version: draftName, rulesPreset } : { version: draftName }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error?.message ?? "Falha ao criar draft");
@@ -312,6 +312,14 @@ export function AdminPricingPanel() {
           <Input value={draftName} onChange={(e) => setDraftName(e.target.value)} />
           <Button onClick={() => void createDraft()} disabled={busy} data-testid="admin-pricing-create-draft">
             {t("adm.adminPricingPanel.criarDraft")}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => void createDraft("POLICY_2026_12")}
+            disabled={busy}
+            data-testid="admin-pricing-create-policy-draft"
+          >
+            {t("adm.adminPricingPanel.criarDraftPolitica12")}
           </Button>
           <p className="text-xs text-muted-foreground">{t("adm.adminPricingPanel.aVersaoActiveNaoE")}</p>
         </CardContent>

@@ -12,6 +12,7 @@ import type {
   ResolvedPricingVersion,
 } from "./types";
 import { PricingError } from "./types";
+import { EMERGENCY_VET_SKUS } from "./official-rules";
 
 const SERVICE_LIKE: QuoteKind[] = ["SERVICE", "HEALTH"];
 const PRODUCT_LIKE: QuoteKind[] = ["PRODUCT"];
@@ -177,6 +178,15 @@ export function quotePricing(input: QuoteInput & { omitFixedFee?: boolean }): Pr
     : isService
       ? rules.serviceCommissionPercentBps
       : 0;
+  const lineSku = item?.sku ?? input.sku ?? null;
+  if (
+    isService &&
+    typeof rules.emergencyCommissionPercentBps === "number" &&
+    lineSku &&
+    (EMERGENCY_VET_SKUS as readonly string[]).includes(lineSku)
+  ) {
+    commissionPercentBps = rules.emergencyCommissionPercentBps;
+  }
   let extraFixedFromOverride = 0;
 
   if (input.feeExempt) {
