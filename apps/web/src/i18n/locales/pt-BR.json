@@ -7296,7 +7296,33 @@
       "NOT_A_REQUIREMENT": "Esse requisito não se aplica a este SKU.",
       "UNAUTHORIZED": "Sessão expirada. Entre de novo.",
       "FORBIDDEN": "Acesso restrito a Admin.",
-      "ERROR": "Não foi possível concluir."
+      "ERROR": "Não foi possível concluir.",
+      "NOT_AI_SKU": "Este SKU não é uma ferramenta de IA.",
+      "NO_TABLE_OFFER": "Sem oferta correspondente na tabela.",
+      "PAST_DATE": "A vigência não pode estar no passado.",
+      "PRODUCT_MISSING": "Produto de IA não encontrado no banco.",
+      "ALREADY_APPLIED": "O preço da tabela já está aplicado."
+    },
+    "tp": {
+      "title": "Preço da tabela comercial",
+      "help": "Compare o preço e as condições atuais com a oferta da tabela premium. Aplicar cria uma nova versão de preço; pedidos já pagos mantêm as condições da compra.",
+      "noOffer": "Esta ferramenta não tem oferta na tabela comercial. O preço atual continua até a sua decisão.",
+      "current": "Hoje",
+      "table": "Tabela",
+      "terms": "Condições",
+      "billing": {
+        "ONE_TIME": "Avulso, {uses} uso(s)",
+        "SUBSCRIPTION": "30 dias, até {uses} usos",
+        "ACTIVATION": "Ativação única"
+      },
+      "annualPending": "plano anual ainda sem checkout",
+      "costPerUse": "Custo de referência por uso",
+      "margin": "Margem bruta na tabela",
+      "marginNote": "Margem antes da taxa do Mercado Pago e de impostos. Custo de referência vem do catálogo oficial; o custo real de tokens aparece em Governança de IA.",
+      "effectiveFrom": "Vigência (vazio = agora)",
+      "apply": "Aplicar preço da tabela",
+      "reasonHint": "Escreva o motivo (mínimo 10 caracteres) no campo de motivo acima. Fica no histórico e na auditoria.",
+      "activeVersion": "vigente"
     }
   }
 }

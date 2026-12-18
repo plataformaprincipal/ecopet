@@ -16,6 +16,24 @@ type Check = { id: string; group: string; status: "PASSED" | "FAILED" | "BLOCKED
 type Run = { id: string; suite: string; modality: string; result: string; checks: Check[]; durationMs: number; createdAt: string };
 type Event = { id: string; action: string; fromState: string | null; toState: string | null; reason: string | null; actorId: string | null; createdAt: string };
 type Detail = { state: SkuState; allowedTargets: string[]; events: Event[]; testRuns: Run[] };
+type Terms = { billingType: string; usageLimit: number };
+type CrossRef = {
+  offerId: string | null;
+  offerName: string | null;
+  currentPriceCents: number;
+  currentTerms: Terms;
+  tablePriceCents: number | null;
+  tableAnnualCents: number | null;
+  tableTerms: Terms | null;
+  costPerUseCents: number | null;
+  tableGrossMarginCents: number | null;
+  tableGrossMarginBps: number | null;
+  status: "TABLE_MATCH" | "NO_TABLE_OFFER";
+};
+type PriceRow = { id: string; priceInCents: number; version: number; active: boolean; startsAt: string; endsAt: string | null; source: string; reference: string | null; billingType: string | null; usageLimit: number | null };
+type TablePrice = { crossRef: CrossRef; prices: PriceRow[] };
+
+const brl = (c: number | null) => (c === null ? "—" : `R$ ${(c / 100).toFixed(2).replace(".", ",")}`);
 
 const DOCUMENTAL = new Set(["RADIOLOGIST", "INSURER_CONTRACT", "SUSEP_LEGAL_REVIEW", "IOT_SUPPLIER_CONTRACT", "ADS_ACCOUNT_ACCESS", "API_KEYS_PORTAL", "PLAN_BENEFITS_MAPPED", "HUMAN_REVIEW", "COMMERCIAL_TABLE_PRICE"]);
 
@@ -27,12 +45,19 @@ export function AdminMonetizationSku({ sku }: { sku: string }) {
   const [busy, setBusy] = useState(false);
   const [reason, setReason] = useState("");
   const [lastRun, setLastRun] = useState<Run | null>(null);
+  const [tablePrice, setTablePrice] = useState<TablePrice | null>(null);
+  const [effectiveFrom, setEffectiveFrom] = useState("");
 
   const load = useCallback(async () => {
     const r = await fetch(`/api/admin/monetizacao/${encodeURIComponent(sku)}`, { cache: "no-store" });
     const j = await r.json().catch(() => null);
     if (j?.success) setData(j.data);
     else setMsg({ ok: false, text: tk("mon.sku.loadError") });
+    if (sku.startsWith("AI_")) {
+      const tp = await fetch(`/api/admin/monetizacao/${encodeURIComponent(sku)}/table-price`, { cache: "no-store" });
+      const tj = await tp.json().catch(() => null);
+      setTablePrice(tj?.success ? tj.data : null);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sku]);
 
@@ -197,6 +222,89 @@ export function AdminMonetizationSku({ sku }: { sku: string }) {
             )}
           </CardContent>
         </Card>
+
+        {tablePrice && (
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="text-base">{tk("mon.tp.title")}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <p className="text-xs text-muted-foreground">{tk("mon.tp.help")}</p>
+              {tablePrice.crossRef.status === "NO_TABLE_OFFER" ? (
+                <p className="text-xs text-ep-warning">{tk("mon.tp.noOffer")}</p>
+              ) : (
+                <>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="space-y-1 rounded-[var(--radius-sm)] border border-border p-3">
+                      <p className="text-xs font-semibold">{tk("mon.tp.current")}</p>
+                      <Row label={tk("mon.col.price")} value={brl(tablePrice.crossRef.currentPriceCents)} />
+                      <Row label={tk("mon.tp.terms")} value={tk(`mon.tp.billing.${tablePrice.crossRef.currentTerms.billingType}`, { uses: String(tablePrice.crossRef.currentTerms.usageLimit) })} />
+                    </div>
+                    <div className="space-y-1 rounded-[var(--radius-sm)] border border-border p-3">
+                      <p className="text-xs font-semibold">
+                        {tk("mon.tp.table")} · {tablePrice.crossRef.offerId} {tablePrice.crossRef.offerName}
+                      </p>
+                      <Row label={tk("mon.col.price")} value={brl(tablePrice.crossRef.tablePriceCents)} />
+                      {tablePrice.crossRef.tableAnnualCents !== null && <Row label={tk("mon.sku.annual")} value={`${brl(tablePrice.crossRef.tableAnnualCents)} · ${tk("mon.tp.annualPending")}`} />}
+                      {tablePrice.crossRef.tableTerms && (
+                        <Row label={tk("mon.tp.terms")} value={tk(`mon.tp.billing.${tablePrice.crossRef.tableTerms.billingType}`, { uses: String(tablePrice.crossRef.tableTerms.usageLimit) })} />
+                      )}
+                      <Row label={tk("mon.tp.costPerUse")} value={brl(tablePrice.crossRef.costPerUseCents)} />
+                      <Row
+                        label={tk("mon.tp.margin")}
+                        value={
+                          tablePrice.crossRef.tableGrossMarginCents !== null
+                            ? `${brl(tablePrice.crossRef.tableGrossMarginCents)} (${((tablePrice.crossRef.tableGrossMarginBps ?? 0) / 100).toFixed(1)}%)`
+                            : "—"
+                        }
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{tk("mon.tp.marginNote")}</p>
+                  <div className="flex flex-wrap items-end gap-2">
+                    <label className="text-xs">
+                      <span className="mb-1 block text-muted-foreground">{tk("mon.tp.effectiveFrom")}</span>
+                      <input
+                        type="datetime-local"
+                        className="rounded-[var(--radius-sm)] border border-border bg-background px-2 py-1 text-sm"
+                        value={effectiveFrom}
+                        onChange={(e) => setEffectiveFrom(e.target.value)}
+                      />
+                    </label>
+                    <Button
+                      size="sm"
+                      disabled={busy || reason.trim().length < 10}
+                      onClick={() =>
+                        void post("table-price", {
+                          reason,
+                          ...(effectiveFrom ? { effectiveFrom: new Date(effectiveFrom).toISOString() } : {}),
+                        })
+                      }
+                    >
+                      {tk("mon.tp.apply")}
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{tk("mon.tp.reasonHint")}</p>
+                </>
+              )}
+              {tablePrice.prices.length > 0 && (
+                <ul className="divide-y divide-border rounded-[var(--radius-sm)] border border-border text-xs">
+                  {tablePrice.prices.map((p) => (
+                    <li key={p.id} className="flex flex-wrap gap-3 px-3 py-2">
+                      <span className="font-mono">v{p.version}</span>
+                      <span>{brl(p.priceInCents)}</span>
+                      <span className="text-muted-foreground">{p.source}{p.reference ? ` · ${p.reference}` : ""}</span>
+                      <span className="text-muted-foreground">
+                        {p.startsAt.slice(0, 16).replace("T", " ")} → {p.endsAt ? p.endsAt.slice(0, 16).replace("T", " ") : "…"}
+                      </span>
+                      {p.active && <Badge variant="success">{tk("mon.tp.activeVersion")}</Badge>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
         <Card className="lg:col-span-2">
           <CardHeader>

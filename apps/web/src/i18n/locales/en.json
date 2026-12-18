@@ -7297,7 +7297,33 @@
       "NOT_A_REQUIREMENT": "This requirement does not apply to this SKU.",
       "UNAUTHORIZED": "Session expired. Sign in again.",
       "FORBIDDEN": "Admin access only.",
-      "ERROR": "Could not complete."
+      "ERROR": "Could not complete.",
+      "NOT_AI_SKU": "This SKU is not an AI tool.",
+      "NO_TABLE_OFFER": "No matching table offer.",
+      "PAST_DATE": "Effective date cannot be in the past.",
+      "PRODUCT_MISSING": "AI product not found in the database.",
+      "ALREADY_APPLIED": "The table price is already applied."
+    },
+    "tp": {
+      "title": "Commercial table price",
+      "help": "Compare the current price and terms with the premium table offer. Applying creates a new price version; paid orders keep the terms they were bought with.",
+      "noOffer": "This tool has no offer in the commercial table. The current price stays until you decide.",
+      "current": "Today",
+      "table": "Table",
+      "terms": "Terms",
+      "billing": {
+        "ONE_TIME": "One-off, {uses} use(s)",
+        "SUBSCRIPTION": "30 days, up to {uses} uses",
+        "ACTIVATION": "One-time activation"
+      },
+      "annualPending": "annual plan has no checkout yet",
+      "costPerUse": "Reference cost per use",
+      "margin": "Gross margin at table price",
+      "marginNote": "Margin before Mercado Pago fees and taxes. Reference cost comes from the official catalog; real token cost is in AI Governance.",
+      "effectiveFrom": "Effective from (empty = now)",
+      "apply": "Apply table price",
+      "reasonHint": "Write the reason (at least 10 characters) in the reason field above. It is kept in history and audit.",
+      "activeVersion": "active"
     }
   }
 }

@@ -40,7 +40,32 @@
 - Achado da auditoria: AI-T01…T08 e AI-P01…P10 estavam `PURCHASABLE`, mas o executor genérico os roda com o prompt clínico do EccoVet (produto errado). Agora bloqueados (`IN_DEVELOPMENT`).
 - Achado: ADS-001…004, 015…018 estavam `PURCHASABLE` sem executor no código. Bloqueados.
 - Achado: ONE/PRO concedem `CatalogSubscription`, mas os benefícios não estão ligados a funcionalidades. Bloqueados até o mapeamento.
-- Conflito de preço: ofertas Dr. Ecco têm preço diferente das ferramentas `AI_*` em venda (ex.: Vacinação R$ 19,90 na tabela × R$ 14,90 hoje; Dossiê R$ 149,90 × R$ 49,90; AI Basic R$ 39,90 × Plano R$ 29,90). Decisão pedida ao dono em 18/12/2026.
+- Conflito de preço resolvido pelo dono em 18/12/2026: **a tabela vale para tudo**, inclusive as 13 ferramentas `AI_*` e o Plano (ver 3.1).
+
+### 3.1 Ferramentas de IA e Plano × tabela (preço, franquia, custo, margem, executor)
+
+Gerado por `allAiPriceCrossRefs()` (`lib/monetization/ai-pricing.ts`). "Avulso" na tabela = 1 uso por compra; o Plano mantém a franquia de 30 usos. Custo de referência = custo do catálogo oficial ÷ usos do formato atual. Margem bruta é antes da taxa do Mercado Pago e de impostos (a taxa depende do contrato MP e não foi inventada).
+
+| SKU | Oferta | Hoje | Condição hoje | Tabela | Condição na tabela | Custo ref./uso | Margem bruta na tabela | Executor |
+|---|---|---|---|---|---|---|---|---|
+| AI_ECCOPET_PLAN | SUB-12 AI Basic | R$ 29,90 | 30 dias, 30 usos | R$ 39,90 (anual R$ 439,00) | 30 dias, 30 usos | R$ 0,40 | R$ 27,90 (70%) | `eccopet.plan` |
+| AI_ECCOVET | DRE-01 Consulta informativa simples | R$ 29,90 | 30 dias, 5 usos | R$ 4,90 | avulso, 1 uso | R$ 1,80 | R$ 3,10 (63%) | `eccovet.assessment` |
+| AI_ECCOVET_TRIAGE | DRE-02 Análise de sintomas | R$ 39,90 | avulso, 1 uso | R$ 14,90 | avulso, 1 uso | R$ 9,10 | R$ 5,80 (39%) | `eccovet.triage` |
+| AI_ECCOVET_REPORT | DRE-14 Documento veterinário | R$ 19,90 | avulso, 1 uso | R$ 29,90 | avulso, 1 uso | R$ 5,50 | R$ 24,40 (82%) | `eccovet.report` |
+| AI_ECCOVET_EXAMS | DRE-13 Exame laboratorial | R$ 14,90 | avulso, 1 uso | R$ 39,90 | avulso, 1 uso | R$ 4,00 | R$ 35,90 (90%) | `eccovet.exams` |
+| AI_ECCOVET_VISION | DRE-07 Fotografia | R$ 14,90 | avulso, 1 uso | R$ 19,90 | avulso, 1 uso | R$ 4,00 | R$ 15,90 (80%) | `eccovet.vision` |
+| AI_ECCONUTRI | DRE-05 Nutrição básica | R$ 14,90 | 30 dias, 4 usos | R$ 24,90 | avulso, 1 uso | R$ 1,00 | R$ 23,90 (96%) | `ecconutri.assessment` |
+| AI_ECCOPESO | DRE-12 Evolução de peso | R$ 9,90 | 30 dias, 30 usos | R$ 29,90 | avulso, 1 uso | R$ 0,08 | R$ 29,82 (100%) | `eccopeso.assessment` |
+| AI_ECCODENTAL | DRE-07 Fotografia | R$ 14,90 | avulso, 1 uso | R$ 19,90 | avulso, 1 uso | R$ 4,00 | R$ 15,90 (80%) | `eccodental.vision` |
+| AI_ECCOBEHAVIOR | DRE-03 Comportamento | R$ 14,90 | 30 dias, 4 usos | R$ 24,90 | avulso, 1 uso | R$ 1,00 | R$ 23,90 (96%) | `eccobehavior.assessment` |
+| AI_ECCOVACCINE | DRE-04 Vacinação | R$ 14,90 | 30 dias, 12 usos | R$ 19,90 | avulso, 1 uso | R$ 0,33 | R$ 19,57 (98%) | `eccovacina.plan` |
+| AI_ECCOMED | sem oferta | R$ 9,90 | avulso, 1 uso | — | — | R$ 2,50 | — | `eccomed.review` |
+| AI_ECCOCHECKUP | DRE-09 Avaliação preventiva | R$ 29,90 | 30 dias, 2 usos | R$ 39,90 | avulso, 1 uso | R$ 4,50 | R$ 35,40 (89%) | `eccocheckup.assessment` |
+| AI_PET_HEALTH_PROFILE | DRE-20 Dossiê de saúde | R$ 49,90 | ativação | R$ 149,90 | ativação | R$ 10,30 | R$ 139,60 (93%) | `pethealth.profile` |
+
+Como aplicar: em `/admin/monetizacao/<SKU>` → card "Preço da tabela comercial" → motivo + vigência (opcional) → "Aplicar preço da tabela". Cria nova versão em `AIProductPrice` (`ADMIN_CONFIRMED`, referência `DRE-xx`/`SUB-12`, condições de venda), registra `TABLE_PRICE_APPLIED` no histórico do SKU e na auditoria. Vigência futura mantém o preço atual até a data. O checkout grava as condições no item do pedido (`OrderItem.metadata.terms`), e a liberação de acesso usa essas condições: **quem já comprou mantém exatamente o que comprou** (pedidos antigos sem `terms` seguem o catálogo em código). O sincronizador do catálogo não sobrescreve mais preço nem franquia definidos pelo Admin.
+
+Pendências desta parte: AI_ECCOMED não tem oferta na tabela (mantém R$ 9,90 até decisão); o preço anual do AI Basic (R$ 439,00) ainda não tem checkout próprio; os preços só mudam quando o Admin clicar em aplicar (nenhum foi aplicado em produção).
 
 ## 4. Matriz por SKU
 
@@ -778,7 +803,7 @@ Passos 1–5 e 8 existem e foram testados nas suítes foundation. Passos 6–7 e
 |---|---|---|
 | 1 | ~~Aplicar a migração `20261218200000_monetization_registry` em produção~~ — feito em 18/12/2026 com OK do dono (Supabase `ecopet`, tabelas com RLS ligado). | Feito |
 | 2 | Criar e ativar o draft "política 12%" em `/admin/pricing` | Admin |
-| 3 | Decidir preço das 13 ferramentas AI_* e do Plano (tabela × atual) | Dono |
+| 3 | ~~Decidir preço das 13 ferramentas AI_* e do Plano~~ — dono decidiu: tabela vale para tudo. Falta o Admin aplicar SKU a SKU em `/admin/monetizacao` (ver 3.1). | Admin |
 | 4 | Decidir os 42 SKUs antigos fora da tabela | Dono |
 | 5 | Repasse manual: confirmar com contador/jurídico o enquadramento de recebimento por conta de terceiros (Banco Central) antes de operar | Dono |
 | 6 | Contratos: veterinários com CRMV, radiologista, seguradora/operadora (Care/Protect, SUSEP), fornecedor IoT, contas de anúncio | Dono |
@@ -810,3 +835,21 @@ Rodar em `apps/web` um script tsx que importe `allSkuProfiles()` de `lib/monetiz
 - Bloqueados para venda: **370** (antes: 108 SKUs eram vendáveis sem homologação).
 - Ofertas da tabela com executor já existente no código (prontas para teste ou ativas): **21 de 195** (2 de marketplace, 12 Dr. Ecco cobertas por ferramentas AI_*, orientações de emergência gratuitas, 3 planos gratuitos, 4 recursos gratuitos de ONGs).
 - Programa completo (40 seções): estimativa **~15%** — fundação de governança pronta; a maior parte das entregas por família ainda precisa ser construída e homologada.
+
+## 11. Segurança do banco (auditoria Supabase, 18/12/2026)
+
+Auditoria somente leitura no projeto de produção `ecopet` (`rzzchclcvbhyuchshshn`):
+
+| Item verificado | Resultado |
+|---|---|
+| RLS nas tabelas de `public` | 266 de 269 **sem RLS** (só as 3 `Monetization*` tinham) — advisor `rls_disabled_in_public` nível ERROR |
+| Grants de `anon` e `authenticated` | **SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER em 269 tabelas**, mais privilégios padrão para tabelas futuras |
+| Prova | `SET ROLE anon` (transação só leitura) leu `User` (644), `VerificationCode` (38), `LedgerAccount` (11), `AIMessage` (40) |
+| Data API | PostgREST ativo (sessão `authenticator`); GraphQL não instalado |
+| Funções/RPC, views, materialized views em `public` | 0 |
+| Storage | 0 buckets; `auth.users` vazio (o app usa autenticação própria) |
+| Chaves no repositório (público) | Nenhuma chave `service_role`/JWT do Supabase encontrada no código nem no histórico |
+| Uso da Data API pelo app | Nenhum: o app só acessa o banco via Prisma como `postgres` (dono, BYPASSRLS); Storage usaria `service_role` (BYPASSRLS) |
+
+Correção: migração `20261218210000_lockdown_data_api` (revoga tudo de `anon`/`authenticated` em tabelas, sequências e funções de `public`, revoga os privilégios padrão e liga RLS sem políticas em todas as tabelas). Não altera dados. `rollback.sql` restaura o estado anterior; `verify.sql` confere. Teste de regressão local (Postgres com papéis `anon`/`authenticated` e os mesmos grants): antes `anon` lia `User`; depois "permission denied"; 0 tabelas sem RLS; 0 grants; o dono continua lendo e escrevendo; testes de automações, pricing (24) e IA (59) passam com RLS ligado. Migração idempotente (reaplicada sem erro). **Aplicação em produção aguarda autorização do dono.**
+

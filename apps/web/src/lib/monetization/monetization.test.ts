@@ -91,3 +91,29 @@ test("regras 12%: produto sem taxa fixa, serviço sem taxa de agendamento, emerg
   const em = quotePricing({ kind: "HEALTH", sku: "SAU-005", baseAmountCents: 10000, quantity: 1, version, catalogItem: { ...emergency, commercialAvailability: "PURCHASABLE" } });
   assert.equal(em.eccopetCommissionCents, 800);
 });
+
+test("IA × tabela: 13 ferramentas e o Plano cruzados com a oferta certa", async () => {
+  const { allAiPriceCrossRefs } = await import("./ai-pricing");
+  const rows = allAiPriceCrossRefs();
+  assert.equal(rows.length, 14);
+  const by = Object.fromEntries(rows.map((r) => [r.sku, r]));
+  assert.equal(by.AI_ECCOPET_PLAN.offerId, "SUB-12");
+  assert.equal(by.AI_ECCOPET_PLAN.tablePriceCents, 3990);
+  assert.deepEqual(by.AI_ECCOPET_PLAN.tableTerms, { billingType: "SUBSCRIPTION", usageLimit: 30 });
+  assert.equal(by.AI_ECCOVET.offerId, "DRE-01");
+  assert.deepEqual(by.AI_ECCOVET.tableTerms, { billingType: "ONE_TIME", usageLimit: 1 });
+  assert.equal(by.AI_PET_HEALTH_PROFILE.tableTerms?.billingType, "ACTIVATION");
+  assert.equal(by.AI_ECCOMED.status, "NO_TABLE_OFFER");
+  for (const r of rows.filter((x) => x.status === "TABLE_MATCH")) {
+    assert.ok((r.tableGrossMarginCents ?? -1) > 0, `${r.sku} sem margem positiva no preço da tabela`);
+  }
+});
+
+test("condições congeladas no pedido: válidas passam, inválidas caem no catálogo", async () => {
+  const { purchasedTermsFromMetadata } = await import("@/lib/ai-commerce/purchased-terms");
+  assert.deepEqual(purchasedTermsFromMetadata({ terms: { billingType: "ONE_TIME", usageLimit: 1 } }), { billingType: "ONE_TIME", usageLimit: 1 });
+  assert.equal(purchasedTermsFromMetadata({ capabilityId: "x" }), null);
+  assert.equal(purchasedTermsFromMetadata({ terms: { billingType: "FREE", usageLimit: 3 } }), null);
+  assert.equal(purchasedTermsFromMetadata({ terms: { billingType: "SUBSCRIPTION", usageLimit: 0 } }), null);
+  assert.equal(purchasedTermsFromMetadata(null), null);
+});

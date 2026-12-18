@@ -1,6 +1,6 @@
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { getProductDefBySlug, durationCopy } from "@/lib/ai-commerce/catalog";
-import { resolveAiProductPrice } from "@/lib/ai-commerce/pricing";
+import { resolveAiProductPrice, withPriceTerms } from "@/lib/ai-commerce/pricing";
 import { ensureAiCommerceProducts } from "@/lib/ai-commerce/product-service";
 import { getAiMonetizationMode, isAiCommerceEnabled, isAiMonetizationFree, isAiPaidCheckoutEnabled } from "@/lib/ai-commerce/flags";
 
@@ -16,8 +16,8 @@ export async function GET(_req: Request, ctx: Ctx) {
   const price = await resolveAiProductPrice(def.sku);
   const free = isAiMonetizationFree();
   return apiSuccess({
-    ...def,
-    durationCopy: durationCopy(def),
+    ...withPriceTerms(def, price),
+    durationCopy: durationCopy(withPriceTerms(def, price)),
     enabled: true,
     commerceEnabled: isAiCommerceEnabled(),
     monetizationMode: getAiMonetizationMode(),

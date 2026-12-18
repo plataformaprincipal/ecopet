@@ -67,6 +67,7 @@ export async function checkoutAiFromCart(params: {
     platformFeeAmount: number;
     pricingVersion: string;
     snapshot: Record<string, unknown>;
+    terms: { priceVersionId: string | null; billingType: string; usageLimit: number };
   }> = [];
 
   for (const item of aiItems) {
@@ -104,6 +105,11 @@ export async function checkoutAiFromCart(params: {
       platformFeeAmount: (quote.eccopetCommissionCents + quote.fixedFeeCents) / 100,
       pricingVersion: quote.pricingVersion,
       snapshot: quote.snapshot,
+      terms: {
+        priceVersionId: resolved.priceVersionId,
+        billingType: resolved.billingType,
+        usageLimit: resolved.usageLimit,
+      },
     });
   }
 
@@ -172,7 +178,8 @@ export async function checkoutAiFromCart(params: {
             pricingVersion: line.pricingVersion,
             sku: line.sku,
             petId: line.petId,
-            metadata: { capabilityId: getProductDefBySku(line.sku)?.capabilityId },
+            // Condições congeladas na compra: mudança futura de preço/franquia não altera este pedido.
+            metadata: { capabilityId: getProductDefBySku(line.sku)?.capabilityId, terms: line.terms },
           })),
         },
         statusHistory: {

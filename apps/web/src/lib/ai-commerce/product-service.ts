@@ -9,7 +9,16 @@ export async function ensureAiCommerceProducts() {
     const catalog = getCatalogBySku(def.sku);
     const amountCents = catalog?.amountCents ?? 0;
     const source = def.priceSource;
-    const existing = await prisma.aIProduct.findUnique({ where: { sku: def.sku } });
+    const existing = await prisma.aIProduct.findUnique({
+      where: { sku: def.sku },
+      include: {
+        prices: { where: { active: true, startsAt: { lte: new Date() } }, orderBy: { version: "desc" }, take: 1 },
+      },
+    });
+    // Condições definidas pelo Admin (ex.: preço da tabela comercial) não são sobrescritas pelo código.
+    const adminPrice = existing?.prices[0]?.source === "ADMIN_CONFIRMED" ? existing.prices[0] : null;
+    const billingType = adminPrice?.billingType ?? def.billingType;
+    const usageLimit = adminPrice?.usageLimit ?? def.usageLimit;
     const product = existing
       ? await prisma.aIProduct.update({
           where: { sku: def.sku },
@@ -19,8 +28,8 @@ export async function ensureAiCommerceProducts() {
             shortDescription: def.shortDescription,
             longDescription: def.longDescription,
             category: def.category,
-            billingType: def.billingType,
-            usageLimit: def.usageLimit,
+            billingType,
+            usageLimit,
             capabilityId: def.capabilityId,
             sortOrder: def === AI_PLAN_PRODUCT ? -1 : AI_COMMERCE_PRODUCTS.findIndex((p) => p.sku === def.sku),
             maxImages: def.maxImages,
