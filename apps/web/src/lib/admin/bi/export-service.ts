@@ -1,8 +1,11 @@
 import "server-only";
 
 import type { ErpModuleResponse } from "@/lib/admin/erp/types";
+import { buildXlsx } from "@/lib/ai-commerce/workbook";
+import { toPdf } from "@/lib/monetization/matrix";
 
-export type BiExportFormat = "csv" | "excel" | "json" | "pdf";
+/** excel/xlsx = planilha XLSX real; pdf = PDF real; html = página imprimível (antigo "pdf"). */
+export type BiExportFormat = "csv" | "excel" | "xlsx" | "json" | "pdf" | "html";
 
 function sanitizeRows(rows: Record<string, unknown>[]): Record<string, unknown>[] {
   const blocked = /email|password|token|secret|cookie|jwt|cpf|authorization|measurementid/i;
@@ -29,7 +32,7 @@ function escapeCsv(value: unknown): string {
 export function buildBiExportPayload(
   data: ErpModuleResponse,
   format: BiExportFormat
-): { body: string; contentType: string; filename: string } {
+): { body: string | Uint8Array; contentType: string; filename: string } {
   const kpis = (data.kpis ?? data.metrics ?? []).map((k) => ({
     key: k.key,
     label: k.label,
@@ -65,20 +68,31 @@ export function buildBiExportPayload(
     };
   }
 
-  if (format === "excel") {
-    const headers = rows[0] ? Object.keys(rows[0]) : ["label", "value"];
-    const tsv = [
-      headers.join("\t"),
-      ...rows.map((r) => headers.map((h) => String(r[h] ?? "")).join("\t")),
-    ].join("\n");
+  const cell = (v: unknown) => (v == null ? "" : typeof v === "number" ? v : String(v));
+  const headersOf = rows[0] ? Object.keys(rows[0]) : ["label", "value"];
+
+  if (format === "excel" || format === "xlsx") {
+    const bytes = buildXlsx([
+      { name: "KPIs", headers: ["key", "label", "value", "delta"], rows: kpis.map((k) => [k.key, k.label, cell(k.value), cell(k.delta)]) },
+      { name: "Dados", headers: headersOf, rows: rows.map((r) => headersOf.map((h) => cell(r[h]))) },
+    ]);
     return {
-      body: `\uFEFF${tsv}`,
-      contentType: "application/vnd.ms-excel; charset=utf-8",
-      filename: `${base}.xls`,
+      body: bytes,
+      contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      filename: `${base}.xlsx`,
     };
   }
 
   if (format === "pdf") {
+    const subtitle = `Periodo: ${String(data.period ?? "-")}  |  Gerado em ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC  |  Export sanitizado (sem dados pessoais)`;
+    const table = rows.length
+      ? { headers: headersOf, rows: rows.map((r) => headersOf.map((h) => String(r[h] ?? ""))) }
+      : { headers: ["Indicador", "Valor", "Variacao"], rows: kpis.map((k) => [k.label, String(k.value ?? ""), String(k.delta ?? "")]) };
+    const bytes = toPdf({ title: data.title ?? "EccoPet BI", subtitle, headers: table.headers, rows: table.rows, fontSize: 7 });
+    return { body: bytes, contentType: "application/pdf", filename: `${base}.pdf` };
+  }
+
+  if (format === "html") {
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${data.title ?? "BI"}</title>
 <style>body{font-family:Segoe UI,sans-serif;padding:24px;color:#111}table{border-collapse:collapse;width:100%;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;text-align:left}h1{font-size:22px}</style></head><body>
 <h1>${data.title ?? "Business Intelligence"}</h1>

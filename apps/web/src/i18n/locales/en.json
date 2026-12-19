@@ -7003,7 +7003,11 @@
       "executarConciliacao": "Run reconciliation",
       "conciliacaoFinanceira": "Financial reconciliation",
       "comparaPedidosPagamentosEccopetCom": "Compares EccoPet orders/payments with records and finds discrepancies.",
-      "orderidOuPaymentid": "orderId or paymentId"
+      "orderidOuPaymentid": "orderId or paymentId",
+      "contasPagarReceber": "Payables and receivables",
+      "dreGerencial": "Management P&L and closing",
+      "centroTi": "IT center: real connection tests",
+      "rhEquipe": "Internal team and per-person permissions"
     }
   },
   "local": {
@@ -7325,6 +7329,284 @@
       "apply": "Apply table price",
       "reasonHint": "Write the reason (at least 10 characters) in the reason field above. It is kept in history and audit.",
       "activeVersion": "active"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Accounts payable and receivable",
+      "description": "Real entries stored in the database. Amounts cannot be edited after entry: open items can be canceled and settled items can only be undone by a reversal entry. Everything is audited.",
+      "payable": "Payable",
+      "receivable": "Receivable",
+      "openTotal": "Open",
+      "overdue": "Overdue",
+      "settledMonth": "Settled this month (net of reversals)",
+      "new": "New entry",
+      "descriptionField": "Description",
+      "amount": "Amount (R$)",
+      "dueDate": "Due date",
+      "competence": "Accrual date",
+      "category": "Category",
+      "costCenter": "Cost center",
+      "none": "None",
+      "counterpartyPayable": "Vendor",
+      "counterpartyReceivable": "Payer",
+      "documentRef": "Document / invoice",
+      "attachmentUrl": "Receipt link",
+      "notes": "Notes",
+      "save": "Save entry",
+      "status": "Status",
+      "actions": "Actions",
+      "empty": "No entries yet.",
+      "settle": "Settle",
+      "cancel": "Cancel",
+      "reverse": "Reverse",
+      "paymentMethodPrompt": "Payment method (Pix, bank slip, card, transfer…)",
+      "reasonPrompt": "Reason (at least 10 characters). It is recorded in the audit log.",
+      "error": "Could not complete: {code}",
+      "filterAll": "All",
+      "st": {
+        "OPEN": "Open",
+        "PAID": "Paid",
+        "RECEIVED": "Received",
+        "CANCELED": "Canceled",
+        "REVERSED": "Reversed",
+        "REVERSAL": "Reversal entry"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "IT infrastructure",
+        "IA_E_APIS": "AI and APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Payroll",
+        "SERVICOS_PROFISSIONAIS": "Professional services",
+        "IMPOSTOS": "Taxes",
+        "TARIFAS_PAGAMENTO": "Payment fees",
+        "REPASSE_PARCEIRO": "Partner payout",
+        "ESTORNO_CLIENTE": "Customer refund",
+        "COMISSAO": "Commission",
+        "VENDA_PROPRIA": "Own sale",
+        "ASSINATURA": "Subscription",
+        "PUBLICIDADE": "Advertising",
+        "REEMBOLSO": "Reimbursement",
+        "OUTROS": "Other"
+      },
+      "back": "← Back to Finance"
+    },
+    "cc": {
+      "title": "Cost centers",
+      "code": "Code",
+      "name": "Name",
+      "department": "Department",
+      "add": "Add",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "hint": "Cost centers are never deleted, only deactivated, so older entries keep their reference."
+    },
+    "dre": {
+      "title": "Management P&L and monthly closing",
+      "description": "Management statement built only from real data (ledger, own sales and settled items). It does not replace the accountant's official books. Partner money is shown separately and is not revenue.",
+      "month": "Month",
+      "exportCsv": "Export CSV",
+      "account": "Account",
+      "value": "Amount",
+      "estimated": "estimated",
+      "g": {
+        "REVENUE": "Own gross revenue",
+        "DEDUCTION": "(−) Deductions",
+        "COST": "(−) Direct costs",
+        "EXPENSE": "(−) Operating expenses",
+        "THIRD_PARTY": "Third-party money (outside the result)"
+      },
+      "t": {
+        "grossRevenueCents": "Own gross revenue",
+        "netRevenueCents": "= Net revenue",
+        "grossProfitCents": "= Gross profit",
+        "resultCents": "= Management result for the month"
+      },
+      "l": {
+        "commission": "Marketplace commissions and fees",
+        "ownSales": "Own sales (AI, plans, EccoPet catalog)",
+        "otherRevenue": "Other revenue (settled receivables)",
+        "commissionReversals": "Commission reversals",
+        "taxes": "Taxes",
+        "paymentFees": "Payment fees",
+        "chargebacks": "Chargebacks",
+        "customerRefunds": "Customer refunds",
+        "opex": {
+          "INFRAESTRUTURA_TI": "IT infrastructure",
+          "IA_E_APIS": "AI and APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Payroll",
+          "SERVICOS_PROFISSIONAIS": "Professional services",
+          "OUTROS": "Other expenses"
+        },
+        "info": {
+          "partnerMoney": "Partner amounts in the ledger (to be paid out)",
+          "partnerPayouts": "Payouts paid to partners"
+        }
+      },
+      "aiCost": "AI cost recorded in executions (estimate, US$): {usd}. Informational; the actual bill goes into \"AI and APIs\" once entered in payables.",
+      "feesEstimatedNote": "Payment fees come from the ledger estimate: no actual fee is recorded for this month yet.",
+      "closedAt": "Month closed on {date}.",
+      "open": "Month is open.",
+      "drift": "Warning: this month's data changed after closing. The closing snapshot was preserved; reopen with a reason if you need to redo it.",
+      "close": "Close month",
+      "closeNotes": "Closing notes (optional)",
+      "closeHint": "Closing stores a snapshot of the P&L and blocks new entries and settlements dated in this month. Reversals go into the current month.",
+      "reopen": "Reopen",
+      "reopenReason": "Reason for reopening (at least 10 characters)",
+      "history": "Closing history",
+      "st": {
+        "CLOSED": "Closed",
+        "REOPENED": "Reopened"
+      },
+      "noHistory": "No closings yet."
+    },
+    "it": {
+      "title": "IT center",
+      "description": "Real checks of database, deploy, payments, webhooks, queues, crons, backups and integrations. No credentials are shown and every run is recorded.",
+      "runAll": "Run all checks",
+      "runOne": "Test",
+      "running": "Checking…",
+      "never": "Not checked yet.",
+      "lastCheck": "Last check: {date}",
+      "history": "Recent runs",
+      "st": {
+        "OK": "OK",
+        "WARN": "Warning",
+        "ERROR": "Error",
+        "NOT_CONFIGURED": "Not configured"
+      },
+      "c": {
+        "database": "Database (Supabase/Postgres)",
+        "deploy": "Deploy (Vercel × GitHub)",
+        "mercado_pago": "Mercado Pago (API)",
+        "webhooks": "Webhooks (24 h)",
+        "jobs": "Job queue",
+        "crons": "Scheduled crons",
+        "backups": "Backups",
+        "openai": "OpenAI",
+        "resend": "Resend (email)",
+        "cloudinary": "Cloudinary (images)",
+        "talkjs": "TalkJS (chat)",
+        "twilio": "Twilio (SMS)"
+      },
+      "s": {
+        "db": {
+          "ok": "Database responding, migrations applied and Data API closed.",
+          "publicGrants": "Tables have public permissions (anon/authenticated). Review now.",
+          "failedMigration": "A migration has failed.",
+          "warn": "High latency or a table without RLS."
+        },
+        "deploy": {
+          "none": "No Vercel deploy data in this environment.",
+          "githubUnavailable": "Deploy identified; GitHub did not respond right now.",
+          "upToDate": "Production is on the branch's latest commit.",
+          "behind": "The branch has commits not yet in this deploy."
+        },
+        "mp": {
+          "notConfigured": "Mercado Pago token not configured.",
+          "ok": "API answered the account lookup (read-only, no charge).",
+          "error": "The Mercado Pago API rejected the lookup."
+        },
+        "webhooks": {
+          "ok": "Webhooks arriving and being processed.",
+          "none": "No webhooks in the last 24 h.",
+          "failed": "Some webhooks failed in the last 24 h."
+        },
+        "jobs": {
+          "ok": "Queue is up to date.",
+          "stale": "Jobs have been waiting for over 6 h.",
+          "failed": "Some jobs failed in the last 24 h."
+        },
+        "crons": {
+          "ok": "Crons running on schedule.",
+          "warn": "A cron has no recent run or failed. Recording starts with this deploy."
+        },
+        "backups": {
+          "ok": "Latest backup recorded in the app.",
+          "none": "No backup recorded in the app. The database is Supabase: check daily backups in the Supabase dashboard."
+        },
+        "smoke": {
+          "OK": "Connection verified.",
+          "ERROR": "Check failed.",
+          "NOT_CONFIGURED": "Not configured in this environment."
+        },
+        "exception": "The check failed with an error."
+      }
+    },
+    "rh": {
+      "title": "Internal team and permissions",
+      "description": "Job title, department and Admin access for each team member. Anyone without a defined profile keeps today's full access; once a profile is set, only the checked permissions apply. Nobody can change their own access, and everything is audited.",
+      "person": "Person",
+      "jobTitle": "Job title",
+      "department": "Department",
+      "employeeCode": "Employee ID",
+      "level": "Level",
+      "access": "Access",
+      "legacy": "Full (no profile set)",
+      "inactive": "Blocked",
+      "you": "you",
+      "edit": "Edit",
+      "saveProfile": "Save job",
+      "saveAccess": "Save access",
+      "clearAccess": "Remove restriction (back to full)",
+      "active": "Access active",
+      "profile": "Profile",
+      "matrixHint": "Check or uncheck to create exceptions for this person relative to the profile.",
+      "notes": "Reason / notes",
+      "close": "Close",
+      "noPermission": "You can view the team but cannot change it.",
+      "p": {
+        "SUPER_ADMIN": "Super Admin",
+        "ADMIN_FULL": "Full admin",
+        "FINANCEIRO": "Finance",
+        "CONTABIL": "Accounting",
+        "JURIDICO": "Legal and compliance",
+        "RH": "HR",
+        "COMERCIAL": "Sales",
+        "MARKETING": "Marketing",
+        "PRODUTO": "Product",
+        "TI": "Technology",
+        "SEGURANCA": "Security and audit",
+        "SUPORTE": "Customer support",
+        "LEITURA": "Read only"
+      },
+      "a": {
+        "view": "View",
+        "create": "Create",
+        "edit": "Edit",
+        "approve": "Approve",
+        "suspend": "Suspend",
+        "delete": "Delete",
+        "export": "Export",
+        "configure": "Configure"
+      },
+      "m": {
+        "dashboard": "Dashboard",
+        "empresa": "Company",
+        "operacao": "Operations",
+        "financeiro": "Finance",
+        "contabil": "Accounting",
+        "juridico": "Legal",
+        "rh": "HR",
+        "comercial": "Sales",
+        "marketing": "Marketing",
+        "produto": "Product",
+        "ti": "IT",
+        "seguranca": "Security",
+        "ia": "AI",
+        "integracoes": "Integrations",
+        "automacoes": "Automations",
+        "suporte": "Support",
+        "auditoria": "Audit",
+        "configuracoes": "Settings"
+      },
+      "enforcedNote": "Profiles are currently enforced on the new ERP screens (accounts, P&L and closing, IT center and this screen). Other Admin areas still only require an ADMIN account and will be wired to profiles gradually."
+    },
+    "export": {
+      "as": "Export {format}"
     }
   },
   "agent": {

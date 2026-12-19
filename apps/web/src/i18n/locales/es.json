@@ -7003,7 +7003,11 @@
       "executarConciliacao": "Ejecutar conciliación",
       "conciliacaoFinanceira": "Conciliación financiera",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagos de EccoPet con los registros y detecta diferencias.",
-      "orderidOuPaymentid": "orderId o paymentId"
+      "orderidOuPaymentid": "orderId o paymentId",
+      "contasPagarReceber": "Cuentas por pagar y por cobrar",
+      "dreGerencial": "Resultados gerenciales y cierre",
+      "centroTi": "Centro de TI: pruebas reales de conexión",
+      "rhEquipe": "Equipo interno y permisos por persona"
     }
   },
   "local": {
@@ -7325,6 +7329,284 @@
       "apply": "Aplicar precio de la tabla",
       "reasonHint": "Escriba el motivo (mínimo 10 caracteres) en el campo de motivo de arriba. Queda en el historial y la auditoría.",
       "activeVersion": "vigente"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Cuentas por pagar y por cobrar",
+      "description": "Asientos reales guardados en la base de datos. El valor no se puede editar después de registrado: una cuenta abierta puede cancelarse y una cuenta liquidada solo se anula con un asiento de reversión. Todo queda en la auditoría.",
+      "payable": "Por pagar",
+      "receivable": "Por cobrar",
+      "openTotal": "Abierto",
+      "overdue": "Vencido",
+      "settledMonth": "Liquidado en el mes (neto de reversiones)",
+      "new": "Nuevo asiento",
+      "descriptionField": "Descripción",
+      "amount": "Valor (R$)",
+      "dueDate": "Vencimiento",
+      "competence": "Competencia",
+      "category": "Categoría",
+      "costCenter": "Centro de costo",
+      "none": "Ninguno",
+      "counterpartyPayable": "Proveedor",
+      "counterpartyReceivable": "Pagador",
+      "documentRef": "Documento / factura",
+      "attachmentUrl": "Enlace del comprobante",
+      "notes": "Observaciones",
+      "save": "Registrar",
+      "status": "Estado",
+      "actions": "Acciones",
+      "empty": "Aún no hay asientos.",
+      "settle": "Liquidar",
+      "cancel": "Cancelar",
+      "reverse": "Revertir",
+      "paymentMethodPrompt": "Forma de pago (Pix, boleto, tarjeta, transferencia…)",
+      "reasonPrompt": "Motivo (mínimo 10 caracteres). Queda registrado en la auditoría.",
+      "error": "No se pudo completar: {code}",
+      "filterAll": "Todas",
+      "st": {
+        "OPEN": "Abierta",
+        "PAID": "Pagada",
+        "RECEIVED": "Cobrada",
+        "CANCELED": "Cancelada",
+        "REVERSED": "Revertida",
+        "REVERSAL": "Asiento de reversión"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "Infraestructura de TI",
+        "IA_E_APIS": "IA y APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Personal",
+        "SERVICOS_PROFISSIONAIS": "Servicios profesionales",
+        "IMPOSTOS": "Impuestos",
+        "TARIFAS_PAGAMENTO": "Tarifas de pago",
+        "REPASSE_PARCEIRO": "Repase a socio",
+        "ESTORNO_CLIENTE": "Reembolso a cliente",
+        "COMISSAO": "Comisión",
+        "VENDA_PROPRIA": "Venta propia",
+        "ASSINATURA": "Suscripción",
+        "PUBLICIDADE": "Publicidad",
+        "REEMBOLSO": "Reembolso",
+        "OUTROS": "Otros"
+      },
+      "back": "← Volver a Finanzas"
+    },
+    "cc": {
+      "title": "Centros de costo",
+      "code": "Código",
+      "name": "Nombre",
+      "department": "Departamento",
+      "add": "Agregar",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "hint": "Los centros de costo no se eliminan, solo se desactivan, para mantener la referencia de los asientos antiguos."
+    },
+    "dre": {
+      "title": "Estado de resultados gerencial y cierre mensual",
+      "description": "Estado gerencial construido solo con datos reales (libro mayor, ventas propias y cuentas liquidadas). No sustituye la contabilidad oficial del contador. El dinero de socios aparece aparte y no es ingreso.",
+      "month": "Mes",
+      "exportCsv": "Exportar CSV",
+      "account": "Cuenta",
+      "value": "Valor",
+      "estimated": "estimado",
+      "g": {
+        "REVENUE": "Ingreso bruto propio",
+        "DEDUCTION": "(−) Deducciones",
+        "COST": "(−) Costos directos",
+        "EXPENSE": "(−) Gastos operativos",
+        "THIRD_PARTY": "Dinero de terceros (fuera del resultado)"
+      },
+      "t": {
+        "grossRevenueCents": "Ingreso bruto propio",
+        "netRevenueCents": "= Ingreso neto",
+        "grossProfitCents": "= Utilidad bruta",
+        "resultCents": "= Resultado gerencial del mes"
+      },
+      "l": {
+        "commission": "Comisiones y tarifas del marketplace",
+        "ownSales": "Ventas propias (IA, planes, catálogo EccoPet)",
+        "otherRevenue": "Otros ingresos (cuentas por cobrar liquidadas)",
+        "commissionReversals": "Reversiones de comisión",
+        "taxes": "Impuestos",
+        "paymentFees": "Tarifas de pago",
+        "chargebacks": "Contracargos",
+        "customerRefunds": "Reembolsos a clientes",
+        "opex": {
+          "INFRAESTRUTURA_TI": "Infraestructura de TI",
+          "IA_E_APIS": "IA y APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Personal",
+          "SERVICOS_PROFISSIONAIS": "Servicios profesionales",
+          "OUTROS": "Otros gastos"
+        },
+        "info": {
+          "partnerMoney": "Montos de socios en el libro (por repasar)",
+          "partnerPayouts": "Repases pagados a socios"
+        }
+      },
+      "aiCost": "Costo de IA registrado en las ejecuciones (estimación, US$): {usd}. Informativo; la factura real entra en \"IA y APIs\" al registrarla en cuentas por pagar.",
+      "feesEstimatedNote": "Las tarifas de pago vienen de la estimación del libro: aún no hay tarifa real registrada este mes.",
+      "closedAt": "Mes cerrado el {date}.",
+      "open": "Mes abierto.",
+      "drift": "Atención: los datos de este mes cambiaron después del cierre. La foto del cierre se preservó; reabra con motivo si necesita rehacerlo.",
+      "close": "Cerrar mes",
+      "closeNotes": "Observaciones del cierre (opcional)",
+      "closeHint": "Cerrar guarda una foto del estado de resultados y bloquea nuevos asientos y liquidaciones con fecha en este mes. Las reversiones entran en el mes corriente.",
+      "reopen": "Reabrir",
+      "reopenReason": "Motivo de la reapertura (mínimo 10 caracteres)",
+      "history": "Historial de cierres",
+      "st": {
+        "CLOSED": "Cerrado",
+        "REOPENED": "Reabierto"
+      },
+      "noHistory": "Aún no hay cierres."
+    },
+    "it": {
+      "title": "Centro de TI",
+      "description": "Verificaciones reales de base de datos, deploy, pagos, webhooks, colas, crons, backups e integraciones. No se muestra ninguna credencial y cada ejecución queda registrada.",
+      "runAll": "Ejecutar todas las verificaciones",
+      "runOne": "Probar",
+      "running": "Verificando…",
+      "never": "Aún no verificado.",
+      "lastCheck": "Última verificación: {date}",
+      "history": "Últimas ejecuciones",
+      "st": {
+        "OK": "OK",
+        "WARN": "Atención",
+        "ERROR": "Error",
+        "NOT_CONFIGURED": "No configurado"
+      },
+      "c": {
+        "database": "Base de datos (Supabase/Postgres)",
+        "deploy": "Deploy (Vercel × GitHub)",
+        "mercado_pago": "Mercado Pago (API)",
+        "webhooks": "Webhooks (24 h)",
+        "jobs": "Cola de tareas",
+        "crons": "Crons programados",
+        "backups": "Backups",
+        "openai": "OpenAI",
+        "resend": "Resend (correo)",
+        "cloudinary": "Cloudinary (imágenes)",
+        "talkjs": "TalkJS (chat)",
+        "twilio": "Twilio (SMS)"
+      },
+      "s": {
+        "db": {
+          "ok": "Base de datos respondiendo, migraciones aplicadas y Data API cerrada.",
+          "publicGrants": "Hay permisos públicos en tablas (anon/authenticated). Revisar ya.",
+          "failedMigration": "Hay una migración con fallo.",
+          "warn": "Latencia alta o tabla sin RLS."
+        },
+        "deploy": {
+          "none": "Sin datos de deploy de Vercel en este entorno.",
+          "githubUnavailable": "Deploy identificado; GitHub no respondió ahora.",
+          "upToDate": "Producción está en el último commit del branch.",
+          "behind": "Hay commits en el branch que aún no están en este deploy."
+        },
+        "mp": {
+          "notConfigured": "Token de Mercado Pago no configurado.",
+          "ok": "La API respondió a la consulta de la cuenta (solo lectura, sin cobro).",
+          "error": "La API de Mercado Pago rechazó la consulta."
+        },
+        "webhooks": {
+          "ok": "Webhooks llegando y procesándose.",
+          "none": "Ningún webhook en las últimas 24 h.",
+          "failed": "Hay webhooks con fallo en las últimas 24 h."
+        },
+        "jobs": {
+          "ok": "Cola al día.",
+          "stale": "Hay tareas esperando hace más de 6 h.",
+          "failed": "Hay tareas con fallo en las últimas 24 h."
+        },
+        "crons": {
+          "ok": "Crons ejecutándose según lo previsto.",
+          "warn": "Algún cron sin ejecución reciente o con error. El registro empieza con este deploy."
+        },
+        "backups": {
+          "ok": "Último backup registrado en la app.",
+          "none": "Ningún backup registrado en la app. La base es Supabase: revise los backups diarios en el panel de Supabase."
+        },
+        "smoke": {
+          "OK": "Conexión verificada.",
+          "ERROR": "Falló la verificación.",
+          "NOT_CONFIGURED": "No configurado en este entorno."
+        },
+        "exception": "La verificación falló con error."
+      }
+    },
+    "rh": {
+      "title": "Equipo interno y permisos",
+      "description": "Cargo, departamento y acceso de cada persona del equipo en el Admin. Quien aún no tiene perfil definido mantiene el acceso completo actual; al definir un perfil, valen solo los permisos marcados. Nadie cambia su propio acceso y todo queda en la auditoría.",
+      "person": "Persona",
+      "jobTitle": "Cargo",
+      "department": "Departamento",
+      "employeeCode": "Legajo",
+      "level": "Nivel",
+      "access": "Acceso",
+      "legacy": "Completo (sin perfil definido)",
+      "inactive": "Bloqueado",
+      "you": "usted",
+      "edit": "Editar",
+      "saveProfile": "Guardar cargo",
+      "saveAccess": "Guardar acceso",
+      "clearAccess": "Quitar restricción (vuelve a completo)",
+      "active": "Acceso activo",
+      "profile": "Perfil",
+      "matrixHint": "Marque o desmarque para crear excepciones de esta persona respecto al perfil.",
+      "notes": "Motivo / observaciones",
+      "close": "Cerrar",
+      "noPermission": "Puede ver el equipo, pero no tiene permiso para modificarlo.",
+      "p": {
+        "SUPER_ADMIN": "Super Admin",
+        "ADMIN_FULL": "Admin completo",
+        "FINANCEIRO": "Finanzas",
+        "CONTABIL": "Contabilidad",
+        "JURIDICO": "Jurídico y cumplimiento",
+        "RH": "RR. HH.",
+        "COMERCIAL": "Comercial",
+        "MARKETING": "Marketing",
+        "PRODUTO": "Producto",
+        "TI": "Tecnología",
+        "SEGURANCA": "Seguridad y auditoría",
+        "SUPORTE": "Atención",
+        "LEITURA": "Solo lectura"
+      },
+      "a": {
+        "view": "Ver",
+        "create": "Crear",
+        "edit": "Editar",
+        "approve": "Aprobar",
+        "suspend": "Suspender",
+        "delete": "Eliminar",
+        "export": "Exportar",
+        "configure": "Configurar"
+      },
+      "m": {
+        "dashboard": "Panel",
+        "empresa": "Empresa",
+        "operacao": "Operación",
+        "financeiro": "Finanzas",
+        "contabil": "Contable",
+        "juridico": "Jurídico",
+        "rh": "RR. HH.",
+        "comercial": "Comercial",
+        "marketing": "Marketing",
+        "produto": "Producto",
+        "ti": "TI",
+        "seguranca": "Seguridad",
+        "ia": "IA",
+        "integracoes": "Integraciones",
+        "automacoes": "Automatizaciones",
+        "suporte": "Soporte",
+        "auditoria": "Auditoría",
+        "configuracoes": "Configuración"
+      },
+      "enforcedNote": "Hoy el perfil se aplica en las pantallas nuevas del ERP (cuentas, resultados y cierre, Centro de TI y esta pantalla). Las demás áreas del Admin siguen exigiendo solo la cuenta ADMIN y se conectarán a los perfiles de a poco."
+    },
+    "export": {
+      "as": "Exportar {format}"
     }
   },
   "agent": {

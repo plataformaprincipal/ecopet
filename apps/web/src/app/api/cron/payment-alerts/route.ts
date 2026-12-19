@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "crypto";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
+import { recordCronRun } from "@/lib/admin/it-center/cron-log";
 import { checkStuckPayments } from "@/lib/alerts/stuck-payments";
 
 export const runtime = "nodejs";
@@ -27,10 +28,12 @@ export async function GET(request: Request) {
   if (!authorized(request)) {
     return apiFailure("UNAUTHORIZED", "Não autorizado.", 401);
   }
-  const report = await checkStuckPayments();
-  return apiSuccess({
-    processing: report.processing.length,
-    approvedNotPaid: report.approvedNotPaid.length,
-    alerted: report.alerted,
+  return recordCronRun("payment-alerts", async () => {
+    const report = await checkStuckPayments();
+    return apiSuccess({
+      processing: report.processing.length,
+      approvedNotPaid: report.approvedNotPaid.length,
+      alerted: report.alerted,
+    });
   });
 }

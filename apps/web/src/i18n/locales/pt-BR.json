@@ -7002,7 +7002,11 @@
       "executarConciliacao": "Executar conciliação",
       "conciliacaoFinanceira": "Conciliação financeira",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagamentos EccoPet com registros e detecta divergências.",
-      "orderidOuPaymentid": "orderId ou paymentId"
+      "orderidOuPaymentid": "orderId ou paymentId",
+      "contasPagarReceber": "Contas a pagar e a receber",
+      "dreGerencial": "DRE gerencial e fechamento",
+      "centroTi": "Centro de TI: testes reais de conexão",
+      "rhEquipe": "Equipe interna e permissões por pessoa"
     }
   },
   "local": {
@@ -7324,6 +7328,284 @@
       "apply": "Aplicar preço da tabela",
       "reasonHint": "Escreva o motivo (mínimo 10 caracteres) no campo de motivo acima. Fica no histórico e na auditoria.",
       "activeVersion": "vigente"
+    }
+  },
+  "erp": {
+    "apar": {
+      "title": "Contas a pagar e a receber",
+      "description": "Lançamentos reais gravados no banco. Valor não é editável depois de lançado: conta em aberto pode ser cancelada e conta baixada só sai por estorno (lançamento reverso). Tudo fica na auditoria.",
+      "payable": "A pagar",
+      "receivable": "A receber",
+      "openTotal": "Em aberto",
+      "overdue": "Vencido",
+      "settledMonth": "Baixado no mês (líquido de estornos)",
+      "new": "Novo lançamento",
+      "descriptionField": "Descrição",
+      "amount": "Valor (R$)",
+      "dueDate": "Vencimento",
+      "competence": "Competência",
+      "category": "Categoria",
+      "costCenter": "Centro de custo",
+      "none": "Nenhum",
+      "counterpartyPayable": "Fornecedor",
+      "counterpartyReceivable": "Pagador",
+      "documentRef": "Documento / NF",
+      "attachmentUrl": "Link do comprovante",
+      "notes": "Observações",
+      "save": "Lançar",
+      "status": "Situação",
+      "actions": "Ações",
+      "empty": "Nenhum lançamento ainda.",
+      "settle": "Dar baixa",
+      "cancel": "Cancelar",
+      "reverse": "Estornar",
+      "paymentMethodPrompt": "Forma de pagamento (Pix, boleto, cartão, transferência…)",
+      "reasonPrompt": "Motivo (mínimo 10 caracteres). Fica registrado na auditoria.",
+      "error": "Não foi possível concluir: {code}",
+      "filterAll": "Todas",
+      "st": {
+        "OPEN": "Em aberto",
+        "PAID": "Paga",
+        "RECEIVED": "Recebida",
+        "CANCELED": "Cancelada",
+        "REVERSED": "Estornada",
+        "REVERSAL": "Lançamento de estorno"
+      },
+      "cat": {
+        "INFRAESTRUTURA_TI": "Infraestrutura de TI",
+        "IA_E_APIS": "IA e APIs",
+        "MARKETING": "Marketing",
+        "PESSOAL": "Pessoal",
+        "SERVICOS_PROFISSIONAIS": "Serviços profissionais",
+        "IMPOSTOS": "Impostos",
+        "TARIFAS_PAGAMENTO": "Tarifas de pagamento",
+        "REPASSE_PARCEIRO": "Repasse a parceiro",
+        "ESTORNO_CLIENTE": "Estorno a cliente",
+        "COMISSAO": "Comissão",
+        "VENDA_PROPRIA": "Venda própria",
+        "ASSINATURA": "Assinatura",
+        "PUBLICIDADE": "Publicidade",
+        "REEMBOLSO": "Reembolso",
+        "OUTROS": "Outros"
+      },
+      "back": "← Voltar ao Financeiro"
+    },
+    "cc": {
+      "title": "Centros de custo",
+      "code": "Código",
+      "name": "Nome",
+      "department": "Departamento",
+      "add": "Adicionar",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "activate": "Ativar",
+      "deactivate": "Desativar",
+      "hint": "Centros de custo não são apagados, só desativados, para manter a referência dos lançamentos antigos."
+    },
+    "dre": {
+      "title": "DRE gerencial e fechamento mensal",
+      "description": "Demonstração gerencial montada só com dados reais (razão, vendas próprias e contas baixadas). Não substitui a escrituração oficial do contador. Dinheiro de parceiros aparece à parte e não é receita.",
+      "month": "Mês",
+      "exportCsv": "Exportar CSV",
+      "account": "Conta",
+      "value": "Valor",
+      "estimated": "estimado",
+      "g": {
+        "REVENUE": "Receita bruta própria",
+        "DEDUCTION": "(−) Deduções",
+        "COST": "(−) Custos diretos",
+        "EXPENSE": "(−) Despesas operacionais",
+        "THIRD_PARTY": "Dinheiro de terceiros (fora do resultado)"
+      },
+      "t": {
+        "grossRevenueCents": "Receita bruta própria",
+        "netRevenueCents": "= Receita líquida",
+        "grossProfitCents": "= Lucro bruto",
+        "resultCents": "= Resultado gerencial do mês"
+      },
+      "l": {
+        "commission": "Comissões e taxas de marketplace",
+        "ownSales": "Vendas próprias (IA, planos, catálogo EccoPet)",
+        "otherRevenue": "Outras receitas (contas a receber baixadas)",
+        "commissionReversals": "Estornos de comissão",
+        "taxes": "Impostos",
+        "paymentFees": "Tarifas de pagamento",
+        "chargebacks": "Chargebacks",
+        "customerRefunds": "Estornos a clientes",
+        "opex": {
+          "INFRAESTRUTURA_TI": "Infraestrutura de TI",
+          "IA_E_APIS": "IA e APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Pessoal",
+          "SERVICOS_PROFISSIONAIS": "Serviços profissionais",
+          "OUTROS": "Outras despesas"
+        },
+        "info": {
+          "partnerMoney": "Valor de parceiros no razão (a repassar)",
+          "partnerPayouts": "Repasses pagos a parceiros"
+        }
+      },
+      "aiCost": "Custo de IA registrado nas execuções (estimativa, US$): {usd}. Informativo; a fatura real entra em \"IA e APIs\" quando lançada em contas a pagar.",
+      "feesEstimatedNote": "Tarifas de pagamento vêm da estimativa do razão: ainda não há tarifa real registrada neste mês.",
+      "closedAt": "Mês fechado em {date}.",
+      "open": "Mês em aberto.",
+      "drift": "Atenção: os dados deste mês mudaram depois do fechamento. A fotografia do fechamento foi preservada; reabra com motivo se precisar refazer.",
+      "close": "Fechar mês",
+      "closeNotes": "Observações do fechamento (opcional)",
+      "closeHint": "Fechar grava uma fotografia da DRE e bloqueia novos lançamentos e baixas com data neste mês. Estornos entram no mês corrente.",
+      "reopen": "Reabrir",
+      "reopenReason": "Motivo da reabertura (mínimo 10 caracteres)",
+      "history": "Histórico de fechamentos",
+      "st": {
+        "CLOSED": "Fechado",
+        "REOPENED": "Reaberto"
+      },
+      "noHistory": "Nenhum fechamento ainda."
+    },
+    "it": {
+      "title": "Centro de TI",
+      "description": "Verificações reais de banco, deploy, pagamentos, webhooks, filas, crons, backups e integrações. Nenhuma credencial é exibida e cada execução fica registrada.",
+      "runAll": "Rodar todas as verificações",
+      "runOne": "Testar",
+      "running": "Verificando…",
+      "never": "Ainda não verificado.",
+      "lastCheck": "Última verificação: {date}",
+      "history": "Últimas execuções",
+      "st": {
+        "OK": "OK",
+        "WARN": "Atenção",
+        "ERROR": "Erro",
+        "NOT_CONFIGURED": "Não configurado"
+      },
+      "c": {
+        "database": "Banco de dados (Supabase/Postgres)",
+        "deploy": "Deploy (Vercel × GitHub)",
+        "mercado_pago": "Mercado Pago (API)",
+        "webhooks": "Webhooks (24 h)",
+        "jobs": "Fila de tarefas",
+        "crons": "Crons agendados",
+        "backups": "Backups",
+        "openai": "OpenAI",
+        "resend": "Resend (e-mail)",
+        "cloudinary": "Cloudinary (imagens)",
+        "talkjs": "TalkJS (chat)",
+        "twilio": "Twilio (SMS)"
+      },
+      "s": {
+        "db": {
+          "ok": "Banco respondendo, migrações aplicadas e Data API fechada.",
+          "publicGrants": "Há permissões públicas em tabelas (anon/authenticated). Revisar já.",
+          "failedMigration": "Há migração com falha.",
+          "warn": "Latência alta ou tabela sem RLS."
+        },
+        "deploy": {
+          "none": "Sem dados de deploy da Vercel neste ambiente.",
+          "githubUnavailable": "Deploy identificado; o GitHub não respondeu agora.",
+          "upToDate": "Produção está no último commit do branch.",
+          "behind": "Há commits no branch que ainda não estão neste deploy."
+        },
+        "mp": {
+          "notConfigured": "Token do Mercado Pago não configurado.",
+          "ok": "API respondeu à consulta da conta (só leitura, sem cobrança).",
+          "error": "A API do Mercado Pago recusou a consulta."
+        },
+        "webhooks": {
+          "ok": "Webhooks chegando e sendo processados.",
+          "none": "Nenhum webhook nas últimas 24 h.",
+          "failed": "Há webhooks com falha nas últimas 24 h."
+        },
+        "jobs": {
+          "ok": "Fila em dia.",
+          "stale": "Há tarefas esperando há mais de 6 h.",
+          "failed": "Há tarefas com falha nas últimas 24 h."
+        },
+        "crons": {
+          "ok": "Crons rodando na cadência esperada.",
+          "warn": "Algum cron sem execução recente ou com erro. O registro começa a partir deste deploy."
+        },
+        "backups": {
+          "ok": "Último backup registrado no app.",
+          "none": "Nenhum backup registrado no app. O banco é Supabase: confira os backups diários no painel do Supabase."
+        },
+        "smoke": {
+          "OK": "Conexão verificada.",
+          "ERROR": "Falha na verificação.",
+          "NOT_CONFIGURED": "Não configurado neste ambiente."
+        },
+        "exception": "A verificação falhou com erro."
+      }
+    },
+    "rh": {
+      "title": "Equipe interna e permissões",
+      "description": "Cargo, departamento e acesso de cada pessoa da equipe no Admin. Quem ainda não tem perfil definido mantém o acesso completo atual; ao definir um perfil, valem só as permissões marcadas. Ninguém altera o próprio acesso, e tudo fica na auditoria.",
+      "person": "Pessoa",
+      "jobTitle": "Cargo",
+      "department": "Departamento",
+      "employeeCode": "Matrícula",
+      "level": "Nível",
+      "access": "Acesso",
+      "legacy": "Completo (sem perfil definido)",
+      "inactive": "Bloqueado",
+      "you": "você",
+      "edit": "Editar",
+      "saveProfile": "Salvar cargo",
+      "saveAccess": "Salvar acesso",
+      "clearAccess": "Remover restrição (volta ao completo)",
+      "active": "Acesso ativo",
+      "profile": "Perfil",
+      "matrixHint": "Marque ou desmarque para criar exceções desta pessoa em relação ao perfil.",
+      "notes": "Motivo / observações",
+      "close": "Fechar",
+      "noPermission": "Você pode ver a equipe, mas não tem permissão para alterar.",
+      "p": {
+        "SUPER_ADMIN": "Super Admin",
+        "ADMIN_FULL": "Admin completo",
+        "FINANCEIRO": "Financeiro",
+        "CONTABIL": "Contabilidade",
+        "JURIDICO": "Jurídico e compliance",
+        "RH": "RH",
+        "COMERCIAL": "Comercial",
+        "MARKETING": "Marketing",
+        "PRODUTO": "Produto",
+        "TI": "Tecnologia",
+        "SEGURANCA": "Segurança e auditoria",
+        "SUPORTE": "Atendimento",
+        "LEITURA": "Somente leitura"
+      },
+      "a": {
+        "view": "Ver",
+        "create": "Criar",
+        "edit": "Editar",
+        "approve": "Aprovar",
+        "suspend": "Suspender",
+        "delete": "Excluir",
+        "export": "Exportar",
+        "configure": "Configurar"
+      },
+      "m": {
+        "dashboard": "Painel",
+        "empresa": "Empresa",
+        "operacao": "Operação",
+        "financeiro": "Financeiro",
+        "contabil": "Contábil",
+        "juridico": "Jurídico",
+        "rh": "RH",
+        "comercial": "Comercial",
+        "marketing": "Marketing",
+        "produto": "Produto",
+        "ti": "TI",
+        "seguranca": "Segurança",
+        "ia": "IA",
+        "integracoes": "Integrações",
+        "automacoes": "Automações",
+        "suporte": "Suporte",
+        "auditoria": "Auditoria",
+        "configuracoes": "Configurações"
+      },
+      "enforcedNote": "Hoje o perfil é aplicado nas telas novas do ERP (contas, DRE e fechamento, Centro de TI e esta tela). As demais áreas do Admin seguem exigindo só a conta ADMIN e serão ligadas aos perfis aos poucos."
+    },
+    "export": {
+      "as": "Exportar {format}"
     }
   },
   "agent": {
