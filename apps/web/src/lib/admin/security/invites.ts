@@ -211,7 +211,9 @@ export async function sendPendingAdminInvites(limit = 10) {
     take: limit,
   });
   const results: Array<{ id: string; ok: boolean }> = [];
-  for (const inv of pending) {
+  for (const [i, inv] of pending.entries()) {
+    // O Resend aceita poucos envios por segundo: espaça os convites da fila.
+    if (i > 0) await new Promise((r) => setTimeout(r, 1500));
     const token = crypto.randomBytes(32).toString("base64url");
     const claimed = await prisma.adminInvite.updateMany({
       where: { id: inv.id, lastSentAt: null },
