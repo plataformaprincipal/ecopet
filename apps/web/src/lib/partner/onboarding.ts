@@ -65,6 +65,12 @@ type PartnerOnboardingInput = {
   verificationDocuments?: unknown;
   mpStatus?: string | null;
   mpUserId?: string | null;
+  /**
+   * Repasse manual liberado (PARTNER_SETTLEMENT_MODE=MANUAL_PAYOUT e
+   * PARTNER_MANUAL_SETTLEMENT_ENABLED): a EccoPet recebe e repassa, então o parceiro
+   * aprovado com dados bancários pode vender sem conectar o Mercado Pago.
+   */
+  manualSettlement?: boolean;
 };
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -144,6 +150,7 @@ export function evaluatePartnerOnboarding(input: PartnerOnboardingInput): Partne
   const banking = hasBankingDetails(input.financialDetails);
   const documents = hasDocuments(input.verificationDocuments);
   const mercadoPago = isMercadoPagoConnected(input.mpStatus, input.mpUserId);
+  const receivingReady = mercadoPago || (Boolean(input.manualSettlement) && banking);
   const approved =
     input.accountStatus === "ACTIVE" &&
     input.verificationStatus === "APPROVED" &&
@@ -163,15 +170,15 @@ export function evaluatePartnerOnboarding(input: PartnerOnboardingInput): Partne
   let status: PartnerOnboardingStatus = "DRAFT";
   if (input.accountStatus === "SUSPENDED") status = "SUSPENDED";
   else if (input.accountStatus === "REJECTED" || input.verificationStatus === "REJECTED") status = "REJECTED";
-  else if (approved && mercadoPago) status = "ACTIVE";
-  else if (approved && !mercadoPago) status = "PENDING_MERCADO_PAGO";
+  else if (approved && receivingReady) status = "ACTIVE";
+  else if (approved && !receivingReady) status = "PENDING_MERCADO_PAGO";
   else if (cadastral && commercial && banking && documents && mercadoPago) status = "UNDER_REVIEW";
   else if (cadastral && commercial && banking && documents) status = "PENDING_MERCADO_PAGO";
   else if (cadastral && commercial && banking) status = "PENDING_DOCUMENTS";
   else if (cadastral) status = "PENDING_DATA";
   else status = "DRAFT";
 
-  const sellable = status === "ACTIVE" && checklist.approved && checklist.mercadoPago;
+  const sellable = status === "ACTIVE" && checklist.approved && receivingReady;
   const message = sellable
     ? "Conta habilitada para vender."
     : "Finalize sua conta para começar a vender.";

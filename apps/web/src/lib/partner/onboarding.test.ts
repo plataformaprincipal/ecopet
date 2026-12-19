@@ -78,4 +78,28 @@ describe("partner onboarding", () => {
     assert.equal(masked.pixKey?.includes("12345678901"), false);
     assert.ok(SELLER_NOT_ENABLED_MESSAGE.includes("não está habilitado"));
   });
+
+  it("repasse manual liberado: aprovado com dados bancários vende sem Mercado Pago", () => {
+    const base = {
+      accountStatus: "ACTIVE",
+      verificationStatus: "APPROVED",
+      approvedAt: new Date("2026-01-01"),
+      businessName: "Pet Shop Central",
+      legalName: "Pet Shop Central LTDA",
+      category: "PETSHOP",
+      address: "Rua A",
+      city: "João Pessoa",
+      description: "Loja",
+      financialDetails: { pixKey: "a@b.com", pixKeyType: "E-mail" },
+      verificationDocuments: [{ type: "CNPJ_CARD" }],
+    };
+    assert.equal(evaluatePartnerOnboarding(base).sellable, false);
+    const manual = evaluatePartnerOnboarding({ ...base, manualSettlement: true });
+    assert.equal(manual.sellable, true);
+    assert.equal(manual.checklist.mercadoPago, false);
+    const noBank = evaluatePartnerOnboarding({ ...base, financialDetails: {}, manualSettlement: true });
+    assert.equal(noBank.sellable, false);
+    const pending = evaluatePartnerOnboarding({ ...base, verificationStatus: "PENDING", manualSettlement: true });
+    assert.equal(pending.sellable, false);
+  });
 });

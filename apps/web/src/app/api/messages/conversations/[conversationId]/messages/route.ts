@@ -1,4 +1,4 @@
-import { UserRole } from "@prisma/client";
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { apiSuccess } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { handleChatRouteError } from "@/lib/messages/api-handler";
@@ -23,7 +23,7 @@ export async function GET(req: Request, { params }: Params) {
       cursor,
       limit,
       order,
-      includeInternal: user!.role === UserRole.ADMIN,
+      includeInternal: await hasElevatedAdminAccess(user),
     });
     return apiSuccess(data);
   } catch (e) {

@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireAuth, requireClient } from "@/lib/auth/require-auth";
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
     if (error) return error;
     const role = user!.role;
     const cases = await listAftercareCases({
-      admin: role === "ADMIN" || role === "GESTOR",
+      admin: await hasElevatedAdminAccess(user),
       buyerId: role === "CLIENT" || role === "TUTOR" ? user!.id : undefined,
       sellerId: ["PARTNER", "ONG", "CLINIC", "PETSHOP", "SELLER", "SERVICE_PROVIDER", "VETERINARIAN"].includes(role)
         ? user!.id

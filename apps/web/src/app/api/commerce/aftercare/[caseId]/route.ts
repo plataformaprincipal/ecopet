@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
@@ -21,8 +22,12 @@ export async function PATCH(request: Request, context: RouteContext) {
     const { caseId } = await context.params;
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) return apiFailure("VALIDATION", "Status inválido.", 400);
+    const elevated = await hasElevatedAdminAccess(user);
+    if ((user!.role === "ADMIN" || user!.role === "GESTOR") && !elevated) {
+      return apiFailure("ADMIN_NOT_AUTHORIZED", "Acesso ao Admin não autorizado.", 403);
+    }
     const role =
-      user!.role === "ADMIN" || user!.role === "GESTOR"
+      elevated
         ? "admin"
         : user!.role === "CLIENT" || user!.role === "TUTOR"
           ? "buyer"

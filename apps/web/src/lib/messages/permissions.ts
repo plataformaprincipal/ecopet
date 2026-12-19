@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { AccountStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { ChatError } from "@/lib/messages/utils";
@@ -50,7 +51,7 @@ export async function assertConversationParticipant(conversationId: string, user
 
 export async function assertConversationParticipantOrAdmin(conversationId: string, userId: string) {
   const user = await requireChatUser(userId);
-  if (user.role === UserRole.ADMIN) {
+  if (await hasElevatedAdminAccess(user)) {
     const conversation = await prisma.conversation.findUnique({ where: { id: conversationId } });
     if (!conversation) throw new ChatError("Conversa não encontrada.", "NOT_FOUND", 404);
     return { admin: true as const, conversation, userId };
@@ -93,7 +94,7 @@ export async function assertCanSendMessage(conversationId: string, senderId: str
 
 export async function assertAdmin(userId: string) {
   const user = await requireChatUser(userId);
-  if (user.role !== "ADMIN") {
+  if (!(await hasElevatedAdminAccess(user))) {
     throw new ChatError("Acesso restrito a administradores.", "FORBIDDEN", 403);
   }
   return user;

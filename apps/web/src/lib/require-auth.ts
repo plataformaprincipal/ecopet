@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { NextResponse } from "next/server";
 import type { UserRole } from "@prisma/client";
 import { getCurrentUser, type SafeUser } from "@/lib/auth";
@@ -28,7 +29,7 @@ export async function requireSelfOrAdmin(
   const result = await requireAuth();
   if (result instanceof NextResponse) return result;
 
-  if (result.role === "ADMIN") return result;
+  if (await hasElevatedAdminAccess(result)) return result;
   if (result.id !== resourceUserId) {
     return apiError("FORBIDDEN", 403);
   }

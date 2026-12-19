@@ -1,4 +1,5 @@
-import { TicketStatus, UserRole } from "@prisma/client";
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
+import { TicketStatus } from "@prisma/client";
 import { apiSuccess } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { handleChatRouteError } from "@/lib/messages/api-handler";
@@ -18,7 +19,7 @@ export async function POST(req: Request, { params }: Params) {
     const { user, error } = await requireAuth();
     if (error) return error;
     const { ticketId } = await params;
-    const isAdmin = user!.role === UserRole.ADMIN;
+    const isAdmin = await hasElevatedAdminAccess(user);
     const ticket = await getSupportTicket(ticketId, user!.id, isAdmin);
     const body = await req.json();
     const conv = ticket.conversation;
@@ -56,7 +57,7 @@ export async function PATCH(req: Request, { params }: Params) {
     if (error) return error;
     const { ticketId } = await params;
     const body = await req.json();
-    const isAdmin = user!.role === UserRole.ADMIN;
+    const isAdmin = await hasElevatedAdminAccess(user);
 
     if (body.action === "assign" && isAdmin) {
       const ticket = await assignSupportTicket(ticketId, user!.id, body.assigneeId);

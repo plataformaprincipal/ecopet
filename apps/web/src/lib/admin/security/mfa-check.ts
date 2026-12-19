@@ -30,3 +30,17 @@ export async function isAuthorizedAdmin(userId: string): Promise<boolean> {
   const rec = await prisma.adminStaffAccess.findUnique({ where: { userId }, select: { active: true } });
   return Boolean(rec?.active);
 }
+
+/**
+ * Poderes de administrador fora do /admin (ler conversas e chamados de terceiros,
+ * moderar, apagar conteúdo alheio, pós-venda): mesmas exigências do Admin.
+ * Papel ADMIN sozinho não basta: precisa do registro ativo na equipe e da
+ * verificação em duas etapas desta sessão.
+ */
+export async function hasElevatedAdminAccess(
+  user: { id: string; role?: string | null } | null | undefined
+): Promise<boolean> {
+  if (!user || user.role !== "ADMIN") return false;
+  if (!(await isAuthorizedAdmin(user.id))) return false;
+  return hasAdminMfa(user.id);
+}

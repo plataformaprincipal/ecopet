@@ -34,6 +34,7 @@ type OngOnboardingInput = {
   financialDetails?: unknown;
   mpStatus?: string | null;
   mpUserId?: string | null;
+  manualSettlement?: boolean;
 };
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -79,9 +80,12 @@ export function evaluateOngOnboarding(input: OngOnboardingInput): OngOnboardingS
     verificationDocuments: input.documents,
     mpStatus: input.mpStatus,
     mpUserId: input.mpUserId,
+    manualSettlement: input.manualSettlement,
   });
   const ads = readOngAdsCredits(input.profileDetails);
-  const receiving = base.checklist.approved && base.checklist.mercadoPago;
+  const receiving =
+    base.checklist.approved &&
+    (base.checklist.mercadoPago || (Boolean(input.manualSettlement) && base.checklist.banking));
   return {
     ...base,
     sellable: receiving,

@@ -3,6 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { evaluateOngOnboarding } from "@/lib/ong/onboarding";
 import { evaluatePartnerOnboarding, SELLER_NOT_ENABLED_MESSAGE } from "@/lib/partner/onboarding";
 import { isExternalMarketplaceRole, requiresExternalSellerGate } from "@/lib/seller/platform";
+import { manualSettlementCheckoutEnabled, partnerSettlementMode } from "@/lib/finance/split-capability";
+
+/** Repasse manual liberado pelo dono: parceiro aprovado vende sem Mercado Pago conectado. */
+export function manualSettlementActive(source: Record<string, string | undefined> = process.env): boolean {
+  return partnerSettlementMode(source) === "MANUAL_PAYOUT" && manualSettlementCheckoutEnabled(source);
+}
 
 export { SELLER_NOT_ENABLED_MESSAGE };
 export { requiresExternalSellerGate, isPlatformSellerId, isExternalMarketplaceRole } from "@/lib/seller/platform";
@@ -29,14 +35,15 @@ export async function listConnectedPartnerIds(): Promise<string[]> {
 export async function sellableSellerWhere(
   extraProfile?: Prisma.PartnerProfileWhereInput
 ): Promise<Prisma.UserWhereInput> {
-  const ids = await listConnectedPartnerIds();
-  if (ids.length === 0) {
+  const manual = manualSettlementActive();
+  const ids = manual ? [] : await listConnectedPartnerIds();
+  if (!manual && ids.length === 0) {
     return { id: { in: ["__none__"] } };
   }
   return {
     role: { in: ["PARTNER", "ONG"] },
     accountStatus: AccountStatus.ACTIVE,
-    id: { in: ids },
+    ...(manual ? {} : { id: { in: ids } }),
     OR: [
       {
         role: "PARTNER",
@@ -131,6 +138,7 @@ export async function isSellerSellable(sellerId: string): Promise<boolean> {
       financialDetails: details.financialDetails,
       mpStatus: connection?.status,
       mpUserId: connection?.mpUserId,
+      manualSettlement: manualSettlementActive(),
     }).sellable;
   }
   if (!user.partnerProfile) return false;
@@ -148,6 +156,7 @@ export async function isSellerSellable(sellerId: string): Promise<boolean> {
     verificationDocuments: user.partnerProfile.verificationDocuments,
     mpStatus: connection?.status,
     mpUserId: connection?.mpUserId,
+    manualSettlement: manualSettlementActive(),
   });
   return snapshot.sellable;
 }

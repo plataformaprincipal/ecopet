@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { AccountStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { SocialError } from "@/lib/social/errors";
@@ -72,7 +73,7 @@ export async function getBlockedUserIds(userId: string): Promise<string[]> {
 
 export async function requireAdmin(userId: string): Promise<SocialUser> {
   const user = await requireSocialUser(userId);
-  if (user.role !== "ADMIN") {
+  if (!(await hasElevatedAdminAccess(user))) {
     throw new SocialError("Acesso restrito a administradores.", "FORBIDDEN", 403);
   }
   return user;
