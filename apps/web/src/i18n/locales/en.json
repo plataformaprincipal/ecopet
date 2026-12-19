@@ -7893,6 +7893,14 @@
         "ACCEPTED": "This invitation was already accepted.",
         "REVOKED": "This invitation was revoked.",
         "EXPIRED": "This invitation expired. Ask for a new one."
+      },
+      "pw": {
+        "hint": "Create your password to enter the Admin. If you already have an account with this email, it becomes your new password.",
+        "password": "New password",
+        "confirm": "Confirm password",
+        "submit": "Create password and sign in",
+        "mismatch": "Passwords do not match.",
+        "weak": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol, no spaces and not your email."
       }
     }
   }

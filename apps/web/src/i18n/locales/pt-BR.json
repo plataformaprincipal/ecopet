@@ -7892,6 +7892,14 @@
         "ACCEPTED": "Este convite já foi aceito.",
         "REVOKED": "Este convite foi revogado.",
         "EXPIRED": "Este convite venceu. Peça um novo."
+      },
+      "pw": {
+        "hint": "Crie sua senha para entrar no Admin. Se você já tem conta com este e-mail, ela será a sua nova senha.",
+        "password": "Nova senha",
+        "confirm": "Confirme a senha",
+        "submit": "Criar senha e entrar",
+        "mismatch": "As senhas não são iguais.",
+        "weak": "Use pelo menos 8 caracteres, com letra maiúscula, minúscula, número e símbolo, sem espaços e sem o seu e-mail."
       }
     }
   }

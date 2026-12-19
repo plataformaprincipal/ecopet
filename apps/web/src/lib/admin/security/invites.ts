@@ -13,6 +13,8 @@ import type { LocaleCode } from "@/i18n/locales/registry";
 import { ApArError } from "@/lib/finance/ap-ar-errors";
 import { ADMIN_ERP_ROLES } from "@/lib/admin/erp/permissions";
 import { adminInviteEmail } from "@/lib/admin/security/emails";
+import { hashPassword } from "@/lib/auth";
+import { validateStrongPassword } from "@/lib/password/validate-strong-password";
 import { ADMIN_INVITE_PATH, ADMIN_INVITE_TTL_MS, canGrantProfile, isValidEmail, normalizeEmail } from "@/lib/admin/security/policy";
 
 /**
@@ -142,6 +144,58 @@ export async function acceptAdminInvite(token: string, userId: string) {
     observation: `Convite aceito: entrou no Admin como ${inv.profile}`,
   });
   return { profile: inv.profile };
+}
+
+/**
+ * Convite pelo link do e-mail: a pessoa cria a senha e já entra, tendo conta ou não.
+ * O link chegou no e-mail convidado, então ele comprova o e-mail (fator do e-mail).
+ * Conta existente: a senha é trocada. Sem conta: cria a conta já ativa.
+ */
+export async function acceptAdminInviteWithPassword(token: string, password: string) {
+  const inv = await prisma.adminInvite.findUnique({ where: { tokenHash: hashInviteToken(token) } });
+  if (!inv) throw new ApArError("INVITE_NOT_FOUND", 404);
+  const status = inviteStatus(inv);
+  if (status !== "PENDING") throw new ApArError(`INVITE_${status}`, 409);
+  const existing = await prisma.user.findFirst({
+    where: { email: { equals: inv.email, mode: "insensitive" } },
+    select: { id: true, name: true, accountStatus: true },
+  });
+  if (existing && (existing.accountStatus === AccountStatus.SUSPENDED || existing.accountStatus === AccountStatus.REJECTED)) {
+    throw new ApArError("ACCOUNT_BLOCKED", 403);
+  }
+  const check = validateStrongPassword(password, { email: inv.email, name: existing?.name });
+  if (!check.valid) throw new ApArError("WEAK_PASSWORD", 400);
+  const passwordHash = await hashPassword(password);
+  const now = new Date();
+  const user = existing
+    ? await prisma.user.update({
+        where: { id: existing.id },
+        data: { passwordHash, passwordChangedAt: now, failedLoginAttempts: 0, lockedUntil: null, mustChangePassword: false, isVerified: true },
+        select: { id: true },
+      })
+    : await prisma.user.create({
+        data: {
+          email: inv.email,
+          name: inv.email.split("@")[0] || "Admin",
+          passwordHash,
+          passwordChangedAt: now,
+          role: UserRole.ADMIN,
+          accountStatus: AccountStatus.ACTIVE,
+          isVerified: true,
+        },
+        select: { id: true },
+      });
+  await writeAuditLog({
+    actorId: user.id,
+    action: existing ? "UPDATE" : "CREATE",
+    module: "rh",
+    resource: "admin_invite",
+    resourceId: inv.id,
+    observation: existing ? "Senha definida pelo link do convite do Admin" : "Conta criada pelo link do convite do Admin",
+  }).catch(() => undefined);
+  const accepted = await acceptAdminInvite(token, user.id);
+  const fresh = await prisma.user.findUniqueOrThrow({ where: { id: user.id }, select: { id: true, email: true, role: true, accountStatus: true } });
+  return { ...accepted, user: fresh };
 }
 
 /**

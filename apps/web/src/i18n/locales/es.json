@@ -7893,6 +7893,14 @@
         "ACCEPTED": "Esta invitación ya fue aceptada.",
         "REVOKED": "Esta invitación fue revocada.",
         "EXPIRED": "Esta invitación venció. Pide una nueva."
+      },
+      "pw": {
+        "hint": "Crea tu contraseña para entrar al Admin. Si ya tienes una cuenta con este correo, será tu nueva contraseña.",
+        "password": "Nueva contraseña",
+        "confirm": "Confirma la contraseña",
+        "submit": "Crear contraseña y entrar",
+        "mismatch": "Las contraseñas no coinciden.",
+        "weak": "Usa al menos 8 caracteres, con mayúscula, minúscula, número y símbolo, sin espacios y sin tu correo."
       }
     }
   }
