@@ -1,9 +1,11 @@
 import "server-only";
 
 import crypto from "crypto";
-import { SignJWT, jwtVerify } from "jose";
+import { SignJWT } from "jose";
 import { AccountStatus, UserRole } from "@prisma/client";
 import { cookies } from "next/headers";
+import { isAuthorizedAdmin } from "@/lib/admin/security/mfa-check";
+export { verifyAdminMfaToken, hasAdminMfa, isAuthorizedAdmin } from "@/lib/admin/security/mfa-check";
 import { prisma } from "@/lib/prisma";
 import { resolveAuthSecret } from "@/lib/auth-secret";
 import { sessionCookieOptions } from "@/lib/auth-session";
@@ -18,7 +20,6 @@ import {
   ADMIN_MFA_COOKIE,
   ADMIN_MFA_PURPOSE,
   ADMIN_MFA_TTL_SECONDS,
-  adminSecurityEnforced,
 } from "@/lib/admin/security/policy";
 
 /** Verificação em duas etapas do Admin: código por e-mail + cookie assinado ligado ao usuário. */
@@ -37,29 +38,6 @@ export async function signAdminMfaToken(userId: string, now = Date.now()): Promi
     .setIssuedAt(Math.floor(now / 1000))
     .setExpirationTime(Math.floor(now / 1000) + ADMIN_MFA_TTL_SECONDS)
     .sign(secret());
-}
-
-export async function verifyAdminMfaToken(token: string | undefined, userId: string): Promise<boolean> {
-  if (!token) return false;
-  try {
-    const { payload } = await jwtVerify(token, secret());
-    return payload.typ === "admin_mfa" && payload.uid === userId;
-  } catch {
-    return false;
-  }
-}
-
-export async function hasAdminMfa(userId: string): Promise<boolean> {
-  if (!adminSecurityEnforced()) return true;
-  const store = await cookies();
-  return verifyAdminMfaToken(store.get(ADMIN_MFA_COOKIE)?.value, userId);
-}
-
-/** Admin autorizado = papel ADMIN, conta ativa e registro ativo na equipe. */
-export async function isAuthorizedAdmin(userId: string): Promise<boolean> {
-  if (!adminSecurityEnforced()) return true;
-  const rec = await prisma.adminStaffAccess.findUnique({ where: { userId }, select: { active: true } });
-  return Boolean(rec?.active);
 }
 
 export type SendResult = "SENT" | "RECENT" | "RATE_LIMIT" | "NOT_AUTHORIZED";

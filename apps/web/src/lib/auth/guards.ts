@@ -5,7 +5,7 @@ import { getCurrentUser, type SafeUser } from "@/lib/auth";
 import { getAuthoritativeAccountStatus } from "@/lib/account-status-server";
 import { apiFailure } from "@/lib/api-response";
 import { auditAdminAccessDenied } from "@/lib/auth/auth-audit";
-import { hasAdminMfa, isAuthorizedAdmin } from "@/lib/admin/security/mfa";
+import { hasAdminMfa, isAuthorizedAdmin } from "@/lib/admin/security/mfa-check";
 import { ADMIN_MFA_PATH } from "@/lib/admin/security/policy";
 
 export type GuardUser = SafeUser;

@@ -6,6 +6,8 @@ import {
 } from "./src/lib/security/headers";
 
 const nextConfig: NextConfig = {
+  // Build da Vercel (8 GB): reduz o pico de memória do webpack.
+  experimental: { webpackMemoryOptimizations: true },
   transpilePackages: ["@ecopet/database"],
   serverExternalPackages: ["@logtail/node"],
   images: {
