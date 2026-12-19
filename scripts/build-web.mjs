@@ -11,8 +11,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const webDir = path.join(root, "apps", "web");
 // Na Vercel o container tem 8 GB no total: com heap de 8 GB o V8 adia a coleta de lixo
-// e o container mata o build (OOM). 6 GB deixa margem para os workers e o sistema.
-const heap = process.env.VERCEL === "1" ? "--max-old-space-size=6144" : "--max-old-space-size=8192";
+// e o container mata o build (OOM). Medido: heap 6 GB chega a 8,9 GB no total; 4 GB fica em 5,3 GB.
+const heap = process.env.VERCEL === "1" ? "--max-old-space-size=4096" : "--max-old-space-size=8192";
 
 const existing = process.env.NODE_OPTIONS?.trim() ?? "";
 if (process.env.VERCEL === "1") {
