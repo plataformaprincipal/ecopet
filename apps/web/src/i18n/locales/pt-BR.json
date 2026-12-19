@@ -7902,5 +7902,22 @@
         "weak": "Use pelo menos 8 caracteres, com letra maiúscula, minúscula, número e símbolo, sem espaços e sem o seu e-mail."
       }
     }
+  },
+  "emergencyHelp": {
+    "title": "Emergência: procure atendimento presencial agora",
+    "intro": "Se o seu pet apresenta qualquer um destes sinais, leve-o imediatamente a uma clínica ou plantão veterinário. Não espere a triagem online.",
+    "signBreathing": "Dificuldade para respirar, gengiva roxa ou muito pálida",
+    "signBleeding": "Sangramento intenso ou que não para",
+    "signSeizure": "Convulsão, desmaio ou perda de consciência",
+    "signPoison": "Suspeita de envenenamento ou ingestão de produto tóxico",
+    "signTrauma": "Atropelamento, queda ou ferimento grave",
+    "signCollapse": "Fraqueza extrema, não consegue ficar de pé",
+    "signBloat": "Barriga inchada e dura com ânsia sem vômito",
+    "signUrine": "Não consegue urinar ou faz força sem sair urina",
+    "findNearest": "Encontrar plantão 24 h perto de mim",
+    "locating": "Localizando…",
+    "partners": "Ver veterinários parceiros 24 h",
+    "noGeolocation": "Não foi possível usar sua localização. Abrimos a busca geral; informe sua cidade no mapa.",
+    "disclaimer": "A Bubis e as ferramentas de IA são orientativas, não fazem diagnóstico e não substituem o médico-veterinário."
   }
 }

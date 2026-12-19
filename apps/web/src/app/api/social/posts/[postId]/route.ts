@@ -1,3 +1,4 @@
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import type { SocialPostVisibility } from "@prisma/client";
 import { apiSuccess, apiFailure } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
@@ -75,7 +76,7 @@ export async function DELETE(req: Request, { params }: Params) {
     if (error) return error;
     const { postId } = await params;
     const url = new URL(req.url);
-    const isAdmin = user!.role === "ADMIN";
+    const isAdmin = await hasElevatedAdminAccess(user);
     if (url.searchParams.get("hard") === "true") {
       const result = await hardDeletePost({ postId, userId: user!.id });
       return apiSuccess(result);

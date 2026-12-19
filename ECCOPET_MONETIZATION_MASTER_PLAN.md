@@ -895,3 +895,9 @@ O que mudou no código nesta etapa:
 - **Textos do plano** não têm mais preço fixo: a tela e a faixa leem o preço do servidor.
 - **Admin só para autorizados:** papel ADMIN + registro ativo em AdminStaffAccess (convite por e-mail em /admin/rh/equipe) + verificação em duas etapas por e-mail a cada 12 h. Detalhes em lib/admin/security/.
 - **Créditos do agente:** checkout no PR #6 (outra frente).
+
+## 16. Auditoria de lançamento (19/12/2026)
+
+- **Corrigido:** poderes de administrador fora do `/admin` (ler conversas, chamados e casos de pós-venda de terceiros, mensagens internas, apagar posts e mensagens alheias) exigiam só o papel ADMIN. Em produção havia 33 contas ADMIN e só 2 com registro na equipe. Agora usam `hasElevatedAdminAccess` (ADMIN + AdminStaffAccess ativo + verificação em duas etapas), o mesmo critério do Admin.
+- **Corrigido:** com o repasse manual (`PARTNER_SETTLEMENT_MODE` ausente), a vitrine e o carrinho ainda exigiam parceiro com Mercado Pago conectado, então a vitrine ficaria vazia mesmo depois de o dono liberar `PARTNER_MANUAL_SETTLEMENT_ENABLED`. Agora, com a liberação, parceiro aprovado e com dados bancários vende sem conectar o MP. Sem a liberação nada muda (vitrine continua fechada para parceiros externos).
+- **Corrigido:** `/marketplace/emergencia` só oferecia triagem por IA (login, pet cadastrado e uso pago/franquia) e a busca de veterinário 24 h voltava vazia. Agora abre com ajuda imediata, gratuita e sem login: sinais de alerta e "Encontrar plantão 24 h perto de mim" (localização do aparelho no Google Maps, com alternativa sem localização).

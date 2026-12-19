@@ -7903,5 +7903,22 @@
         "weak": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol, no spaces and not your email."
       }
     }
+  },
+  "emergencyHelp": {
+    "title": "Emergency: seek in-person care now",
+    "intro": "If your pet shows any of these signs, take it to a veterinary clinic or emergency vet right away. Do not wait for the online triage.",
+    "signBreathing": "Trouble breathing, purple or very pale gums",
+    "signBleeding": "Heavy bleeding or bleeding that won't stop",
+    "signSeizure": "Seizure, fainting or loss of consciousness",
+    "signPoison": "Suspected poisoning or ingestion of a toxic product",
+    "signTrauma": "Hit by a car, fall or serious injury",
+    "signCollapse": "Extreme weakness, cannot stand up",
+    "signBloat": "Swollen, hard belly with retching but no vomit",
+    "signUrine": "Cannot urinate or strains without producing urine",
+    "findNearest": "Find a 24-hour vet near me",
+    "locating": "Locating…",
+    "partners": "See 24-hour partner vets",
+    "noGeolocation": "We couldn't use your location. We opened a general search; enter your city on the map.",
+    "disclaimer": "Bubis and the AI tools give guidance only, do not diagnose and do not replace a veterinarian."
   }
 }

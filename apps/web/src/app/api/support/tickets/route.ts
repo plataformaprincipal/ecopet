@@ -1,4 +1,4 @@
-import { UserRole } from "@prisma/client";
+import { hasElevatedAdminAccess } from "@/lib/admin/security/mfa-check";
 import { apiSuccess } from "@/lib/api-response";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { handleChatRouteError } from "@/lib/messages/api-handler";
@@ -9,7 +9,7 @@ export async function GET(req: Request) {
     const { user, error } = await requireAuth();
     if (error) return error;
     const url = new URL(req.url);
-    const isAdmin = user!.role === UserRole.ADMIN;
+    const isAdmin = await hasElevatedAdminAccess(user);
     const data = await listSupportTickets({
       userId: user!.id,
       isAdmin,

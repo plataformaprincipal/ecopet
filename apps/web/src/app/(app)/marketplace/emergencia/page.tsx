@@ -1,4 +1,5 @@
 import { BubisChat } from "@/components/bubis/bubis-chat";
+import { EmergencyQuickHelp } from "@/components/emergency/emergency-quick-help";
 
 export const metadata = {
   title: "Emergência veterinária — Bubis | EccoPet",
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function EmergenciaPage() {
-  return <BubisChat />;
+  return (
+    <>
+      <EmergencyQuickHelp />
+      <BubisChat />
+    </>
+  );
 }
