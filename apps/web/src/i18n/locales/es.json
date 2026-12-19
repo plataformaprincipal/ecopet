@@ -7256,7 +7256,12 @@
       "search": "Buscar SKU o producto",
       "allExecutors": "Todos los ejecutores",
       "loading": "Cargando…",
-      "formalApprovalPending": "aprobación formal pendiente"
+      "formalApprovalPending": "aprobación formal pendiente",
+      "releaseReady": "Probar y liberar listas",
+      "releasing": "Probando y liberando…",
+      "releaseError": "No se pudo completar la liberación. Inténtalo de nuevo.",
+      "releaseDone": "{{n}} de {{total}} ofertas liberadas para la venta.",
+      "releaseActivated": "liberada"
     },
     "sku": {
       "loadError": "No se pudo cargar el SKU.",
@@ -7695,7 +7700,9 @@
       "paid": "Pago enviado. Los créditos se suman en cuanto Mercado Pago confirme.",
       "checkoutDisabled": "El checkout está desactivado en este momento.",
       "checkoutPending": "La compra de esta oferta aún no está disponible.",
-      "howItWorks": "Cada tarea usa {run} crédito + {tool} por herramienta y {doc} por documento (máx. {max}). Lo que sobra vuelve al saldo; un fallo sin resultado no cobra."
+      "howItWorks": "Cada tarea usa {run} crédito + {tool} por herramienta y {doc} por documento (máx. {max}). Lo que sobra vuelve al saldo; un fallo sin resultado no cobra.",
+      "pixSubmitted": "Recibimos tu aviso de Pix. Los créditos se suman en cuanto confirmemos el pago.",
+      "orMercadoPago": "O paga con Mercado Pago:"
     },
     "error": {
       "generic": "No se pudo completar ahora. Inténtalo de nuevo.",
