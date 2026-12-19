@@ -34,7 +34,10 @@ test("nada é ACTIVE por padrão, exceto o que já vendia (herdado)", () => {
   for (const p of allSkuProfiles()) {
     if (p.defaultLifecycle === "ACTIVE") assert.ok(p.grandfathered, p.sku);
   }
-  assert.equal(skuProfile("ONE-001")?.defaultLifecycle, "IN_DEVELOPMENT");
+  // substituído por SUB-02 da tabela: não se vende em dobro
+  assert.equal(skuProfile("ONE-001")?.defaultLifecycle, "DISCONTINUED");
+  assert.equal(skuProfile("SUB-02")?.defaultLifecycle, "READY_FOR_TEST");
+  assert.equal(skuProfile("MPT-03")?.defaultLifecycle, "IN_DEVELOPMENT");
   assert.equal(skuProfile("AI_ECCOVACCINE")?.defaultLifecycle, "ACTIVE");
   assert.equal(skuProfile("PRT-004")?.defaultLifecycle, "CONTRACT_REQUIRED");
   // capability sem protocolo próprio entregaria produto errado

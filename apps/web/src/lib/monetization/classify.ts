@@ -16,6 +16,7 @@
 import { OFFICIAL_CATALOG } from "@/lib/pricing/catalog";
 import type { CatalogItem } from "@/lib/pricing/types";
 import type { DeliverableCode, Executor, IntegrationCode, Lifecycle, RequirementCode, SkuProfile } from "./types";
+import { offerSpec, type OfferSpec } from "@/lib/offers/specs";
 import { COMMERCIAL_TABLE, offerForLegacySku, type CommercialOffer } from "./commercial-table";
 
 /** Comissão da política nova (seção de comissões): 12% produtos/serviços, 8% emergência veterinária. */
@@ -285,6 +286,8 @@ function draftFor(item: CatalogItem): Draft {
 export function classifyCatalogItem(item: CatalogItem): SkuProfile {
   const d = draftFor(item);
   const offer = offerForLegacySku(item.sku);
+  // SKU antigo sem entrega e com oferta equivalente na tabela: vende-se só a da tabela.
+  if (offer && d.lifecycle === "IN_DEVELOPMENT") d.lifecycle = "DISCONTINUED";
   return {
     sku: item.sku,
     name: item.name,
@@ -315,7 +318,54 @@ function liveAiExecutor(offer: CommercialOffer): string | null {
   return offer.legacy.find((s) => s.startsWith("AI_")) ?? null;
 }
 
+const KIND_EXECUTOR: Record<OfferSpec["kind"], Executor> = {
+  AI_DOC: "INTERNAL_AI",
+  IMAGES: "INTERNAL_AI",
+  DATA_DOC: "INTERNAL_NATIVE",
+  PLAN: "SUBSCRIPTION_ENTITLEMENT",
+  PERK: "INTERNAL_NATIVE",
+  PAGE: "INTERNAL_NATIVE",
+  PLACEMENT: "INTERNAL_NATIVE",
+  TEAM_SERVICE: "HUMAN_PROVIDER",
+  API_PLAN: "INTERNAL_NATIVE",
+  COURSE: "DIGITAL_CONTENT",
+};
+const KIND_DELIVERABLES: Record<OfferSpec["kind"], DeliverableCode[]> = {
+  AI_DOC: ["STRUCTURED_RESULT", "AI_REPORT_PDF"],
+  IMAGES: ["CREATIVE_ASSETS"],
+  DATA_DOC: ["AI_REPORT_PDF"],
+  PLAN: ["SUBSCRIPTION_ACCESS"],
+  PERK: ["SUBSCRIPTION_ACCESS"],
+  PAGE: ["CREATIVE_ASSETS"],
+  PLACEMENT: ["CAMPAIGN"],
+  TEAM_SERVICE: ["SERVICE_APPOINTMENT"],
+  API_PLAN: ["API_ACCESS"],
+  COURSE: ["CREATIVE_ASSETS"],
+};
+/** Contratos de patrocínio de alto valor: a equipe confirma escopo e espaço antes de abrir a venda. */
+const NEEDS_CAPACITY = new Set(["ADS-18", "ADS-19", "ONG-06"]);
+
+/** Oferta com executor no motor lib/offers: pronta para homologação no Test Lab. */
+function engineDraft(spec: OfferSpec): Draft {
+  const ai = spec.kind === "AI_DOC" || spec.kind === "IMAGES";
+  const capacity = spec.kind === "TEAM_SERVICE" || NEEDS_CAPACITY.has(spec.sku);
+  return {
+    executor: KIND_EXECUTOR[spec.kind],
+    lifecycle: "READY_FOR_TEST",
+    integrations: [...PAY, ...(ai ? (["OPENAI"] as IntegrationCode[]) : []), ...(spec.map ? (["MAPS"] as IntegrationCode[]) : [])],
+    requirements: capacity ? ["TEAM_CAPACITY"] : [],
+    deliverables: [
+      ...KIND_DELIVERABLES[spec.kind],
+      ...(spec.formats.includes("XLSX") ? (["AI_WORKBOOK_XLSX"] as DeliverableCode[]) : []),
+      ...(spec.images > 0 && spec.kind === "AI_DOC" ? (["CREATIVE_ASSETS"] as DeliverableCode[]) : []),
+    ],
+    executorRef: `offers:${spec.kind}`,
+  };
+}
+
 function offerDraft(o: CommercialOffer): Draft {
+  const spec = offerSpec(o.id);
+  if (spec) return engineDraft(spec);
   const n = Number(o.id.slice(4));
   const free = o.cycle === "free";
   switch (o.family) {

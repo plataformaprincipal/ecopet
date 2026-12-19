@@ -15,7 +15,7 @@ type PageProps = {
   params: Promise<{ orderId: string }>;
 };
 
-const DIGITAL_TYPES = new Set(["DIGITAL_AI", "CATALOG_SKU", "AI_PRODUCT", "AI_CREDIT"]);
+const DIGITAL_TYPES = new Set(["DIGITAL_AI", "CATALOG_SKU", "AI_PRODUCT", "AI_CREDIT", "OFFER"]);
 
 export default async function CheckoutSuccessPage({ params }: PageProps) {
   const { orderId } = await params;

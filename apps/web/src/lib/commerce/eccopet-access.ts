@@ -1,5 +1,6 @@
 import { getProductDefBySku } from "@/lib/ai-commerce/catalog";
 import { canonicalAiCommerceSku, isAiCommerceSku } from "@/lib/ai-commerce/flags";
+import { commercialOffer } from "@/lib/monetization/commercial-table";
 import { getCommercialProduct } from "@/lib/commerce-catalog/products";
 import { isPlatformSellerId } from "@/lib/seller/platform";
 
@@ -8,6 +9,7 @@ const DIGITAL_ITEM_TYPES = new Set([
   "CATALOG_SKU",
   "AI_PRODUCT",
   "AI_CREDIT",
+  "OFFER",
   "ONE_PLAN",
   "PRO_PLAN",
   "PARTNER_MODULE",
@@ -118,6 +120,18 @@ export function resolveEccopetAccess(sku: string | null | undefined): EccopetAcc
       digital: true,
       selfFulfilled: isEccopetSelfFulfilledItem({ sku: catalog.sku, itemType: "CATALOG_SKU" }),
       family: catalog.family,
+    };
+  }
+  const offer = commercialOffer(canonical);
+  if (offer) {
+    const credits = offer.family === "CRD";
+    return {
+      sku: offer.id,
+      href: credits ? "/agent" : "/minhas-ofertas",
+      ctaLabel: credits ? "Usar créditos" : "Abrir minha compra",
+      digital: true,
+      selfFulfilled: true,
+      family: offer.family,
     };
   }
   if (isAiCommerceSku(canonical)) {

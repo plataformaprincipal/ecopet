@@ -71,6 +71,8 @@ const CLIENT_SECONDARY: RoleSecondaryNavItem[] = [
   { href: "/cliente/meu-pet", labelKey: "nav.myPet", icon: PawPrint },
   { href: "/carrinho", labelKey: "nav.cart", icon: ShoppingCart },
   { href: "/dashboard/client/orders", labelKey: "nav.orders", icon: ClipboardList },
+  { href: "/minhas-ofertas", labelKey: "nav.myOffers", icon: ClipboardList },
+  { href: "/ofertas", labelKey: "nav.offers", icon: ShoppingBag },
   { href: "/cliente/rewards", labelKey: "nav.rewards", icon: Coins },
   { href: "/dashboard/messages", labelKey: "nav.messages", icon: MessageCircle },
   { href: "/configuracoes", labelKey: "nav.settings", icon: Settings },
@@ -111,6 +113,9 @@ const PARTNER_MAIN: RoleNavItem[] = [
 ];
 
 const PARTNER_SECONDARY: RoleSecondaryNavItem[] = [
+  { href: "/partner/pro", labelKey: "nav.proPanel", icon: LayoutDashboard },
+  { href: "/minhas-ofertas", labelKey: "nav.myOffers", icon: ClipboardList },
+  { href: "/ofertas", labelKey: "nav.offers", icon: ShoppingBag },
   { href: "/dashboard/partner/orders", labelKey: "nav.orders", icon: ClipboardList },
   { href: "/perfil", labelKey: "nav.profile", icon: User },
   { href: "/dashboard/messages", labelKey: "nav.messages", icon: MessageCircle },

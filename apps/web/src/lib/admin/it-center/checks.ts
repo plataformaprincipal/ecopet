@@ -205,6 +205,7 @@ const CHECKS: Check[] = [
         { action: "payment-alerts", maxAgeHours: 8 },
         { action: "daily-automations", maxAgeHours: 14 },
         { action: "admin-invites", maxAgeHours: 1 },
+        { action: "offers", maxAgeHours: 1 },
       ];
       const facts: CheckResult["facts"] = { cronSecret: hasRealEnv("CRON_SECRET") };
       let worst: CheckStatus = hasRealEnv("CRON_SECRET") ? "OK" : "ERROR";

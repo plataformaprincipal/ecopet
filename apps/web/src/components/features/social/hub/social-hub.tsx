@@ -11,6 +11,7 @@ import { HubMessagesPanel } from "./hub-messages-panel";
 import { HubTrending } from "./hub-trending";
 import { HubChatDrawer } from "./hub-chat-drawer";
 import type { ConversationItem } from "@/lib/messages/client-api";
+import { SponsoredStrip } from "@/components/features/offers/sponsored-strip";
 import { cn } from "@/lib/utils";
 import { EcoPetLogo } from "@/components/shared/brand/ecopet-logo";
 import { LanguageSelector } from "@/components/features/i18n/language-selector";
@@ -132,6 +133,7 @@ export function SocialHub() {
 
         {/* CENTER — feed */}
         <div className={cn("min-w-0", mobileTab !== "feed" && "hidden lg:block")}>
+          <SponsoredStrip slot="FEED" className="mb-4 lg:grid-cols-2" />
           <SocialFeedStream activeFilter={activeFilter} />
         </div>
 

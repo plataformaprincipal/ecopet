@@ -85,6 +85,7 @@ export const REQUIREMENT_CODES = [
   "PLAN_BENEFITS_MAPPED",
   "HUMAN_REVIEW",
   "COMMERCIAL_TABLE_PRICE",
+  "TEAM_CAPACITY",
 ] as const;
 export type RequirementCode = (typeof REQUIREMENT_CODES)[number];
 

@@ -17,6 +17,8 @@ type Payload = {
   counts: { total: number; byLifecycle: Record<string, number>; byExecutor: Record<string, number> };
 };
 
+type ReleaseRow = { sku: string; name: string; result: string; activated: boolean; detail: string };
+
 export function lifecycleVariant(state: string): "success" | "warning" | "destructive" | "secondary" | "verified" {
   if (state === "ACTIVE") return "success";
   if (state === "HOMOLOGATED" || state === "PENDING_ADMIN_APPROVAL") return "verified";
@@ -34,7 +36,8 @@ export function AdminMonetizationPanel() {
   const [state, setState] = useState("");
   const [executor, setExecutor] = useState("");
   const [releasing, setReleasing] = useState(false);
-  const [release, setRelease] = useState<{ rows: { sku: string; name: string; result: string; activated: boolean; detail: string }[]; activated: number } | null>(null);
+  const [release, setRelease] = useState<{ rows: ReleaseRow[]; activated: number; total: number } | null>(null);
+  const [confirming, setConfirming] = useState(false);
   const [releaseFailed, setReleaseFailed] = useState(false);
 
   function load() {
@@ -46,13 +49,27 @@ export function AdminMonetizationPanel() {
 
   useEffect(load, []);
 
+  /** Uma oferta por vez (3 em paralelo): testes de IA levam de segundos a minutos. */
   async function releaseReady() {
     setReleasing(true);
     setReleaseFailed(false);
+    setConfirming(false);
     try {
-      const j = await fetch("/api/admin/monetizacao/bulk-release", { method: "POST" }).then((r) => r.json());
-      if (j?.success) setRelease(j.data);
-      else setReleaseFailed(true);
+      const list = await fetch("/api/admin/monetizacao/bulk-release", { cache: "no-store" }).then((r) => r.json());
+      if (!list?.success) throw new Error();
+      const pending: { sku: string; name: string }[] = [...list.data.rows];
+      const done: ReleaseRow[] = [];
+      setRelease({ rows: [], activated: 0, total: pending.length });
+      const worker = async () => {
+        for (let next = pending.shift(); next; next = pending.shift()) {
+          const j = await fetch("/api/admin/monetizacao/bulk-release", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sku: next.sku }) })
+            .then((r) => r.json())
+            .catch(() => null);
+          done.push(j?.success ? j.data.row : { ...next, result: "FAILED", activated: false, detail: j?.error?.message ?? "" });
+          setRelease((cur) => ({ rows: [...done], activated: done.filter((r) => r.activated).length, total: cur?.total ?? done.length }));
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
     } catch {
       setReleaseFailed(true);
     } finally {
@@ -83,7 +100,7 @@ export function AdminMonetizationPanel() {
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: tk("mon.panel.title") }]}
       >
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" onClick={releaseReady} disabled={releasing}>
+          <Button size="sm" onClick={() => setConfirming(true)} disabled={releasing || confirming}>
             {releasing ? tk("mon.panel.releasing") : tk("mon.panel.releaseReady")}
           </Button>
           {(["csv", "xlsx", "pdf"] as const).map((f) => (
@@ -95,12 +112,23 @@ export function AdminMonetizationPanel() {
       </AdminPageHeader>
 
       <div className="space-y-4 p-4 sm:p-6">
+        {confirming && (
+          <Card>
+            <CardContent className="space-y-3 p-4 text-sm sm:p-4">
+              <p>{tk("mon.panel.releaseConfirm")}</p>
+              <div className="flex gap-2">
+                <Button size="sm" onClick={releaseReady}>{tk("mon.panel.releaseStart")}</Button>
+                <Button size="sm" variant="outline" onClick={() => setConfirming(false)}>{tk("offers.admin.cancel")}</Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
         {failed && <p className="text-sm text-ep-danger">{tk("mon.panel.loadError")}</p>}
         {releaseFailed && <p className="text-sm text-ep-danger">{tk("mon.panel.releaseError")}</p>}
         {release && (
           <Card>
-            <CardContent className="space-y-2 p-4 text-sm">
-              <p className="font-medium">{tk("mon.panel.releaseDone", { n: String(release.activated), total: String(release.rows.length) })}</p>
+            <CardContent className="space-y-2 p-4 text-sm sm:p-4">
+              <p className="font-medium">{tk("mon.panel.releaseDone", { n: String(release.activated), total: String(release.total) })}</p>
               <ul className="space-y-1 text-xs">
                 {release.rows.map((r) => (
                   <li key={r.sku}>
@@ -114,7 +142,7 @@ export function AdminMonetizationPanel() {
         )}
         {data && !data.migrated && (
           <Card>
-            <CardContent className="p-4 text-sm text-ep-warning">{tk("mon.panel.notMigrated")}</CardContent>
+            <CardContent className="p-4 text-sm text-ep-warning sm:p-4">{tk("mon.panel.notMigrated")}</CardContent>
           </Card>
         )}
 
@@ -206,7 +234,7 @@ export function AdminMonetizationPanel() {
 function Stat({ label, value }: { label: string; value: number }) {
   return (
     <Card>
-      <CardContent className="p-4">
+      <CardContent className="p-4 sm:p-4">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p className="mt-1 text-2xl font-bold">{value}</p>
       </CardContent>

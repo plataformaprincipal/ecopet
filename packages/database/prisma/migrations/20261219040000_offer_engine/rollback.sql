@@ -1,0 +1,12 @@
+-- Remove apenas as tabelas criadas por esta migração.
+DROP TABLE IF EXISTS "ScheduledSocialPost" CASCADE;
+DROP TABLE IF EXISTS "PartnerLead" CASCADE;
+DROP TABLE IF EXISTS "LearningProgress" CASCADE;
+DROP TABLE IF EXISTS "LearningContent" CASCADE;
+DROP TABLE IF EXISTS "OfferApiUsage" CASCADE;
+DROP TABLE IF EXISTS "OfferApiKey" CASCADE;
+DROP TABLE IF EXISTS "PartnerReferral" CASCADE;
+DROP TABLE IF EXISTS "CommercialPartnerChannel" CASCADE;
+DROP TABLE IF EXISTS "OfferPlacement" CASCADE;
+DROP TABLE IF EXISTS "OfferFile" CASCADE;
+DROP TABLE IF EXISTS "OfferPurchase" CASCADE;

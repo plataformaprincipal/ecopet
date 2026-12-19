@@ -742,6 +742,7 @@ model User {
   entertainmentMemberships EntertainmentMembership[]
   agentRuns                AgentRun[]
   agentCreditEntries       AgentCreditEntry[]
+  offerPurchases OfferPurchase[]
 
   @@index([email])
   @@index([username])
@@ -6739,4 +6740,238 @@ model AgentSetting {
   value       Json
   updatedById String?
   updatedAt   DateTime @updatedAt
+}
+
+/// Compra (ou resgate por plano) de uma oferta da tabela comercial. Estados:
+/// AWAITING_INPUT | QUEUED | PROCESSING | AWAITING_TEAM | AWAITING_REVIEW | ACTIVE |
+/// DELIVERED | FAILED | EXPIRED | CANCELLED | REFUNDED
+model OfferPurchase {
+  id                String    @id @default(cuid())
+  userId            String
+  sku               String
+  kind              String
+  status            String    @default("AWAITING_INPUT")
+  /// ORDER (compra) | PLAN (franquia de assinatura)
+  source            String    @default("ORDER")
+  cycle             String    @default("once")
+  priceCents        Int       @default(0)
+  petId             String?
+  orderId           String?
+  orderItemId       String?   @unique
+  planPurchaseId    String?
+  input             Json?
+  output            Json?
+  terms             Json?
+  startsAt          DateTime?
+  endsAt            DateTime?
+  deliveredAt       DateTime?
+  processingAt      DateTime?
+  attempts          Int       @default(0)
+  error             String?
+  costUsd           Float?
+  adminNote         String?
+  handledById       String?
+  renewalNotifiedAt DateTime?
+  cancelledAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files      OfferFile[]
+  placements OfferPlacement[]
+  apiKeys    OfferApiKey[]
+
+  @@index([userId, status])
+  @@index([kind, status])
+  @@index([sku])
+  @@index([orderId])
+  @@index([planPurchaseId, createdAt])
+  @@index([endsAt])
+}
+
+/// Arquivos privados da oferta (enviados pelo cliente ou entregues). Só saem por rota autenticada.
+model OfferFile {
+  id         String   @id @default(cuid())
+  purchaseId String
+  userId     String
+  /// INPUT | OUTPUT
+  role       String
+  name       String
+  mimeType   String
+  sizeBytes  Int
+  data       Bytes
+  createdAt  DateTime @default(now())
+
+  purchase OfferPurchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+
+  @@index([purchaseId, role])
+}
+
+/// Veiculação patrocinada (Ads, destaque de perfil, animal perdido, patrocínio de ONG).
+model OfferPlacement {
+  id           String    @id @default(cuid())
+  purchaseId   String
+  userId       String
+  sku          String
+  slot         String
+  targetType   String
+  targetId     String?
+  title        String
+  body         String?
+  imageUrl     String?
+  linkUrl      String
+  category     String?
+  region       String?
+  /// PENDING_REVIEW | APPROVED | REJECTED | ENDED
+  status       String    @default("PENDING_REVIEW")
+  reviewNote   String?
+  reviewedById String?
+  startsAt     DateTime?
+  endsAt       DateTime?
+  impressions  Int       @default(0)
+  clicks       Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  purchase OfferPurchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+
+  @@index([slot, status, endsAt])
+  @@index([userId])
+  @@index([purchaseId])
+}
+
+/// Parceiro externo para ofertas que a EccoPet não executa (seguro, plano de saúde,
+/// IoT, emergência). Desligado até o Admin ativar; o cliente é redirecionado.
+model CommercialPartnerChannel {
+  id                  String    @id @default(cuid())
+  skus                String[]
+  partnerName         String
+  legalName           String
+  cnpj                String
+  /// Registro SUSEP/ANS/CRMV-PJ, quando exigido pela oferta.
+  regulatoryId        String?
+  redirectUrl         String
+  description         String?
+  disclaimer          String?
+  supportContact      String?
+  active              Boolean   @default(false)
+  contractConfirmedAt DateTime?
+  contractNote        String?
+  activatedAt         DateTime?
+  activatedById       String?
+  createdById         String
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  referrals PartnerReferral[]
+
+  @@index([active])
+}
+
+model PartnerReferral {
+  id        String   @id @default(cuid())
+  channelId String
+  sku       String
+  userId    String?
+  createdAt DateTime @default(now())
+
+  channel CommercialPartnerChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([channelId, createdAt])
+  @@index([sku])
+}
+
+model OfferApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  purchaseId String
+  name       String
+  prefix     String
+  hash       String    @unique
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  purchase OfferPurchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([purchaseId])
+}
+
+model OfferApiUsage {
+  id         String @id @default(cuid())
+  purchaseId String
+  /// Janela mensal do plano (<purchaseId>:<índice do período>)
+  window     String @unique
+  count      Int    @default(0)
+
+  @@index([purchaseId])
+}
+
+/// Conteúdo da Academy. Só é vendido quando publicado pelo Admin.
+model LearningContent {
+  id          String   @id @default(cuid())
+  sku         String
+  title       String
+  summary     String
+  /// [{ title, body, videoUrl?, question?, answer? }]
+  lessons     Json
+  published   Boolean  @default(false)
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  progress LearningProgress[]
+
+  @@index([sku, published])
+}
+
+model LearningProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  contentId   String
+  completed   Json
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  content LearningContent @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, contentId])
+}
+
+/// CRM do parceiro (Pro Business ou superior).
+model PartnerLead {
+  id           String    @id @default(cuid())
+  ownerId      String
+  unitId       String?
+  name         String
+  contact      String?
+  /// NEW | CONTACTED | PROPOSAL | WON | LOST
+  stage        String    @default("NEW")
+  notes        String?
+  valueCents   Int?
+  followUpAt   DateTime?
+  notifiedAt   DateTime?
+  createdById  String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([ownerId, stage])
+  @@index([followUpAt])
+}
+
+/// Publicação agendada (Ferramentas de criadores).
+model ScheduledSocialPost {
+  id          String    @id @default(cuid())
+  userId      String
+  content     String
+  scheduledAt DateTime
+  /// PENDING | PUBLISHED | FAILED | CANCELLED
+  status      String    @default("PENDING")
+  postId      String?
+  error       String?
+  createdAt   DateTime  @default(now())
+
+  @@index([status, scheduledAt])
+  @@index([userId])
 }

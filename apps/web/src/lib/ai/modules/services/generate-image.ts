@@ -1,5 +1,6 @@
 import "server-only";
 
+import { AI_COMMERCE_MODELS } from "@/lib/ai-commerce/models";
 import { getOpenAIClient } from "@/lib/ai/openai-client";
 import { checkDistributedRateLimit } from "@/lib/rate-limit";
 import { writeAiAuditLog } from "@/lib/ai/ai-audit";
@@ -52,11 +53,11 @@ export async function generateAiImage(params: {
 
   const client = getOpenAIClient();
   const result = await client.images.generate({
-    model: "dall-e-3",
+    // dall-e-3 foi desligado pela OpenAI em 12/05/2026; os modelos gpt-image já devolvem base64.
+    model: AI_COMMERCE_MODELS.image,
     prompt,
     n: 1,
     size: "1024x1024",
-    response_format: "b64_json",
   });
 
   const first = result.data?.[0];

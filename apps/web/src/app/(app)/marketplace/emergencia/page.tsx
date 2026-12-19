@@ -1,4 +1,5 @@
 import { BubisChat } from "@/components/bubis/bubis-chat";
+import { OfferStore } from "@/components/features/offers/offer-store";
 import { EmergencyQuickHelp } from "@/components/emergency/emergency-quick-help";
 
 export const metadata = {
@@ -11,6 +12,9 @@ export default function EmergenciaPage() {
   return (
     <>
       <EmergencyQuickHelp />
+      <div className="mx-auto w-full max-w-5xl px-4">
+        <OfferStore families={["EMG"]} title="offers.family.EMG" hideWhenEmpty />
+      </div>
       <BubisChat />
     </>
   );

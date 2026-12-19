@@ -85,7 +85,7 @@ function FoundationAppShell({
   return (
     <div className="flex min-h-screen bg-[var(--ep-bg)] text-[var(--ep-fg)]">
       <MainNavigation />
-      <div className="flex flex-1 flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+      <div className="flex min-w-0 flex-1 flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         {children}
       </div>
       <BottomNav />
