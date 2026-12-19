@@ -3181,6 +3181,24 @@ model AdminStaffAccess {
   updatedAt   DateTime @updatedAt
 }
 
+/// Convite para entrar na equipe do Admin. Só o hash do token fica no banco.
+model AdminInvite {
+  id           String    @id @default(cuid())
+  email        String
+  profile      String
+  tokenHash    String    @unique
+  invitedById  String
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  acceptedById String?
+  revokedAt    DateTime?
+  revokedById  String?
+  lastSentAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([email])
+}
+
 // ─── Gestor: IoT ───
 
 model IotDevice {

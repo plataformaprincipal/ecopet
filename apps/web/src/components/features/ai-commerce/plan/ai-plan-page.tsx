@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/providers/i18n-provider";
 import { AI_PLAN_MONTHLY_USES, AI_PLAN_SKU } from "@/lib/ai-commerce/flags";
 import { useAiAllowance } from "./use-ai-allowance";
+import { useAiPlanPrice } from "./use-ai-plan-price";
 
 type Pet = { id: string; name: string; species?: string | null; breed?: string | null };
 
@@ -15,6 +16,7 @@ export function AiPlanPage() {
   const { t, locale } = useTranslation();
   const router = useRouter();
   const { allowance } = useAiAllowance();
+  const price = useAiPlanPrice(locale);
   const [pets, setPets] = useState<Pet[] | null>(null);
   const [guest, setGuest] = useState(false);
   const [petId, setPetId] = useState("");
@@ -76,7 +78,7 @@ export function AiPlanPage() {
         {t("aiplan.badge")}
       </span>
       <h1 className="mt-2 font-display text-3xl font-bold text-zinc-900 dark:text-white">{t("aiplan.title")}</h1>
-      <p className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-white">{t("aiplan.price")}</p>
+      <p className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-white">{price ? t("aiplan.price", { price }) : "\u00a0"}</p>
       <p className="mt-3 text-zinc-600 dark:text-zinc-300">
         {t("aiplan.subtitle", { uses: String(AI_PLAN_MONTHLY_USES) })}
       </p>
@@ -120,7 +122,7 @@ export function AiPlanPage() {
             </div>
           ) : null}
           <Button loading={busy} disabled={busy || pets === null} onClick={() => void subscribe()}>
-            {guest ? t("aiplan.login") : pets && pets.length === 0 ? t("aiplan.addPet") : t("aiplan.subscribe")}
+            {guest ? t("aiplan.login") : pets && pets.length === 0 ? t("aiplan.addPet") : price ? t("aiplan.subscribe", { price }) : t("aiplan.subscribeNoPrice")}
           </Button>
           {allowance ? (
             <p className="mt-3 text-sm text-zinc-500">

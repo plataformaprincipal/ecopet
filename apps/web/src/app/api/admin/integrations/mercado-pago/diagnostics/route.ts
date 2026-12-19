@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-auth";
 import { UserRole } from "@prisma/client";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /** GET — diagnóstico ADMIN Mercado Pago (sem cobrança). ?probe=1 para ping auth. */
 export async function GET(request: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   if (!checkRateLimit(`mp-diag:${user!.id}`, 20, 60_000)) {

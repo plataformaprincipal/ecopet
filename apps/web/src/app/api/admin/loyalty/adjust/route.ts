@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { z } from "zod";
 import { apiSuccess, apiFailure } from "@/lib/api-response";
@@ -14,7 +15,7 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));

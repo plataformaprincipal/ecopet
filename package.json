@@ -97,7 +97,8 @@
     "test": "node scripts/test.mjs",
     "test:i18n": "node scripts/test-i18n.mjs",
     "lint": "npm run lint -w @ecopet/web",
-    "type-check": "npm run type-check -w @ecopet/database && npm run type-check -w @ecopet/web && npm run type-check -w @ecopet/api"
+    "type-check": "npm run type-check -w @ecopet/database && npm run type-check -w @ecopet/web && npm run type-check -w @ecopet/api",
+    "test:admin-security": "node scripts/test-admin-security.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.0",

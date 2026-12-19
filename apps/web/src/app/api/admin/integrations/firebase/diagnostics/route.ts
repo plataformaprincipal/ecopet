@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-auth";
@@ -9,7 +10,7 @@ import { resolvePublicAppUrl } from "@/lib/app-url";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   if (!checkRateLimit(`firebase-diag:${user!.id}`, 20, 60_000)) {

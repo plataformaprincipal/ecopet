@@ -5,6 +5,8 @@ import { getCurrentUser, type SafeUser } from "@/lib/auth";
 import { getAuthoritativeAccountStatus } from "@/lib/account-status-server";
 import { apiFailure } from "@/lib/api-response";
 import { auditAdminAccessDenied } from "@/lib/auth/auth-audit";
+import { hasAdminMfa, isAuthorizedAdmin } from "@/lib/admin/security/mfa";
+import { ADMIN_MFA_PATH } from "@/lib/admin/security/policy";
 
 export type GuardUser = SafeUser;
 
@@ -78,9 +80,19 @@ export async function requireRole(...roles: UserRole[]): Promise<ApiGuardResult>
   return baseGuard({ roles });
 }
 
-/** API guard — ADMIN com accountStatus ACTIVE. */
+/**
+ * API guard — ADMIN ativo, autorizado na equipe (AdminStaffAccess ativo) e com a
+ * verificação em duas etapas do Admin feita nesta sessão.
+ */
 export async function requireAdmin(context?: { path?: string }): Promise<ApiGuardResult> {
-  const result = await baseGuard({ roles: [UserRole.ADMIN], requireActive: true });
+  let result = await baseGuard({ roles: [UserRole.ADMIN], requireActive: true });
+  if (!result.error && result.user) {
+    if (!(await isAuthorizedAdmin(result.user.id))) {
+      result = { user: null, error: apiFailure("ADMIN_NOT_AUTHORIZED", "Acesso ao Admin não autorizado.", 403) };
+    } else if (!(await hasAdminMfa(result.user.id))) {
+      return { user: null, error: apiFailure("ADMIN_MFA_REQUIRED", "Confirme o código enviado ao seu e-mail.", 401) };
+    }
+  }
   if (result.error) {
     const actor = await getCurrentUser();
     void auditAdminAccessDenied({
@@ -133,6 +145,13 @@ export async function guardAdmin(callbackUrl = "/admin"): Promise<GuardUser> {
   const sessionUser = await guardRole([UserRole.ADMIN], callbackUrl);
   if (sessionUser.accountStatus !== AccountStatus.ACTIVE) {
     redirect("/perfil");
+  }
+  if (!(await isAuthorizedAdmin(sessionUser.id))) {
+    void auditAdminAccessDenied({ userId: sessionUser.id, path: callbackUrl });
+    redirect("/unauthorized");
+  }
+  if (!(await hasAdminMfa(sessionUser.id))) {
+    redirect(`${ADMIN_MFA_PATH}?next=${encodeURIComponent(callbackUrl)}`);
   }
   return sessionUser;
 }

@@ -16,10 +16,10 @@ type Staff = {
   accountStatus: string;
   gestorProfile: { jobTitle: string; departmentId: string | null; employeeCode: string | null; hierarchyLevel: number } | null;
   access: { profile: string; overrides: Grants | null; active: boolean; notes: string | null } | null;
-  effective: { mode: "LEGACY_FULL" | "PROFILE" | "INACTIVE"; profile: string | null; grants: Grants };
+  effective: { mode: "LEGACY_FULL" | "NONE" | "PROFILE" | "INACTIVE"; profile: string | null; grants: Grants };
 };
 type Data = {
-  me: { id: string; canConfigure: boolean; canEdit: boolean };
+  me: { id: string; canConfigure: boolean; canEdit: boolean; canInvite: boolean; profile: string | null };
   staff: Staff[];
   departments: Array<{ id: string; name: string }>;
   profiles: string[];
@@ -27,6 +27,7 @@ type Data = {
   actions: string[];
   matrix: Record<string, Grants>;
 };
+type Invite = { id: string; email: string; profile: string; status: string; expiresAt: string };
 type Draft = {
   id: string;
   jobTitle: string;
@@ -55,6 +56,10 @@ export function AdminRhEquipePanel() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [invites, setInvites] = useState<Invite[]>([]);
+  const [invEmail, setInvEmail] = useState("");
+  const [invProfile, setInvProfile] = useState("LEITURA");
+  const [invMsg, setInvMsg] = useState("");
 
   const fail = useCallback((code?: string) => setError(t("erp.apar.error", { code: code ?? "ERRO" })), [t]);
 
@@ -63,7 +68,43 @@ export function AdminRhEquipePanel() {
     const json = await res.json().catch(() => null);
     if (!res.ok || !json?.success) return fail(json?.error?.code);
     setData(json.data);
+    const inv = await fetch("/api/admin/rh/convites", { credentials: "include" }).then((r) => r.json()).catch(() => null);
+    if (inv?.success) setInvites(inv.data.invites);
   }, [fail]);
+
+  async function invite(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    setInvMsg("");
+    try {
+      const res = await fetch("/api/admin/rh/convites", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: invEmail.trim(), profile: invProfile }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) return fail(json?.error?.code);
+      setInvMsg(t("erp.rh.inv.sent", { email: invEmail.trim() }));
+      setInvEmail("");
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revoke(id: string) {
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/admin/rh/convites/${id}`, { method: "DELETE", credentials: "include" });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) return fail(json?.error?.code);
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
     void load();
@@ -114,7 +155,9 @@ export function AdminRhEquipePanel() {
   const accessLabel = (s: Staff) =>
     s.effective.mode === "LEGACY_FULL"
       ? t("erp.rh.legacy")
-      : s.effective.mode === "INACTIVE"
+      : s.effective.mode === "NONE"
+        ? t("erp.rh.none")
+        : s.effective.mode === "INACTIVE"
         ? t("erp.rh.inactive")
         : t(`erp.rh.p.${s.effective.profile}` as TranslationKey);
 
@@ -159,6 +202,49 @@ export function AdminRhEquipePanel() {
           </table>
         </CardContent>
       </Card>
+
+      {data?.me.canInvite ? (
+        <Card>
+          <CardContent className="space-y-3 p-4">
+            <strong>{t("erp.rh.inv.title")}</strong>
+            <p className="text-xs text-muted-foreground">{t("erp.rh.inv.hint")}</p>
+            <form onSubmit={invite} className="flex flex-wrap items-end gap-2">
+              <label className="text-sm">
+                {t("erp.rh.inv.email")}
+                <Input type="email" required maxLength={200} value={invEmail} onChange={(e) => setInvEmail(e.target.value)} />
+              </label>
+              <label className="text-sm">
+                {t("erp.rh.profile")}
+                <select className="block h-10 rounded-md border bg-background px-2" value={invProfile} onChange={(e) => setInvProfile(e.target.value)}>
+                  {data.profiles
+                    .filter((p) => data.me.profile === "SUPER_ADMIN" || (p !== "SUPER_ADMIN" && p !== "ADMIN_FULL"))
+                    .map((p) => <option key={p} value={p}>{t(`erp.rh.p.${p}` as TranslationKey)}</option>)}
+                </select>
+              </label>
+              <Button type="submit" disabled={busy || !invEmail.trim()}>{t("erp.rh.inv.send")}</Button>
+            </form>
+            {invMsg ? <p className="text-sm">{invMsg}</p> : null}
+            <strong className="block pt-2 text-sm">{t("erp.rh.inv.list")}</strong>
+            {invites.length === 0 ? <p className="text-sm text-muted-foreground">{t("erp.rh.inv.empty")}</p> : (
+              <ul className="space-y-1 text-sm">
+                {invites.map((i) => (
+                  <li key={i.id} className="flex flex-wrap items-center gap-2">
+                    <span>{i.email}</span>
+                    <span className="text-muted-foreground">{t(`erp.rh.p.${i.profile}` as TranslationKey)}</span>
+                    <span className="text-muted-foreground">{t(`erp.rh.inv.s.${i.status}` as TranslationKey)}</span>
+                    {i.status === "PENDING" ? (
+                      <>
+                        <span className="text-xs text-muted-foreground">{t("erp.rh.inv.expires", { date: new Date(i.expiresAt).toLocaleDateString() })}</span>
+                        <Button size="sm" variant="outline" disabled={busy} onClick={() => void revoke(i.id)}>{t("erp.rh.inv.revoke")}</Button>
+                      </>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
 
       {draft && data ? (
         <Card>

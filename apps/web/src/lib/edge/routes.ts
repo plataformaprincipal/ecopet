@@ -20,6 +20,7 @@ export const PUBLIC_EXACT = new Set([
   "/privacy",
   "/politica-de-privacidade",
   "/unauthorized",
+  "/seguranca-admin/convite",
   "/contato",
   "/legal/privacidade",
   "/legal/termos",

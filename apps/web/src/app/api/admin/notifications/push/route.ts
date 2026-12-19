@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { z } from "zod";
 import { apiFailure, apiSuccess, apiValidationError } from "@/lib/api-response";
@@ -48,7 +49,7 @@ const broadcastSchema = z.object({
 });
 
 export async function GET() {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   const [activeDevices, usersWithPush, recent] = await Promise.all([
@@ -80,7 +81,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   if (!checkRateLimit(`admin-fcm:${user!.id}`, 10, 60_000)) {

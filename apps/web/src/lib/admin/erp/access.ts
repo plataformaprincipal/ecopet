@@ -15,17 +15,19 @@ import {
   type AdminErpRole,
   type AdminPermissionAction,
 } from "@/lib/admin/erp/permissions";
+import { adminSecurityEnforced, canGrantProfile } from "@/lib/admin/security/policy";
 
 /**
  * ERP 5: permissões granulares por pessoa no Admin.
  *
- * Regra de transição (não tira acesso de ninguém): ADMIN sem registro em AdminStaffAccess mantém o
- * acesso legado completo. Com registro, vale o perfil da matriz + as exceções por pessoa; registro
- * inativo bloqueia as áreas protegidas. Ninguém altera o próprio acesso.
+ * Admin só para autorizados (19/dez/2026, pedido do dono): ADMIN sem registro ativo em
+ * AdminStaffAccess não entra no Admin (modo NONE). Com registro, vale o perfil da matriz + as
+ * exceções por pessoa. Entrada na equipe por convite (lib/admin/security/invites.ts).
+ * Ninguém altera o próprio acesso. O modo LEGACY_FULL só existe no servidor de teste do CI.
  */
 
 export type Overrides = Partial<Record<AdminErpModule, Partial<Record<AdminPermissionAction, boolean>>>>;
-export type Effective = { mode: "LEGACY_FULL" | "PROFILE" | "INACTIVE"; profile: AdminErpRole | null; grants: Record<AdminErpModule, Record<AdminPermissionAction, boolean>> };
+export type Effective = { mode: "LEGACY_FULL" | "NONE" | "PROFILE" | "INACTIVE"; profile: AdminErpRole | null; grants: Record<AdminErpModule, Record<AdminPermissionAction, boolean>> };
 
 const MATRIX = defaultAdminPermissionMatrix();
 
@@ -53,8 +55,11 @@ export function validateOverrides(raw: unknown): Overrides {
 }
 
 /** Permissões efetivas a partir do registro (função pura). */
-export function effectiveFrom(record: { profile: string; overrides: unknown; active: boolean } | null): Effective {
-  if (!record) return { mode: "LEGACY_FULL", profile: null, grants: blank(true) };
+export function effectiveFrom(
+  record: { profile: string; overrides: unknown; active: boolean } | null,
+  enforced = adminSecurityEnforced()
+): Effective {
+  if (!record) return enforced ? { mode: "NONE", profile: null, grants: blank(false) } : { mode: "LEGACY_FULL", profile: null, grants: blank(true) };
   if (!record.active) return { mode: "INACTIVE", profile: record.profile as AdminErpRole, grants: blank(false) };
   const profile = (ADMIN_ERP_ROLES as readonly string[]).includes(record.profile) ? (record.profile as AdminErpRole) : "LEITURA";
   const base = MATRIX[profile];
@@ -130,6 +135,8 @@ export async function setStaffAccess(
 ) {
   await assertTarget(targetUserId, actorId);
   if (!(ADMIN_ERP_ROLES as readonly string[]).includes(input.profile)) throw new ApArError("INVALID_PROFILE");
+  const actorRec = await prisma.adminStaffAccess.findUnique({ where: { userId: actorId }, select: { profile: true, active: true } });
+  if (!canGrantProfile(actorRec?.active ? actorRec.profile : null, input.profile)) throw new ApArError("PROFILE_NOT_ALLOWED", 403);
   const overrides = validateOverrides(input.overrides);
   const before = await prisma.adminStaffAccess.findUnique({ where: { userId: targetUserId } });
   const data = {
@@ -153,7 +160,7 @@ export async function setStaffAccess(
   return after;
 }
 
-/** Volta ao acesso legado completo. Fica registrado quem fez e o que havia antes. */
+/** Tira a pessoa da equipe do Admin (sem registro = sem acesso). Fica registrado quem fez e o que havia antes. */
 export async function clearStaffAccess(targetUserId: string, actorId: string) {
   await assertTarget(targetUserId, actorId);
   const before = await prisma.adminStaffAccess.findUnique({ where: { userId: targetUserId } });
@@ -166,7 +173,7 @@ export async function clearStaffAccess(targetUserId: string, actorId: string) {
     resource: "staff_access",
     resourceId: targetUserId,
     entityBefore: before,
-    observation: "Restrição removida: volta ao acesso legado completo",
+    observation: "Removido da equipe do Admin",
   });
   return before;
 }

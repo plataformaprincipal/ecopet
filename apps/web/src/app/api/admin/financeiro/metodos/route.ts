@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
@@ -12,7 +13,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   const all = await prisma.paymentMethodConfiguration.findMany({
@@ -33,7 +34,7 @@ const patchSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   const parsed = patchSchema.safeParse(await request.json());

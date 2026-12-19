@@ -7081,7 +7081,7 @@
   "aiplan": {
     "badge": "New",
     "title": "EccoPet AI Plan",
-    "price": "R$ 29.90 for 30 days",
+    "price": "{price} for 30 days",
     "subtitle": "All 13 EccoPet AI tools for all your pets, up to {uses} uses every 30 days.",
     "included1": "Assessment, triage, exams, nutrition, weight, behavior, vaccines, medicines, checkup and documents",
     "included2": "Covers every pet on your account",
@@ -7090,7 +7090,7 @@
     "disclaimer": "Guidance only. Not a substitute for a vet; seek care for warning signs.",
     "petLabel": "Main pet for the plan",
     "petHint": "The plan covers all pets; we pick one only to record the purchase.",
-    "subscribe": "Subscribe for R$ 29.90",
+    "subscribe": "Subscribe for {price}",
     "login": "Sign in to subscribe",
     "addPet": "Add a pet to subscribe",
     "active": "Plan active: {remaining} of {allowance} uses left until {date}.",
@@ -7098,7 +7098,9 @@
     "free": "You have {count} of {total} free uses this month.",
     "freeGuest": "Create an account and get {total} free uses a month on any tool.",
     "seePlan": "See the EccoPet AI Plan",
-    "bannerTitle": "3 free uses a month + all-in plan for R$ 29.90"
+    "bannerTitle": "3 free uses a month + all-in plan for {price}",
+    "subscribeNoPrice": "Subscribe",
+    "bannerTitleNoPrice": "3 free uses a month + plan with every tool"
   },
   "mon": {
     "state": {
@@ -7537,20 +7539,20 @@
     },
     "rh": {
       "title": "Internal team and permissions",
-      "description": "Job title, department and Admin access for each team member. Anyone without a defined profile keeps today's full access; once a profile is set, only the checked permissions apply. Nobody can change their own access, and everything is audited.",
+      "description": "Job title, department and access for each team member in the Admin. Only invited people with active access can enter the Admin, and every sign-in asks for a code sent by email. Nobody changes their own access, and everything is audited.",
       "person": "Person",
       "jobTitle": "Job title",
       "department": "Department",
       "employeeCode": "Employee ID",
       "level": "Level",
       "access": "Access",
-      "legacy": "Full (no profile set)",
+      "legacy": "Full (test server)",
       "inactive": "Blocked",
       "you": "you",
       "edit": "Edit",
       "saveProfile": "Save job",
       "saveAccess": "Save access",
-      "clearAccess": "Remove restriction (back to full)",
+      "clearAccess": "Remove from Admin",
       "active": "Access active",
       "profile": "Profile",
       "matrixHint": "Check or uncheck to create exceptions for this person relative to the profile.",
@@ -7602,10 +7604,64 @@
         "auditoria": "Audit",
         "configuracoes": "Settings"
       },
-      "enforcedNote": "Profiles are currently enforced on the new ERP screens (accounts, P&L and closing, IT center and this screen). Other Admin areas still only require an ADMIN account and will be wired to profiles gradually."
+      "enforcedNote": "Every Admin area requires an authorized account and two-step verification. Detailed profiles apply to the ERP screens (accounts, P&L and closing, IT Center and this screen).",
+      "none": "No access (not authorized)",
+      "inv": {
+        "title": "Invite to the Admin",
+        "hint": "The person gets a link by email, signs in with that email's account (or creates one) and accepts. The invitation lasts 7 days. Only a superadmin can grant Superadmin or Full admin.",
+        "email": "Email",
+        "send": "Send invitation",
+        "sent": "Invitation sent to {email}.",
+        "list": "Invitations",
+        "empty": "No invitations yet.",
+        "revoke": "Revoke",
+        "expires": "Expires on {date}",
+        "s": {
+          "PENDING": "Pending",
+          "ACCEPTED": "Accepted",
+          "REVOKED": "Revoked",
+          "EXPIRED": "Expired"
+        }
+      }
     },
     "export": {
       "as": "Export {format}"
+    }
+  },
+  "adminSec": {
+    "mfa": {
+      "title": "Two-step verification",
+      "sending": "Sending the code to your email…",
+      "sent": "We sent a 6-digit code to {email}. It is valid for 10 minutes.",
+      "code": "Code",
+      "confirm": "Enter the Admin",
+      "resend": "Send another code",
+      "err": {
+        "INVALID": "Wrong code.",
+        "EXPIRED": "Code expired. Ask for another one.",
+        "RATE_LIMIT": "Too many attempts. Wait a few minutes.",
+        "ADMIN_NOT_AUTHORIZED": "This account is not authorized in the Admin. Ask a superadmin for an invitation.",
+        "MAIL_FAILED": "We couldn't send the email right now. Try again shortly.",
+        "UNAUTHORIZED": "Sign in to continue.",
+        "GENERIC": "Couldn't finish. Try again."
+      }
+    },
+    "login": "Sign in",
+    "register": "Create an account with this email",
+    "inv": {
+      "title": "EccoPet Admin invitation",
+      "loading": "Checking the invitation…",
+      "info": "Invitation for {email} with the {profile} profile.",
+      "needLogin": "Sign in with that email's account to accept. If you don't have one yet, create it with that email and then open this link again.",
+      "mismatch": "You're signed in with another email. Sign out and sign in with the invited account.",
+      "accept": "Accept and enter the Admin",
+      "done": "Done. You're now part of the Admin team.",
+      "s": {
+        "NOT_FOUND": "Invitation not found.",
+        "ACCEPTED": "This invitation was already accepted.",
+        "REVOKED": "This invitation was revoked.",
+        "EXPIRED": "This invitation expired. Ask for a new one."
+      }
     }
   }
 }

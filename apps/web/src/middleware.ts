@@ -13,6 +13,8 @@ import {
   type AppRole,
 } from "@/lib/edge/permissions";
 import type { AccountStatus } from "@/lib/edge/types";
+import { edgeHasAdminMfa } from "@/lib/edge/admin-mfa";
+import { ADMIN_MFA_COOKIE, ADMIN_MFA_PATH, adminSecurityEnforced } from "@/lib/admin/security/policy";
 
 function loginRedirect(request: NextRequest, pathname: string) {
   const loginUrl = new URL("/login", request.url);
@@ -157,6 +159,21 @@ export async function middleware(request: NextRequest) {
         NextResponse.redirect(new URL("/perfil", request.url)),
         refreshedCookie
       );
+    }
+
+    // Admin: verificação em duas etapas antes de qualquer página (a API responde 401 no guard).
+    if (requiredRole === "ADMIN" && !pathname.startsWith("/api/") && adminSecurityEnforced()) {
+      let userId = "";
+      try {
+        userId = (await verifySessionToken(token)).userId;
+      } catch {
+        return loginRedirect(request, pathname);
+      }
+      if (!(await edgeHasAdminMfa(request.cookies.get(ADMIN_MFA_COOKIE)?.value, userId))) {
+        const target = new URL(ADMIN_MFA_PATH, request.url);
+        target.searchParams.set("next", pathname);
+        return applyRefreshedCookie(NextResponse.redirect(target), refreshedCookie);
+      }
     }
 
     return applyRefreshedCookie(NextResponse.next(), refreshedCookie);

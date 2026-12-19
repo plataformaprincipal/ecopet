@@ -26,7 +26,7 @@
     "test:finance": "tsx --tsconfig tsconfig.json --test src/lib/finance/money.test.ts src/lib/finance/allocation.test.ts src/lib/finance/finance-auth.test.ts src/lib/finance/hardening.test.ts src/lib/finance/reconciliation.test.ts src/lib/finance/metrics.test.ts src/lib/finance/split-capability.test.ts src/lib/finance/settlement.test.ts src/lib/commerce/pricing.test.ts src/lib/commerce/checkout-flags.test.ts src/lib/pricing/engine.test.ts src/lib/pricing/runtime-mode.test.ts",
     "test:pricing": "tsx --tsconfig tsconfig.json --test src/lib/pricing/engine.test.ts src/lib/pricing/runtime-mode.test.ts",
     "test:refunds": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/mercado-pago/refunds.test.ts",
-    "test:erp": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/finance/ap-ar.test.ts src/lib/finance/dre.test.ts src/lib/admin/it-center/checks.test.ts src/lib/admin/erp/access.test.ts",
+    "test:erp": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/finance/ap-ar.test.ts src/lib/finance/dre.test.ts src/lib/admin/it-center/checks.test.ts src/lib/admin/erp/access.test.ts src/lib/admin/security/security.test.ts",
     "test:turnstile": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/turnstile/turnstile.test.ts",
     "test:firebase": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/firebase/firebase.test.ts",
     "test:google-maps": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/google-maps/google-maps.test.ts",

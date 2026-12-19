@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-auth";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /** Lista dispositivos push — sem token, sem encryptedToken. */
 export async function GET(req: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   if (!checkRateLimit(`admin-fcm-devices:${user!.id}`, 30, 60_000)) {
