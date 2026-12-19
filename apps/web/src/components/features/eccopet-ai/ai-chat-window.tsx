@@ -35,7 +35,6 @@ export function AIChatWindow({
   pets = [],
   activePetId,
   onPetChange,
-  token,
 }: {
   messages: AIMessage[];
   loading: boolean;
@@ -58,7 +57,6 @@ export function AIChatWindow({
   pets?: { id: string; name: string; species: string }[];
   activePetId?: string | null;
   onPetChange?: (id: string) => void;
-  token?: string | null;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isEmpty = messages.length === 0;
@@ -81,7 +79,6 @@ export function AIChatWindow({
             petContext={petContext}
             activePetId={activePetId}
             onPetChange={onPetChange}
-            token={token}
             isGuest={isGuest}
             onLoginRequired={onLoginRequired}
             onAskAi={onSend}

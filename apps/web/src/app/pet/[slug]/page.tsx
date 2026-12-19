@@ -92,7 +92,7 @@ export default function PublicPetPage() {
               <div><span className="text-ecopet-gray">Cor:</span> {String(pet.color ?? "—")}</div>
               <div><span className="text-ecopet-gray">Sexo:</span> {String(pet.sex ?? "—")}</div>
               <div><span className="text-ecopet-gray">Cidade:</span> {String(pet.locationCity ?? pet.adoptionCity ?? "—")}</div>
-              <div><span className="text-ecopet-gray">Microchip:</span> {pet.hasMicrochip ? String(pet.microchip ?? "Sim") : "Não"}</div>
+              <div><span className="text-ecopet-gray">Microchip:</span> {pet.hasMicrochip ? "Sim" : "Não"}</div>
             </div>
           </CardContent>
         </Card>

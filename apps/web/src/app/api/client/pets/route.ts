@@ -45,6 +45,7 @@ export async function POST(request: Request) {
       neutered: data.neutered ?? false,
       notes: data.notes ?? null,
       photo: data.photo ?? null,
+      ...(data.weight ? { weightRecords: { create: { weight: data.weight } } } : {}),
     },
     select: petListSelect,
   });

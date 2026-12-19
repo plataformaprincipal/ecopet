@@ -3,6 +3,7 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { withTranslations } from "@/lib/testing/translated-source";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +23,7 @@ import { parseLoginIdentifier } from "./auth/login-identifier";
 const webSrc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function readSrc(rel: string) {
-  return fs.readFileSync(path.join(webSrc, rel), "utf8");
+  return withTranslations(fs.readFileSync(path.join(webSrc, rel), "utf8"));
 }
 
 describe("valid BR phone accepted", () => {
@@ -155,7 +156,7 @@ describe("favorites opens favorites", () => {
 describe("orders empty state CTA", () => {
   it("pedidos vazios têm CTA para marketplace", () => {
     const src = readSrc("components/features/marketplace/client-orders-hub.tsx");
-    assert.ok(src.includes("Você ainda não possui pedidos."));
+    assert.ok(src.includes("Você ainda não tem pedidos."));
     assert.ok(src.includes('href="/marketplace"'));
     assert.ok(src.includes('href="/eccopet"'));
   });

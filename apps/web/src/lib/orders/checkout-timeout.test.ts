@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { withTranslations } from "@/lib/testing/translated-source";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 
 function readSrc(rel: string) {
-  return readFileSync(path.resolve(process.cwd(), rel), "utf8");
+  return withTranslations(readFileSync(path.resolve(process.cwd(), rel), "utf8"));
 }
 
 function moneyEquals(a: number, b: number) {

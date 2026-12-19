@@ -80,7 +80,7 @@ export function ClientAgendaPage() {
         description={t("cli.clientAgendaPage.consultasBanhoTosaVacinasE")}
         actions={
           <Button asChild size="sm" className="gap-2 rounded-[var(--radius-button)]">
-            <Link href="/agenda"><CalendarPlus className="h-4 w-4" strokeWidth={2} /> {t("cli.clientAgendaPage.novoAgendamento")}</Link>
+            <Link href="/dashboard/client/services"><CalendarPlus className="h-4 w-4" strokeWidth={2} /> {t("cli.clientAgendaPage.novoAgendamento")}</Link>
           </Button>
         }
       />
@@ -91,7 +91,7 @@ export function ClientAgendaPage() {
           title={t("cli.clientAgendaPage.nenhumAgendamento")}
           description={t("cli.clientAgendaPage.agendeBanhoTosaConsultasOu")}
           actionLabel="Agendar serviço"
-          actionHref="/agenda"
+          actionHref="/dashboard/client/services"
         />
       ) : (
         <div className="space-y-6">

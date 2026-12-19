@@ -9,12 +9,16 @@ import { ClientEmptyState } from "../client-empty-state";
 import { ClientGridSkeleton } from "../client-skeleton";
 import { ClientFeedback } from "../client-stats-cards";
 import { useActivePetForAi } from "@/hooks/use-active-pet-for-ai";
+import { LostPetControl } from "@/components/features/my-pet/lost-pet-control";
 import { VaccinationBooklet } from "@/components/features/my-pet/vaccination-booklet";
 import { useTranslation } from "@/providers/i18n-provider";
 import { useSimpleLanguage } from "@/hooks/use-simple-language";
 import { computeAgeFromBirthDate } from "@/lib/pets/labels";
 
 type Pet = {
+  isLost?: boolean;
+  lostCity?: string | null;
+  qrCodeSlug?: string | null;
   id: string;
   name: string;
   species: string;
@@ -331,6 +335,7 @@ export function ClientMyPetPage() {
                     <Trash2 className="h-4 w-4" strokeWidth={2} />
                   </Button>
                 </div>
+                <LostPetControl pet={pet} onChange={load} />
               </article>
             );
           })}
