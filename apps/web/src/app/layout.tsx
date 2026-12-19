@@ -13,6 +13,7 @@ import { AccessibilityProvider } from "@/providers/accessibility-provider";
 import { SkipLink } from "@/components/shared/accessibility/skip-link";
 import { GlobalAccessibility } from "@/components/shared/accessibility/global-accessibility";
 import { GlobalEcopetAssistant } from "@/components/features/ai/global-ecopet-assistant";
+import { AgentFab } from "@/components/features/agent/agent-fab";
 import { I18nProvider } from "@/providers/i18n-provider";
 import { PreferencesSync } from "@/hooks/use-preferences-sync";
 import { AriaLiveProvider } from "@/components/shared/accessibility/aria-live-region";
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       */}
                       <GlobalAccessibility />
                       <GlobalEcopetAssistant />
+                      <AgentFab />
                     </AuthSessionProvider>
                   </GoogleAnalyticsProvider>
                 </GoogleTagManagerProvider>

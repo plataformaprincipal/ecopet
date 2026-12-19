@@ -659,7 +659,8 @@
     "logs": "Logs",
     "support": "Suporte",
     "reports": "Denúncias",
-    "rewards": "EccoPontos"
+    "rewards": "EccoPontos",
+    "agent": "EccoPet Agent"
   },
   "errors": {
     "unauthorized": "Sessão expirada ou não autenticado.",
@@ -7625,6 +7626,237 @@
     },
     "export": {
       "as": "Exportar {format}"
+    }
+  },
+  "agent": {
+    "title": "EccoPet Agent",
+    "subtitle": "Seu agente que executa tarefas na EccoPet, por texto ou voz",
+    "corporateTitle": "EccoPet Agent corporativo",
+    "corporateSubtitle": "Agente operacional do ERP: Financeiro, Comercial, Contábil, TI e Operações",
+    "fab": "Abrir o EccoPet Agent",
+    "newTask": "Nova tarefa",
+    "history": "Histórico",
+    "historyEmpty": "Suas tarefas aparecem aqui.",
+    "loadError": "Não foi possível carregar o agente. Tente de novo.",
+    "empty": "Peça uma tarefa: consultar pedidos e agenda, montar um checklist, abrir um chamado, gerar um documento. Ações que alteram algo pedem sua autorização antes.",
+    "emptyCorporate": "Escolha o departamento e peça uma tarefa. O agente consulta os dados reais da plataforma e gera relatórios para download.",
+    "safetyNote": "Respeita as permissões da sua conta e pede autorização para ações sensíveis.",
+    "placeholder": "O que você quer que o agente faça?",
+    "placeholderCorporate": "Ex.: feche o resumo financeiro do mês em CSV",
+    "send": "Enviar tarefa",
+    "working": "O agente está trabalhando…",
+    "cancel": "Cancelar tarefa",
+    "deliverables": "Entregáveis",
+    "download": "Baixar",
+    "departments": "Departamentos",
+    "voiceReply": "Responder em áudio",
+    "voiceInput": "Pedido por voz",
+    "status": {
+      "RUNNING": "Em execução",
+      "AWAITING_APPROVAL": "Aguardando autorização",
+      "COMPLETED": "Concluída",
+      "FAILED": "Falhou",
+      "CANCELLED": "Cancelada"
+    },
+    "stepStatus": {
+      "RUNNING": "Executando",
+      "DONE": "Feito",
+      "FAILED": "Falhou",
+      "AWAITING_APPROVAL": "Precisa de autorização",
+      "APPROVED": "Autorizado e executado",
+      "REJECTED": "Recusado"
+    },
+    "step": {
+      "tool": "Ferramenta: {name}",
+      "TOOL": "Ferramenta",
+      "APPROVAL": "Autorização",
+      "DELIVERABLE": "Entregável",
+      "ANSWER": "Resposta",
+      "ERROR": "Erro"
+    },
+    "approval": {
+      "title": "Ação sensível: autorize para continuar",
+      "approve": "Autorizar",
+      "reject": "Recusar"
+    },
+    "credits": {
+      "title": "Créditos do agente",
+      "balance": "{n} créditos",
+      "charged": "{n} créditos usados",
+      "monthly": "Você ganha {free} créditos por mês; o Plano EccoPet AI soma {plan}.",
+      "planLink": "Ver plano",
+      "packs": "Pacotes de créditos",
+      "plans": "Assinaturas AI",
+      "buy": "Comprar",
+      "soon": "Em breve",
+      "notSellable": "Esta oferta ainda está em homologação e não pode ser comprada.",
+      "paying": "Pagamento de {n} créditos",
+      "paid": "Pagamento enviado. Os créditos entram assim que o Mercado Pago confirmar.",
+      "checkoutDisabled": "O checkout está desligado no momento.",
+      "checkoutPending": "A compra desta oferta ainda não está disponível.",
+      "howItWorks": "Cada tarefa usa {run} crédito + {tool} por ferramenta e {doc} por documento (máx. {max}). A sobra volta para o saldo; falha sem resultado não cobra."
+    },
+    "error": {
+      "generic": "Não foi possível concluir agora. Tente de novo.",
+      "INSUFFICIENT_CREDITS": "Seus créditos acabaram. Eles renovam todo mês.",
+      "AGENT_DISABLED": "O EccoPet Agent está desligado pela administração.",
+      "AGENT_BUDGET_EXCEEDED": "O limite mensal do agente foi atingido. Tente mais tarde.",
+      "FORBIDDEN": "Sua conta não tem permissão para isso.",
+      "DEPARTMENT_DISABLED": "Este departamento está desligado.",
+      "RATE_LIMIT": "Muitos pedidos seguidos. Aguarde um momento.",
+      "AI_NOT_CONFIGURED": "A IA não está disponível neste ambiente.",
+      "TIMEOUT": "A tarefa demorou demais e foi encerrada. Os créditos não usados voltaram."
+    },
+    "dept": {
+      "FINANCE": "Financeiro",
+      "COMMERCIAL": "Comercial",
+      "ACCOUNTING": "Contábil",
+      "IT": "TI",
+      "OPERATIONS": "Operações"
+    },
+    "creditKind": {
+      "GRANT_FREE_MONTHLY": "Grátis do mês",
+      "GRANT_PLAN_MONTHLY": "Bônus do plano",
+      "GRANT_PURCHASE": "Compras",
+      "GRANT_ADMIN": "Concedidos pelo Admin",
+      "RESERVE": "Reservados",
+      "RELEASE": "Devolvidos",
+      "REVOKE_REFUND": "Estornados"
+    },
+    "suggest": {
+      "user": {
+        "1": "Resuma meus pedidos e agendamentos da semana",
+        "2": "Monte um checklist de vacinas do meu pet em documento",
+        "3": "Encontre serviços de banho e tosa perto de mim",
+        "4": "Abra um chamado no suporte sobre meu último pedido"
+      },
+      "FINANCE": {
+        "1": "Resumo financeiro dos últimos 30 dias",
+        "2": "Quais repasses a parceiros estão pendentes?",
+        "3": "Gere um CSV com receita, taxas e estornos do mês"
+      },
+      "COMMERCIAL": {
+        "1": "Quais parceiros estão aguardando aprovação?",
+        "2": "Ranking dos parceiros que mais venderam no mês",
+        "3": "Quantas ofertas já estão liberadas para venda?"
+      },
+      "ACCOUNTING": {
+        "1": "Fechamento gerencial do mês atual",
+        "2": "Compare o fechamento deste mês com o anterior",
+        "3": "Gere um relatório para o contador em documento"
+      },
+      "IT": {
+        "1": "Como está a saúde da plataforma agora?",
+        "2": "Quais integrações estão faltando configurar?",
+        "3": "Quanto gastamos de IA neste mês?"
+      },
+      "OPERATIONS": {
+        "1": "Como está a fila de pedidos e chamados?",
+        "2": "Há pagamentos travados? Avise a equipe se houver",
+        "3": "Monte o plano de operações de hoje"
+      }
+    },
+    "admin": {
+      "title": "EccoPet Agent",
+      "description": "Agente corporativo por departamento e governança completa: permissões, créditos, custos, integrações MCP e auditoria.",
+      "tab": {
+        "agent": "Agente",
+        "governance": "Governança",
+        "costs": "Custos",
+        "runs": "Execuções",
+        "mcp": "Integrações MCP",
+        "credits": "Créditos"
+      },
+      "saved": "Salvo.",
+      "field": {
+        "enabled": "Agente ligado",
+        "userAgentEnabled": "Agente dos usuários (/agent)",
+        "corporateAgentEnabled": "Agente corporativo (/admin/agent)",
+        "voiceEnabled": "Voz nos módulos de IA",
+        "freeMonthlyCredits": "Créditos grátis por mês (por usuário)",
+        "planMonthlyCredits": "Créditos extras por mês (Plano EccoPet AI)",
+        "creditsPerRun": "Créditos por tarefa",
+        "creditsPerTool": "Créditos por ferramenta",
+        "creditsPerDeliverable": "Créditos por documento",
+        "maxStepsPerRun": "Passos máximos por tarefa",
+        "monthlyUserBudgetUsd": "Teto mensal de IA dos usuários (US$)",
+        "monthlyCorporateBudgetUsd": "Teto mensal de IA corporativo (US$)"
+      },
+      "tools": "Ferramentas",
+      "toolsHint": "Desligue o que o agente não deve usar. Ferramentas sensíveis sempre pedem autorização do usuário.",
+      "toolsGroup": {
+        "user": "Agente dos usuários",
+        "corporate": "Agente corporativo"
+      },
+      "sensitive": "exige autorização",
+      "cost": {
+        "user": "Custo de IA no mês (usuários)",
+        "corporate": "Custo de IA no mês (corporativo)",
+        "voice": "Custo de voz no mês",
+        "pending": "Autorizações pendentes",
+        "budget": "Teto: {n}",
+        "requests": "{n} pedidos",
+        "byDepartment": "Por departamento",
+        "byStatus": "Por status",
+        "credits": "Créditos no mês"
+      },
+      "scope": {
+        "ALL": "Todas",
+        "USER": "Usuários",
+        "CORPORATE": "Corporativo",
+        "BOTH": "Ambos"
+      },
+      "col": {
+        "when": "Quando",
+        "user": "Usuário",
+        "task": "Tarefa",
+        "tools": "Ferramentas",
+        "status": "Status",
+        "cost": "Custo"
+      },
+      "mcp": {
+        "hint": "Servidores MCP (Streamable HTTP, https) liberados para o agente. O token fica numa variável de ambiente AGENT_MCP_* na Vercel, nunca no banco. Todo servidor começa desligado e toda ferramenta pede autorização, a menos que você marque como segura.",
+        "slug": "Identificador",
+        "name": "Nome",
+        "url": "URL do servidor",
+        "authEnvVar": "Variável do token (opcional)",
+        "scope": "Quem usa",
+        "add": "Adicionar servidor",
+        "enabled": "Ligado",
+        "test": "Testar conexão",
+        "testOk": "Conectado: {n} ferramentas encontradas.",
+        "remove": "Remover",
+        "missingEnv": "(variável não configurada)",
+        "noApproval": "Sem autorização",
+        "noTools": "Teste a conexão para listar as ferramentas."
+      },
+      "credits": {
+        "hint": "Conceda créditos de cortesia ou ajuste. Fica registrado com seu nome e o motivo.",
+        "email": "E-mail do usuário",
+        "amount": "Créditos",
+        "note": "Motivo",
+        "grant": "Conceder créditos",
+        "done": "Créditos concedidos. Saldo atual: {n}."
+      }
+    }
+  },
+  "voice": {
+    "mic": {
+      "start": "Falar",
+      "stop": "Parar gravação",
+      "recording": "Gravando… toque para parar",
+      "transcribing": "Transcrevendo…"
+    },
+    "speak": {
+      "play": "Ouvir",
+      "stop": "Parar áudio"
+    },
+    "error": {
+      "denied": "Permita o microfone no navegador.",
+      "unsupported": "Seu navegador não grava áudio.",
+      "failed": "Não deu para transcrever. Tente de novo.",
+      "disabled": "Voz desligada pela administração.",
+      "empty": "Não ouvi nada. Fale um pouco mais perto."
     }
   },
   "adminSec": {

@@ -333,6 +333,9 @@ export async function executePaymentRefund(input: ExecuteRefundInput): Promise<{
       void import("@/lib/commerce-catalog/fulfill").then(({ revokeCatalogPurchase }) =>
         revokeCatalogPurchase(payment.orderId, "REFUNDED")
       );
+      void import("@/lib/agent/credit-checkout").then(({ revokeAgentCreditsForOrder }) =>
+        revokeAgentCreditsForOrder(payment.orderId, "REFUNDED")
+      );
       void import("@/lib/ai-commerce/audit").then(({ writeAiCommerceAudit, AI_AUDIT }) =>
         writeAiCommerceAudit({
           action: AI_AUDIT.PAYMENT_REFUNDED,

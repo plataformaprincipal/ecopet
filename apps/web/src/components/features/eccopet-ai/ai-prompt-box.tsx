@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Send, ImagePlus, Paperclip, Loader2, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/providers/i18n-provider";
+import { VoiceMicButton } from "@/components/features/voice/voice-mic-button";
 
 export function AIPromptBox({
   onSend,
@@ -84,6 +85,17 @@ export function AIPromptBox({
           disabled={isLoading}
           className="max-h-40 flex-1 resize-none bg-transparent py-2.5 text-sm text-[var(--ep-fg)] placeholder:text-[var(--ep-fg-subtle)] focus:outline-none disabled:opacity-60"
         />
+
+        <div className="pb-0.5">
+          <VoiceMicButton
+            module="chat-voice"
+            disabled={isLoading}
+            onText={(text) => {
+              setValue((v) => (v.trim() ? `${v.trim()} ${text}` : text));
+              textareaRef.current?.focus();
+            }}
+          />
+        </div>
 
         {loading && onCancel ? (
           <button

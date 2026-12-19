@@ -63,3 +63,17 @@
   right: var(--ep-float-gutter);
   bottom: calc(var(--ep-float-bottom-mobile) + var(--ep-float-support-offset));
 }
+
+/* EccoPet Agent: inferior esquerdo, empilhado acima do assistente. */
+.ep-float-agent {
+  position: fixed;
+  z-index: 50;
+  left: calc(var(--ep-float-gutter) + 0.25rem);
+  bottom: calc(var(--ep-float-bottom-mobile) + var(--ep-float-assistant-size) + var(--ep-float-stack-gap));
+}
+
+@media (min-width: 1024px) {
+  .ep-float-agent {
+    bottom: calc(var(--ep-float-bottom-desktop) + var(--ep-float-assistant-size) + var(--ep-float-stack-gap));
+  }
+}
