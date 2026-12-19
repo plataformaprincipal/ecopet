@@ -8,7 +8,8 @@ import { createInternalNotification } from "@/lib/notifications/internal";
 import { notifyOwner } from "@/lib/alerts/owner-alerts";
 import { commercialOffer } from "@/lib/monetization/commercial-table";
 import { buildDataDoc } from "./data-docs";
-import { chartNumbersNotInInput, offerDocJsonSchema, offerDocSchema, sanitizeDoc, type OfferDoc } from "./doc";
+import { isReasoningModel } from "@/lib/ai/model-params";
+import { chartNumbersNotInInput, hasContent, offerDocJsonSchema, offerDocSchema, sanitizeDoc, type OfferDoc } from "./doc";
 import { feasibility, feasibilityWorkbook, type FeasibilityInput } from "./calc";
 import { OfferError } from "./errors";
 import { appendPdfs, renderPdf, renderXlsx, type PdfImageInput } from "./render";
@@ -32,7 +33,7 @@ function systemPrompt(spec: OfferSpec): string {
     spec.charts ? "Inclua gráficos quando houver série numérica real nos dados." : "Devolva 'charts' vazio.",
     spec.flow ? "Preencha 'flow' com as etapas na ordem de leitura; decisões têm kind 'decision' e um 'next' para cada resposta." : "Devolva 'flow' vazio.",
     spec.webSearch ? "Pesquise na web antes de responder. Cada item de 'sources' traz a URL real consultada e a data de hoje em 'consultedAt'." : "Devolva 'sources' vazio: você não pesquisou na web.",
-    spec.map ? "A primeira tabela lista os estabelecimentos e tem uma coluna chamada exatamente 'Endereço', com rua, número e bairro." : "",
+    spec.map ? "Obrigatório: pesquise estabelecimentos reais da cidade e preencha 'tables' com uma primeira tabela de ao menos 3 deles, com as colunas 'Nome', 'Endereço', 'Contato' e 'Fonte'. Em 'Endereço', rua, número e bairro. Só liste estabelecimento com endereço encontrado na pesquisa." : "",
     "Datas no formato dd/mm/aaaa. Sem markdown nem emojis.",
   ].filter(Boolean).join("\n");
 }
@@ -76,7 +77,9 @@ export async function generateDoc(x: ExecInput): Promise<{ doc: OfferDoc; costUs
     const response = (await client.responses.create(
       {
         model,
-        max_output_tokens: 12_000,
+        max_output_tokens: 16_000,
+        // Pesquisa e fluxograma pedem algum planejamento; o padrão do site é "none".
+        ...(isReasoningModel(model) && (x.spec.webSearch || x.spec.flow) ? { reasoning: { effort: "low" } } : {}),
         instructions: systemPrompt(x.spec),
         input: [{ role: "user", content: content as never }],
         ...(x.spec.webSearch ? { tools: [{ type: "web_search" }], tool_choice: "required", include: ["web_search_call.action.sources"] } : {}),
@@ -85,7 +88,7 @@ export async function generateDoc(x: ExecInput): Promise<{ doc: OfferDoc; costUs
       { timeout: 240_000, maxRetries: 1 }
     )) as unknown as { output_text?: string; usage?: { input_tokens?: number; output_tokens?: number } };
     const parsed = offerDocSchema.safeParse(JSON.parse(response.output_text ?? "null"));
-    if (!parsed.success) throw new OfferError("INVALID_RESULT", "O resultado veio incompleto.", 503);
+    if (!parsed.success || !hasContent(parsed.data)) throw new OfferError("INVALID_RESULT", "O resultado veio incompleto.", 503);
     let doc = sanitizeDoc(parsed.data);
     if (x.spec.webSearch) {
       const hosts = searchedHosts(response);
@@ -197,9 +200,9 @@ export function disclaimerFor(sku: string): string {
 }
 
 export async function renderPurchase(p: OfferPurchase, format: "pdf" | "xlsx"): Promise<Uint8Array> {
-  const parsed = offerDocSchema.safeParse({ ...(p.output as object), sections: ((p.output as OfferDoc)?.sections?.length ? (p.output as OfferDoc).sections : [{ heading: "", paragraphs: [], bullets: [] }]) });
+  const parsed = offerDocSchema.safeParse(p.output);
   if (!parsed.success) throw new OfferError("NOT_READY", "O documento ainda não está pronto.", 409);
-  const doc: OfferDoc = { ...parsed.data, sections: parsed.data.sections.filter((s) => s.heading || s.paragraphs.length || s.bullets.length) };
+  const doc = parsed.data;
   if (format === "xlsx") return renderXlsx(doc, p.sku === "INT-12" ? feasibilityWorkbook(p.input as unknown as FeasibilityInput) : []);
   const spec = offerSpec(p.sku)!;
   const [owner, pet, files] = await Promise.all([

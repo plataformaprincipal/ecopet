@@ -1,6 +1,7 @@
 import "server-only";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { deflateSync, crc32 } from "node:zlib";
 import { isOpenAiConfigured } from "@/lib/integrations/env-check";
 import { commercialOffer } from "@/lib/monetization/commercial-table";
 import { energy } from "./calc";
@@ -62,14 +63,45 @@ async function samplePdf(n: number) {
   return Buffer.from(await renderPdf(doc, { reference: "teste", createdAt: new Date(), disclaimer: "Dados fictícios de teste." }));
 }
 
+/** PNG de teste (retrato simples de um animal) para provar o envio da foto do cliente. */
+export function samplePng(size = 512): Buffer {
+  const raw = Buffer.alloc((size * 3 + 1) * size);
+  const within = (x: number, y: number, cx: number, cy: number, r: number) => (x - cx * size) ** 2 + (y - cy * size) ** 2 < (r * size) ** 2;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const face = within(x, y, 0.5, 0.55, 0.28), ear = within(x, y, 0.27, 0.35, 0.12) || within(x, y, 0.73, 0.35, 0.12);
+      const dark = within(x, y, 0.4, 0.5, 0.03) || within(x, y, 0.6, 0.5, 0.03) || within(x, y, 0.5, 0.63, 0.05);
+      const [r, g, b] = dark ? [30, 20, 20] : face ? [214, 160, 100] : ear ? [150, 95, 50] : [200, 225, 240];
+      raw.set([r!, g!, b!], y * (size * 3 + 1) + 1 + x * 3);
+    }
+  }
+  const chunk = (type: string, data: Buffer) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length, 0);
+    body.copy(out, 4);
+    out.writeUInt32BE(crc32(body), body.length + 4);
+    return out;
+  };
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(size, 0);
+  head.writeUInt32BE(size, 4);
+  head.set([8, 2, 0, 0, 0], 8);
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", head), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
+}
+
 async function aiTest(spec: OfferSpec): Promise<Outcome> {
   if (!isOpenAiConfigured(process.env)) return { ok: false, detail: "OPENAI_API_KEY ausente" };
-  const { value, errors } = parseOfferInput(spec, SAMPLE);
+  // Pesquisa com mapa precisa de um pedido que tenha estabelecimentos para achar.
+  const sample = spec.map ? { ...SAMPLE, request: "Clínicas veterinárias e pet shops da cidade, com endereço completo e telefone." } : SAMPLE;
+  const { value, errors } = parseOfferInput(spec, sample);
   if (errors.length) return { ok: false, detail: `dados de teste incompletos: ${errors.map((e) => e.field).join(", ")}` };
   const started = Date.now();
   const files: ExecInput["files"] = [];
   let imagesSpec = spec;
   if (spec.kind === "AI_DOC") for (let i = 1; i <= spec.minFiles; i++) files.push({ name: `exame-teste-${i}.pdf`, mimeType: "application/pdf", data: new Uint8Array(await samplePdf(i)) });
+  // Retrato parte da foto do cliente: o teste precisa enviar uma.
+  if (spec.kind === "IMAGES" && spec.minFiles > 0) files.push({ name: "foto-teste.png", mimeType: "image/png", data: new Uint8Array(samplePng()) });
   // Um arquivo basta para provar geração e download; evita gastar 5 imagens por teste.
   if (spec.images > 1) imagesSpec = { ...spec, images: 1 };
   const x: ExecInput = { spec: imagesSpec, input: value, files, pet: spec.needsPet ? { name: "Teste", species: "DOG", weight: 12 } : null };

@@ -7267,7 +7267,8 @@
       "releaseDone": "{n} of {total} offers released for sale.",
       "releaseActivated": "released",
       "releaseConfirm": "Each ready offer will be tested for real. AI offers generate a test document or image and use OpenAI credit. Those that pass go on sale immediately, approved under your name. Keep this page open until it finishes.",
-      "releaseStart": "Test and release"
+      "releaseStart": "Test and release",
+      "releaseInterrupted": "The connection dropped before finishing. The remaining offers were not rejected: press the release button again to continue."
     },
     "sku": {
       "loadError": "Could not load the SKU.",

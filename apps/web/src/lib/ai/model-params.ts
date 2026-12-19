@@ -64,6 +64,11 @@ export function fallbackModel(): string {
  */
 export function createModelAwareFetch(baseFetch: typeof fetch = fetch): typeof fetch {
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    // Upload de arquivo: o SDK envia o corpo como stream, e o fetch do Node recusa
+    // sem `duplex: "half"` (o SDK mostra só "Connection error.").
+    if (init?.body && typeof init.body === "object" && Symbol.asyncIterator in init.body && !("duplex" in init)) {
+      init = { ...init, duplex: "half" } as RequestInit;
+    }
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     if (!init || typeof init.body !== "string" || !(url.includes("/chat/completions") || url.includes("/responses"))) {
       return baseFetch(input, init);

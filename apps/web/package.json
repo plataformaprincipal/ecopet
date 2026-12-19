@@ -44,7 +44,7 @@
     "test:ai": "node --import tsx --test ../../scripts/test-foundation-ai.mjs",
     "test:ai:guest": "node --import tsx --test src/lib/ai/public-guest-health.test.ts",
     "test:order-emails": "node --import tsx --test src/lib/email/templates/order-status.test.ts",
-    "test:automations": "node --import tsx --test src/lib/ai/model-params.test.ts src/lib/auth/recovery-otp-dev.test.ts && node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/automations/automations.test.ts src/lib/geo/br-locations.test.ts src/lib/ai-commerce/plan-window.test.ts && node --import tsx --test src/lib/monetization/monetization.test.ts src/lib/agent/policy.test.ts src/lib/offers/offers.test.ts src/lib/edge/offers-routes.test.ts",
+    "test:automations": "node --import tsx --test src/lib/ai/model-params.test.ts src/lib/auth/recovery-otp-dev.test.ts && node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/automations/automations.test.ts src/lib/geo/br-locations.test.ts src/lib/ai-commerce/plan-window.test.ts && node --import tsx --test src/lib/monetization/monetization.test.ts src/lib/agent/policy.test.ts src/lib/offers/offers.test.ts src/lib/edge/offers-routes.test.ts src/lib/ai/openai-upload.test.ts",
     "test:alerts": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/alerts/owner-alerts.test.ts",
     "test:ai:foundation": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/ai/foundation.test.ts",
     "test:ai:assistant": "node --require ./scripts/stub-server-only.cjs --import tsx --test src/lib/ai/assistant.test.ts",
