@@ -93,6 +93,17 @@ describe("convites do Admin: no banco", { skip: !DB && "defina AP_AR_DB_TEST=1 c
     });
     invites.push(exp.id);
     await assert.rejects(inv.acceptAdminInvite(expiredTok, other.id), /INVITE_EXPIRED/);
+    // Fila: convite criado direto no banco sai pelo cron; sem SMTP no teste, volta para a fila.
+    const queued = await prisma.adminInvite.create({
+      data: { email: `fila-${sfx}@t.local`, profile: "LEITURA", tokenHash: "placeholder-" + sfx, invitedById: owner.id, expiresAt: new Date(Date.now() + 3600_000) },
+    });
+    invites.push(queued.id);
+    const res = await inv.sendPendingAdminInvites();
+    const mine = res.find((r) => r.id === queued.id);
+    assert.ok(mine, "convite da fila processado");
+    const after = await prisma.adminInvite.findUnique({ where: { id: queued.id } });
+    assert.notEqual(after?.tokenHash, "placeholder-" + sfx, "token novo gerado no envio");
+    if (!mine!.ok) assert.equal(after?.lastSentAt, null, "falha no envio volta para a fila");
     await inv.revokeAdminInvite(row.id, owner.id).then(
       () => assert.fail("aceito não pode ser revogado"),
       (e) => assert.match(String(e), /INVITE_NOT_PENDING/)

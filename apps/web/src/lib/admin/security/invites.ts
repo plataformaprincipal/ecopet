@@ -143,3 +143,42 @@ export async function acceptAdminInvite(token: string, userId: string) {
   });
   return { profile: inv.profile };
 }
+
+/**
+ * Fila de envio: convites pendentes que ainda não saíram por e-mail (lastSentAt vazio),
+ * por exemplo criados direto no banco a pedido do dono. Gera um token novo na hora do
+ * envio (o banco só guarda o hash) e registra o envio. Chamado pelo cron.
+ */
+export async function sendPendingAdminInvites(limit = 10) {
+  const now = new Date();
+  const pending = await prisma.adminInvite.findMany({
+    where: { lastSentAt: null, acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
+    orderBy: { createdAt: "asc" },
+    take: limit,
+  });
+  const results: Array<{ id: string; ok: boolean }> = [];
+  for (const inv of pending) {
+    const token = crypto.randomBytes(32).toString("base64url");
+    const claimed = await prisma.adminInvite.updateMany({
+      where: { id: inv.id, lastSentAt: null },
+      data: { tokenHash: hashInviteToken(token), lastSentAt: new Date() },
+    });
+    if (claimed.count !== 1) continue;
+    try {
+      await deliver(inv.email, inv.profile, token);
+      await writeAuditLog({
+        actorId: inv.invitedById,
+        action: "CREATE",
+        module: "rh",
+        resource: "admin_invite",
+        resourceId: inv.id,
+        observation: `Convite para o Admin enviado pela fila (${inv.profile})`,
+      }).catch(() => undefined);
+      results.push({ id: inv.id, ok: true });
+    } catch {
+      await prisma.adminInvite.update({ where: { id: inv.id }, data: { lastSentAt: null } });
+      results.push({ id: inv.id, ok: false });
+    }
+  }
+  return results;
+}
