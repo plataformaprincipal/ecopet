@@ -7003,7 +7003,8 @@
       "conciliacaoFinanceira": "Financial reconciliation",
       "comparaPedidosPagamentosEccopetCom": "Compares EccoPet orders/payments with records and finds discrepancies.",
       "orderidOuPaymentid": "orderId or paymentId",
-      "contasPagarReceber": "Payables and receivables"
+      "contasPagarReceber": "Payables and receivables",
+      "dreGerencial": "Management P&L and closing"
     }
   },
   "local": {
@@ -7398,6 +7399,66 @@
       "activate": "Activate",
       "deactivate": "Deactivate",
       "hint": "Cost centers are never deleted, only deactivated, so older entries keep their reference."
+    },
+    "dre": {
+      "title": "Management P&L and monthly closing",
+      "description": "Management statement built only from real data (ledger, own sales and settled items). It does not replace the accountant's official books. Partner money is shown separately and is not revenue.",
+      "month": "Month",
+      "exportCsv": "Export CSV",
+      "account": "Account",
+      "value": "Amount",
+      "estimated": "estimated",
+      "g": {
+        "REVENUE": "Own gross revenue",
+        "DEDUCTION": "(−) Deductions",
+        "COST": "(−) Direct costs",
+        "EXPENSE": "(−) Operating expenses",
+        "THIRD_PARTY": "Third-party money (outside the result)"
+      },
+      "t": {
+        "grossRevenueCents": "Own gross revenue",
+        "netRevenueCents": "= Net revenue",
+        "grossProfitCents": "= Gross profit",
+        "resultCents": "= Management result for the month"
+      },
+      "l": {
+        "commission": "Marketplace commissions and fees",
+        "ownSales": "Own sales (AI, plans, EccoPet catalog)",
+        "otherRevenue": "Other revenue (settled receivables)",
+        "commissionReversals": "Commission reversals",
+        "taxes": "Taxes",
+        "paymentFees": "Payment fees",
+        "chargebacks": "Chargebacks",
+        "customerRefunds": "Customer refunds",
+        "opex": {
+          "INFRAESTRUTURA_TI": "IT infrastructure",
+          "IA_E_APIS": "AI and APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Payroll",
+          "SERVICOS_PROFISSIONAIS": "Professional services",
+          "OUTROS": "Other expenses"
+        },
+        "info": {
+          "partnerMoney": "Partner amounts in the ledger (to be paid out)",
+          "partnerPayouts": "Payouts paid to partners"
+        }
+      },
+      "aiCost": "AI cost recorded in executions (estimate, US$): {usd}. Informational; the actual bill goes into \"AI and APIs\" once entered in payables.",
+      "feesEstimatedNote": "Payment fees come from the ledger estimate: no actual fee is recorded for this month yet.",
+      "closedAt": "Month closed on {date}.",
+      "open": "Month is open.",
+      "drift": "Warning: this month's data changed after closing. The closing snapshot was preserved; reopen with a reason if you need to redo it.",
+      "close": "Close month",
+      "closeNotes": "Closing notes (optional)",
+      "closeHint": "Closing stores a snapshot of the P&L and blocks new entries and settlements dated in this month. Reversals go into the current month.",
+      "reopen": "Reopen",
+      "reopenReason": "Reason for reopening (at least 10 characters)",
+      "history": "Closing history",
+      "st": {
+        "CLOSED": "Closed",
+        "REOPENED": "Reopened"
+      },
+      "noHistory": "No closings yet."
     }
   }
 }

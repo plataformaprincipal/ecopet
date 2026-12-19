@@ -7002,7 +7002,8 @@
       "conciliacaoFinanceira": "Conciliação financeira",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagamentos EccoPet com registros e detecta divergências.",
       "orderidOuPaymentid": "orderId ou paymentId",
-      "contasPagarReceber": "Contas a pagar e a receber"
+      "contasPagarReceber": "Contas a pagar e a receber",
+      "dreGerencial": "DRE gerencial e fechamento"
     }
   },
   "local": {
@@ -7397,6 +7398,66 @@
       "activate": "Ativar",
       "deactivate": "Desativar",
       "hint": "Centros de custo não são apagados, só desativados, para manter a referência dos lançamentos antigos."
+    },
+    "dre": {
+      "title": "DRE gerencial e fechamento mensal",
+      "description": "Demonstração gerencial montada só com dados reais (razão, vendas próprias e contas baixadas). Não substitui a escrituração oficial do contador. Dinheiro de parceiros aparece à parte e não é receita.",
+      "month": "Mês",
+      "exportCsv": "Exportar CSV",
+      "account": "Conta",
+      "value": "Valor",
+      "estimated": "estimado",
+      "g": {
+        "REVENUE": "Receita bruta própria",
+        "DEDUCTION": "(−) Deduções",
+        "COST": "(−) Custos diretos",
+        "EXPENSE": "(−) Despesas operacionais",
+        "THIRD_PARTY": "Dinheiro de terceiros (fora do resultado)"
+      },
+      "t": {
+        "grossRevenueCents": "Receita bruta própria",
+        "netRevenueCents": "= Receita líquida",
+        "grossProfitCents": "= Lucro bruto",
+        "resultCents": "= Resultado gerencial do mês"
+      },
+      "l": {
+        "commission": "Comissões e taxas de marketplace",
+        "ownSales": "Vendas próprias (IA, planos, catálogo EccoPet)",
+        "otherRevenue": "Outras receitas (contas a receber baixadas)",
+        "commissionReversals": "Estornos de comissão",
+        "taxes": "Impostos",
+        "paymentFees": "Tarifas de pagamento",
+        "chargebacks": "Chargebacks",
+        "customerRefunds": "Estornos a clientes",
+        "opex": {
+          "INFRAESTRUTURA_TI": "Infraestrutura de TI",
+          "IA_E_APIS": "IA e APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Pessoal",
+          "SERVICOS_PROFISSIONAIS": "Serviços profissionais",
+          "OUTROS": "Outras despesas"
+        },
+        "info": {
+          "partnerMoney": "Valor de parceiros no razão (a repassar)",
+          "partnerPayouts": "Repasses pagos a parceiros"
+        }
+      },
+      "aiCost": "Custo de IA registrado nas execuções (estimativa, US$): {usd}. Informativo; a fatura real entra em \"IA e APIs\" quando lançada em contas a pagar.",
+      "feesEstimatedNote": "Tarifas de pagamento vêm da estimativa do razão: ainda não há tarifa real registrada neste mês.",
+      "closedAt": "Mês fechado em {date}.",
+      "open": "Mês em aberto.",
+      "drift": "Atenção: os dados deste mês mudaram depois do fechamento. A fotografia do fechamento foi preservada; reabra com motivo se precisar refazer.",
+      "close": "Fechar mês",
+      "closeNotes": "Observações do fechamento (opcional)",
+      "closeHint": "Fechar grava uma fotografia da DRE e bloqueia novos lançamentos e baixas com data neste mês. Estornos entram no mês corrente.",
+      "reopen": "Reabrir",
+      "reopenReason": "Motivo da reabertura (mínimo 10 caracteres)",
+      "history": "Histórico de fechamentos",
+      "st": {
+        "CLOSED": "Fechado",
+        "REOPENED": "Reaberto"
+      },
+      "noHistory": "Nenhum fechamento ainda."
     }
   }
 }

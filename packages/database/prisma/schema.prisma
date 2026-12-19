@@ -3149,6 +3149,24 @@ model CostCenter {
   receivables  Receivable[]
 }
 
+/// Fechamento mensal gerencial (ERP 3). Imutável: reabrir grava quem/por quê e um novo fechamento cria outra linha.
+model AccountingPeriodClose {
+  id           String    @id @default(cuid())
+  /// Mês no formato AAAA-MM (fuso America/Sao_Paulo)
+  period       String
+  status       String    @default("CLOSED")
+  snapshot     Json
+  snapshotHash String
+  closedById   String
+  closedAt     DateTime  @default(now())
+  notes        String?
+  reopenedAt   DateTime?
+  reopenedById String?
+  reopenReason String?
+
+  @@index([period, status])
+}
+
 // ─── Gestor: IoT ───
 
 model IotDevice {

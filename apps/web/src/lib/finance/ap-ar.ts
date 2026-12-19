@@ -2,6 +2,8 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit-log";
+import { ApArError } from "@/lib/finance/ap-ar-errors";
+import { assertPeriodOpen } from "@/lib/finance/dre";
 
 /**
  * ERP 2: contas a pagar e a receber.
@@ -41,14 +43,7 @@ export const AP_AR_CATEGORIES = {
   RECEIVABLE: ["COMISSAO", "VENDA_PROPRIA", "ASSINATURA", "PUBLICIDADE", "REEMBOLSO", "OUTROS"],
 } as const;
 
-export class ApArError extends Error {
-  constructor(
-    public code: string,
-    public status = 400
-  ) {
-    super(code);
-  }
-}
+export { ApArError };
 
 export type ApArCreateInput = {
   kind: ApArKind;
@@ -88,6 +83,7 @@ export function validateCreate(input: ApArCreateInput) {
 
 export async function createApAr(input: ApArCreateInput, actorId: string) {
   validateCreate(input);
+  await assertPeriodOpen(input.competenceDate ?? input.dueDate);
   if (input.costCenterId) {
     const cc = await prisma.costCenter.findUnique({ where: { id: input.costCenterId } });
     if (!cc || !cc.active) throw new ApArError("INVALID_COST_CENTER");
@@ -136,6 +132,7 @@ export async function settleApAr(
   if (!input.paymentMethod?.trim()) throw new ApArError("PAYMENT_METHOD_REQUIRED");
   const settledAt = input.settledAt ?? new Date();
   if (settledAt.getTime() > Date.now() + 60_000) throw new ApArError("FUTURE_SETTLEMENT");
+  await assertPeriodOpen(settledAt);
 
   // Só baixa se ainda estiver em aberto (evita baixa dupla em cliques simultâneos).
   const res = await repo.updateMany({
@@ -198,6 +195,8 @@ export async function reverseApAr(kind: ApArKind, id: string, reason: string, ac
   if (before.status !== settledStatus(kind)) throw new ApArError("ONLY_SETTLED_CAN_BE_REVERSED", 409);
   const cents = before.settledAmountCents ?? before.amountCents ?? Math.round(before.amount * 100);
   const now = new Date();
+  // O estorno entra no mês corrente; o mês da baixa original pode estar fechado sem problema.
+  await assertPeriodOpen(now);
 
   const reversal = await prisma.$transaction(async (tx) => {
     const t = (kind === "PAYABLE" ? tx.payable : tx.receivable) as unknown as typeof prisma.payable;

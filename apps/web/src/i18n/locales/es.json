@@ -7003,7 +7003,8 @@
       "conciliacaoFinanceira": "Conciliación financiera",
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagos de EccoPet con los registros y detecta diferencias.",
       "orderidOuPaymentid": "orderId o paymentId",
-      "contasPagarReceber": "Cuentas por pagar y por cobrar"
+      "contasPagarReceber": "Cuentas por pagar y por cobrar",
+      "dreGerencial": "Resultados gerenciales y cierre"
     }
   },
   "local": {
@@ -7398,6 +7399,66 @@
       "activate": "Activar",
       "deactivate": "Desactivar",
       "hint": "Los centros de costo no se eliminan, solo se desactivan, para mantener la referencia de los asientos antiguos."
+    },
+    "dre": {
+      "title": "Estado de resultados gerencial y cierre mensual",
+      "description": "Estado gerencial construido solo con datos reales (libro mayor, ventas propias y cuentas liquidadas). No sustituye la contabilidad oficial del contador. El dinero de socios aparece aparte y no es ingreso.",
+      "month": "Mes",
+      "exportCsv": "Exportar CSV",
+      "account": "Cuenta",
+      "value": "Valor",
+      "estimated": "estimado",
+      "g": {
+        "REVENUE": "Ingreso bruto propio",
+        "DEDUCTION": "(−) Deducciones",
+        "COST": "(−) Costos directos",
+        "EXPENSE": "(−) Gastos operativos",
+        "THIRD_PARTY": "Dinero de terceros (fuera del resultado)"
+      },
+      "t": {
+        "grossRevenueCents": "Ingreso bruto propio",
+        "netRevenueCents": "= Ingreso neto",
+        "grossProfitCents": "= Utilidad bruta",
+        "resultCents": "= Resultado gerencial del mes"
+      },
+      "l": {
+        "commission": "Comisiones y tarifas del marketplace",
+        "ownSales": "Ventas propias (IA, planes, catálogo EccoPet)",
+        "otherRevenue": "Otros ingresos (cuentas por cobrar liquidadas)",
+        "commissionReversals": "Reversiones de comisión",
+        "taxes": "Impuestos",
+        "paymentFees": "Tarifas de pago",
+        "chargebacks": "Contracargos",
+        "customerRefunds": "Reembolsos a clientes",
+        "opex": {
+          "INFRAESTRUTURA_TI": "Infraestructura de TI",
+          "IA_E_APIS": "IA y APIs",
+          "MARKETING": "Marketing",
+          "PESSOAL": "Personal",
+          "SERVICOS_PROFISSIONAIS": "Servicios profesionales",
+          "OUTROS": "Otros gastos"
+        },
+        "info": {
+          "partnerMoney": "Montos de socios en el libro (por repasar)",
+          "partnerPayouts": "Repases pagados a socios"
+        }
+      },
+      "aiCost": "Costo de IA registrado en las ejecuciones (estimación, US$): {usd}. Informativo; la factura real entra en \"IA y APIs\" al registrarla en cuentas por pagar.",
+      "feesEstimatedNote": "Las tarifas de pago vienen de la estimación del libro: aún no hay tarifa real registrada este mes.",
+      "closedAt": "Mes cerrado el {date}.",
+      "open": "Mes abierto.",
+      "drift": "Atención: los datos de este mes cambiaron después del cierre. La foto del cierre se preservó; reabra con motivo si necesita rehacerlo.",
+      "close": "Cerrar mes",
+      "closeNotes": "Observaciones del cierre (opcional)",
+      "closeHint": "Cerrar guarda una foto del estado de resultados y bloquea nuevos asientos y liquidaciones con fecha en este mes. Las reversiones entran en el mes corriente.",
+      "reopen": "Reabrir",
+      "reopenReason": "Motivo de la reapertura (mínimo 10 caracteres)",
+      "history": "Historial de cierres",
+      "st": {
+        "CLOSED": "Cerrado",
+        "REOPENED": "Reabierto"
+      },
+      "noHistory": "Aún no hay cierres."
     }
   }
 }
