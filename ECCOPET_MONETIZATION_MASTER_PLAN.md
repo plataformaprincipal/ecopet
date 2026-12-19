@@ -887,3 +887,11 @@ O que mudou no código nesta etapa:
 - **Voz**: `/api/ai/voice/transcribe` (gpt-4o-mini-transcribe, reserva whisper-1) e `/api/ai/voice/speak` (gpt-4o-mini-tts, reserva tts-1 e voz do navegador). Microfone no chat EccoPet AI, no assistente flutuante, nos formulários do Dr. Ecco e no agente; "Ouvir" nas respostas. Liga/desliga no Admin.
 - **Governança** em `/admin/agent`: liga/desliga por escopo, voz, créditos, passos máximos, teto mensal em US$ por escopo, ferramentas desligadas, departamentos; custos do mês, execuções auditáveis, autorizações pendentes.
 - Migração `20261218230000_eccopet_agent` (6 tabelas, RLS ligado; rollback.sql e verify.sql na pasta) — **ainda não aplicada em produção**.
+
+## 15. Lançamento (19/12/2026, pedido do dono)
+
+- **Política ativa em produção:** versão de pricing `BR-2026.12-POLICY` (preset POLICY_2026_12) ATIVA desde 19/12/2026 ~01:33 UTC; a `BR-2026.08-v1` ficou ARCHIVED (rollback = reativar a anterior em /admin/pricing). 12% sem taxa fixa em produtos e serviços, sem taxa de agendamento/urgência, 8% em emergência. Pedidos já pagos mantêm o snapshot da compra.
+- **Preços de IA (estimados para cima, editáveis em /admin/ai/products):** regra = maior valor entre o preço atual e a tabela comercial. Plano 39,90 (30 usos/30 dias, SUB-12); Relatório 29,90; Exames 39,90; Visão 19,90; Nutri 24,90; Peso 29,90; Dental 19,90; Comportamento 24,90; Vacinas 19,90; EccoMed 19,90 (sem oferta na tabela: estimativa acima); Check-up 39,90; Perfil de saúde 149,90 (ativação). EccoVet (29,90/5 usos) e Triagem (39,90) ficaram como estavam porque já eram maiores que a tabela. Todos como versão nova de AIProductPrice (ADMIN_CONFIRMED), sem apagar as anteriores.
+- **Textos do plano** não têm mais preço fixo: a tela e a faixa leem o preço do servidor.
+- **Admin só para autorizados:** papel ADMIN + registro ativo em AdminStaffAccess (convite por e-mail em /admin/rh/equipe) + verificação em duas etapas por e-mail a cada 12 h. Detalhes em lib/admin/security/.
+- **Créditos do agente:** checkout no PR #6 (outra frente).

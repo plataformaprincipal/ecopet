@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import "server-only";
 
 import { UserRole } from "@prisma/client";
@@ -6,7 +7,7 @@ import type { ApiGuardResult } from "@/lib/auth/guards";
 
 /** RBAC — somente ADMIN (Admin Interno). */
 export async function requireAnalyticsAdmin(): Promise<ApiGuardResult> {
-  return requireRole(UserRole.ADMIN);
+  return requireAdmin();
 }
 
 /** Remove campos sensíveis de qualquer payload de resposta. */

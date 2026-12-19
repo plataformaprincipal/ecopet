@@ -15,7 +15,7 @@ export async function GET() {
     effectiveFor(user.id),
   ]);
   return apiSuccess({
-    me: { id: user.id, canConfigure: me.grants.rh.configure, canEdit: me.grants.rh.edit },
+    me: { id: user.id, canConfigure: me.grants.rh.configure, canEdit: me.grants.rh.edit, canInvite: me.grants.rh.create, profile: me.profile },
     staff,
     departments,
     profiles: ADMIN_ERP_ROLES,

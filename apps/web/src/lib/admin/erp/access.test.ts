@@ -3,8 +3,13 @@ import assert from "node:assert/strict";
 import { effectiveFrom, validateOverrides } from "./access";
 
 describe("acesso por pessoa: regras", () => {
-  test("sem registro = acesso legado completo (ninguém perde acesso na transição)", () => {
-    const e = effectiveFrom(null);
+  test("sem registro = sem acesso ao Admin (só autorizados)", () => {
+    const e = effectiveFrom(null, true);
+    assert.equal(e.mode, "NONE");
+    assert.equal(e.grants.financeiro.view, false);
+  });
+  test("servidor de teste relaxado mantém o modo legado", () => {
+    const e = effectiveFrom(null, false);
     assert.equal(e.mode, "LEGACY_FULL");
     assert.equal(e.grants.financeiro.approve, true);
   });
@@ -62,7 +67,7 @@ describe("acesso por pessoa: no banco", { skip: !DB && "defina AP_AR_DB_TEST=1 c
     assert.equal(eff.mode, "PROFILE");
     assert.equal(eff.grants.financeiro.create, true);
     assert.equal(eff.grants.ti.view, false);
-    assert.equal((await acc.effectiveFor(owner.id)).mode, "LEGACY_FULL");
+    assert.equal((await acc.effectiveFor(owner.id)).mode, "NONE");
 
     await acc.updateEmployeeProfile(staff.id, { jobTitle: "Analista financeiro", hierarchyLevel: 2 }, owner.id);
     const list = await acc.listStaff();
@@ -71,7 +76,7 @@ describe("acesso por pessoa: no banco", { skip: !DB && "defina AP_AR_DB_TEST=1 c
     assert.equal(row.effective.profile, "FINANCEIRO");
 
     await acc.clearStaffAccess(staff.id, owner.id);
-    assert.equal((await acc.effectiveFor(staff.id)).mode, "LEGACY_FULL");
+    assert.equal((await acc.effectiveFor(staff.id)).mode, "NONE");
     const audits = await prisma.auditLog.count({ where: { userId: owner.id, module: "rh" } });
     assert.equal(audits, 3, "atribuir, cargo e remover");
   });

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-auth";
@@ -7,7 +8,7 @@ import { writeAuditLog } from "@/lib/audit-log";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { error } = await requireRole(UserRole.ADMIN);
+  const { error } = await requireAdmin();
   if (error) return error;
   const alerts = await prisma.mpFraudAlert.findMany({
     orderBy: { createdAt: "desc" },
@@ -20,7 +21,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
   const body = (await request.json()) as { id?: string; status?: string; notes?: string };
   if (!body.id || !body.status) {

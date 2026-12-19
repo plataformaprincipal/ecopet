@@ -7081,7 +7081,7 @@
   "aiplan": {
     "badge": "Novo",
     "title": "Plano EccoPet AI",
-    "price": "R$ 29,90 por 30 dias",
+    "price": "{price} por 30 dias",
     "subtitle": "As 13 ferramentas da EccoPet AI para todos os seus pets, com até {uses} usos a cada 30 dias.",
     "included1": "Avaliação, triagem, exames, nutrição, peso, comportamento, vacinas, medicamentos, checkup e documentos",
     "included2": "Vale para todos os pets da sua conta",
@@ -7090,7 +7090,7 @@
     "disclaimer": "Resultados orientativos. Não substitui o veterinário; em sinais de alerta, procure atendimento.",
     "petLabel": "Pet principal do plano",
     "petHint": "O plano vale para todos os pets; escolhemos um só para registrar a compra.",
-    "subscribe": "Assinar por R$ 29,90",
+    "subscribe": "Assinar por {price}",
     "login": "Entrar para assinar",
     "addPet": "Cadastre um pet para assinar",
     "active": "Plano ativo: {remaining} de {allowance} usos restantes até {date}.",
@@ -7098,7 +7098,9 @@
     "free": "Você tem {count} de {total} usos grátis neste mês.",
     "freeGuest": "Crie sua conta e ganhe {total} usos grátis por mês em qualquer ferramenta.",
     "seePlan": "Conhecer o Plano EccoPet AI",
-    "bannerTitle": "3 usos grátis por mês + plano com tudo por R$ 29,90"
+    "bannerTitle": "3 usos grátis por mês + plano com tudo por {price}",
+    "subscribeNoPrice": "Assinar",
+    "bannerTitleNoPrice": "3 usos grátis por mês + plano com todas as ferramentas"
   },
   "mon": {
     "state": {
@@ -7537,20 +7539,20 @@
     },
     "rh": {
       "title": "Equipe interna e permissões",
-      "description": "Cargo, departamento e acesso de cada pessoa da equipe no Admin. Quem ainda não tem perfil definido mantém o acesso completo atual; ao definir um perfil, valem só as permissões marcadas. Ninguém altera o próprio acesso, e tudo fica na auditoria.",
+      "description": "Cargo, departamento e acesso de cada pessoa da equipe no Admin. Só entra no Admin quem foi convidado e tem acesso ativo; cada entrada pede um código enviado por e-mail. Ninguém altera o próprio acesso, e tudo fica na auditoria.",
       "person": "Pessoa",
       "jobTitle": "Cargo",
       "department": "Departamento",
       "employeeCode": "Matrícula",
       "level": "Nível",
       "access": "Acesso",
-      "legacy": "Completo (sem perfil definido)",
+      "legacy": "Completo (servidor de teste)",
       "inactive": "Bloqueado",
       "you": "você",
       "edit": "Editar",
       "saveProfile": "Salvar cargo",
       "saveAccess": "Salvar acesso",
-      "clearAccess": "Remover restrição (volta ao completo)",
+      "clearAccess": "Remover do Admin",
       "active": "Acesso ativo",
       "profile": "Perfil",
       "matrixHint": "Marque ou desmarque para criar exceções desta pessoa em relação ao perfil.",
@@ -7602,7 +7604,25 @@
         "auditoria": "Auditoria",
         "configuracoes": "Configurações"
       },
-      "enforcedNote": "Hoje o perfil é aplicado nas telas novas do ERP (contas, DRE e fechamento, Centro de TI e esta tela). As demais áreas do Admin seguem exigindo só a conta ADMIN e serão ligadas aos perfis aos poucos."
+      "enforcedNote": "Todas as áreas do Admin exigem conta autorizada e verificação em duas etapas. Os perfis detalhados valem nas telas do ERP (contas, DRE e fechamento, Centro de TI e esta tela).",
+      "none": "Sem acesso (não autorizado)",
+      "inv": {
+        "title": "Convidar para o Admin",
+        "hint": "A pessoa recebe um link por e-mail, entra com a conta desse e-mail (ou cria uma) e aceita. O convite vale 7 dias. Só superadmin concede Superadmin ou Admin completo.",
+        "email": "E-mail",
+        "send": "Enviar convite",
+        "sent": "Convite enviado para {email}.",
+        "list": "Convites",
+        "empty": "Nenhum convite ainda.",
+        "revoke": "Revogar",
+        "expires": "Vence em {date}",
+        "s": {
+          "PENDING": "Pendente",
+          "ACCEPTED": "Aceito",
+          "REVOKED": "Revogado",
+          "EXPIRED": "Vencido"
+        }
+      }
     },
     "export": {
       "as": "Exportar {format}"
@@ -7837,6 +7857,42 @@
       "failed": "Não deu para transcrever. Tente de novo.",
       "disabled": "Voz desligada pela administração.",
       "empty": "Não ouvi nada. Fale um pouco mais perto."
+    }
+  },
+  "adminSec": {
+    "mfa": {
+      "title": "Verificação em duas etapas",
+      "sending": "Enviando o código para o seu e-mail…",
+      "sent": "Enviamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.",
+      "code": "Código",
+      "confirm": "Entrar no Admin",
+      "resend": "Enviar outro código",
+      "err": {
+        "INVALID": "Código incorreto.",
+        "EXPIRED": "Código vencido. Peça outro.",
+        "RATE_LIMIT": "Muitas tentativas. Aguarde alguns minutos.",
+        "ADMIN_NOT_AUTHORIZED": "Esta conta não está autorizada no Admin. Peça um convite a um superadmin.",
+        "MAIL_FAILED": "Não conseguimos enviar o e-mail agora. Tente de novo em instantes.",
+        "UNAUTHORIZED": "Entre com a sua conta para continuar.",
+        "GENERIC": "Não foi possível concluir. Tente de novo."
+      }
+    },
+    "login": "Entrar",
+    "register": "Criar conta com este e-mail",
+    "inv": {
+      "title": "Convite para o Admin EccoPet",
+      "loading": "Conferindo o convite…",
+      "info": "Convite para {email} com o perfil {profile}.",
+      "needLogin": "Entre com a conta desse e-mail para aceitar. Se ainda não tem conta, crie uma com esse e-mail e depois abra este link de novo.",
+      "mismatch": "Você está logado com outro e-mail. Saia e entre com a conta do convite.",
+      "accept": "Aceitar e entrar no Admin",
+      "done": "Pronto. Você agora faz parte da equipe do Admin.",
+      "s": {
+        "NOT_FOUND": "Convite não encontrado.",
+        "ACCEPTED": "Este convite já foi aceito.",
+        "REVOKED": "Este convite foi revogado.",
+        "EXPIRED": "Este convite venceu. Peça um novo."
+      }
     }
   }
 }

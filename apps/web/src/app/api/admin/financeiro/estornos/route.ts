@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
@@ -9,7 +10,7 @@ import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const { error } = await requireRole(UserRole.ADMIN);
+  const { error } = await requireAdmin();
   if (error) return error;
 
   const url = new URL(request.url);
@@ -76,7 +77,7 @@ const postSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
 
   const ip = clientIp(request);

@@ -88,7 +88,10 @@ export function FoundationLoginForm({ variant = "default" }: FoundationLoginForm
         !callbackUrl.startsWith("/\\")
           ? callbackUrl
           : "/dashboard";
+      // Convite/verificação do Admin: volta para o link de onde a pessoa veio.
+      const adminSecurityReturn = safeCallback.startsWith("/seguranca-admin/") ? safeCallback : null;
       const redirectTo =
+        adminSecurityReturn ??
         data.data?.redirectTo ??
         (data.data?.user?.role ? dashboardPathForRole(data.data.user.role) : null) ??
         safeCallback;

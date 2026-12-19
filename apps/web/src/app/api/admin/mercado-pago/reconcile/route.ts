@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/guards";
 import { UserRole } from "@prisma/client";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-auth";
@@ -8,7 +9,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 export async function POST() {
-  const { user, error } = await requireRole(UserRole.ADMIN);
+  const { user, error } = await requireAdmin();
   if (error) return error;
   if (!checkRateLimit(`mp-reconcile:${user!.id}`, 5, 60_000)) {
     return apiFailure("RATE_LIMIT", "Limite de conciliações.", 429);
@@ -25,7 +26,7 @@ export async function POST() {
 }
 
 export async function GET() {
-  const { error } = await requireRole(UserRole.ADMIN);
+  const { error } = await requireAdmin();
   if (error) return error;
   const { prisma } = await import("@/lib/prisma");
   const issues = await prisma.mpReconciliationIssue.findMany({

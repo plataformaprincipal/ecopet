@@ -7082,7 +7082,7 @@
   "aiplan": {
     "badge": "Nuevo",
     "title": "Plan EccoPet AI",
-    "price": "R$ 29,90 por 30 días",
+    "price": "{price} por 30 días",
     "subtitle": "Las 13 herramientas de EccoPet AI para todas tus mascotas, hasta {uses} usos cada 30 días.",
     "included1": "Evaluación, triaje, exámenes, nutrición, peso, comportamiento, vacunas, medicamentos, chequeo y documentos",
     "included2": "Vale para todas las mascotas de tu cuenta",
@@ -7091,7 +7091,7 @@
     "disclaimer": "Resultados orientativos. No reemplaza al veterinario; ante señales de alerta, busca atención.",
     "petLabel": "Mascota principal del plan",
     "petHint": "El plan vale para todas las mascotas; elegimos una solo para registrar la compra.",
-    "subscribe": "Suscribirse por R$ 29,90",
+    "subscribe": "Suscribirse por {price}",
     "login": "Inicia sesión para suscribirte",
     "addPet": "Registra una mascota para suscribirte",
     "active": "Plan activo: {remaining} de {allowance} usos restantes hasta {date}.",
@@ -7099,7 +7099,9 @@
     "free": "Tienes {count} de {total} usos gratis este mes.",
     "freeGuest": "Crea tu cuenta y obtén {total} usos gratis al mes en cualquier herramienta.",
     "seePlan": "Conocer el Plan EccoPet AI",
-    "bannerTitle": "3 usos gratis al mes + plan completo por R$ 29,90"
+    "bannerTitle": "3 usos gratis al mes + plan completo por {price}",
+    "subscribeNoPrice": "Suscribirse",
+    "bannerTitleNoPrice": "3 usos gratis al mes + plan con todas las herramientas"
   },
   "mon": {
     "state": {
@@ -7538,20 +7540,20 @@
     },
     "rh": {
       "title": "Equipo interno y permisos",
-      "description": "Cargo, departamento y acceso de cada persona del equipo en el Admin. Quien aún no tiene perfil definido mantiene el acceso completo actual; al definir un perfil, valen solo los permisos marcados. Nadie cambia su propio acceso y todo queda en la auditoría.",
+      "description": "Cargo, departamento y acceso de cada persona del equipo en el Admin. Solo entra al Admin quien fue invitado y tiene acceso activo; cada ingreso pide un código enviado por correo. Nadie cambia su propio acceso y todo queda en la auditoría.",
       "person": "Persona",
       "jobTitle": "Cargo",
       "department": "Departamento",
       "employeeCode": "Legajo",
       "level": "Nivel",
       "access": "Acceso",
-      "legacy": "Completo (sin perfil definido)",
+      "legacy": "Completo (servidor de prueba)",
       "inactive": "Bloqueado",
       "you": "usted",
       "edit": "Editar",
       "saveProfile": "Guardar cargo",
       "saveAccess": "Guardar acceso",
-      "clearAccess": "Quitar restricción (vuelve a completo)",
+      "clearAccess": "Quitar del Admin",
       "active": "Acceso activo",
       "profile": "Perfil",
       "matrixHint": "Marque o desmarque para crear excepciones de esta persona respecto al perfil.",
@@ -7603,7 +7605,25 @@
         "auditoria": "Auditoría",
         "configuracoes": "Configuración"
       },
-      "enforcedNote": "Hoy el perfil se aplica en las pantallas nuevas del ERP (cuentas, resultados y cierre, Centro de TI y esta pantalla). Las demás áreas del Admin siguen exigiendo solo la cuenta ADMIN y se conectarán a los perfiles de a poco."
+      "enforcedNote": "Todas las áreas del Admin exigen cuenta autorizada y verificación en dos pasos. Los perfiles detallados valen en las pantallas del ERP (cuentas, estado de resultados y cierre, Centro de TI y esta pantalla).",
+      "none": "Sin acceso (no autorizado)",
+      "inv": {
+        "title": "Invitar al Admin",
+        "hint": "La persona recibe un enlace por correo, entra con la cuenta de ese correo (o crea una) y acepta. La invitación vale 7 días. Solo un superadmin concede Superadmin o Admin completo.",
+        "email": "Correo",
+        "send": "Enviar invitación",
+        "sent": "Invitación enviada a {email}.",
+        "list": "Invitaciones",
+        "empty": "Ninguna invitación aún.",
+        "revoke": "Revocar",
+        "expires": "Vence el {date}",
+        "s": {
+          "PENDING": "Pendiente",
+          "ACCEPTED": "Aceptada",
+          "REVOKED": "Revocada",
+          "EXPIRED": "Vencida"
+        }
+      }
     },
     "export": {
       "as": "Exportar {format}"
@@ -7838,6 +7858,42 @@
       "failed": "No se pudo transcribir. Inténtalo de nuevo.",
       "disabled": "Voz desactivada por la administración.",
       "empty": "No escuché nada. Habla un poco más cerca."
+    }
+  },
+  "adminSec": {
+    "mfa": {
+      "title": "Verificación en dos pasos",
+      "sending": "Enviando el código a tu correo…",
+      "sent": "Enviamos un código de 6 dígitos a {email}. Vale por 10 minutos.",
+      "code": "Código",
+      "confirm": "Entrar al Admin",
+      "resend": "Enviar otro código",
+      "err": {
+        "INVALID": "Código incorrecto.",
+        "EXPIRED": "Código vencido. Pide otro.",
+        "RATE_LIMIT": "Demasiados intentos. Espera unos minutos.",
+        "ADMIN_NOT_AUTHORIZED": "Esta cuenta no está autorizada en el Admin. Pide una invitación a un superadmin.",
+        "MAIL_FAILED": "No pudimos enviar el correo ahora. Intenta de nuevo en breve.",
+        "UNAUTHORIZED": "Inicia sesión para continuar.",
+        "GENERIC": "No se pudo completar. Intenta de nuevo."
+      }
+    },
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta con este correo",
+    "inv": {
+      "title": "Invitación al Admin de EccoPet",
+      "loading": "Verificando la invitación…",
+      "info": "Invitación para {email} con el perfil {profile}.",
+      "needLogin": "Inicia sesión con la cuenta de ese correo para aceptar. Si aún no tienes cuenta, créala con ese correo y vuelve a abrir este enlace.",
+      "mismatch": "Iniciaste sesión con otro correo. Sal y entra con la cuenta invitada.",
+      "accept": "Aceptar y entrar al Admin",
+      "done": "Listo. Ahora formas parte del equipo del Admin.",
+      "s": {
+        "NOT_FOUND": "Invitación no encontrada.",
+        "ACCEPTED": "Esta invitación ya fue aceptada.",
+        "REVOKED": "Esta invitación fue revocada.",
+        "EXPIRED": "Esta invitación venció. Pide una nueva."
+      }
     }
   }
 }

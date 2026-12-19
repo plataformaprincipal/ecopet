@@ -1,5 +1,5 @@
 import { UserRole } from "@prisma/client";
-import { requireRole, type ApiGuardResult } from "@/lib/auth/guards";
+import { requireAdmin, type ApiGuardResult } from "@/lib/auth/guards";
 
 /**
  * Acesso ao Centro de Inteligência.
@@ -10,7 +10,7 @@ import { requireRole, type ApiGuardResult } from "@/lib/auth/guards";
 export const BI_ALLOWED_ROLES = [UserRole.ADMIN] as const;
 
 export async function requireBiAccess(): Promise<ApiGuardResult> {
-  return requireRole(...BI_ALLOWED_ROLES);
+  return requireAdmin({ path: "/api/admin/bi" });
 }
 
 export function canAccessBi(role: UserRole | string | undefined | null): boolean {
