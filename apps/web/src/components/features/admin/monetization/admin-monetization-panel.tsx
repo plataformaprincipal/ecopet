@@ -33,13 +33,33 @@ export function AdminMonetizationPanel() {
   const [q, setQ] = useState("");
   const [state, setState] = useState("");
   const [executor, setExecutor] = useState("");
+  const [releasing, setReleasing] = useState(false);
+  const [release, setRelease] = useState<{ rows: { sku: string; name: string; result: string; activated: boolean; detail: string }[]; activated: number } | null>(null);
+  const [releaseFailed, setReleaseFailed] = useState(false);
 
-  useEffect(() => {
+  function load() {
     fetch("/api/admin/monetizacao", { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => (j?.success ? setData(j.data) : setFailed(true)))
       .catch(() => setFailed(true));
-  }, []);
+  }
+
+  useEffect(load, []);
+
+  async function releaseReady() {
+    setReleasing(true);
+    setReleaseFailed(false);
+    try {
+      const j = await fetch("/api/admin/monetizacao/bulk-release", { method: "POST" }).then((r) => r.json());
+      if (j?.success) setRelease(j.data);
+      else setReleaseFailed(true);
+    } catch {
+      setReleaseFailed(true);
+    } finally {
+      setReleasing(false);
+      load();
+    }
+  }
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -63,6 +83,9 @@ export function AdminMonetizationPanel() {
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: tk("mon.panel.title") }]}
       >
         <div className="flex flex-wrap gap-2">
+          <Button size="sm" onClick={releaseReady} disabled={releasing}>
+            {releasing ? tk("mon.panel.releasing") : tk("mon.panel.releaseReady")}
+          </Button>
           {(["csv", "xlsx", "pdf"] as const).map((f) => (
             <Button key={f} asChild variant="outline" size="sm">
               <a href={exportHref(f)}>{tk(`mon.export.${f}`)}</a>
@@ -73,6 +96,22 @@ export function AdminMonetizationPanel() {
 
       <div className="space-y-4 p-4 sm:p-6">
         {failed && <p className="text-sm text-ep-danger">{tk("mon.panel.loadError")}</p>}
+        {releaseFailed && <p className="text-sm text-ep-danger">{tk("mon.panel.releaseError")}</p>}
+        {release && (
+          <Card>
+            <CardContent className="space-y-2 p-4 text-sm">
+              <p className="font-medium">{tk("mon.panel.releaseDone", { n: String(release.activated), total: String(release.rows.length) })}</p>
+              <ul className="space-y-1 text-xs">
+                {release.rows.map((r) => (
+                  <li key={r.sku}>
+                    <span className="font-mono">{r.sku}</span> {r.name}:{" "}
+                    {r.activated ? tk("mon.panel.releaseActivated") : `${tk(`mon.result.${r.result}`)}${r.detail ? ` (${r.detail})` : ""}`}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        )}
         {data && !data.migrated && (
           <Card>
             <CardContent className="p-4 text-sm text-ep-warning">{tk("mon.panel.notMigrated")}</CardContent>

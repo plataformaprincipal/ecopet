@@ -27,6 +27,7 @@ import { VoiceMicButton } from "@/components/features/voice/voice-mic-button";
 import { SpeakButton } from "@/components/features/voice/speak-button";
 import { renderRich } from "@/components/features/eccopet-ai/ai-message-bubble";
 import { MercadoPagoCheckout } from "@/components/features/marketplace/mercado-pago-checkout";
+import { ManualPixCheckout } from "@/components/features/marketplace/manual-pix-checkout";
 import { useFoundationSession } from "@/hooks/use-foundation-session";
 import type { AgentOffer, AgentOverview, AgentRunView, AgentStepView } from "./types";
 
@@ -532,6 +533,13 @@ function AgentCreditsPanel({
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [pay, setPay] = useState<{ orderId: string; total: number; credits: number } | null>(null);
+  const [pixDirect, setPixDirect] = useState(false);
+  useEffect(() => {
+    fetch("/api/checkout/pix-direto")
+      .then((r) => r.json())
+      .then((j) => setPixDirect(Boolean(j?.data?.enabled)))
+      .catch(() => setPixDirect(false));
+  }, []);
   const credits = overview.offers.filter((o) => o.family === "CRD");
   const plans = overview.offers.filter((o) => o.family !== "CRD");
 
@@ -602,6 +610,15 @@ function AgentCreditsPanel({
       {pay ? (
         <div className="space-y-2 rounded-xl border border-ecopet-green/30 p-2">
           <p className="text-xs font-medium">{tk("agent.credits.paying", { n: String(pay.credits) })}</p>
+          {pixDirect ? (
+            <>
+              <ManualPixCheckout
+                ensureOrder={async () => ({ id: pay.orderId, total: pay.total })}
+                onSubmitted={() => setMessage(tk("agent.credits.pixSubmitted"))}
+              />
+              <p className="text-xs text-[var(--ep-fg-muted)]">{tk("agent.credits.orMercadoPago")}</p>
+            </>
+          ) : null}
           <MercadoPagoCheckout
             orderId={pay.orderId}
             amount={pay.total}
