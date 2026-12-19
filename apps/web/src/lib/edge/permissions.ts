@@ -247,6 +247,12 @@ export function canAccessRoute(role: AppRole, pathname: string): boolean {
     return role === "ADMIN";
   }
 
+  // Verificação em duas etapas do Admin: o próprio Admin precisa abrir esta página
+  // (sem ela, /admin → verificar → painel → /admin vira um laço de redirecionamento).
+  if (pathMatchesPrefix(pathname, "/seguranca-admin/verificar")) {
+    return role === "ADMIN";
+  }
+
   const denied = ROLE_DENIED_PREFIXES[role] ?? [];
   if (denied.some((p) => pathMatchesPrefix(pathname, p))) {
     return false;
