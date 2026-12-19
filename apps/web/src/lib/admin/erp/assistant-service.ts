@@ -1,3 +1,4 @@
+import { aiCostUsd } from "@/lib/admin/erp/real-metrics";
 import { prisma } from "@/lib/prisma";
 import { getErpBiModule } from "@/lib/admin/erp/bi-service";
 import { getAdminFinanceModule } from "@/lib/admin/dashboard-service";
@@ -86,13 +87,13 @@ export async function answerExecutiveQuestion(question: string): Promise<ErpAssi
     const sessions = await prisma.aiSession.count({
       where: { createdAt: { gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1) } },
     });
-    const cost = Math.round(sessions * 0.02 * 100) / 100;
-    sources.push("aiSession");
+    const { usd: cost } = await aiCostUsd({ from: new Date(new Date().getFullYear(), new Date().getMonth(), 1) });
+    sources.push("aiSession", "aIExecution", "aITokenUsage");
     return {
-      answer: `Este mês: ${sessions} sessões de IA. Custo estimado: R$ ${cost} (baseado em uso registrado).`,
+      answer: `Este mês: ${sessions} sessões de IA. Custo registrado nas execuções: US$ ${cost}.`,
       kpis: [
         { key: "ai_sessions", label: "Sessões IA", value: sessions },
-        { key: "ai_cost", label: "Custo est. (R$)", value: cost },
+        { key: "ai_cost", label: "Custo real (US$)", value: cost },
       ],
       sources,
       aiPowered: false,

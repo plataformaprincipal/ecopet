@@ -3068,23 +3068,117 @@ model FinancialAccount {
 }
 
 model Receivable {
-  id          String   @id @default(cuid())
-  description String
-  amount      Float
-  dueDate     DateTime
-  status      String   @default("OPEN")
-  payerRef    String?
-  createdAt   DateTime @default(now())
+  id                 String      @id @default(cuid())
+  description        String
+  amount             Float
+  dueDate            DateTime
+  status             String      @default("OPEN")
+  payerRef           String?
+  createdAt          DateTime    @default(now())
+  // ERP 2 (aditivo): centavos, competência, centro de custo, baixa e estorno por lançamento reverso.
+  amountCents        Int?
+  category           String?
+  costCenterId       String?
+  costCenter         CostCenter? @relation(fields: [costCenterId], references: [id])
+  competenceDate     DateTime?
+  settledAt          DateTime?
+  settledAmountCents Int?
+  paymentMethod      String?
+  documentRef        String?
+  attachmentUrl      String?
+  notes              String?
+  createdById        String?
+  settledById        String?
+  reversalOfId       String?     @unique
+  reversalOf         Receivable? @relation("ReceivableReversal", fields: [reversalOfId], references: [id])
+  reversal           Receivable? @relation("ReceivableReversal")
+  reversedAt         DateTime?
+  reversedById       String?
+  reversalReason     String?
+  updatedAt          DateTime?   @updatedAt
+
+  @@index([status, dueDate])
+  @@index([costCenterId])
 }
 
 model Payable {
+  id                 String      @id @default(cuid())
+  description        String
+  amount             Float
+  dueDate            DateTime
+  status             String      @default("OPEN")
+  vendorRef          String?
+  createdAt          DateTime    @default(now())
+  // ERP 2 (aditivo): centavos, competência, centro de custo, baixa e estorno por lançamento reverso.
+  amountCents        Int?
+  category           String?
+  costCenterId       String?
+  costCenter         CostCenter? @relation(fields: [costCenterId], references: [id])
+  competenceDate     DateTime?
+  settledAt          DateTime?
+  settledAmountCents Int?
+  paymentMethod      String?
+  documentRef        String?
+  attachmentUrl      String?
+  notes              String?
+  createdById        String?
+  settledById        String?
+  reversalOfId       String?     @unique
+  reversalOf         Payable?    @relation("PayableReversal", fields: [reversalOfId], references: [id])
+  reversal           Payable?    @relation("PayableReversal")
+  reversedAt         DateTime?
+  reversedById       String?
+  reversalReason     String?
+  updatedAt          DateTime?   @updatedAt
+
+  @@index([status, dueDate])
+  @@index([costCenterId])
+}
+
+/// Centro de custo do ERP (ERP 2). Desativar em vez de apagar: lançamentos antigos mantêm a referência.
+model CostCenter {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  name         String
+  departmentId String?
+  active       Boolean      @default(true)
+  createdById  String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  payables     Payable[]
+  receivables  Receivable[]
+}
+
+/// Fechamento mensal gerencial (ERP 3). Imutável: reabrir grava quem/por quê e um novo fechamento cria outra linha.
+model AccountingPeriodClose {
+  id           String    @id @default(cuid())
+  /// Mês no formato AAAA-MM (fuso America/Sao_Paulo)
+  period       String
+  status       String    @default("CLOSED")
+  snapshot     Json
+  snapshotHash String
+  closedById   String
+  closedAt     DateTime  @default(now())
+  notes        String?
+  reopenedAt   DateTime?
+  reopenedById String?
+  reopenReason String?
+
+  @@index([period, status])
+}
+
+/// ERP 5: acesso granular por pessoa no Admin. Sem registro = acesso legado completo (ADMIN).
+/// Com registro: vale o perfil (matriz em lib/admin/erp/permissions.ts) mais as exceções por pessoa.
+model AdminStaffAccess {
   id          String   @id @default(cuid())
-  description String
-  amount      Float
-  dueDate     DateTime
-  status      String   @default("OPEN")
-  vendorRef   String?
+  userId      String   @unique
+  profile     String
+  overrides   Json?
+  active      Boolean  @default(true)
+  notes       String?
+  updatedById String
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 // ─── Gestor: IoT ───
