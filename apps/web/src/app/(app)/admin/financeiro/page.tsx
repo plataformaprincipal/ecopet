@@ -18,6 +18,10 @@ export default function AdminPage() {
           <T k="adm.page.contasPagarReceber" />
         </Link>
         {" · "}
+        <Link href="/admin/financeiro/pix-direto" className="underline">
+          <T k="adminPixDirect.title" />
+        </Link>
+        {" · "}
         <Link href="/api/admin/financeiro/alerts" className="underline">
           Alertas financeiros
         </Link>

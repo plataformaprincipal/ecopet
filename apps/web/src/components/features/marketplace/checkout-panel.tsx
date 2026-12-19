@@ -16,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { MercadoPagoCheckout } from "@/components/features/marketplace/mercado-pago-checkout";
+import { ManualPixCheckout } from "@/components/features/marketplace/manual-pix-checkout";
 import { CartItem } from "@/components/features/marketplace/cart-item";
 import { AddressByCepField } from "@/components/shared/address/address-by-cep-field";
 import { OrderEvents, PaymentEvents } from "@/lib/analytics/events";
@@ -33,7 +34,7 @@ import {
 import { CheckoutPolicies } from "@/components/features/marketplace/checkout-policies";
 import { cn } from "@/lib/utils";
 
-type PaymentMethod = "PIX" | "CARD" | "BOLETO";
+type PaymentMethod = "PIX" | "CARD" | "BOLETO" | "PIX_DIRECT";
 
 const PAYMENT_METHODS: {
   value: PaymentMethod;
@@ -46,6 +47,14 @@ const PAYMENT_METHODS: {
   { value: "PIX", label: "mkt3.pay.pix", title: "mkt3.pay.pix", hint: "mkt3.pay.pixHint", icon: QrCode },
   { value: "BOLETO", label: "mkt3.pay.boleto", title: "mkt3.pay.boleto", hint: "mkt3.pay.boletoHint", icon: Barcode },
 ];
+
+const PIX_DIRECT_METHOD = {
+  value: "PIX_DIRECT" as PaymentMethod,
+  label: "pixDirect.label",
+  title: "pixDirect.title",
+  hint: "pixDirect.hint",
+  icon: QrCode,
+};
 
 type CheckoutGroup = {
   index: number;
@@ -72,6 +81,7 @@ export function CheckoutPanel() {
   const [clearOpen, setClearOpen] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [mpAvailable, setMpAvailable] = useState<boolean | null>(null);
+  const [pixDirectAvailable, setPixDirectAvailable] = useState(false);
   const [mpConfigMessage, setMpConfigMessage] = useState("");
   const [pendingOrder, setPendingOrder] = useState<{
     id: string;
@@ -106,6 +116,10 @@ export function CheckoutPanel() {
         if (typeof email === "string") setPayerEmail(email);
       })
       .catch(() => undefined);
+    fetch("/api/checkout/pix-direto", { credentials: "include" })
+      .then((r) => r.json())
+      .then((d) => setPixDirectAvailable(Boolean(d?.success && d.data?.enabled)))
+      .catch(() => setPixDirectAvailable(false));
     fetch("/api/checkout/mercado-pago/config", { credentials: "include" })
       .then(async (r) => {
         const d = await r.json().catch(() => ({}));
@@ -213,7 +227,7 @@ export function CheckoutPanel() {
       },
       body: JSON.stringify({
         deliveryMethod: "DELIVERY_LOCAL",
-        paymentMethod: form.paymentMethod,
+        paymentMethod: form.paymentMethod === "PIX_DIRECT" ? "PIX" : form.paymentMethod,
         phone: form.phone,
         notes: form.notes || null,
         address: {
@@ -478,8 +492,8 @@ export function CheckoutPanel() {
                     </p>
                   ) : (
                     <>
-                      <div className="grid gap-3 sm:grid-cols-3">
-                        {PAYMENT_METHODS.map((opt) => {
+                      <div className={cn("grid gap-3", pixDirectAvailable ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3")}>
+                        {(pixDirectAvailable ? [...PAYMENT_METHODS, PIX_DIRECT_METHOD] : PAYMENT_METHODS).map((opt) => {
                           const Icon = opt.icon;
                           const selected = form.paymentMethod === opt.value;
                           return (
@@ -503,6 +517,18 @@ export function CheckoutPanel() {
                           );
                         })}
                       </div>
+                      {form.paymentMethod === "PIX_DIRECT" ? (
+                        <ManualPixCheckout
+                          key={pendingOrder?.id ?? "pix-direto"}
+                          ensureOrder={ensureOrder}
+                          onSubmitted={(orderId) => {
+                            analyticsService.track(PaymentEvents.PAYMENT_START, {
+                              value: pendingRef.current?.total ?? 0,
+                              params: { order_id: orderId, provider: "pix_direto" },
+                            });
+                          }}
+                        />
+                      ) : (
                       <MercadoPagoCheckout
                         key={pendingOrder?.id ?? "checkout"}
                         amount={paymentGroupTotal}
@@ -542,6 +568,7 @@ export function CheckoutPanel() {
                           );
                         }}
                       />
+                      )}
                     </>
                   )}
                   <CheckoutPolicies className="border-t border-[var(--ep-border)] pt-4" />
