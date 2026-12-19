@@ -11,7 +11,7 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-const FORMATS: BiExportFormat[] = ["csv", "excel", "json", "pdf"];
+const FORMATS: BiExportFormat[] = ["csv", "excel", "xlsx", "json", "pdf", "html"];
 
 /** GET /api/admin/bi/export?domain=&format=&period= */
 export async function GET(request: Request) {
@@ -53,7 +53,7 @@ export async function GET(request: Request) {
     /* best-effort */
   }
 
-  return new Response(payload.body, {
+  return new Response(typeof payload.body === "string" ? payload.body : Buffer.from(payload.body), {
     status: 200,
     headers: {
       "Content-Type": payload.contentType,

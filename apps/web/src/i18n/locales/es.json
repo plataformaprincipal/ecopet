@@ -7603,6 +7603,9 @@
         "configuracoes": "Configuración"
       },
       "enforcedNote": "Hoy el perfil se aplica en las pantallas nuevas del ERP (cuentas, resultados y cierre, Centro de TI y esta pantalla). Las demás áreas del Admin siguen exigiendo solo la cuenta ADMIN y se conectarán a los perfiles de a poco."
+    },
+    "export": {
+      "as": "Exportar {format}"
     }
   }
 }

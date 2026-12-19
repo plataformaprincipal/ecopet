@@ -7603,6 +7603,9 @@
         "configuracoes": "Settings"
       },
       "enforcedNote": "Profiles are currently enforced on the new ERP screens (accounts, P&L and closing, IT center and this screen). Other Admin areas still only require an ADMIN account and will be wired to profiles gradually."
+    },
+    "export": {
+      "as": "Export {format}"
     }
   }
 }

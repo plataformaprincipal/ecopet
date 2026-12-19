@@ -254,7 +254,8 @@ export async function getBiDomainReport(query: BiHubQuery): Promise<ErpModuleRes
       const kpis: ErpKpi[] =
         domain === "financeiro"
           ? [
-              { key: "revenue", label: "Receita", value: snap.revenue, delta: snap.revenueGrowth },
+              { key: "own_revenue", label: "Receita própria (comissões + vendas próprias)", value: snap.ownRevenue },
+              { key: "revenue", label: "GMV: vendas pagas (inclui parceiros, não é receita)", value: snap.revenue, delta: snap.revenueGrowth },
               { key: "orders", label: "Pedidos pagos", value: snap.ordersPaid },
               { key: "ticket", label: "Ticket médio", value: snap.avgTicket },
               { key: "items", label: "Itens vendidos", value: snap.orderItemsSold },

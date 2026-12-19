@@ -80,15 +80,25 @@ function pdfText(s: string): string {
 
 const COL_WEIGHTS = [5, 11, 7, 7, 10, 10, 6, 4, 5, 5, 5, 6, 7, 6, 7];
 
-export function toPdf(params: { title: string; subtitle: string; headers: string[]; rows: string[][] }): Uint8Array {
+export function toPdf(params: {
+  title: string;
+  subtitle: string;
+  headers: string[];
+  rows: string[][];
+  /** Pesos das colunas; padrão = matriz de monetização (ou colunas iguais quando o número não bate). */
+  weights?: number[];
+  fontSize?: number;
+}): Uint8Array {
+  const weights =
+    params.weights ?? (params.headers.length === COL_WEIGHTS.length ? COL_WEIGHTS : params.headers.map(() => 1));
   const W = 842;
   const H = 595;
   const margin = 24;
   const usable = W - margin * 2;
-  const total = COL_WEIGHTS.reduce((a, b) => a + b, 0);
-  const widths = COL_WEIGHTS.map((w) => (w / total) * usable);
+  const total = weights.reduce((a, b) => a + b, 0);
+  const widths = weights.map((w) => (w / total) * usable);
   const xs = widths.map((_, i) => margin + widths.slice(0, i).reduce((a, b) => a + b, 0));
-  const fontSize = 5.6;
+  const fontSize = params.fontSize ?? 5.6;
   const lineH = 9;
   const maxChars = widths.map((w) => Math.max(3, Math.floor(w / (fontSize * 0.5))));
   const cut = (v: string, i: number) => (v.length > maxChars[i]! ? v.slice(0, maxChars[i]! - 1) + "." : v);

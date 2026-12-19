@@ -41,7 +41,7 @@ function currentPeriod() {
 }
 
 export function AdminDrePanel() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [period, setPeriod] = useState(currentPeriod());
   const [dre, setDre] = useState<Dre | null>(null);
   const [closing, setClosing] = useState<{ id: string; closedAt: string } | null>(null);
@@ -106,9 +106,11 @@ export function AdminDrePanel() {
           {t("erp.dre.month")}
           <Input type="month" value={period} onChange={(e) => e.target.value && setPeriod(e.target.value)} />
         </label>
-        <a className="text-sm underline" href={`/api/admin/contabil/dre?period=${period}&format=csv`}>
-          {t("erp.dre.exportCsv")}
-        </a>
+        {(["csv", "xlsx", "pdf"] as const).map((f) => (
+          <a key={f} className="text-sm underline" href={`/api/admin/contabil/dre?period=${period}&format=${f}&locale=${locale}`}>
+            {t("erp.export.as", { format: f.toUpperCase() })}
+          </a>
+        ))}
       </div>
 
       {error ? <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}

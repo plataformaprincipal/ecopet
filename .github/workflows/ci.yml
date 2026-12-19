@@ -77,6 +77,11 @@ jobs:
       - run: npm run test:automations -w @ecopet/web
       - run: npm run test:pricing -w @ecopet/web
       - run: npm run test:ai:commerce -w @ecopet/web
+      # ERP: contas a pagar/receber, DRE/fechamento, Centro de TI e permissões (inclui fluxo real no Postgres do CI)
+      - run: npm run test:erp -w @ecopet/web
+        env:
+          AP_AR_DB_TEST: "1"
+      - run: npm run test:bi -w @ecopet/web
 
       - run: npm run test:order-emails -w @ecopet/web
 

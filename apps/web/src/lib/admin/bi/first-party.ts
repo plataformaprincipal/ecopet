@@ -1,4 +1,5 @@
 import "server-only";
+import { ownRevenue } from "@/lib/admin/erp/real-metrics";
 
 import { AccountStatus, AppointmentStatus, AdoptionRequestStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -118,6 +119,8 @@ export async function collectFirstPartySnapshot(range: BiDateRange) {
     }),
   ]);
 
+  // Receita própria (comissão + vendas próprias − estornos) ≠ GMV (inclui dinheiro de parceiros).
+  const own = await ownRevenue({ from, to });
   const rev = money(revenue._sum.total ?? 0);
   const revPrev = money(revenuePrev._sum.total ?? 0);
   const growth = pctChange(rev, revPrev) ?? 0;
@@ -140,6 +143,7 @@ export async function collectFirstPartySnapshot(range: BiDateRange) {
     ordersPaid,
     ordersPaidPrev,
     revenue: rev,
+    ownRevenue: own.total,
     revenuePrev: revPrev,
     revenueGrowth: growth,
     orderItemsSold,
@@ -178,7 +182,8 @@ export function executiveKpis(s: FirstPartySnapshot): ErpKpi[] {
       deltaLabel: "% vs período ant.",
     },
     { key: "users_recurring", label: "Usuários recorrentes", value: s.usersRecurring },
-    { key: "revenue", label: "Receita", value: s.revenue, delta: s.revenueGrowth, deltaLabel: "% vs ant." },
+    { key: "own_revenue", label: "Receita própria (comissões + vendas próprias)", value: s.ownRevenue },
+    { key: "revenue", label: "GMV: vendas pagas (inclui parceiros, não é receita)", value: s.revenue, delta: s.revenueGrowth, deltaLabel: "% vs ant." },
     { key: "orders", label: "Pedidos pagos", value: s.ordersPaid },
     { key: "products_sold", label: "Itens vendidos", value: s.orderItemsSold },
     { key: "appointments", label: "Agendamentos", value: s.appointments },
@@ -216,7 +221,7 @@ export async function revenueSeries(range: BiDateRange): Promise<ErpChart> {
     id: "revenue_line",
     type: "line",
     title: `Receita — ${range.label}`,
-    series: [{ name: "Receita", points }],
+    series: [{ name: "GMV (vendas pagas)", points }],
   };
 }
 
@@ -249,7 +254,7 @@ export async function marketplaceReport(range: BiDateRange, snap: FirstPartySnap
   }
 
   const kpis: ErpKpi[] = [
-    { key: "revenue", label: "Receita", value: snap.revenue },
+    { key: "revenue", label: "GMV: vendas pagas (inclui parceiros)", value: snap.revenue },
     { key: "conversion", label: "Conversão (%)", value: snap.conversion },
     { key: "avg_ticket", label: "Ticket médio", value: snap.avgTicket },
     { key: "abandoned", label: "Carrinhos (proxy abandono)", value: snap.abandonedCarts },
@@ -265,7 +270,7 @@ export async function marketplaceReport(range: BiDateRange, snap: FirstPartySnap
       title: "Produtos mais vendidos (receita)",
       series: [
         {
-          name: "Receita",
+          name: "Vendas pagas",
           points: topProducts.map((p) => ({
             label: map.get(p.productId!)?.name ?? p.productId!.slice(0, 8),
             value: money(p._sum.price ?? 0),
@@ -395,7 +400,7 @@ export async function partnersReport(range: BiDateRange) {
         title: "Ranking de receita por parceiro",
         series: [
           {
-            name: "Receita",
+            name: "Vendas pagas",
             points: rows.map((r) => ({
               label: String(r.partner).slice(0, 24),
               value: r.revenue as number,

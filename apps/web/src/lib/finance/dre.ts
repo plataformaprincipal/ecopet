@@ -308,3 +308,11 @@ export async function dreWithClosing(period: string) {
     driftSinceClose: closing ? closing.snapshotHash !== hashDre(live) : false,
   };
 }
+
+/** Linhas da DRE para planilha/PDF (rótulos já traduzidos pelo chamador). */
+export function dreTable(dre: Dre, labels: Record<string, string> = {}) {
+  const headers = ["Conta", "Descrição", "Grupo", "Valor (R$)", "Estimado"];
+  const rows: string[][] = dre.lines.map((l) => [l.code, labels[l.key] ?? l.key, l.group, (l.cents / 100).toFixed(2), l.estimated ? "sim" : ""]);
+  for (const [k, v] of Object.entries(dre.totals)) rows.push(["", labels[`t.${k}`] ?? k, "TOTAL", (v / 100).toFixed(2), ""]);
+  return { headers, rows };
+}

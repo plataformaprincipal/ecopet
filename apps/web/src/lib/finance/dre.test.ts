@@ -1,6 +1,8 @@
 import { test, describe, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { buildDre, parsePeriod, periodOf, sumByCategory, dreToCsv, hashDre } from "./dre";
+import { buildDre, parsePeriod, periodOf, sumByCategory, dreToCsv, hashDre, dreTable } from "./dre";
+import { buildXlsx } from "@/lib/ai-commerce/workbook";
+import { toPdf } from "@/lib/monetization/matrix";
 
 const zero = {
   commission: 0, ownSales: 0, commissionReversals: 0, taxLedger: 0, feesActual: 0, feesEstimated: 0,
@@ -9,6 +11,17 @@ const zero = {
 const r = parsePeriod("2026-11");
 
 describe("dre: cálculo puro", () => {
+  test("exporta tabela para XLSX e PDF reais", () => {
+    const d = buildDre("2026-11", r, { ...zero, commission: 2000 });
+    const tb = dreTable(d, { commission: "Comissões" });
+    assert.equal(tb.headers.length, 5);
+    assert.equal(tb.rows.find((x) => x[0] === "3.1.01")?.[1], "Comissões");
+    assert.equal(tb.rows.find((x) => x[0] === "3.1.01")?.[3], "20.00");
+    assert.equal(Buffer.from(buildXlsx([{ name: "DRE", headers: tb.headers, rows: tb.rows }])).subarray(0, 2).toString("latin1"), "PK");
+    const pdf = Buffer.from(toPdf({ title: "DRE", subtitle: "x", headers: tb.headers, rows: tb.rows, weights: [2, 8, 3, 3, 2] })).toString("latin1");
+    assert.ok(pdf.startsWith("%PDF-") && pdf.includes("Comiss"));
+  });
+
   test("mês em America/Sao_Paulo", () => {
     assert.equal(r.from.toISOString(), "2026-11-01T03:00:00.000Z");
     assert.equal(r.to.toISOString(), "2026-12-01T03:00:00.000Z");

@@ -165,6 +165,11 @@ export function AdminContasPagarReceberPanel() {
             <option key={s} value={s}>{t(`erp.apar.st.${s}` as TranslationKey)}</option>
           ))}
         </select>
+        {(["csv", "xlsx"] as const).map((f) => (
+          <a key={f} className="text-sm underline" href={`/api/admin/financeiro/contas?kind=${kind}${status ? `&status=${status}` : ""}&format=${f}`}>
+            {t("erp.export.as", { format: f.toUpperCase() })}
+          </a>
+        ))}
       </div>
 
       {error ? <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}

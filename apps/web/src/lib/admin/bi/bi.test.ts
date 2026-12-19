@@ -86,20 +86,30 @@ describe("bi export", () => {
 
   it("CSV sanitiza PII/secrets", () => {
     const out = buildBiExportPayload(sample, "csv");
+    const body = String(out.body);
     assert.equal(out.contentType.includes("csv"), true);
-    assert.ok(!out.body.includes("a@b.com"));
-    assert.ok(!out.body.includes("secret"));
-    assert.ok(out.body.includes("Ração") || out.body.includes("Coleira"));
+    assert.ok(!body.includes("a@b.com"));
+    assert.ok(!body.includes("secret"));
+    assert.ok(body.includes("Ração") || body.includes("Coleira"));
   });
 
-  it("JSON e Excel e PDF", () => {
+  it("JSON, XLSX real, PDF real e HTML imprimível, todos sanitizados", () => {
     const json = buildBiExportPayload(sample, "json");
     assert.ok(json.filename.endsWith(".json"));
     const excel = buildBiExportPayload(sample, "excel");
-    assert.ok(excel.filename.endsWith(".xls"));
+    assert.ok(excel.filename.endsWith(".xlsx"));
+    assert.ok(excel.body instanceof Uint8Array);
+    assert.equal(Buffer.from(excel.body).subarray(0, 2).toString("latin1"), "PK", "XLSX é um zip");
+    assert.ok(!Buffer.from(excel.body).toString("latin1").includes("a@b.com"));
     const pdf = buildBiExportPayload(sample, "pdf");
-    assert.ok(pdf.contentType.includes("html"));
-    assert.ok(pdf.body.includes("EccoPet BI"));
+    assert.equal(pdf.contentType, "application/pdf");
+    assert.ok(pdf.filename.endsWith(".pdf"));
+    const pdfText = Buffer.from(pdf.body).toString("latin1");
+    assert.ok(pdfText.startsWith("%PDF-"));
+    assert.ok(!pdfText.includes("a@b.com") && !pdfText.includes("secret"));
+    const html = buildBiExportPayload(sample, "html");
+    assert.ok(html.contentType.includes("html"));
+    assert.ok(String(html.body).includes("EccoPet BI"));
   });
 });
 
