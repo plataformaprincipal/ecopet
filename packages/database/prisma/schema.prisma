@@ -3167,6 +3167,20 @@ model AccountingPeriodClose {
   @@index([period, status])
 }
 
+/// ERP 5: acesso granular por pessoa no Admin. Sem registro = acesso legado completo (ADMIN).
+/// Com registro: vale o perfil (matriz em lib/admin/erp/permissions.ts) mais as exceções por pessoa.
+model AdminStaffAccess {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  profile     String
+  overrides   Json?
+  active      Boolean  @default(true)
+  notes       String?
+  updatedById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 // ─── Gestor: IoT ───
 
 model IotDevice {

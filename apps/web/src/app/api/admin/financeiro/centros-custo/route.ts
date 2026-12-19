@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
-import { requireAdmin } from "@/lib/auth/guards";
+import { requireAdminPermission } from "@/lib/admin/erp/access";
 import { prisma } from "@/lib/prisma";
 import { ApArError, createCostCenter, listCostCenters, setCostCenterActive } from "@/lib/finance/ap-ar";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const PATH = "/api/admin/financeiro/centros-custo";
 
 export async function GET() {
-  const { error } = await requireAdmin({ path: PATH });
+  const { error } = await requireAdminPermission("financeiro", "view", PATH);
   if (error) return error;
   const [costCenters, departments] = await Promise.all([
     listCostCenters(true),
@@ -24,7 +24,7 @@ const Create = z.object({
 });
 
 export async function POST(req: Request) {
-  const { user, error } = await requireAdmin({ path: PATH });
+  const { user, error } = await requireAdminPermission("financeiro", "configure", PATH);
   if (error || !user) return error!;
   const parsed = Create.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);
@@ -40,7 +40,7 @@ const Toggle = z.object({ id: z.string().min(1).max(60), active: z.boolean() });
 
 /** PATCH: ativa/desativa. Não há exclusão: lançamentos antigos mantêm a referência. */
 export async function PATCH(req: Request) {
-  const { user, error } = await requireAdmin({ path: PATH });
+  const { user, error } = await requireAdminPermission("financeiro", "configure", PATH);
   if (error || !user) return error!;
   const parsed = Toggle.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);

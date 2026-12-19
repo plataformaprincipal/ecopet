@@ -7004,7 +7004,8 @@
       "orderidOuPaymentid": "orderId ou paymentId",
       "contasPagarReceber": "Contas a pagar e a receber",
       "dreGerencial": "DRE gerencial e fechamento",
-      "centroTi": "Centro de TI: testes reais de conexão"
+      "centroTi": "Centro de TI: testes reais de conexão",
+      "rhEquipe": "Equipe interna e permissões por pessoa"
     }
   },
   "local": {
@@ -7532,6 +7533,75 @@
         },
         "exception": "A verificação falhou com erro."
       }
+    },
+    "rh": {
+      "title": "Equipe interna e permissões",
+      "description": "Cargo, departamento e acesso de cada pessoa da equipe no Admin. Quem ainda não tem perfil definido mantém o acesso completo atual; ao definir um perfil, valem só as permissões marcadas. Ninguém altera o próprio acesso, e tudo fica na auditoria.",
+      "person": "Pessoa",
+      "jobTitle": "Cargo",
+      "department": "Departamento",
+      "employeeCode": "Matrícula",
+      "level": "Nível",
+      "access": "Acesso",
+      "legacy": "Completo (sem perfil definido)",
+      "inactive": "Bloqueado",
+      "you": "você",
+      "edit": "Editar",
+      "saveProfile": "Salvar cargo",
+      "saveAccess": "Salvar acesso",
+      "clearAccess": "Remover restrição (volta ao completo)",
+      "active": "Acesso ativo",
+      "profile": "Perfil",
+      "matrixHint": "Marque ou desmarque para criar exceções desta pessoa em relação ao perfil.",
+      "notes": "Motivo / observações",
+      "close": "Fechar",
+      "noPermission": "Você pode ver a equipe, mas não tem permissão para alterar.",
+      "p": {
+        "SUPER_ADMIN": "Super Admin",
+        "ADMIN_FULL": "Admin completo",
+        "FINANCEIRO": "Financeiro",
+        "CONTABIL": "Contabilidade",
+        "JURIDICO": "Jurídico e compliance",
+        "RH": "RH",
+        "COMERCIAL": "Comercial",
+        "MARKETING": "Marketing",
+        "PRODUTO": "Produto",
+        "TI": "Tecnologia",
+        "SEGURANCA": "Segurança e auditoria",
+        "SUPORTE": "Atendimento",
+        "LEITURA": "Somente leitura"
+      },
+      "a": {
+        "view": "Ver",
+        "create": "Criar",
+        "edit": "Editar",
+        "approve": "Aprovar",
+        "suspend": "Suspender",
+        "delete": "Excluir",
+        "export": "Exportar",
+        "configure": "Configurar"
+      },
+      "m": {
+        "dashboard": "Painel",
+        "empresa": "Empresa",
+        "operacao": "Operação",
+        "financeiro": "Financeiro",
+        "contabil": "Contábil",
+        "juridico": "Jurídico",
+        "rh": "RH",
+        "comercial": "Comercial",
+        "marketing": "Marketing",
+        "produto": "Produto",
+        "ti": "TI",
+        "seguranca": "Segurança",
+        "ia": "IA",
+        "integracoes": "Integrações",
+        "automacoes": "Automações",
+        "suporte": "Suporte",
+        "auditoria": "Auditoria",
+        "configuracoes": "Configurações"
+      },
+      "enforcedNote": "Hoje o perfil é aplicado nas telas novas do ERP (contas, DRE e fechamento, Centro de TI e esta tela). As demais áreas do Admin seguem exigindo só a conta ADMIN e serão ligadas aos perfis aos poucos."
     }
   }
 }

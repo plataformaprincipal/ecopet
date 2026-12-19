@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
-import { requireAdmin } from "@/lib/auth/guards";
+import { requireAdminPermission } from "@/lib/admin/erp/access";
 import { ApArError } from "@/lib/finance/ap-ar-errors";
 import { closePeriod, listClosings, reopenPeriod } from "@/lib/finance/dre";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const PATH = "/api/admin/contabil/fechamentos";
 
 export async function GET() {
-  const { error } = await requireAdmin({ path: PATH });
+  const { error } = await requireAdminPermission("contabil", "view", PATH);
   if (error) return error;
   return apiSuccess({ closings: await listClosings() });
 }
@@ -17,7 +17,7 @@ const Close = z.object({ period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), no
 
 /** POST: fecha um mês já encerrado (grava snapshot + hash; bloqueia lançamentos naquele mês). */
 export async function POST(req: Request) {
-  const { user, error } = await requireAdmin({ path: PATH });
+  const { user, error } = await requireAdminPermission("contabil", "approve", PATH);
   if (error || !user) return error!;
   const parsed = Close.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);
@@ -34,7 +34,7 @@ const Reopen = z.object({ id: z.string().min(1).max(60), reason: z.string().trim
 
 /** PATCH: reabre com motivo. O fechamento antigo fica no histórico com quem e por quê. */
 export async function PATCH(req: Request) {
-  const { user, error } = await requireAdmin({ path: PATH });
+  const { user, error } = await requireAdminPermission("contabil", "approve", PATH);
   if (error || !user) return error!;
   const parsed = Reopen.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);

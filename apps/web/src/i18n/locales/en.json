@@ -7005,7 +7005,8 @@
       "orderidOuPaymentid": "orderId or paymentId",
       "contasPagarReceber": "Payables and receivables",
       "dreGerencial": "Management P&L and closing",
-      "centroTi": "IT center: real connection tests"
+      "centroTi": "IT center: real connection tests",
+      "rhEquipe": "Internal team and per-person permissions"
     }
   },
   "local": {
@@ -7533,6 +7534,75 @@
         },
         "exception": "The check failed with an error."
       }
+    },
+    "rh": {
+      "title": "Internal team and permissions",
+      "description": "Job title, department and Admin access for each team member. Anyone without a defined profile keeps today's full access; once a profile is set, only the checked permissions apply. Nobody can change their own access, and everything is audited.",
+      "person": "Person",
+      "jobTitle": "Job title",
+      "department": "Department",
+      "employeeCode": "Employee ID",
+      "level": "Level",
+      "access": "Access",
+      "legacy": "Full (no profile set)",
+      "inactive": "Blocked",
+      "you": "you",
+      "edit": "Edit",
+      "saveProfile": "Save job",
+      "saveAccess": "Save access",
+      "clearAccess": "Remove restriction (back to full)",
+      "active": "Access active",
+      "profile": "Profile",
+      "matrixHint": "Check or uncheck to create exceptions for this person relative to the profile.",
+      "notes": "Reason / notes",
+      "close": "Close",
+      "noPermission": "You can view the team but cannot change it.",
+      "p": {
+        "SUPER_ADMIN": "Super Admin",
+        "ADMIN_FULL": "Full admin",
+        "FINANCEIRO": "Finance",
+        "CONTABIL": "Accounting",
+        "JURIDICO": "Legal and compliance",
+        "RH": "HR",
+        "COMERCIAL": "Sales",
+        "MARKETING": "Marketing",
+        "PRODUTO": "Product",
+        "TI": "Technology",
+        "SEGURANCA": "Security and audit",
+        "SUPORTE": "Customer support",
+        "LEITURA": "Read only"
+      },
+      "a": {
+        "view": "View",
+        "create": "Create",
+        "edit": "Edit",
+        "approve": "Approve",
+        "suspend": "Suspend",
+        "delete": "Delete",
+        "export": "Export",
+        "configure": "Configure"
+      },
+      "m": {
+        "dashboard": "Dashboard",
+        "empresa": "Company",
+        "operacao": "Operations",
+        "financeiro": "Finance",
+        "contabil": "Accounting",
+        "juridico": "Legal",
+        "rh": "HR",
+        "comercial": "Sales",
+        "marketing": "Marketing",
+        "produto": "Product",
+        "ti": "IT",
+        "seguranca": "Security",
+        "ia": "AI",
+        "integracoes": "Integrations",
+        "automacoes": "Automations",
+        "suporte": "Support",
+        "auditoria": "Audit",
+        "configuracoes": "Settings"
+      },
+      "enforcedNote": "Profiles are currently enforced on the new ERP screens (accounts, P&L and closing, IT center and this screen). Other Admin areas still only require an ADMIN account and will be wired to profiles gradually."
     }
   }
 }

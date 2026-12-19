@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
-import { requireAdmin } from "@/lib/auth/guards";
+import { requireAdminPermission } from "@/lib/admin/erp/access";
 import { ApArError, apArSummary, createApAr, listApAr, listCostCenters, AP_AR_CATEGORIES } from "@/lib/finance/ap-ar";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,7 @@ const Kind = z.enum(["PAYABLE", "RECEIVABLE"]);
 
 /** GET ?kind=PAYABLE|RECEIVABLE&status=OPEN: lista real, resumo do mês e centros de custo ativos. */
 export async function GET(req: Request) {
-  const { error } = await requireAdmin({ path: PATH });
+  const { error } = await requireAdminPermission("financeiro", "view", PATH);
   if (error) return error;
   const url = new URL(req.url);
   const kind = Kind.safeParse(url.searchParams.get("kind") ?? "PAYABLE");
@@ -40,7 +40,7 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
-  const { user, error } = await requireAdmin({ path: PATH });
+  const { user, error } = await requireAdminPermission("financeiro", "create", PATH);
   if (error || !user) return error!;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);

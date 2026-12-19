@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
-import { requireAdmin } from "@/lib/auth/guards";
+import { requireAdminPermission } from "@/lib/admin/erp/access";
 import { ApArError, cancelApAr, reverseApAr, settleApAr } from "@/lib/finance/ap-ar";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ const Body = z.discriminatedUnion("action", [
 /** POST: baixa, cancelamento (só em aberto) ou estorno por lançamento reverso (só baixada). */
 export async function POST(req: Request, ctx: Ctx) {
   const { id } = await ctx.params;
-  const { user, error } = await requireAdmin({ path: `/api/admin/financeiro/contas/${id}` });
+  const { user, error } = await requireAdminPermission("financeiro", "approve", `/api/admin/financeiro/contas/${id}`);
   if (error || !user) return error!;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiFailure("INVALID_BODY", "INVALID_BODY", 400);
