@@ -13,6 +13,43 @@ import {
 } from "./config";
 import { passwordResetEmail } from "./templates/password-reset";
 import { welcomeEmail } from "./templates/welcome";
+import { sendEmail as sendViaResend } from "@/lib/email/email-service";
+import { getResendApiKey } from "@/lib/email/config";
+
+/** Com RESEND_API_KEY o envio sai pelo Resend (domínio verificado); o SMTP fica só como alternativa. */
+export function resendPreferred(): boolean {
+  return Boolean(getResendApiKey()) && process.env.MAIL_TRANSPORT?.trim().toLowerCase() !== "smtp";
+}
+
+async function sendMailViaResend(payload: SendMailPayload): Promise<void> {
+  const logId = await logEmailAttempt({
+    recipient: payload.to,
+    subject: payload.subject,
+    status: EmailStatus.PENDING,
+    provider: "resend",
+  });
+  const result = await sendViaResend({
+    to: payload.to,
+    subject: payload.subject,
+    html: payload.html,
+    text: payload.text,
+    logPrefix: "[mail:resend]",
+  });
+  if (logId) {
+    await logEmailAttempt({
+      id: logId,
+      recipient: payload.to,
+      subject: payload.subject,
+      status: result.sent ? EmailStatus.SENT : EmailStatus.FAILED,
+      provider: "resend",
+      error: result.sent ? undefined : safeErrorMessage(result.error?.message ?? result.errorCode ?? "erro"),
+      sentAt: result.sent ? new Date() : undefined,
+    });
+  }
+  if (!result.sent) {
+    throw new Error(`Resend: ${result.errorCode ?? "EMAIL_SEND_FAILED"}`);
+  }
+}
 
 export type SendMailPayload = {
   to: string;
@@ -80,6 +117,10 @@ async function logEmailAttempt(data: {
 }
 
 export async function sendMail(payload: SendMailPayload): Promise<void> {
+  if (resendPreferred()) {
+    await sendMailViaResend(payload);
+    return;
+  }
   const cfg = resolveMailConfig();
   const transporter = await createMailTransporter();
 
@@ -161,7 +202,7 @@ async function deliverEmail(
   payload: SendMailPayload,
   devFallback?: { link: string; token?: string }
 ): Promise<void> {
-  if (isSmtpFullyConfigured()) {
+  if (resendPreferred() || isSmtpFullyConfigured()) {
     await sendMail(payload);
     return;
   }
@@ -190,7 +231,7 @@ export async function sendPasswordResetEmail(
 export async function sendWelcomeEmail(to: string, userName: string): Promise<void> {
   const tpl = welcomeEmail(userName, getAppUrl());
 
-  if (isSmtpFullyConfigured()) {
+  if (resendPreferred() || isSmtpFullyConfigured()) {
     await sendMail({ to, ...tpl });
     return;
   }
