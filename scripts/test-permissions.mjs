@@ -29,7 +29,7 @@ ok("CLIENT acessa /perfil", canAccessRoute("CLIENT", "/perfil"));
 ok("CLIENT acessa /meu-pet", canAccessRoute("CLIENT", "/meu-pet"));
 ok("CLIENT NÃO acessa /gestor", !canAccessRoute("CLIENT", "/gestor"));
 ok("CLIENT NÃO acessa /admin", !canAccessRoute("CLIENT", "/admin"));
-ok("CLIENT NÃO acessa /agro", !canAccessRoute("CLIENT", "/agro"));
+ok("CLIENT e PARTNER acessam /agro e /robos; ONG não", ["/agro", "/robos"].every((p) => canAccessRoute("CLIENT", p) && canAccessRoute("PARTNER", p) && !canAccessRoute("ONG", p)));
 
 ok("PARTNER acessa /dashboard", canAccessRoute("PARTNER", "/dashboard"));
 ok("PARTNER NÃO acessa /gestor", !canAccessRoute("PARTNER", "/gestor"));

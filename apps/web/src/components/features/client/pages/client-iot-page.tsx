@@ -4,6 +4,7 @@ import { useTranslation } from "@/providers/i18n-provider";
 
 import { useCallback, useEffect, useState } from "react";
 import { Battery, Cpu, MapPin, Wifi } from "lucide-react";
+import { IntegrationRequest } from "@/components/features/integration-request/integration-request";
 import { Button } from "@/components/ui/button";
 import { ClientPageHeader } from "../client-page-header";
 import { ClientPageSkeleton } from "../client-skeleton";
@@ -131,6 +132,8 @@ export function ClientIotPage() {
           ))}
         </div>
       )}
+
+      <IntegrationRequest area="DEVICES" />
     </div>
   );
 }

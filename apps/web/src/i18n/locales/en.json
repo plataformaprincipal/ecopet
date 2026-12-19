@@ -1,4 +1,35 @@
 {
+  "integrationRequest": {
+    "badge": "By integration",
+    "cta": "I want to integrate my system",
+    "ctaRobots": "I want to integrate my features",
+    "hint": "Tell us what you use today. The team will review it and reply with a timeline and quote. The request is free.",
+    "system": "System or device name",
+    "goal": "What should it do in EccoPet?",
+    "hasApi": "Does the system have an API (access for other software)?",
+    "apiUnknown": "I don't know",
+    "apiYes": "Yes",
+    "apiNo": "No",
+    "contact": "Contact phone or email",
+    "send": "Send request",
+    "sending": "Sending…",
+    "sent": "Request sent. The team will review it and reply through support.",
+    "error": "Could not send. Try again.",
+    "agroTitle": "Smart Agro",
+    "agroHeading": "Connect your farm to EccoPet",
+    "agroText": "This area works with data from your own system or equipment. After integration, you follow everything in one place.",
+    "agroItem1": "Farms, plots and livestock",
+    "agroItem2": "Weather, soil and sensors",
+    "agroItem3": "Machines, drones and farm robots",
+    "agroItem4": "Stock, planting and harvest",
+    "robotsTitle": "Robot Center",
+    "robotsHeading": "Automations built for your routine",
+    "robotsText": "Request a custom automation or connect a robot or system you already use.",
+    "robotsItem1": "Repetitive daily tasks",
+    "robotsItem2": "Automatic alerts and reminders",
+    "robotsItem3": "Reports generated automatically",
+    "robotsItem4": "Connection to the system you already have"
+  },
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",
@@ -641,6 +672,7 @@
     "agenda": "Schedule",
     "messages": "Messages",
     "agro": "Smart Agro",
+    "robots": "Robot Center",
     "reels": "Reels",
     "saved": "Saved",
     "socialNetwork": "Social Network",
@@ -4423,7 +4455,7 @@
       "dispositivosConectadosDosSeusPets": "Your pets' connected devices.",
       "coleirasGpsComedourosCamerasBalancas": "Collars, GPS, feeders, cameras, scales, sensors and more.",
       "nenhumDispositivoConectado": "No connected devices",
-      "quandoVoceVincularDispositivosIot": "When you link devices to your pets, they'll show up here with status, battery and alerts."
+      "quandoVoceVincularDispositivosIot": "Device connection is being integrated. If you already use one, ask us to integrate it."
     },
     "clientHealthPage": {
       "nenhumRegistro": "No records.",

@@ -18,6 +18,8 @@ import {
   Sparkles,
   Coins,
   Bot,
+  Cpu,
+  Sprout,
 } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n/types";
 import type { AppRole } from "@/lib/permissions";
@@ -74,6 +76,9 @@ const CLIENT_SECONDARY: RoleSecondaryNavItem[] = [
   { href: "/minhas-ofertas", labelKey: "nav.myOffers", icon: ClipboardList },
   { href: "/ofertas", labelKey: "nav.offers", icon: ShoppingBag },
   { href: "/cliente/rewards", labelKey: "nav.rewards", icon: Coins },
+  { href: "/cliente/iot", labelKey: "nav.iot", icon: Cpu },
+  { href: "/agro", labelKey: "nav.agro", icon: Sprout },
+  { href: "/robos", labelKey: "nav.robots", icon: Bot },
   { href: "/dashboard/messages", labelKey: "nav.messages", icon: MessageCircle },
   { href: "/configuracoes", labelKey: "nav.settings", icon: Settings },
 ];
@@ -118,6 +123,9 @@ const PARTNER_SECONDARY: RoleSecondaryNavItem[] = [
   { href: "/ofertas", labelKey: "nav.offers", icon: ShoppingBag },
   { href: "/dashboard/partner/orders", labelKey: "nav.orders", icon: ClipboardList },
   { href: "/perfil", labelKey: "nav.profile", icon: User },
+  { href: "/partner/iot", labelKey: "nav.iot", icon: Cpu },
+  { href: "/agro", labelKey: "nav.agro", icon: Sprout },
+  { href: "/robos", labelKey: "nav.robots", icon: Bot },
   { href: "/dashboard/messages", labelKey: "nav.messages", icon: MessageCircle },
   { href: "/dashboard/support", labelKey: "nav.support", icon: ClipboardList },
   { href: "/configuracoes", labelKey: "nav.settings", icon: Settings },

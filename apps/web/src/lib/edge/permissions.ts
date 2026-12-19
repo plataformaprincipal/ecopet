@@ -14,6 +14,8 @@ export const NGO_ONLY_PREFIXES = ["/ngo", "/ong", "/dashboard/ong"] as const;
 
 export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
   CLIENT: [
+    "/agro",
+    "/robos",
     "/dashboard",
     "/dashboard/client",
     "/client",
@@ -73,6 +75,8 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/conta",
   ],
   PARTNER: [
+    "/agro",
+    "/robos",
     "/dashboard",
     "/partner",
     "/dashboard/partner",
@@ -140,6 +144,8 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/conta",
   ],
   ADMIN: [
+    "/agro",
+    "/robos",
     "/gestor",
     "/agent",
     "/ofertas",
@@ -170,7 +176,6 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
 
 export const ROLE_DENIED_PREFIXES: Record<AppRole, readonly string[]> = {
   CLIENT: [
-    "/agro",
     "/dashboard/clinica",
     "/dashboard/petshop",
     "/dashboard/prestador",
@@ -185,7 +190,6 @@ export const ROLE_DENIED_PREFIXES: Record<AppRole, readonly string[]> = {
     "/ong",
   ],
   PARTNER: [
-    "/agro",
     "/meu-pet",
     "/pets",
     "/health",
@@ -230,7 +234,6 @@ export const ROLE_DENIED_PREFIXES: Record<AppRole, readonly string[]> = {
     "/feed",
     "/explorar",
     "/social",
-    "/agro",
     "/dashboard/client",
     "/dashboard/partner",
     "/cliente",
