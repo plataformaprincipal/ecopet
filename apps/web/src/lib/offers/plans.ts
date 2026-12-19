@@ -32,10 +32,10 @@ const p = (sku: string, group: PlanGroup, v: Partial<Omit<PlanBenefits, "sku" | 
 });
 
 export const PLANS: PlanBenefits[] = [
-  p("SUB-02", "ONE", { toolUses: 10, docs: 1, docMaxCents: 3990, agentCredits: 50, storageGb: 5 }),
-  p("SUB-03", "ONE", { toolUses: 25, docs: 2, docMaxCents: 6990, agentCredits: 100, storageGb: 10 }),
-  p("SUB-04", "ONE", { toolUses: 40, docs: 3, docMaxCents: 7990, agentCredits: 200, storageGb: 20, seats: 4, features: ["family"] }),
-  p("SUB-05", "ONE", { toolUses: 60, docs: 5, docMaxCents: 9990, agentCredits: 300, storageGb: 50, seats: 6, features: ["family"] }),
+  p("SUB-02", "ONE", { toolUses: 20, docs: 1, docMaxCents: 3990, agentCredits: 50, storageGb: 5 }),
+  p("SUB-03", "ONE", { toolUses: 40, docs: 2, docMaxCents: 6990, agentCredits: 100, storageGb: 10 }),
+  p("SUB-04", "ONE", { toolUses: 60, docs: 3, docMaxCents: 7990, agentCredits: 200, storageGb: 20, seats: 4, features: ["family"] }),
+  p("SUB-05", "ONE", { toolUses: 100, docs: 5, docMaxCents: 9990, agentCredits: 300, storageGb: 50, seats: 6, features: ["family"] }),
   p("SUB-07", "PRO", { agentCredits: 100, docs: 1, docMaxCents: 6990, storageGb: 10, features: ["sales_report"] }),
   p("SUB-08", "PRO", { agentCredits: 300, docs: 2, docMaxCents: 9990, storageGb: 20, features: ["sales_report", "product_report", "crm"] }),
   p("SUB-09", "PRO", { agentCredits: 700, docs: 4, docMaxCents: 14990, storageGb: 50, seats: 3, ads: 1, features: ["sales_report", "product_report", "crm", "team", "ads"] }),

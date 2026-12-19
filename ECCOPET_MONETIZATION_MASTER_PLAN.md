@@ -907,7 +907,7 @@ O que mudou no código nesta etapa:
 Código em `apps/web/src/lib/offers/`. Migração `20261219040000_offer_engine` (11 tabelas novas, RLS ligado, `rollback.sql` na pasta; não altera dados). Substitui as pendências 7, 9 e 10 da seção 7 e as etapas 2 a 5 da seção 8 no que segue.
 
 - **`specs.ts`**: uma especificação por oferta (quem executa, formulário, arquivos, formatos). Sem especificação, sem venda. A classificação inicial sai daqui.
-- **`plans.ts`**: benefícios e franquias de One, Pro e AI. Números propostos na implementação; **o dono deve conferir antes de liberar**. Pagamento por período, sem renovação automática; renovar antes do fim soma dias.
+- **`plans.ts`**: benefícios e franquias de One, Pro e AI. Números conferidos pelo dono em 19/12/2026 (One: 20, 40, 60 e 100 usos do Dr. Ecco por mês). Pagamento por período, sem renovação automática; renovar antes do fim soma dias.
 - **Fluxo**: `purchase.ts` (gate, verificações antes de cobrar, pedido) → webhook Mercado Pago → `grantOffersForPaidOrder` → formulário → execução (`execute.ts`, 3 tentativas e depois fila da equipe) → PDF, XLSX, imagens ou QR. Estorno e contestação encerram acesso, anúncio, chaves e créditos não usados.
 - **Parceiros externos** (`partners.ts`, `/admin/parceiros-comerciais`): Care (CAR-01 a 04), Protect, IoT e Emergency humano (EMG-01, 02, 03 e 05). Não são vendidos pela EccoPet: com contrato confirmado e parceiro ativado pelo Admin, o site mostra o botão que leva ao parceiro. Trocar CNPJ, domínio, registro ou incluir oferta desativa até nova confirmação.
 - **Admin**: `/admin/ofertas` (aprovar anúncios, entregar serviços), `/admin/academy` (conteúdo), `/admin/monetizacao` (testa e libera uma oferta por vez).
