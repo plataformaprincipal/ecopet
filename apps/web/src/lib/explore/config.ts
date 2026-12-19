@@ -9,7 +9,7 @@ export const EXPLORE_CATEGORIES = [
   { slug: "adocao", label: "Adoção", icon: "❤️", href: "/adocao" },
   { slug: "ongs", label: "ONGs", icon: "🤝", href: "/explorar?cat=ongs" },
   { slug: "agro", label: "Agro", icon: "🌾", href: "/agro" },
-  { slug: "iot", label: "Robôs/IoT", icon: "🤖", href: "/agro/iot" },
+  { slug: "iot", label: "Robôs/IoT", icon: "🤖", href: "/robos" },
   { slug: "conteudos", label: "Conteúdos", icon: "📚", href: "/explorar?cat=conteudos" },
   { slug: "eventos", label: "Eventos", icon: "📅", href: "/explorar?cat=eventos" },
 ];

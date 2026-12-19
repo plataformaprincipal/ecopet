@@ -922,3 +922,8 @@ Código em `apps/web/src/lib/offers/`. Migração `20261219040000_offer_engine` 
 - O servidor Express (projeto `ecopetgithub` na Vercel) foi apagado pelo dono. Pet perdido, página do QR Code, `/api/users/me`, `/pedidos`, `/agenda` e `/pets/[id]` passaram para o Next. Continuam sem servidor: `/iot`, `/robos`, `/agro/*`, centros do `/gestor` e tradução dinâmica.
 - `/api/cron/payment-sync` (a cada 5 min) consulta no Mercado Pago os pagamentos em aberto: o webhook nunca processou um evento com sucesso em produção.
 - Pendente: cadastrar o webhook na aplicação atual do Mercado Pago e conferir `MERCADO_PAGO_WEBHOOK_SECRET`.
+
+## 19. Áreas sob integração (19/12/2026)
+
+- `/agro` (todas as rotas), `/robos`, `/cliente/iot`, `/partner/iot` e `/partner/integracoes` têm "Quero integrar meu sistema": abre chamado de suporte e avisa o dono. Não cobra; a venda é por BIZ-10, APX-05 ou orçamento.
+- As telas antigas do Agro tinham números de demonstração e seguem no código, sem rota visível, até lerem dados reais.

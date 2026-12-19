@@ -8,6 +8,8 @@ export const ADMIN_ONLY_PREFIXES = ["/gestor", "/admin"] as const;
 /** Prefixos permitidos por role (middleware + navegação) */
 export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
   CLIENT: [
+    "/agro",
+    "/robos",
     "/dashboard",
     "/dashboard/client",
     "/client",
@@ -67,6 +69,8 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/conta",
   ],
   PARTNER: [
+    "/agro",
+    "/robos",
     "/dashboard",
     "/partner",
     "/dashboard/partner",
@@ -134,6 +138,8 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
     "/conta",
   ],
   ADMIN: [
+    "/agro",
+    "/robos",
     "/gestor",
     "/agent",
     "/ofertas",
@@ -164,10 +170,10 @@ export const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
 
 /** Prefixos bloqueados por role (além de admin-only) */
 export const ROLE_DENIED_PREFIXES: Record<AppRole, readonly string[]> = {
-  CLIENT: ["/agro", "/dashboard/clinica", "/dashboard/petshop", "/dashboard/prestador", "/dashboard/seller", "/dashboard/veterinario", "/dashboard/partner", "/dashboard/ong", "/dashboard/admin", "/partner", "/parceiro", "/ngo", "/ong"],
-  PARTNER: ["/agro", "/meu-pet", "/pets", "/health", "/iot", "/ia", "/inicio", "/explorar", "/social/reels", "/social/stories", "/dashboard/ong", "/dashboard/client", "/dashboard/admin", "/ong", "/ngo", "/cliente", "/client"],
+  CLIENT: ["/dashboard/clinica", "/dashboard/petshop", "/dashboard/prestador", "/dashboard/seller", "/dashboard/veterinario", "/dashboard/partner", "/dashboard/ong", "/dashboard/admin", "/partner", "/parceiro", "/ngo", "/ong"],
+  PARTNER: ["/meu-pet", "/pets", "/health", "/iot", "/ia", "/inicio", "/explorar", "/social/reels", "/social/stories", "/dashboard/ong", "/dashboard/client", "/dashboard/admin", "/ong", "/ngo", "/cliente", "/client"],
   ONG: ["/agro", "/meu-pet", "/pets", "/marketplace", "/ia", "/health", "/iot", "/dashboard/prestador", "/dashboard/seller", "/dashboard/client", "/dashboard/partner", "/dashboard/admin", "/parceiro", "/partner", "/cliente", "/client"],
-  ADMIN: ["/meu-pet", "/pets", "/marketplace", "/ia", "/inicio", "/feed", "/explorar", "/social", "/agro", "/dashboard/client", "/dashboard/partner", "/cliente", "/client", "/partner", "/parceiro", "/ngo", "/ong"],
+  ADMIN: ["/meu-pet", "/pets", "/marketplace", "/ia", "/inicio", "/feed", "/explorar", "/social", "/dashboard/client", "/dashboard/partner", "/cliente", "/client", "/partner", "/parceiro", "/ngo", "/ong"],
 };
 
 export function isAdminOnlyPath(pathname: string): boolean {

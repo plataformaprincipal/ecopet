@@ -1,4 +1,35 @@
 {
+  "integrationRequest": {
+    "badge": "Con integración",
+    "cta": "Quiero integrar mi sistema",
+    "ctaRobots": "Quiero integrar mis funciones",
+    "hint": "Cuéntanos qué usas hoy. El equipo lo analiza y responde con plazo y presupuesto. La solicitud es gratuita.",
+    "system": "Nombre del sistema o dispositivo",
+    "goal": "¿Qué quieres que haga en EccoPet?",
+    "hasApi": "¿El sistema tiene API (acceso para otros programas)?",
+    "apiUnknown": "No lo sé",
+    "apiYes": "Sí",
+    "apiNo": "No",
+    "contact": "Teléfono o correo de contacto",
+    "send": "Enviar solicitud",
+    "sending": "Enviando…",
+    "sent": "Solicitud enviada. El equipo la analizará y responderá por soporte.",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "agroTitle": "Agro Inteligente",
+    "agroHeading": "Conecta tu finca a EccoPet",
+    "agroText": "Esta área funciona con los datos de tu propio sistema o equipo. Después de la integración, lo sigues todo en un solo lugar.",
+    "agroItem1": "Fincas, parcelas y ganado",
+    "agroItem2": "Clima, suelo y sensores",
+    "agroItem3": "Máquinas, drones y robots agrícolas",
+    "agroItem4": "Stock, siembra y cosecha",
+    "robotsTitle": "Central de Robots",
+    "robotsHeading": "Automatizaciones hechas para tu rutina",
+    "robotsText": "Pide una automatización personalizada o conecta un robot o sistema que ya usas.",
+    "robotsItem1": "Tareas repetitivas del día a día",
+    "robotsItem2": "Avisos y recordatorios automáticos",
+    "robotsItem3": "Informes generados solos",
+    "robotsItem4": "Conexión con el sistema que ya tienes"
+  },
   "common": {
     "loading": "Cargando...",
     "error": "Ocurrió un error",
@@ -641,6 +672,7 @@
     "agenda": "Agenda",
     "messages": "Mensajes",
     "agro": "Agro Inteligente",
+    "robots": "Central de Robots",
     "reels": "Reels",
     "saved": "Guardados",
     "socialNetwork": "Red Social",
@@ -4423,7 +4455,7 @@
       "dispositivosConectadosDosSeusPets": "Dispositivos conectados de tus mascotas.",
       "coleirasGpsComedourosCamerasBalancas": "Collares, GPS, comederos, cámaras, básculas, sensores y más.",
       "nenhumDispositivoConectado": "Ningún dispositivo conectado",
-      "quandoVoceVincularDispositivosIot": "Cuando vincules dispositivos a tus mascotas, aparecerán aquí con estado, batería y alertas."
+      "quandoVoceVincularDispositivosIot": "La conexión de dispositivos está en fase de integración. Si ya usas uno, pide integrarlo."
     },
     "clientHealthPage": {
       "nenhumRegistro": "Sin registros.",

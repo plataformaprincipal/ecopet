@@ -1,7 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { IoTDashboard } from "@/components/features/iot/iot-dashboard";
-
+/** O painel de dispositivos do cliente fica em /cliente/iot. */
 export default function IoTPage() {
-  return <IoTDashboard />;
+  redirect("/cliente/iot");
 }
