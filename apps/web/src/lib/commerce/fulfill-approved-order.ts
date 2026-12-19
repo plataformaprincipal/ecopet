@@ -4,6 +4,7 @@ import { OrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { grantEntitlementsForPaidOrder } from "@/lib/ai-commerce/entitlement-service";
 import { grantCatalogPurchase } from "@/lib/commerce-catalog/fulfill";
+import { grantAgentCreditsForPaidOrder } from "@/lib/agent/credit-checkout";
 import { isEccopetSelfFulfilledItem, isDigitalEccopetItemType } from "@/lib/commerce/eccopet-access";
 import { writeAuditLog } from "@/lib/audit-log";
 
@@ -56,6 +57,8 @@ async function fulfillApprovedOrderOnce(orderId: string, paymentId?: string | nu
     created += ai.created;
     const catalog = await grantCatalogPurchase({ orderId, paymentId: paymentRef });
     created += catalog.created;
+    const credits = await grantAgentCreditsForPaidOrder(orderId);
+    created += credits.created;
   } catch (error) {
     fulfillmentError = error instanceof Error ? error.message : "FULFILLMENT_ERROR";
     await writeAuditLog({

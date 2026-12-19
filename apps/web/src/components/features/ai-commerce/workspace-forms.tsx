@@ -3,6 +3,7 @@
 import { useTranslation } from "@/providers/i18n-provider";
 
 import { Button } from "@/components/ui/button";
+import { VoiceMicButton } from "@/components/features/voice/voice-mic-button";
 
 type Props = {
   input: Record<string, unknown>;
@@ -27,12 +28,21 @@ function Field({
     <label className="block text-sm">
       <span className="font-medium">{label}</span>
       {textarea ? (
-        <textarea
-          id={id}
-          className="mt-1 min-h-24 w-full rounded-xl border bg-transparent p-3"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-        />
+        <span className="relative mt-1 block">
+          <textarea
+            id={id}
+            className="min-h-24 w-full rounded-xl border bg-transparent p-3 pr-12"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+          />
+          <span className="absolute bottom-2 right-2">
+            <VoiceMicButton
+              size="sm"
+              module="dr-ecco-voice"
+              onText={(text) => onChange(value.trim() ? `${value.trim()} ${text}` : text)}
+            />
+          </span>
+        </span>
       ) : (
         <input
           id={id}

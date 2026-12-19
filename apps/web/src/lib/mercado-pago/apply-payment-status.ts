@@ -361,6 +361,9 @@ export async function applyInternalPaymentStatus(params: {
     void import("@/lib/commerce-catalog/fulfill").then(({ revokeCatalogPurchase }) =>
       revokeCatalogPurchase(payment.orderId, "REFUNDED")
     );
+    void import("@/lib/agent/credit-checkout").then(({ revokeAgentCreditsForOrder }) =>
+      revokeAgentCreditsForOrder(payment.orderId, "REFUNDED")
+    );
   }
 
   void import("@/lib/loyalty/events").then(({ onOrderStatusForRewards, onOrderRefundedForRewards }) => {
@@ -412,6 +415,9 @@ export async function applyInternalPaymentStatus(params: {
       );
       void import("@/lib/commerce-catalog/fulfill").then(({ revokeCatalogPurchase }) =>
         revokeCatalogPurchase(payment.orderId, "CHARGEBACK")
+      );
+      void import("@/lib/agent/credit-checkout").then(({ revokeAgentCreditsForOrder }) =>
+        revokeAgentCreditsForOrder(payment.orderId, "CHARGEBACK")
       );
     } catch {
       /* ignore */

@@ -13,6 +13,7 @@ import {
   MessageSquare,
   Bell,
   User,
+  Bot,
 } from "lucide-react";
 
 export type ClientExperienceNavItem = {
@@ -34,6 +35,7 @@ export const CLIENT_EXPERIENCE_NAV: ClientExperienceNavItem[] = [
   { href: "/client/marketplace", labelKey: "clientArea.nav.marketplace", icon: ShoppingBag },
   { href: "/client/services", labelKey: "clientArea.nav.services", icon: Scissors },
   { href: "/client/eccopet", labelKey: "clientArea.nav.ai", icon: Sparkles },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot },
   { href: "/client/cart", labelKey: "clientArea.nav.cart", icon: ShoppingCart },
   { href: "/client/explore", labelKey: "clientArea.nav.explore", icon: Compass },
   { href: "/client/notifications", labelKey: "clientArea.nav.notifications", icon: Bell },

@@ -875,3 +875,15 @@ O que mudou no código nesta etapa:
 - **Testes:** finanças 88/88. `test:checkout` (8 falhas) e `test:mercado-pago` (3 falhas) já falhavam antes desta mudança, com as mesmas falhas, e não estão no CI. Ficam como pendência.
 - **Repasse existente em produção:** 1, de R$ 87,50, de agosto/2026, ligado aos pedidos de teste.
 
+
+## 14. EccoPet Agent e voz (etapa 2, 18/12/2026)
+
+- **Agente pessoal** em `/agent` (todo usuário logado, com as permissões do próprio papel) e **corporativo** em `/admin/agent` (só ADMIN), por departamento: Financeiro, Comercial, Contábil, TI e Operações. Botão flutuante em toda a plataforma.
+- **Reuso, sem duplicar**: ferramentas de negócio de `lib/ai/modules` (mesma matriz de papéis), gateway OpenAI `lib/ai/enterprise`, limites `enforceAiLimits`, auditoria `AIAuditLog`, custo em `AIUsage` (entra no orçamento global de IA). Saúde do pet vai para o Dr. Ecco pela ferramenta `open_dr_ecco` (o agente não diagnostica).
+- **Ações sensíveis** (tudo que não é leitura, ferramentas MCP não marcadas como seguras, alerta à equipe) param a tarefa em "Aguardando autorização". Só o clique de quem pediu executa; a decisão é atômica e auditada.
+- **Créditos** (`AgentCreditEntry`): reserva no início, cobra 1 por tarefa + 1 por ferramenta + 2 por documento (configurável), devolve a sobra; falha sem resultado não cobra. Grátis: 20/mês por usuário; Plano EccoPet AI: +100/mês. Admin concede créditos com motivo.
+- **Venda**: pacotes CRD-01..09 e planos SUB-11..16 da tabela aparecem no `/agent`, mas passam pelo gate único — hoje todos estão IN_DEVELOPMENT, então nada é cobrado. Falta o checkout de créditos (Mercado Pago → `grantAgentCredits` kind GRANT_PURCHASE) para a homologação.
+- **MCP**: Admin cadastra servidores https (Streamable HTTP); token só em env `AGENT_MCP_*`; bloqueio de URL interna; começa desligado; ferramentas pedem autorização por padrão.
+- **Voz**: `/api/ai/voice/transcribe` (gpt-4o-mini-transcribe, reserva whisper-1) e `/api/ai/voice/speak` (gpt-4o-mini-tts, reserva tts-1 e voz do navegador). Microfone no chat EccoPet AI, no assistente flutuante, nos formulários do Dr. Ecco e no agente; "Ouvir" nas respostas. Liga/desliga no Admin.
+- **Governança** em `/admin/agent`: liga/desliga por escopo, voz, créditos, passos máximos, teto mensal em US$ por escopo, ferramentas desligadas, departamentos; custos do mês, execuções auditáveis, autorizações pendentes.
+- Migração `20261218230000_eccopet_agent` (6 tabelas, RLS ligado; rollback.sql e verify.sql na pasta) — **ainda não aplicada em produção**.

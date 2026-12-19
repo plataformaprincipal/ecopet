@@ -740,6 +740,8 @@ model User {
   healthCasesAsPro         HealthClinicalCase[]      @relation("HealthCaseProfessional")
   protectionEnrollments    ProtectionEnrollment[]
   entertainmentMemberships EntertainmentMembership[]
+  agentRuns                AgentRun[]
+  agentCreditEntries       AgentCreditEntry[]
 
   @@index([email])
   @@index([username])
@@ -6563,4 +6565,160 @@ model MonetizationTestRun {
   createdAt  DateTime                 @default(now())
 
   @@index([skuId, createdAt])
+}
+
+// ── EccoPet Agent (agente operacional) ─────────────────────────────────────
+
+enum AgentScope {
+  USER
+  CORPORATE
+}
+
+enum AgentRunStatus {
+  RUNNING
+  AWAITING_APPROVAL
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AgentStepKind {
+  TOOL
+  APPROVAL
+  DELIVERABLE
+  ANSWER
+  ERROR
+}
+
+enum AgentStepStatus {
+  RUNNING
+  DONE
+  FAILED
+  AWAITING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+/// Uma tarefa pedida ao EccoPet Agent (texto ou voz), com custo e progresso.
+model AgentRun {
+  id              String         @id @default(cuid())
+  userId          String
+  scope           AgentScope     @default(USER)
+  /// Departamento corporativo (FINANCE, COMMERCIAL, ACCOUNTING, IT, OPERATIONS) — só scope CORPORATE.
+  department      String?
+  title           String
+  goal            String         @db.Text
+  status          AgentRunStatus @default(RUNNING)
+  inputMode       String         @default("text")
+  locale          String         @default("pt-BR")
+  model           String?
+  answer          String?        @db.Text
+  error           String?
+  creditsReserved Int            @default(0)
+  creditsCharged  Int            @default(0)
+  inputTokens     Int            @default(0)
+  outputTokens    Int            @default(0)
+  costUsd         Float          @default(0)
+  metadata        Json?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  finishedAt      DateTime?
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  steps        AgentStep[]
+  deliverables AgentDeliverable[]
+
+  @@index([userId, createdAt])
+  @@index([scope, createdAt])
+  @@index([status])
+}
+
+model AgentStep {
+  id          String          @id @default(cuid())
+  runId       String
+  index       Int
+  kind        AgentStepKind
+  status      AgentStepStatus
+  toolName    String?
+  title       String
+  /// Parâmetros já sanitizados (nunca secrets).
+  input       Json?
+  output      Json?
+  sensitive   Boolean         @default(false)
+  decidedById String?
+  decidedAt   DateTime?
+  latencyMs   Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  run AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, index])
+  @@index([status])
+}
+
+model AgentDeliverable {
+  id        String   @id @default(cuid())
+  runId     String
+  userId    String
+  /// markdown | csv
+  kind      String
+  title     String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  run AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([runId])
+}
+
+/// Razão de créditos do agente (EccoPet Credits): saldo = soma de delta.
+model AgentCreditEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  delta     Int
+  /// GRANT_FREE_MONTHLY | GRANT_PLAN_MONTHLY | GRANT_PURCHASE | GRANT_ADMIN | RESERVE | RELEASE | REVOKE_REFUND
+  kind      String
+  /// Chave de idempotência (ex.: free:2026-12:<userId>, reserve:<runId>).
+  reference String?  @unique
+  runId     String?
+  note      String?
+  actorId   String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([runId])
+}
+
+/// Servidor MCP autorizado pelo Admin. O segredo fica numa variável de ambiente (authEnvVar), nunca no banco.
+model AgentMcpServer {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  url          String
+  authEnvVar   String?
+  enabled      Boolean   @default(false)
+  /// USER | CORPORATE | BOTH
+  scope        String    @default("CORPORATE")
+  departments  Json?
+  /// Ferramentas que o agente pode ver (vazio = todas as listadas).
+  allowedTools Json?
+  /// Ferramentas que rodam sem autorização (o resto sempre pede autorização).
+  safeTools    Json?
+  toolCache    Json?
+  toolCacheAt  DateTime?
+  createdById  String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+/// Configuração de governança do agente (chave "default").
+model AgentSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
 }

@@ -15,6 +15,7 @@ import {
   Star,
   Bell,
   Share2,
+  Bot,
 } from "lucide-react";
 
 export type PartnerExperienceNavItem = {
@@ -42,6 +43,7 @@ export const PARTNER_EXPERIENCE_NAV: PartnerExperienceNavItem[] = [
   { href: "/partner/teleconsulta", labelKey: "partnerArea.nav.appointments", icon: CalendarDays, requiresApproval: true },
   { href: "/partner/avaliacoes", labelKey: "partnerArea.nav.reviews", icon: Star, requiresApproval: true },
   { href: "/partner/eccopet", labelKey: "partnerArea.nav.ai", icon: Sparkles, requiresApproval: false },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot, requiresApproval: false },
   { href: "/partner/profile", labelKey: "partnerArea.nav.profile", icon: Building2, requiresApproval: false },
   { href: "/partner/settings", labelKey: "partnerArea.nav.settings", icon: Settings, requiresApproval: false },
   { href: "/partner/dashboard", labelKey: "partnerArea.nav.dashboard", icon: BarChart3, requiresApproval: true },

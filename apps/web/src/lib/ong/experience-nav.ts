@@ -20,6 +20,7 @@ import {
   Plug,
   Users,
   BarChart3,
+  Bot,
 } from "lucide-react";
 
 export type NgoExperienceNavItem = {
@@ -49,6 +50,7 @@ export const NGO_EXPERIENCE_NAV: NgoExperienceNavItem[] = [
   { href: "/ngo/messages", labelKey: "ngoArea.nav.messages", icon: MessageSquare, requiresApproval: false },
   { href: "/ngo/notifications", labelKey: "ngoArea.nav.notifications", icon: Bell, requiresApproval: false },
   { href: "/ngo/eccopet", labelKey: "ngoArea.nav.ai", icon: Sparkles, requiresApproval: false },
+  { href: "/agent", labelKey: "nav.agent", icon: Bot, requiresApproval: false },
   { href: "/ngo/profile", labelKey: "ngoArea.nav.profile", icon: Building2, requiresApproval: false },
   { href: "/ngo/configuracoes", labelKey: "ngoArea.nav.configuracoes", icon: Settings, requiresApproval: false },
 ];

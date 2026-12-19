@@ -100,6 +100,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin/filas", label: "Filas", icon: Database, group: "Integração & Automação" },
   { href: "/admin/logs-integracao", label: "Logs integração", icon: FileText, group: "Integração & Automação" },
   { href: "/admin/data-center", label: "Data Center", icon: Database, group: "Tecnologia" },
+  { href: "/admin/agent", label: "EccoPet Agent", icon: Bot, group: "IA & Automação" },
   { href: "/admin/ia", label: "IA Center", icon: Bot, group: "System" },
   { href: "/admin/ia-center", label: "IA Center (legado)", icon: Bot, group: "IA & Automação" },
   { href: "/admin/ai", label: "Plataforma AI", icon: Sparkles, group: "IA & Automação" },

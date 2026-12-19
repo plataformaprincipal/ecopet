@@ -362,7 +362,8 @@ function offerDraft(o: CommercialOffer): Draft {
         deliverables: ["SUBSCRIPTION_ACCESS"],
       };
     case "CRD":
-      return { executor: "INTERNAL_NATIVE", lifecycle: "IN_DEVELOPMENT", integrations: PAY, deliverables: ["SUBSCRIPTION_ACCESS"] };
+      // Executor: lib/agent/credit-checkout.ts (pedido AI_CREDIT → créditos do EccoPet Agent)
+      return { executor: "INTERNAL_NATIVE", lifecycle: "READY_FOR_TEST", integrations: PAY, deliverables: ["SUBSCRIPTION_ACCESS"], executorRef: "agent-credits" };
     case "DRE": {
       const live = liveAiExecutor(o);
       return {

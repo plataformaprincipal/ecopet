@@ -659,7 +659,8 @@
     "logs": "Logs",
     "support": "Support",
     "reports": "Reports",
-    "rewards": "EccoPontos"
+    "rewards": "EccoPontos",
+    "agent": "EccoPet Agent"
   },
   "errors": {
     "unauthorized": "Session expired or not signed in.",
@@ -7606,6 +7607,237 @@
     },
     "export": {
       "as": "Export {format}"
+    }
+  },
+  "agent": {
+    "title": "EccoPet Agent",
+    "subtitle": "Your agent that gets things done on EccoPet, by text or voice",
+    "corporateTitle": "Corporate EccoPet Agent",
+    "corporateSubtitle": "Operational ERP agent: Finance, Sales, Accounting, IT and Operations",
+    "fab": "Open EccoPet Agent",
+    "newTask": "New task",
+    "history": "History",
+    "historyEmpty": "Your tasks will show up here.",
+    "loadError": "Could not load the agent. Please try again.",
+    "empty": "Ask for a task: check orders and schedule, build a checklist, open a ticket, generate a document. Actions that change something ask for your approval first.",
+    "emptyCorporate": "Pick a department and ask for a task. The agent reads real platform data and generates downloadable reports.",
+    "safetyNote": "Respects your account permissions and asks for approval on sensitive actions.",
+    "placeholder": "What do you want the agent to do?",
+    "placeholderCorporate": "E.g.: build this month's financial summary as CSV",
+    "send": "Send task",
+    "working": "The agent is working…",
+    "cancel": "Cancel task",
+    "deliverables": "Deliverables",
+    "download": "Download",
+    "departments": "Departments",
+    "voiceReply": "Reply with audio",
+    "voiceInput": "Voice request",
+    "status": {
+      "RUNNING": "Running",
+      "AWAITING_APPROVAL": "Awaiting approval",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled"
+    },
+    "stepStatus": {
+      "RUNNING": "Running",
+      "DONE": "Done",
+      "FAILED": "Failed",
+      "AWAITING_APPROVAL": "Needs approval",
+      "APPROVED": "Approved and executed",
+      "REJECTED": "Rejected"
+    },
+    "step": {
+      "tool": "Tool: {name}",
+      "TOOL": "Tool",
+      "APPROVAL": "Approval",
+      "DELIVERABLE": "Deliverable",
+      "ANSWER": "Answer",
+      "ERROR": "Error"
+    },
+    "approval": {
+      "title": "Sensitive action: approve to continue",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "credits": {
+      "title": "Agent credits",
+      "balance": "{n} credits",
+      "charged": "{n} credits used",
+      "monthly": "You get {free} credits per month; the EccoPet AI Plan adds {plan}.",
+      "planLink": "See plan",
+      "packs": "Credit packs",
+      "plans": "AI subscriptions",
+      "buy": "Buy",
+      "soon": "Coming soon",
+      "notSellable": "This offer is still being certified and can't be bought yet.",
+      "paying": "Payment for {n} credits",
+      "paid": "Payment sent. Credits are added as soon as Mercado Pago confirms.",
+      "checkoutDisabled": "Checkout is turned off right now.",
+      "checkoutPending": "Purchasing this offer isn't available yet.",
+      "howItWorks": "Each task uses {run} credit + {tool} per tool and {doc} per document (max {max}). Unused credits return to your balance; a failure with no result is free."
+    },
+    "error": {
+      "generic": "Couldn't finish right now. Please try again.",
+      "INSUFFICIENT_CREDITS": "You're out of credits. They renew every month.",
+      "AGENT_DISABLED": "EccoPet Agent is turned off by the administration.",
+      "AGENT_BUDGET_EXCEEDED": "The agent's monthly limit was reached. Try again later.",
+      "FORBIDDEN": "Your account doesn't have permission for this.",
+      "DEPARTMENT_DISABLED": "This department is turned off.",
+      "RATE_LIMIT": "Too many requests. Please wait a moment.",
+      "AI_NOT_CONFIGURED": "AI isn't available in this environment.",
+      "TIMEOUT": "The task took too long and was stopped. Unused credits were returned."
+    },
+    "dept": {
+      "FINANCE": "Finance",
+      "COMMERCIAL": "Sales",
+      "ACCOUNTING": "Accounting",
+      "IT": "IT",
+      "OPERATIONS": "Operations"
+    },
+    "creditKind": {
+      "GRANT_FREE_MONTHLY": "Monthly free",
+      "GRANT_PLAN_MONTHLY": "Plan bonus",
+      "GRANT_PURCHASE": "Purchases",
+      "GRANT_ADMIN": "Granted by Admin",
+      "RESERVE": "Reserved",
+      "RELEASE": "Returned",
+      "REVOKE_REFUND": "Refunded"
+    },
+    "suggest": {
+      "user": {
+        "1": "Summarize my orders and appointments this week",
+        "2": "Build a vaccine checklist for my pet as a document",
+        "3": "Find grooming services near me",
+        "4": "Open a support ticket about my last order"
+      },
+      "FINANCE": {
+        "1": "Financial summary for the last 30 days",
+        "2": "Which partner payouts are pending?",
+        "3": "Generate a CSV with this month's revenue, fees and refunds"
+      },
+      "COMMERCIAL": {
+        "1": "Which partners are awaiting approval?",
+        "2": "Ranking of top-selling partners this month",
+        "3": "How many offers are cleared for sale?"
+      },
+      "ACCOUNTING": {
+        "1": "Management close for the current month",
+        "2": "Compare this month's close with last month",
+        "3": "Generate a report for the accountant as a document"
+      },
+      "IT": {
+        "1": "How is the platform's health right now?",
+        "2": "Which integrations still need setup?",
+        "3": "How much have we spent on AI this month?"
+      },
+      "OPERATIONS": {
+        "1": "What's the state of the order and ticket queue?",
+        "2": "Are there stuck payments? Alert the team if so",
+        "3": "Build today's operations plan"
+      }
+    },
+    "admin": {
+      "title": "EccoPet Agent",
+      "description": "Corporate agent by department and full governance: permissions, credits, costs, MCP integrations and audit.",
+      "tab": {
+        "agent": "Agent",
+        "governance": "Governance",
+        "costs": "Costs",
+        "runs": "Runs",
+        "mcp": "MCP integrations",
+        "credits": "Credits"
+      },
+      "saved": "Saved.",
+      "field": {
+        "enabled": "Agent on",
+        "userAgentEnabled": "Users' agent (/agent)",
+        "corporateAgentEnabled": "Corporate agent (/admin/agent)",
+        "voiceEnabled": "Voice in AI modules",
+        "freeMonthlyCredits": "Free credits per month (per user)",
+        "planMonthlyCredits": "Extra credits per month (EccoPet AI Plan)",
+        "creditsPerRun": "Credits per task",
+        "creditsPerTool": "Credits per tool",
+        "creditsPerDeliverable": "Credits per document",
+        "maxStepsPerRun": "Max steps per task",
+        "monthlyUserBudgetUsd": "Users' monthly AI cap (US$)",
+        "monthlyCorporateBudgetUsd": "Corporate monthly AI cap (US$)"
+      },
+      "tools": "Tools",
+      "toolsHint": "Turn off what the agent shouldn't use. Sensitive tools always ask for the user's approval.",
+      "toolsGroup": {
+        "user": "Users' agent",
+        "corporate": "Corporate agent"
+      },
+      "sensitive": "needs approval",
+      "cost": {
+        "user": "AI cost this month (users)",
+        "corporate": "AI cost this month (corporate)",
+        "voice": "Voice cost this month",
+        "pending": "Pending approvals",
+        "budget": "Cap: {n}",
+        "requests": "{n} requests",
+        "byDepartment": "By department",
+        "byStatus": "By status",
+        "credits": "Credits this month"
+      },
+      "scope": {
+        "ALL": "All",
+        "USER": "Users",
+        "CORPORATE": "Corporate",
+        "BOTH": "Both"
+      },
+      "col": {
+        "when": "When",
+        "user": "User",
+        "task": "Task",
+        "tools": "Tools",
+        "status": "Status",
+        "cost": "Cost"
+      },
+      "mcp": {
+        "hint": "MCP servers (Streamable HTTP, https) available to the agent. The token lives in an AGENT_MCP_* environment variable on Vercel, never in the database. Every server starts off and every tool asks for approval unless you mark it safe.",
+        "slug": "Identifier",
+        "name": "Name",
+        "url": "Server URL",
+        "authEnvVar": "Token variable (optional)",
+        "scope": "Who uses it",
+        "add": "Add server",
+        "enabled": "On",
+        "test": "Test connection",
+        "testOk": "Connected: {n} tools found.",
+        "remove": "Remove",
+        "missingEnv": "(variable not set)",
+        "noApproval": "No approval",
+        "noTools": "Test the connection to list the tools."
+      },
+      "credits": {
+        "hint": "Grant courtesy or adjustment credits. It's logged with your name and the reason.",
+        "email": "User e-mail",
+        "amount": "Credits",
+        "note": "Reason",
+        "grant": "Grant credits",
+        "done": "Credits granted. Current balance: {n}."
+      }
+    }
+  },
+  "voice": {
+    "mic": {
+      "start": "Speak",
+      "stop": "Stop recording",
+      "recording": "Recording… tap to stop",
+      "transcribing": "Transcribing…"
+    },
+    "speak": {
+      "play": "Listen",
+      "stop": "Stop audio"
+    },
+    "error": {
+      "denied": "Allow microphone access in your browser.",
+      "unsupported": "Your browser can't record audio.",
+      "failed": "Couldn't transcribe. Please try again.",
+      "disabled": "Voice is turned off by the administration.",
+      "empty": "I didn't hear anything. Speak a bit closer."
     }
   }
 }
