@@ -87,3 +87,12 @@ test("mês de referência no fuso de São Paulo", () => {
   assert.equal(monthKeySaoPaulo(new Date("2027-01-01T02:00:00Z")), "2026-12");
   assert.equal(monthKeySaoPaulo(new Date("2027-01-01T04:00:00Z")), "2027-01");
 });
+
+test("pacotes de créditos da tabela comercial entregam a quantidade anunciada", async () => {
+  const { creditsForOffer } = await import("./credit-packs");
+  assert.equal(creditsForOffer("CRD-01"), 10);
+  assert.equal(creditsForOffer("CRD-07"), 1000);
+  assert.equal(creditsForOffer("CRD-09"), 5000);
+  assert.equal(creditsForOffer("SUB-12"), null, "assinatura não é pacote de créditos");
+  assert.equal(creditsForOffer("XYZ"), null);
+});

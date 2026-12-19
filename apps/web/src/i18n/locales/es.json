@@ -7671,6 +7671,9 @@
       "buy": "Comprar",
       "soon": "Próximamente",
       "notSellable": "Esta oferta aún está en homologación y no se puede comprar.",
+      "paying": "Pago de {n} créditos",
+      "paid": "Pago enviado. Los créditos se suman en cuanto Mercado Pago confirme.",
+      "checkoutDisabled": "El checkout está desactivado en este momento.",
       "checkoutPending": "La compra de esta oferta aún no está disponible.",
       "howItWorks": "Cada tarea usa {run} crédito + {tool} por herramienta y {doc} por documento (máx. {max}). Lo que sobra vuelve al saldo; un fallo sin resultado no cobra."
     },
@@ -7698,7 +7701,8 @@
       "GRANT_PURCHASE": "Compras",
       "GRANT_ADMIN": "Otorgados por Admin",
       "RESERVE": "Reservados",
-      "RELEASE": "Devueltos"
+      "RELEASE": "Devueltos",
+      "REVOKE_REFUND": "Reembolsados"
     },
     "suggest": {
       "user": {

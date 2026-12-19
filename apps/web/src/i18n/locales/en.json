@@ -7671,6 +7671,9 @@
       "buy": "Buy",
       "soon": "Coming soon",
       "notSellable": "This offer is still being certified and can't be bought yet.",
+      "paying": "Payment for {n} credits",
+      "paid": "Payment sent. Credits are added as soon as Mercado Pago confirms.",
+      "checkoutDisabled": "Checkout is turned off right now.",
       "checkoutPending": "Purchasing this offer isn't available yet.",
       "howItWorks": "Each task uses {run} credit + {tool} per tool and {doc} per document (max {max}). Unused credits return to your balance; a failure with no result is free."
     },
@@ -7698,7 +7701,8 @@
       "GRANT_PURCHASE": "Purchases",
       "GRANT_ADMIN": "Granted by Admin",
       "RESERVE": "Reserved",
-      "RELEASE": "Returned"
+      "RELEASE": "Returned",
+      "REVOKE_REFUND": "Refunded"
     },
     "suggest": {
       "user": {

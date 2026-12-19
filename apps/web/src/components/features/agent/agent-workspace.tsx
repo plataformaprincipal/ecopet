@@ -26,6 +26,8 @@ import { Button } from "@/components/ui/button";
 import { VoiceMicButton } from "@/components/features/voice/voice-mic-button";
 import { SpeakButton } from "@/components/features/voice/speak-button";
 import { renderRich } from "@/components/features/eccopet-ai/ai-message-bubble";
+import { MercadoPagoCheckout } from "@/components/features/marketplace/mercado-pago-checkout";
+import { useFoundationSession } from "@/hooks/use-foundation-session";
 import type { AgentOffer, AgentOverview, AgentRunView, AgentStepView } from "./types";
 
 const ACTIVE = new Set(["RUNNING", "AWAITING_APPROVAL"]);
@@ -237,7 +239,7 @@ export function AgentWorkspace({ scope, embedded }: { scope: "USER" | "CORPORATE
             </ul>
           )}
         </div>
-        {scope === "USER" && overview ? <AgentCreditsPanel overview={overview} tk={tk} /> : null}
+        {scope === "USER" && overview ? <AgentCreditsPanel overview={overview} tk={tk} onPaid={() => void loadOverview()} /> : null}
       </aside>
 
       {/* Área principal */}
@@ -517,20 +519,48 @@ function StepRow({
   );
 }
 
-function AgentCreditsPanel({ overview, tk }: { overview: AgentOverview; tk: (k: string, p?: Record<string, string>) => string }) {
+function AgentCreditsPanel({
+  overview,
+  tk,
+  onPaid,
+}: {
+  overview: AgentOverview;
+  tk: (k: string, p?: Record<string, string>) => string;
+  onPaid: () => void;
+}) {
+  const { user } = useFoundationSession();
   const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [pay, setPay] = useState<{ orderId: string; total: number; credits: number } | null>(null);
   const credits = overview.offers.filter((o) => o.family === "CRD");
   const plans = overview.offers.filter((o) => o.family !== "CRD");
 
   async function buy(o: AgentOffer) {
     setMessage(null);
+    if (o.family !== "CRD") {
+      window.location.href = "/eccopet/plano";
+      return;
+    }
+    setBusy(o.sku);
     const res = await fetch("/api/agent/credits/purchase", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
       body: JSON.stringify({ sku: o.sku }),
     });
-    const json = (await res.json().catch(() => null)) as { error?: { code?: string } } | null;
-    setMessage(tk(json?.error?.code === "NOT_SELLABLE" ? "agent.credits.notSellable" : "agent.credits.checkoutPending"));
+    const json = (await res.json().catch(() => null)) as {
+      success?: boolean;
+      data?: { orderId: string; total: number; credits: number };
+      error?: { code?: string };
+    } | null;
+    setBusy(null);
+    if (json?.success && json.data) {
+      setPay(json.data);
+      return;
+    }
+    const code = json?.error?.code;
+    setMessage(
+      tk(code === "NOT_SELLABLE" ? "agent.credits.notSellable" : code === "CHECKOUT_DISABLED" ? "agent.credits.checkoutDisabled" : "agent.credits.checkoutPending")
+    );
   }
 
   const Row = ({ o }: { o: AgentOffer }) => (
@@ -540,7 +570,8 @@ function AgentCreditsPanel({ overview, tk }: { overview: AgentOverview; tk: (k: 
         <span className="block text-xs text-[var(--ep-fg-muted)]">{o.priceLabel}</span>
       </span>
       {o.sellable ? (
-        <Button size="sm" variant="outline" onClick={() => void buy(o)}>
+        <Button size="sm" variant="outline" disabled={busy === o.sku} onClick={() => void buy(o)}>
+          {busy === o.sku ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
           {tk("agent.credits.buy")}
         </Button>
       ) : (
@@ -568,6 +599,23 @@ function AgentCreditsPanel({ overview, tk }: { overview: AgentOverview; tk: (k: 
         <summary className="cursor-pointer text-xs font-medium text-ecopet-green">{tk("agent.credits.plans")}</summary>
         <ul className="divide-y divide-[var(--ep-border)]">{plans.map((o) => <Row key={o.sku} o={o} />)}</ul>
       </details>
+      {pay ? (
+        <div className="space-y-2 rounded-xl border border-ecopet-green/30 p-2">
+          <p className="text-xs font-medium">{tk("agent.credits.paying", { n: String(pay.credits) })}</p>
+          <MercadoPagoCheckout
+            orderId={pay.orderId}
+            amount={pay.total}
+            payerEmail={user?.email ?? ""}
+            onPaid={() => {
+              setPay(null);
+              setMessage(tk("agent.credits.paid"));
+              // Os créditos entram quando o pagamento é confirmado (webhook).
+              setTimeout(onPaid, 3000);
+            }}
+            onCancel={() => setPay(null)}
+          />
+        </div>
+      ) : null}
       {message ? <p className="text-xs text-[var(--ep-fg-muted)]" role="status">{message}</p> : null}
     </div>
   );

@@ -6678,7 +6678,7 @@ model AgentCreditEntry {
   id        String   @id @default(cuid())
   userId    String
   delta     Int
-  /// GRANT_FREE_MONTHLY | GRANT_PLAN_MONTHLY | GRANT_PURCHASE | GRANT_ADMIN | RESERVE | RELEASE
+  /// GRANT_FREE_MONTHLY | GRANT_PLAN_MONTHLY | GRANT_PURCHASE | GRANT_ADMIN | RESERVE | RELEASE | REVOKE_REFUND
   kind      String
   /// Chave de idempotência (ex.: free:2026-12:<userId>, reserve:<runId>).
   reference String?  @unique

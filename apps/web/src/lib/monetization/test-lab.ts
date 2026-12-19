@@ -167,6 +167,9 @@ function executorChecks(state: SkuState): LabCheck[] {
   if (state.sku.startsWith("MKT-") || state.sku === "MKP-01" || state.sku === "MKP-02") {
     return [check("executor", "MARKETPLACE_ORDER_FLOW", true, "fluxo de pedido do marketplace (carrinho → checkout MP → pedido do vendedor)")];
   }
+  if (state.family === "CRD") {
+    return [check("executor", "AGENT_CREDIT_LEDGER", true, "pedido AI_CREDIT → checkout Mercado Pago → créditos no razão do EccoPet Agent (reserva, débito, devolução e estorno)")];
+  }
   if (state.executor === "SUBSCRIPTION_ENTITLEMENT") {
     return [check("executor", "ENTITLEMENT_GRANT", "blocked", "Assinatura concedida (CatalogSubscription), mas os benefícios do plano não estão mapeados a funcionalidades.")];
   }
@@ -181,7 +184,12 @@ const REAL_PAYLOAD = {
   data: ["Vacina V10 aplicada em 2026-03-10", "Peso 12 kg", "Sem queixas atuais"],
 };
 
-async function realExecution(state: SkuState): Promise<LabCheck> {
+async function realExecution(state: SkuState, actorId: string): Promise<LabCheck> {
+  if (state.family === "CRD") {
+    const { selfTestAgentCreditLedger } = await import("@/lib/agent/credit-checkout");
+    const r = await selfTestAgentCreditLedger(actorId, state.sku);
+    return check("execution", "REAL_EXECUTION", r.ok, r.detail);
+  }
   const mod = state.sku.startsWith("AI-") ? pfoAiModule(state.sku) : undefined;
   if (!mod || mod.professionalAct || !mod.capabilityId.startsWith("pfo.")) {
     return check("execution", "REAL_EXECUTION", "blocked", "Execução real automatizada ainda não disponível para este executor.");
@@ -243,7 +251,7 @@ export async function runTestLab(params: { sku: string; actorId: string; real: b
   if (params.real) {
     checks.push(
       internalOk
-        ? await realExecution(state)
+        ? await realExecution(state, params.actorId)
         : check("execution", "REAL_EXECUTION", "blocked", "Não executado: há verificações internas pendentes.")
     );
   }
