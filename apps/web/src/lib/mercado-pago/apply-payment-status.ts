@@ -17,6 +17,7 @@ import {
 } from "@/lib/payments/simulated-payments";
 import { postLedgerForApprovedPayment } from "@/lib/finance/ledger";
 import { getFinancialFlags } from "@/lib/finance/flags";
+import { MANUAL_PIX_PROVIDER } from "@/lib/payments/manual-pix-config";
 
 type PaymentMeta = {
   stockReleased?: boolean;
@@ -63,7 +64,11 @@ export async function applyInternalPaymentStatus(params: {
   statusDetail?: string | null;
   providerOrderId?: string | null;
   providerPaymentId?: string | null;
-  source: "api" | "webhook" | "poll";
+  /**
+   * admin_manual: confirmação manual do Admin, aceita só para Payment com
+   * provider "pix_manual" (Pix direto na conta da EccoPet).
+   */
+  source: "api" | "webhook" | "poll" | "admin_manual";
   /** External event id for audit (webhook/provider) — never a secret */
   eventId?: string | null;
   /** Valor informado pelo gateway (comparado ao Payment.amount) */
@@ -90,6 +95,7 @@ export async function applyInternalPaymentStatus(params: {
 
   if (
     isTerminalApproved(params.internalStatus) &&
+    params.source !== "admin_manual" &&
     !isAuthorizedPaidSource(params.source)
   ) {
     await writeAuditLog({
@@ -120,6 +126,18 @@ export async function applyInternalPaymentStatus(params: {
     },
   });
   if (!payment) return { changed: false };
+
+  if (params.source === "admin_manual" && payment.provider !== MANUAL_PIX_PROVIDER) {
+    await writeAuditLog({
+      action: "UPDATE",
+      module: "payments",
+      resource: "Payment",
+      resourceId: payment.id,
+      observation: "Confirmação manual rejeitada: só vale para Pix direto",
+      entityAfter: { provider: payment.provider },
+    }).catch(() => undefined);
+    return { changed: false };
+  }
 
   const testMeta = (payment.metadata as Record<string, unknown> | null) ?? {};
   if (testMeta.checkoutTest === true) {
@@ -261,7 +279,7 @@ export async function applyInternalPaymentStatus(params: {
       data: {
         paymentId: payment.id,
         orderId: payment.orderId,
-        provider: "mercado_pago",
+        provider: payment.provider || "mercado_pago",
         eventType: `status:${params.source}`,
         status: params.internalStatus,
         message: [
@@ -284,7 +302,10 @@ export async function applyInternalPaymentStatus(params: {
         data: {
           orderId: payment.orderId,
           status: OrderStatus.PAID,
-          note: `Pagamento aprovado via Mercado Pago (${params.source})`,
+          note:
+            payment.provider === MANUAL_PIX_PROVIDER
+              ? "Pix direto confirmado pelo Admin"
+              : `Pagamento aprovado via Mercado Pago (${params.source})`,
         },
       });
     }
