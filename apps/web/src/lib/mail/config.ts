@@ -1,4 +1,5 @@
 import { BRAND } from "@/lib/constants";
+import { resolveSiteUrl } from "@/lib/seo/site-url";
 
 export type MailProviderPreset =
   | "gmail"
@@ -91,7 +92,20 @@ export function resolveFromAddress(): { from: string; fromName: string; fromEmai
 }
 
 export function getAppUrl(): string {
-  return (env("APP_URL") || env("NEXTAUTH_URL") || "http://localhost:3000").replace(/\/$/, "");
+  const configured = (env("APP_URL") || env("NEXTAUTH_URL") || "http://localhost:3000").replace(/\/$/, "");
+  // Em produção os links dos e-mails vão sempre para o domínio oficial, nunca para *.vercel.app.
+  if (process.env.VERCEL_ENV === "production" && /\.vercel\.app$/i.test(safeHost(configured))) {
+    return resolveSiteUrl();
+  }
+  return configured;
+}
+
+function safeHost(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
 }
 
 export function missingSmtpEnvVars(): string[] {
