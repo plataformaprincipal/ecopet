@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { withTranslations } from "@/lib/testing/translated-source";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 
 function readSrc(rel: string) {
-  return readFileSync(path.resolve(process.cwd(), rel), "utf8");
+  return withTranslations(readFileSync(path.resolve(process.cwd(), rel), "utf8"));
 }
 
 describe("ciclo operacional comercial", () => {
@@ -58,7 +59,7 @@ describe("ciclo operacional comercial", () => {
     assert.equal(entitlement.includes('i.itemType === "DIGITAL_AI" && i.sku && i.petId'), false);
     assert.ok(entitlement.includes("resolveOwnedPetId"));
     const hub = readSrc("src/components/features/marketplace/client-orders-hub.tsx");
-    assert.ok(hub.includes("Você ainda não possui pedidos."));
+    assert.ok(hub.includes("Você ainda não tem pedidos."));
     assert.ok(hub.includes("Conhecer EccoPet AI"));
     assert.equal(hub.includes("aguardando o parceiro"), false);
     const access = readSrc("src/lib/commerce/eccopet-access.ts");

@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { localApi } from "@/lib/local-api.client";
 import type { CreatePetPayload, PetDetail, PetSummary } from "./types";
 
 export function petsApi(token: string) {
@@ -31,5 +32,5 @@ export function petsApi(token: string) {
 }
 
 export function getPublicPet(slug: string) {
-  return api<Record<string, unknown>>(`/api/public/pets/${slug}`);
+  return localApi<{ data: { pet: Record<string, unknown> } }>(`/api/public/pets/${encodeURIComponent(slug)}`).then((r) => r.data.pet);
 }

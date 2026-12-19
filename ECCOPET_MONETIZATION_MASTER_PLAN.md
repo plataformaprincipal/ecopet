@@ -916,3 +916,9 @@ Código em `apps/web/src/lib/offers/`. Migração `20261219040000_offer_engine` 
 - **SKUs antigos** em desenvolvimento com oferta equivalente na tabela passam a `DISCONTINUED`, para não vender a mesma coisa duas vezes.
 - **Corrigido**: o PDF das ferramentas de IA sobrepunha todas as linhas e a planilha XLSX não abria (DEFLATE com cabeçalho zlib); a geração de imagem usava `dall-e-3`, desligado em 12/05/2026.
 - **Prazo externo**: a OpenAI desliga `gpt-4o-mini` e `gpt-4o` em 14/01/2027 (developers.openai.com/api/docs/deprecations). É o modelo padrão e o de reserva do código: definir `OPENAI_MODEL` e `OPENAI_FALLBACK_MODEL` antes disso.
+
+## 18. Validação final de lançamento (19/12/2026)
+
+- O servidor Express (projeto `ecopetgithub` na Vercel) foi apagado pelo dono. Pet perdido, página do QR Code, `/api/users/me`, `/pedidos`, `/agenda` e `/pets/[id]` passaram para o Next. Continuam sem servidor: `/iot`, `/robos`, `/agro/*`, centros do `/gestor` e tradução dinâmica.
+- `/api/cron/payment-sync` (a cada 5 min) consulta no Mercado Pago os pagamentos em aberto: o webhook nunca processou um evento com sucesso em produção.
+- Pendente: cadastrar o webhook na aplicação atual do Mercado Pago e conferir `MERCADO_PAGO_WEBHOOK_SECRET`.

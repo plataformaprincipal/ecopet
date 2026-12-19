@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuthSession } from "@/hooks/use-auth-session";
-import { api } from "@/lib/api";
+import { localApi } from "@/lib/local-api.client";
 import { useAppStore } from "@/store/app-store";
 
 export interface CurrentUser {
@@ -61,8 +61,8 @@ export function useCurrentUser() {
     }
 
     setLoading(true);
-    api<CurrentUser>("/api/users/me", token ? { token } : undefined)
-      .then(setUser)
+    localApi<{ data: { user: CurrentUser } }>("/api/users/me")
+      .then((res) => setUser(res.data.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, [token, hydrated, sessionStatus]);

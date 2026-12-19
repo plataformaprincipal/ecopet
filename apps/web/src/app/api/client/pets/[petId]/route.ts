@@ -45,6 +45,7 @@ export async function PUT(request: Request, context: RouteContext) {
   }
 
   const data = parsed.data;
+  const before = await prisma.pet.findUnique({ where: { id: petId }, select: { weight: true } });
   const pet = await prisma.pet.update({
     where: { id: petId },
     data: {
@@ -63,6 +64,8 @@ export async function PUT(request: Request, context: RouteContext) {
       ...(data.neutered !== undefined ? { neutered: data.neutered } : {}),
       ...(data.notes !== undefined ? { notes: data.notes } : {}),
       ...(data.photo !== undefined ? { photo: data.photo } : {}),
+      // Cada peso novo entra no histórico usado pelos gráficos e pelo Dr. Ecco.
+      ...(data.weight && data.weight !== before?.weight ? { weightRecords: { create: { weight: data.weight } } } : {}),
     },
     select: petListSelect,
   });

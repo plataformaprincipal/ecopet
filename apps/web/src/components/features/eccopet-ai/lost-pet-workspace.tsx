@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Check, MapPin, PawPrint, Share2, ShieldAlert } from "lucide-react";
 import { useTranslation } from "@/providers/i18n-provider";
 import { requestBrowserGeo, readStoredAiGeo } from "@/lib/ai/client-geo";
-import { petsApi } from "@/lib/pets/api";
+import { localApi } from "@/lib/local-api.client";
 import { cn } from "@/lib/utils";
 import type { PetAIContext } from "@/lib/ai/pet-context";
 
@@ -22,7 +22,6 @@ type Props = {
   petContext?: PetAIContext | null;
   activePetId?: string | null;
   onPetChange?: (id: string) => void;
-  token?: string | null;
   isGuest: boolean;
   onLoginRequired?: () => void;
   onAskAi: (prompt: string) => void;
@@ -33,7 +32,6 @@ export function LostPetWorkspace({
   petContext,
   activePetId,
   onPetChange,
-  token,
   isGuest,
   onLoginRequired,
   onAskAi,
@@ -85,30 +83,30 @@ export function LostPetWorkspace({
       onLoginRequired?.();
       return;
     }
-    if (!token || !pet) {
+    if (!pet) {
       setStatusMsg(t("ecopetAi.workspace.lost.needPet"));
       return;
     }
     setBusy(true);
     try {
-      await petsApi(token).markLost(pet.id, {
-        lostCity: city.trim() || t("ecopetAi.workspace.lost.approxArea"),
-        lostContact: contact.trim() || "-",
+      await localApi(`/api/client/pets/${pet.id}/lost`, {
+        method: "POST",
+        body: JSON.stringify({ city: city.trim(), contact: contact.trim() }),
       });
       setStep("active");
       setStatusMsg(t("ecopetAi.workspace.lost.markedLost"));
-    } catch {
-      setStatusMsg(t("ecopetAi.errors.generic"));
+    } catch (e) {
+      setStatusMsg(e instanceof Error && e.message ? e.message : t("ecopetAi.errors.generic"));
     } finally {
       setBusy(false);
     }
   }
 
   async function markFound() {
-    if (!token || !pet) return;
+    if (!pet) return;
     setBusy(true);
     try {
-      await petsApi(token).markFound(pet.id);
+      await localApi(`/api/client/pets/${pet.id}/lost`, { method: "DELETE" });
       setStep("found");
       setConfirmFound(false);
       setStatusMsg(t("ecopetAi.workspace.lost.markedFound"));

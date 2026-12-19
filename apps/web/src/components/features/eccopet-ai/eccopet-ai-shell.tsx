@@ -132,7 +132,7 @@ type ChatApiJson = {
 export function EccoPetAIShell() {
   const { isAuthenticated } = useAuthGate();
   const { data: session } = useAuthSession();
-  const { user, token } = useCurrentUser();
+  const { user } = useCurrentUser();
   const { t, locale } = useTranslation();
   const { status: runtimeStatus, loading: runtimeLoading } = useAiRuntimeStatus();
   const searchParams = useSearchParams();
@@ -1175,7 +1175,6 @@ export function EccoPetAIShell() {
               pets={(user?.pets ?? []).map((p) => ({ id: p.id, name: p.name, species: p.species }))}
               activePetId={activePetId}
               onPetChange={setActivePetId}
-              token={token}
               onAttachAttempt={handleAttach}
               onConfirmAction={
                 aiUnavailable || !isAuthenticated

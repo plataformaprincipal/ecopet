@@ -22,6 +22,9 @@ export const petListSelect = {
   microchip: true,
   notes: true,
   photo: true,
+  isLost: true,
+  lostCity: true,
+  qrCodeSlug: true,
   createdAt: true,
   updatedAt: true,
 } as const;

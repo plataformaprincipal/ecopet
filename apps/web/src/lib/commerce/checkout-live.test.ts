@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { withTranslations } from "@/lib/testing/translated-source";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import path from "node:path";
@@ -8,7 +9,7 @@ import { getMercadoPagoPublicConfig, getMercadoPagoSanitizedStatus, isMercadoPag
 import { requiresExternalSellerGate } from "@/lib/seller/platform";
 
 function readSrc(rel: string) {
-  return readFileSync(path.resolve(process.cwd(), rel), "utf8");
+  return withTranslations(readFileSync(path.resolve(process.cwd(), rel), "utf8"));
 }
 
 const validAddress = {
@@ -54,8 +55,7 @@ describe("checkout LIVE UI — sem pagamento na entrega", () => {
     assert.ok(panel.includes("Limpar carrinho"));
     assert.ok(panel.includes("Editar carrinho"));
     assert.ok(panel.includes("Item removido."));
-    assert.ok(panel.includes("CARTÃO"));
-    assert.ok(panel.includes("Cartão"));
+    assert.ok(panel.includes('value: "CARD"'));
     assert.ok(panel.includes("Pix"));
     assert.ok(panel.includes("CheckoutPolicies"));
     const policies = readSrc("src/components/features/marketplace/checkout-policies.tsx");
