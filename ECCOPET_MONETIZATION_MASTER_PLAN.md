@@ -901,3 +901,18 @@ O que mudou no código nesta etapa:
 - **Corrigido:** poderes de administrador fora do `/admin` (ler conversas, chamados e casos de pós-venda de terceiros, mensagens internas, apagar posts e mensagens alheias) exigiam só o papel ADMIN. Em produção havia 33 contas ADMIN e só 2 com registro na equipe. Agora usam `hasElevatedAdminAccess` (ADMIN + AdminStaffAccess ativo + verificação em duas etapas), o mesmo critério do Admin.
 - **Corrigido:** com o repasse manual (`PARTNER_SETTLEMENT_MODE` ausente), a vitrine e o carrinho ainda exigiam parceiro com Mercado Pago conectado, então a vitrine ficaria vazia mesmo depois de o dono liberar `PARTNER_MANUAL_SETTLEMENT_ENABLED`. Agora, com a liberação, parceiro aprovado e com dados bancários vende sem conectar o MP. Sem a liberação nada muda (vitrine continua fechada para parceiros externos).
 - **Corrigido:** `/marketplace/emergencia` só oferecia triagem por IA (login, pet cadastrado e uso pago/franquia) e a busca de veterinário 24 h voltava vazia. Agora abre com ajuda imediata, gratuita e sem login: sinais de alerta e "Encontrar plantão 24 h perto de mim" (localização do aparelho no Google Maps, com alternativa sem localização).
+
+## 17. Motor de ofertas (19/12/2026)
+
+Código em `apps/web/src/lib/offers/`. Migração `20261219040000_offer_engine` (11 tabelas novas, RLS ligado, `rollback.sql` na pasta; não altera dados). Substitui as pendências 7, 9 e 10 da seção 7 e as etapas 2 a 5 da seção 8 no que segue.
+
+- **`specs.ts`**: uma especificação por oferta (quem executa, formulário, arquivos, formatos). Sem especificação, sem venda. A classificação inicial sai daqui.
+- **`plans.ts`**: benefícios e franquias de One, Pro e AI. Números propostos na implementação; **o dono deve conferir antes de liberar**. Pagamento por período, sem renovação automática; renovar antes do fim soma dias.
+- **Fluxo**: `purchase.ts` (gate, verificações antes de cobrar, pedido) → webhook Mercado Pago → `grantOffersForPaidOrder` → formulário → execução (`execute.ts`, 3 tentativas e depois fila da equipe) → PDF, XLSX, imagens ou QR. Estorno e contestação encerram acesso, anúncio, chaves e créditos não usados.
+- **Parceiros externos** (`partners.ts`, `/admin/parceiros-comerciais`): Care (CAR-01 a 04), Protect, IoT e Emergency humano (EMG-01, 02, 03 e 05). Não são vendidos pela EccoPet: com contrato confirmado e parceiro ativado pelo Admin, o site mostra o botão que leva ao parceiro. Trocar CNPJ, domínio, registro ou incluir oferta desativa até nova confirmação.
+- **Admin**: `/admin/ofertas` (aprovar anúncios, entregar serviços), `/admin/academy` (conteúdo), `/admin/monetizacao` (testa e libera uma oferta por vez).
+- **Não construídas, com motivo em `NOT_BUILT`**: MPT-03, CAR-05, BIZ-11, BIZ-12.
+- **Dependem do Admin antes do teste**: 15 ofertas com a equipe ou patrocínio de alto valor (atestado `TEAM_CAPACITY`) e 7 da Academy (publicar conteúdo).
+- **SKUs antigos** em desenvolvimento com oferta equivalente na tabela passam a `DISCONTINUED`, para não vender a mesma coisa duas vezes.
+- **Corrigido**: o PDF das ferramentas de IA sobrepunha todas as linhas e a planilha XLSX não abria (DEFLATE com cabeçalho zlib); a geração de imagem usava `dall-e-3`, desligado em 12/05/2026.
+- **Prazo externo**: a OpenAI desliga `gpt-4o-mini` e `gpt-4o` em 14/01/2027 (developers.openai.com/api/docs/deprecations). É o modelo padrão e o de reserva do código: definir `OPENAI_MODEL` e `OPENAI_FALLBACK_MODEL` antes disso.

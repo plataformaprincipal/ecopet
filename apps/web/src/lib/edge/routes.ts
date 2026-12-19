@@ -39,7 +39,7 @@ export const PUBLIC_EXACT = new Set([
   "/legal/exclusao-de-conta",
 ]);
 
-export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/conta/", "/cidades"] as const;
+export const PUBLIC_PREFIXES = ["/petshop-web", "/pet/", "/pagina/", "/conta/", "/cidades"] as const;
 
 export function isPublicMarketplacePath(pathname: string): boolean {
   if (pathname === "/marketplace") return true;
@@ -56,6 +56,7 @@ export function isPublicMarketplacePath(pathname: string): boolean {
   if (pathname.startsWith("/lojas/")) return true;
   if (pathname === "/carrinho") return true;
   if (pathname === "/marketplace/emergencia") return true;
+  if (pathname === "/marketplace/seguro" || pathname === "/ofertas" || pathname === "/assinatura") return true;
   if (pathname === "/marketplace/saude" || pathname.startsWith("/marketplace/saude/")) return true;
   return false;
 }

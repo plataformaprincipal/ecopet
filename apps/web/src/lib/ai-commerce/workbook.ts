@@ -1,4 +1,4 @@
-import { deflateSync } from "zlib";
+import { deflateRawSync } from "zlib";
 
 function crc32(buf: Buffer): number {
   let crc = ~0;
@@ -14,7 +14,8 @@ function zipFiles(files: Array<{ name: string; data: Buffer }>): Buffer {
   const central: Buffer[] = [];
   let offset = 0;
   for (const file of files) {
-    const compressed = deflateSync(file.data, { level: 9 });
+    // ZIP (método 8) exige DEFLATE puro; deflateSync inclui cabeçalho zlib e o arquivo não abre.
+    const compressed = deflateRawSync(file.data, { level: 9 });
     const crc = crc32(file.data);
     const name = Buffer.from(file.name);
     const local = Buffer.alloc(30);
@@ -52,15 +53,44 @@ function zipFiles(files: Array<{ name: string; data: Buffer }>): Buffer {
 
 function xmlEscape(value: string): string {
   return value
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-export type WorkbookSheet = { name: string; headers: string[]; rows: Array<Array<string | number | null>> };
+/** Fórmula recalculável pelo Excel/Sheets; `value` é o resultado já calculado (para leitores que não recalculam). */
+export type WorkbookFormula = { formula: string; value?: number };
+export type WorkbookCell = string | number | null | WorkbookFormula;
+export type WorkbookSheet = { name: string; headers: string[]; rows: Array<Array<WorkbookCell>> };
+
+/** 0 → A, 25 → Z, 26 → AA. */
+export function columnName(index: number): string {
+  let n = index;
+  let out = "";
+  do {
+    out = String.fromCharCode(65 + (n % 26)) + out;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return out;
+}
+
+/** Nome de aba válido no Excel (sem : \\ / ? * [ ], até 31 caracteres, sem repetição). */
+function sheetNames(sheets: Array<{ name: string }>): string[] {
+  const used = new Set<string>();
+  return sheets.map((s, i) => {
+    const base = s.name.replace(/[:\\/?*[\]]/g, " ").trim().slice(0, 28) || `Aba ${i + 1}`;
+    let name = base;
+    for (let k = 2; used.has(name.toLowerCase()); k++) name = `${base.slice(0, 26)} ${k}`;
+    used.add(name.toLowerCase());
+    return name;
+  });
+}
 
 export function buildXlsx(sheets: WorkbookSheet[]): Uint8Array {
+  const names = sheetNames(sheets);
   const contentTypes = `<?xml version="1.0" encoding="UTF-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -78,7 +108,7 @@ ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
 </Relationships>`;
   const workbook = `<?xml version="1.0" encoding="UTF-8"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-<sheets>${sheets.map((s, i) => `<sheet name="${xmlEscape(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets>
+<sheets>${sheets.map((_, i) => `<sheet name="${xmlEscape(names[i]!)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets>
 </workbook>`;
 
   const files = [
@@ -95,9 +125,11 @@ ${all
   .map((row, r) => {
     const cells = row
       .map((cell, c) => {
-        const col = String.fromCharCode(65 + (c % 26));
-        const ref = `${col}${r + 1}`;
-        if (typeof cell === "number") return `<c r="${ref}" t="n"><v>${cell}</v></c>`;
+        const ref = `${columnName(c)}${r + 1}`;
+        if (cell && typeof cell === "object") {
+          return `<c r="${ref}"><f>${xmlEscape(cell.formula)}</f>${cell.value === undefined ? "" : `<v>${cell.value}</v>`}</c>`;
+        }
+        if (typeof cell === "number" && Number.isFinite(cell)) return `<c r="${ref}" t="n"><v>${cell}</v></c>`;
         return `<c r="${ref}" t="inlineStr"><is><t>${xmlEscape(String(cell ?? ""))}</t></is></c>`;
       })
       .join("");

@@ -12,6 +12,7 @@ import {
 import { getProductDefBySku } from "./catalog";
 import { assertPetOwned } from "./entitlement-service";
 import { freeUsesRemaining, monthStartSaoPaulo, nextMonthStartSaoPaulo } from "./plan-window";
+import { ENTITLEMENT_SOURCE_OFFER_PLAN, toolUseExpiry, toolUsesLeft } from "@/lib/offers/entitlements";
 import { writeAiCommerceAudit, AI_AUDIT } from "./audit";
 
 export type AiAllowance = {
@@ -36,14 +37,22 @@ async function activePlan(userId: string, now: Date) {
 
 /** Saldo do usuário: plano ativo (se houver) e usos grátis do mês. */
 export async function getAiAllowance(userId: string, now = new Date()): Promise<AiAllowance> {
-  const [plan, freeUsed] = await Promise.all([
+  const [plan, offerPlans, freeUsed] = await Promise.all([
     activePlan(userId, now),
+    toolUsesLeft(userId, now),
     prisma.aIEntitlement.count({
       where: { userId, source: AI_ENTITLEMENT_SOURCE_FREE_MONTHLY, createdAt: { gte: monthStartSaoPaulo(now) } },
     }),
   ]);
   return {
-    plan: plan
+    plan: offerPlans.length
+      ? {
+          active: true,
+          remaining: offerPlans.reduce((s, x) => s + x.remaining, 0) + (plan ? Math.max(0, plan.usageAllowance - plan.usageCount) : 0),
+          allowance: offerPlans.reduce((s, x) => s + x.allowance, 0) + (plan?.usageAllowance ?? 0),
+          periodEnd: offerPlans[0]!.plan.endsAt.toISOString(),
+        }
+      : plan
       ? {
           active: true,
           remaining: Math.max(0, plan.usageAllowance - plan.usageCount),
@@ -105,6 +114,14 @@ export async function grantFromPlanOrFreeQuota(params: {
       await tx.aISubscription.update({ where: { id: plan.id }, data: { usageCount: { increment: 1 } } });
       return tx.aIEntitlement.create({
         data: { ...base, source: AI_ENTITLEMENT_SOURCE_PLAN, subscriptionId: plan.id, expiresAt: plan.currentPeriodEnd },
+      });
+    }
+
+    // Planos da tabela (One e AI): franquia mensal de usos das ferramentas.
+    const offerPlan = (await toolUsesLeft(params.userId, now, tx)).find((x) => x.remaining > 0);
+    if (offerPlan && !activation) {
+      return tx.aIEntitlement.create({
+        data: { ...base, source: ENTITLEMENT_SOURCE_OFFER_PLAN, expiresAt: toolUseExpiry(offerPlan.plan) },
       });
     }
 

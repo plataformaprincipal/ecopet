@@ -932,7 +932,7 @@ export const ENV_REGISTRY: EnvVarDefinition[] = [
     environments: ["Production", "Preview", "Development"],
     purpose: "Modelo OpenAI Image apenas para ilustrações educativas rotuladas.",
     usedIn: ["apps/web/src/lib/ai-commerce/models.ts"],
-    example: "gpt-image-1",
+    example: "gpt-image-2.6-flare",
     secret: false,
   },
   {

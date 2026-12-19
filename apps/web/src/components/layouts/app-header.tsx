@@ -31,13 +31,13 @@ export function AppHeader({ title, titleKey }: { title?: React.ReactNode; titleK
   }
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-[var(--ep-border)] bg-[var(--header)]/90 px-4 backdrop-blur-md lg:px-8">
+    <header className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b sm:gap-4 border-[var(--ep-border)] bg-[var(--header)]/90 px-4 backdrop-blur-md lg:px-8">
       {heading && (
         <h1 className="min-w-0 truncate font-display text-lg font-bold text-ecopet-dark dark:text-white lg:text-xl">
           {heading}
         </h1>
       )}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex shrink-0 items-center gap-1">
         <div className="relative hidden max-w-xs md:block">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ecopet-gray" strokeWidth={2} aria-hidden />
           <Input placeholder={t("common.search")} className="w-48 pl-10 lg:w-56" aria-label={t("common.search")} />

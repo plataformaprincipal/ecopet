@@ -1,7 +1,22 @@
 /** Gera PDF profissional mínimo (Helvetica) sem dependência externa. */
 
+/** Texto em WinAnsi (Latin-1): mantém acentos e troca o que a fonte padrão não tem. */
+function toWinAnsi(text: string): string {
+  return text
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, "-")
+    .replace(/\u2022/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/\u2265/g, ">=")
+    .replace(/\u2264/g, "<=")
+    .replace(/[\u00a0\t\r\n]+/g, " ")
+    // eslint-disable-next-line no-control-regex
+    .replace(/[^\x20-\x7e\xa1-\xff]/g, "");
+}
+
 function pdfEscape(text: string): string {
-  return text.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  return toWinAnsi(text).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
 function wrapLine(text: string, max = 92): string[] {
@@ -33,9 +48,9 @@ export function buildStructuredPdf(params: {
   const header = [
     "EccoPet",
     params.title,
-    `${params.productName}  |  Pet: ${params.petName}  |  Responsavel: ${params.ownerName}`,
+    `${params.productName}  |  Pet: ${params.petName}  |  Responsável: ${params.ownerName}`,
     `ID: ${params.executionId}  |  ${params.createdAt.toLocaleString("pt-BR")}`,
-    "Documento orientativo. Nao e laudo veterinario, atestado, receita ou parecer medico-veterinario oficial.",
+    "Documento orientativo. Não é laudo veterinário, atestado, receita ou parecer médico-veterinário oficial.",
     "",
   ];
   const bodyLines: string[] = [...header];
@@ -48,7 +63,7 @@ export function buildStructuredPdf(params: {
     bodyLines.push("");
   }
   if (params.limitations.length) {
-    bodyLines.push("LIMITACOES");
+    bodyLines.push("LIMITAÇÕES");
     for (const line of params.limitations) bodyLines.push(...wrapLine(`- ${line}`));
   }
 
@@ -64,12 +79,12 @@ export function buildStructuredPdf(params: {
   const objects: string[] = [];
   objects.push("1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj");
   const pageIds: number[] = [];
-  let nextId = 3;
-  const fontId = 1000;
-  const contentIds: number[] = [];
+  const fontId = 3;
+  let nextId = 4;
+    const contentIds: number[] = [];
 
   for (const page of pages) {
-    const streamLines = ["BT /F1 11 Tf 50 " + startY + " Td"];
+    const streamLines = [`BT /F1 11 Tf ${lineHeight} TL 50 ${startY} Td`];
     page.forEach((line, idx) => {
       const escaped = pdfEscape(line.slice(0, 120));
       if (idx === 0) streamLines.push(`(${escaped}) Tj`);
@@ -86,23 +101,27 @@ export function buildStructuredPdf(params: {
       `${pageId} 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 ${pageHeight}] /Contents ${contentId} 0 R /Resources<< /Font<< /F1 ${fontId} 0 R >> >> >>endobj`
     );
   }
-  objects.push(`${fontId} 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj`);
-  objects.unshift(
+  objects.push(`${fontId} 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>endobj`);
+  objects.push(
     `2 0 obj<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>endobj`
   );
 
+  // xref na ordem dos números de objeto, com deslocamentos em bytes Latin-1.
+  const byId = objects
+    .map((obj) => ({ id: Number(obj.slice(0, obj.indexOf(" "))), obj }))
+    .sort((x, y) => x.id - y.id);
   let pdf = "%PDF-1.4\n";
   const offsets = [0];
-  for (const obj of objects) {
+  for (const { obj } of byId) {
     offsets.push(Buffer.byteLength(pdf, "latin1"));
     pdf += obj + "\n";
   }
   const xrefStart = Buffer.byteLength(pdf, "latin1");
-  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += `xref\n0 ${byId.length + 1}\n`;
   pdf += "0000000000 65535 f \n";
   for (let i = 1; i < offsets.length; i++) {
     pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
   }
-  pdf += `trailer<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
-  return new TextEncoder().encode(pdf);
+  pdf += `trailer<< /Size ${byId.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+  return new Uint8Array(Buffer.from(pdf, "latin1"));
 }

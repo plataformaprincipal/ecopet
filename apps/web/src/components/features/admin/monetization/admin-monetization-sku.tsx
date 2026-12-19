@@ -35,7 +35,7 @@ type TablePrice = { crossRef: CrossRef; prices: PriceRow[] };
 
 const brl = (c: number | null) => (c === null ? "—" : `R$ ${(c / 100).toFixed(2).replace(".", ",")}`);
 
-const DOCUMENTAL = new Set(["RADIOLOGIST", "INSURER_CONTRACT", "SUSEP_LEGAL_REVIEW", "IOT_SUPPLIER_CONTRACT", "ADS_ACCOUNT_ACCESS", "API_KEYS_PORTAL", "PLAN_BENEFITS_MAPPED", "HUMAN_REVIEW", "COMMERCIAL_TABLE_PRICE"]);
+const DOCUMENTAL = new Set(["RADIOLOGIST", "INSURER_CONTRACT", "SUSEP_LEGAL_REVIEW", "IOT_SUPPLIER_CONTRACT", "ADS_ACCOUNT_ACCESS", "API_KEYS_PORTAL", "PLAN_BENEFITS_MAPPED", "HUMAN_REVIEW", "COMMERCIAL_TABLE_PRICE", "TEAM_CAPACITY"]);
 
 export function AdminMonetizationSku({ sku }: { sku: string }) {
   const { t } = useTranslation();

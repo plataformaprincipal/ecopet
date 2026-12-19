@@ -10,6 +10,7 @@ import { FollowButton } from "./follow-button";
 import { BlockUserButton } from "./block-user-button";
 import { SocialFeed } from "./social-feed";
 import { fetchPublicProfile, type ApiPublicProfile } from "@/lib/social/client-api";
+import { ProfileTheme } from "@/components/features/offers/profile-theme";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function PublicProfilePage({ userId }: { userId: string }) {
@@ -31,6 +32,7 @@ export function PublicProfilePage({ userId }: { userId: string }) {
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] p-6">
+        <ProfileTheme userId={userId} />
         {profile.coverUrl && (
           <div className="mb-4 h-32 overflow-hidden rounded-lg bg-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}

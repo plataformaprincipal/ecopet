@@ -14,6 +14,8 @@ import {
 import { getProductDefBySku } from "@/lib/ai-commerce/catalog";
 import { pfoAiModule } from "@/lib/ai-pfo/modules";
 import { runStructuredCapability } from "@/lib/ai-commerce/openai-gateway";
+import { executorStatus, selfTestOffer } from "@/lib/offers/selftest";
+import { NOT_BUILT, isPartnerOffer, offerSpec } from "@/lib/offers/specs";
 import { getSkuState, recordTestRun } from "./registry";
 import type { IntegrationCode, RequirementCode, SkuState, TestModality, TestResult } from "./types";
 
@@ -131,7 +133,11 @@ function configChecks(state: SkuState): LabCheck[] {
   return out;
 }
 
-function executorChecks(state: SkuState): LabCheck[] {
+async function executorChecks(state: SkuState): Promise<LabCheck[]> {
+  if (state.source === "TABLE" && (offerSpec(state.sku) || isPartnerOffer(state.sku) || NOT_BUILT[state.sku])) {
+    const s = await executorStatus(state.sku);
+    return [check("executor", "OFFER_ENGINE", s.ok, s.evidence)];
+  }
   if (state.sku.startsWith("AI_")) {
     const def = getProductDefBySku(state.sku);
     return [check("executor", "AI_COMMERCE_TOOL", Boolean(def), def ? `ferramenta ${def.name} (${state.executorRef})` : "ferramenta não encontrada")];
@@ -190,6 +196,10 @@ async function realExecution(state: SkuState, actorId: string): Promise<LabCheck
     const r = await selfTestAgentCreditLedger(actorId, state.sku);
     return check("execution", "REAL_EXECUTION", r.ok, r.detail);
   }
+  if (state.source === "TABLE" && offerSpec(state.sku)) {
+    const r = await selfTestOffer(state.sku, actorId);
+    return check("execution", "REAL_EXECUTION", r.ok, r.detail);
+  }
   const mod = state.sku.startsWith("AI-") ? pfoAiModule(state.sku) : undefined;
   if (!mod || mod.professionalAct || !mod.capabilityId.startsWith("pfo.")) {
     return check("execution", "REAL_EXECUTION", "blocked", "Execução real automatizada ainda não disponível para este executor.");
@@ -245,7 +255,7 @@ export async function runTestLab(params: { sku: string; actorId: string; real: b
     ...configChecks(state),
     ...state.integrations.map(integrationCheck),
     ...(await Promise.all(state.requirements.map((r) => requirementCheck(r, state, attestations)))),
-    ...executorChecks(state),
+    ...(await executorChecks(state)),
   ];
   const internalOk = checks.every((c) => c.status === "PASSED");
   if (params.real) {

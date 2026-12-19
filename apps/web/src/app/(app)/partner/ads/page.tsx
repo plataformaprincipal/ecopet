@@ -1,18 +1,13 @@
 import { T } from "@/components/shared/i18n/t";
 import { AppHeader } from "@/components/layouts/app-header";
-import { CatalogOfferGrid } from "@/components/features/commerce/catalog-offer-grid";
+import { OfferStore } from "@/components/features/offers/offer-store";
 
-export default function PartnerAdsPage() {
+export default function Page() {
   return (
     <>
-      <AppHeader title="EccoPet Ads" />
-      <main className="mx-auto max-w-6xl flex-1 p-4 lg:p-8">
-        <CatalogOfferGrid
-          family="ADS"
-          title={<T k="etc.page.visibilidadeETrafego" />}
-          subtitle="Fee EccoPet separado do orçamento de mídia. Campanhas com mídia mínima ficam CATALOG_ONLY até setup real."
-          partner
-        />
+      <AppHeader title={<T k="offers.family.ADS" />} />
+      <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 space-y-10 p-4 lg:p-8">
+        <OfferStore families={["ADS"]} title="offers.family.ADS" subtitle="offers.ads.storeSubtitle" />
       </main>
     </>
   );

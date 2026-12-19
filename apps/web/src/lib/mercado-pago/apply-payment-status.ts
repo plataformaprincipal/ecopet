@@ -385,6 +385,9 @@ export async function applyInternalPaymentStatus(params: {
     void import("@/lib/agent/credit-checkout").then(({ revokeAgentCreditsForOrder }) =>
       revokeAgentCreditsForOrder(payment.orderId, "REFUNDED")
     );
+      void import("@/lib/offers/purchase").then(({ revokeOffersForOrder }) =>
+        revokeOffersForOrder(payment.orderId, "REFUNDED")
+      );
   }
 
   void import("@/lib/loyalty/events").then(({ onOrderStatusForRewards, onOrderRefundedForRewards }) => {
@@ -439,6 +442,9 @@ export async function applyInternalPaymentStatus(params: {
       );
       void import("@/lib/agent/credit-checkout").then(({ revokeAgentCreditsForOrder }) =>
         revokeAgentCreditsForOrder(payment.orderId, "CHARGEBACK")
+      );
+      void import("@/lib/offers/purchase").then(({ revokeOffersForOrder }) =>
+        revokeOffersForOrder(payment.orderId, "CHARGEBACK")
       );
     } catch {
       /* ignore */

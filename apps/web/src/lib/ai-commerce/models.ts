@@ -38,7 +38,7 @@ export const AI_COMMERCE_MODELS = {
     return process.env.AI_MODEL_DOCUMENT?.trim() || process.env.AI_MODEL_COMPLEX?.trim() || this.complex;
   },
   get image(): string {
-    return process.env.AI_IMAGE_MODEL?.trim() || "gpt-image-1";
+    return process.env.AI_IMAGE_MODEL?.trim() || "gpt-image-2.6-flare";
   },
 } as const;
 
