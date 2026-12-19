@@ -4,7 +4,7 @@ import { z } from "zod";
 export const offerDocSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
-  sections: z.array(z.object({ heading: z.string(), paragraphs: z.array(z.string()), bullets: z.array(z.string()) })).min(1),
+  sections: z.array(z.object({ heading: z.string(), paragraphs: z.array(z.string()), bullets: z.array(z.string()) })),
   tables: z.array(z.object({ title: z.string(), columns: z.array(z.string()), rows: z.array(z.array(z.string())) })),
   charts: z.array(
     z.object({
@@ -40,6 +40,11 @@ export const offerDocJsonSchema: Record<string, unknown> = obj({
   missingData: strs,
   limitations: strs,
 });
+
+/** Documento sem nenhum conteúdo além do resumo não é entrega. */
+export function hasContent(doc: OfferDoc): boolean {
+  return doc.sections.length > 0 || doc.tables.length > 0 || doc.flow.length > 0;
+}
 
 export function emptyDoc(title: string, summary: string): OfferDoc {
   return { title, summary, sections: [], tables: [], charts: [], flow: [], sources: [], alerts: [], missingData: [], limitations: [] };

@@ -7267,7 +7267,8 @@
       "releaseDone": "{n} de {total} ofertas liberadas para la venta.",
       "releaseActivated": "liberada",
       "releaseConfirm": "Cada oferta lista se probará de verdad. Las que usan IA generan un documento o imagen de prueba y consumen saldo de OpenAI. Las que pasen salen a la venta de inmediato, aprobadas a tu nombre. Mantén esta página abierta hasta terminar.",
-      "releaseStart": "Probar y liberar"
+      "releaseStart": "Probar y liberar",
+      "releaseInterrupted": "La conexión se cortó antes de terminar. Las ofertas restantes no fueron rechazadas: pulsa de nuevo el botón para continuar."
     },
     "sku": {
       "loadError": "No se pudo cargar el SKU.",

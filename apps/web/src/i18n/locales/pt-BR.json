@@ -7266,7 +7266,8 @@
       "releaseDone": "{n} de {total} ofertas liberadas para venda.",
       "releaseActivated": "liberada",
       "releaseConfirm": "Cada oferta pronta será testada de verdade. As que usam IA geram um documento ou imagem de teste e consomem saldo da OpenAI. As que passarem vão à venda na hora, com o seu nome na aprovação. Mantenha esta página aberta até terminar.",
-      "releaseStart": "Testar e liberar"
+      "releaseStart": "Testar e liberar",
+      "releaseInterrupted": "A conexão caiu antes de terminar. As ofertas que faltam não foram reprovadas: toque em \"Testar e liberar prontos\" para continuar de onde parou."
     },
     "sku": {
       "loadError": "Não foi possível carregar o SKU.",

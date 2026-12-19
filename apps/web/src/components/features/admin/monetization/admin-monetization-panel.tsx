@@ -19,6 +19,22 @@ type Payload = {
 
 type ReleaseRow = { sku: string; name: string; result: string; activated: boolean; detail: string };
 
+/** Testa uma oferta; tenta de novo em queda de conexão. null = servidor não respondeu. */
+async function testOne(next: { sku: string; name: string }): Promise<ReleaseRow | null> {
+  for (const wait of [0, 3000, 8000, 15000]) {
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    try {
+      const res = await fetch("/api/admin/monetizacao/bulk-release", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sku: next.sku }) });
+      const j = await res.json();
+      if (j?.success) return j.data.row as ReleaseRow;
+      if (j?.error) return { ...next, result: "FAILED", activated: false, detail: j.error.message ?? "" };
+    } catch {
+      /* conexão caiu ou resposta não é JSON: tenta de novo */
+    }
+  }
+  return null;
+}
+
 export function lifecycleVariant(state: string): "success" | "warning" | "destructive" | "secondary" | "verified" {
   if (state === "ACTIVE") return "success";
   if (state === "HOMOLOGATED" || state === "PENDING_ADMIN_APPROVAL") return "verified";
@@ -38,12 +54,16 @@ export function AdminMonetizationPanel() {
   const [releasing, setReleasing] = useState(false);
   const [release, setRelease] = useState<{ rows: ReleaseRow[]; activated: number; total: number } | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [interrupted, setInterrupted] = useState(false);
   const [releaseFailed, setReleaseFailed] = useState(false);
 
   function load() {
     fetch("/api/admin/monetizacao", { cache: "no-store" })
       .then((r) => r.json())
-      .then((j) => (j?.success ? setData(j.data) : setFailed(true)))
+      .then((j) => {
+        if (j?.success) setData(j.data);
+        setFailed(!j?.success);
+      })
       .catch(() => setFailed(true));
   }
 
@@ -54,22 +74,29 @@ export function AdminMonetizationPanel() {
     setReleasing(true);
     setReleaseFailed(false);
     setConfirming(false);
+    setInterrupted(false);
     try {
       const list = await fetch("/api/admin/monetizacao/bulk-release", { cache: "no-store" }).then((r) => r.json());
       if (!list?.success) throw new Error();
       const pending: { sku: string; name: string }[] = [...list.data.rows];
       const done: ReleaseRow[] = [];
-      setRelease({ rows: [], activated: 0, total: pending.length });
+      const total = pending.length;
+      setRelease({ rows: [], activated: 0, total });
+      let offline = false;
       const worker = async () => {
-        for (let next = pending.shift(); next; next = pending.shift()) {
-          const j = await fetch("/api/admin/monetizacao/bulk-release", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sku: next.sku }) })
-            .then((r) => r.json())
-            .catch(() => null);
-          done.push(j?.success ? j.data.row : { ...next, result: "FAILED", activated: false, detail: j?.error?.message ?? "" });
-          setRelease((cur) => ({ rows: [...done], activated: done.filter((r) => r.activated).length, total: cur?.total ?? done.length }));
+        for (let next = pending.shift(); next && !offline; next = pending.shift()) {
+          const row = await testOne(next);
+          // Sem resposta do servidor não é reprovação: para tudo e deixa o resto para retomar.
+          if (!row) {
+            offline = true;
+            break;
+          }
+          done.push(row);
+          setRelease({ rows: [...done], activated: done.filter((r) => r.activated).length, total });
         }
       };
       await Promise.all([worker(), worker(), worker()]);
+      setInterrupted(offline);
     } catch {
       setReleaseFailed(true);
     } finally {
@@ -125,6 +152,7 @@ export function AdminMonetizationPanel() {
         )}
         {failed && <p className="text-sm text-ep-danger">{tk("mon.panel.loadError")}</p>}
         {releaseFailed && <p className="text-sm text-ep-danger">{tk("mon.panel.releaseError")}</p>}
+        {interrupted && <p role="alert" className="text-sm text-ep-warning">{tk("mon.panel.releaseInterrupted")}</p>}
         {release && (
           <Card>
             <CardContent className="space-y-2 p-4 text-sm sm:p-4">
