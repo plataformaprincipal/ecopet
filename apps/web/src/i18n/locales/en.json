@@ -7004,7 +7004,8 @@
       "comparaPedidosPagamentosEccopetCom": "Compares EccoPet orders/payments with records and finds discrepancies.",
       "orderidOuPaymentid": "orderId or paymentId",
       "contasPagarReceber": "Payables and receivables",
-      "dreGerencial": "Management P&L and closing"
+      "dreGerencial": "Management P&L and closing",
+      "centroTi": "IT center: real connection tests"
     }
   },
   "local": {
@@ -7459,6 +7460,79 @@
         "REOPENED": "Reopened"
       },
       "noHistory": "No closings yet."
+    },
+    "it": {
+      "title": "IT center",
+      "description": "Real checks of database, deploy, payments, webhooks, queues, crons, backups and integrations. No credentials are shown and every run is recorded.",
+      "runAll": "Run all checks",
+      "runOne": "Test",
+      "running": "Checking…",
+      "never": "Not checked yet.",
+      "lastCheck": "Last check: {date}",
+      "history": "Recent runs",
+      "st": {
+        "OK": "OK",
+        "WARN": "Warning",
+        "ERROR": "Error",
+        "NOT_CONFIGURED": "Not configured"
+      },
+      "c": {
+        "database": "Database (Supabase/Postgres)",
+        "deploy": "Deploy (Vercel × GitHub)",
+        "mercado_pago": "Mercado Pago (API)",
+        "webhooks": "Webhooks (24 h)",
+        "jobs": "Job queue",
+        "crons": "Scheduled crons",
+        "backups": "Backups",
+        "openai": "OpenAI",
+        "resend": "Resend (email)",
+        "cloudinary": "Cloudinary (images)",
+        "talkjs": "TalkJS (chat)",
+        "twilio": "Twilio (SMS)"
+      },
+      "s": {
+        "db": {
+          "ok": "Database responding, migrations applied and Data API closed.",
+          "publicGrants": "Tables have public permissions (anon/authenticated). Review now.",
+          "failedMigration": "A migration has failed.",
+          "warn": "High latency or a table without RLS."
+        },
+        "deploy": {
+          "none": "No Vercel deploy data in this environment.",
+          "githubUnavailable": "Deploy identified; GitHub did not respond right now.",
+          "upToDate": "Production is on the branch's latest commit.",
+          "behind": "The branch has commits not yet in this deploy."
+        },
+        "mp": {
+          "notConfigured": "Mercado Pago token not configured.",
+          "ok": "API answered the account lookup (read-only, no charge).",
+          "error": "The Mercado Pago API rejected the lookup."
+        },
+        "webhooks": {
+          "ok": "Webhooks arriving and being processed.",
+          "none": "No webhooks in the last 24 h.",
+          "failed": "Some webhooks failed in the last 24 h."
+        },
+        "jobs": {
+          "ok": "Queue is up to date.",
+          "stale": "Jobs have been waiting for over 6 h.",
+          "failed": "Some jobs failed in the last 24 h."
+        },
+        "crons": {
+          "ok": "Crons running on schedule.",
+          "warn": "A cron has no recent run or failed. Recording starts with this deploy."
+        },
+        "backups": {
+          "ok": "Latest backup recorded in the app.",
+          "none": "No backup recorded in the app. The database is Supabase: check daily backups in the Supabase dashboard."
+        },
+        "smoke": {
+          "OK": "Connection verified.",
+          "ERROR": "Check failed.",
+          "NOT_CONFIGURED": "Not configured in this environment."
+        },
+        "exception": "The check failed with an error."
+      }
     }
   }
 }

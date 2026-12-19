@@ -7004,7 +7004,8 @@
       "comparaPedidosPagamentosEccopetCom": "Compara pedidos/pagos de EccoPet con los registros y detecta diferencias.",
       "orderidOuPaymentid": "orderId o paymentId",
       "contasPagarReceber": "Cuentas por pagar y por cobrar",
-      "dreGerencial": "Resultados gerenciales y cierre"
+      "dreGerencial": "Resultados gerenciales y cierre",
+      "centroTi": "Centro de TI: pruebas reales de conexión"
     }
   },
   "local": {
@@ -7459,6 +7460,79 @@
         "REOPENED": "Reabierto"
       },
       "noHistory": "Aún no hay cierres."
+    },
+    "it": {
+      "title": "Centro de TI",
+      "description": "Verificaciones reales de base de datos, deploy, pagos, webhooks, colas, crons, backups e integraciones. No se muestra ninguna credencial y cada ejecución queda registrada.",
+      "runAll": "Ejecutar todas las verificaciones",
+      "runOne": "Probar",
+      "running": "Verificando…",
+      "never": "Aún no verificado.",
+      "lastCheck": "Última verificación: {date}",
+      "history": "Últimas ejecuciones",
+      "st": {
+        "OK": "OK",
+        "WARN": "Atención",
+        "ERROR": "Error",
+        "NOT_CONFIGURED": "No configurado"
+      },
+      "c": {
+        "database": "Base de datos (Supabase/Postgres)",
+        "deploy": "Deploy (Vercel × GitHub)",
+        "mercado_pago": "Mercado Pago (API)",
+        "webhooks": "Webhooks (24 h)",
+        "jobs": "Cola de tareas",
+        "crons": "Crons programados",
+        "backups": "Backups",
+        "openai": "OpenAI",
+        "resend": "Resend (correo)",
+        "cloudinary": "Cloudinary (imágenes)",
+        "talkjs": "TalkJS (chat)",
+        "twilio": "Twilio (SMS)"
+      },
+      "s": {
+        "db": {
+          "ok": "Base de datos respondiendo, migraciones aplicadas y Data API cerrada.",
+          "publicGrants": "Hay permisos públicos en tablas (anon/authenticated). Revisar ya.",
+          "failedMigration": "Hay una migración con fallo.",
+          "warn": "Latencia alta o tabla sin RLS."
+        },
+        "deploy": {
+          "none": "Sin datos de deploy de Vercel en este entorno.",
+          "githubUnavailable": "Deploy identificado; GitHub no respondió ahora.",
+          "upToDate": "Producción está en el último commit del branch.",
+          "behind": "Hay commits en el branch que aún no están en este deploy."
+        },
+        "mp": {
+          "notConfigured": "Token de Mercado Pago no configurado.",
+          "ok": "La API respondió a la consulta de la cuenta (solo lectura, sin cobro).",
+          "error": "La API de Mercado Pago rechazó la consulta."
+        },
+        "webhooks": {
+          "ok": "Webhooks llegando y procesándose.",
+          "none": "Ningún webhook en las últimas 24 h.",
+          "failed": "Hay webhooks con fallo en las últimas 24 h."
+        },
+        "jobs": {
+          "ok": "Cola al día.",
+          "stale": "Hay tareas esperando hace más de 6 h.",
+          "failed": "Hay tareas con fallo en las últimas 24 h."
+        },
+        "crons": {
+          "ok": "Crons ejecutándose según lo previsto.",
+          "warn": "Algún cron sin ejecución reciente o con error. El registro empieza con este deploy."
+        },
+        "backups": {
+          "ok": "Último backup registrado en la app.",
+          "none": "Ningún backup registrado en la app. La base es Supabase: revise los backups diarios en el panel de Supabase."
+        },
+        "smoke": {
+          "OK": "Conexión verificada.",
+          "ERROR": "Falló la verificación.",
+          "NOT_CONFIGURED": "No configurado en este entorno."
+        },
+        "exception": "La verificación falló con error."
+      }
     }
   }
 }

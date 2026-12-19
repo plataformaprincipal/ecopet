@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "crypto";
 import { apiFailure, apiSuccess } from "@/lib/api-response";
+import { recordCronRun } from "@/lib/admin/it-center/cron-log";
 import { runDailyAutomations } from "@/lib/automations/daily";
 
 export const runtime = "nodejs";
@@ -27,5 +28,5 @@ export async function GET(request: Request) {
   if (!authorized(request)) {
     return apiFailure("UNAUTHORIZED", "Não autorizado.", 401);
   }
-  return apiSuccess(await runDailyAutomations());
+  return recordCronRun("daily-automations", async () => apiSuccess(await runDailyAutomations()));
 }
