@@ -151,7 +151,7 @@ export function AiWorkspace({ executionId }: { executionId: string }) {
     setPhase("ANALYZING");
     analyticsService.track(AiEvents.ANALYSIS_STARTED, { screen: "eccopet_workspace", label: executionId });
     const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), 70000);
+    const timer = setTimeout(() => ac.abort(), 150000);
     const res = await fetch(`/api/ai-commerce/executions/${executionId}/analyze`, {
       method: "POST",
       credentials: "include",

@@ -142,7 +142,8 @@ export async function runStructuredCapability(params: {
   const run = async () => {
     const created = client.responses.create({
       model,
-      max_output_tokens: Math.max(AI_COMMERCE_LIMITS.maxOutputTokens, 2800),
+      // As análises completas passam de 4 mil tokens; um teto menor corta o JSON no meio e a entrega falha.
+      max_output_tokens: Math.max(AI_COMMERCE_LIMITS.maxOutputTokens, 10_000),
       temperature: 0.2,
       instructions: systemPromptForCapability(params.capabilityId, params.locale ?? "pt-BR"),
       input: [{ role: "user", content: content as never }],
@@ -209,6 +210,7 @@ export async function runStructuredCapability(params: {
       },
     });
   } catch (e) {
+    console.warn(JSON.stringify({ scope: "AI_COMMERCE", capabilityId, model, error: (e instanceof Error ? e.message : String(e)).slice(0, 200) }));
     throw mapFailure(e);
   }
 }
