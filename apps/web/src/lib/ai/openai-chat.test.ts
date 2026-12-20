@@ -63,3 +63,15 @@ test("troca para o modelo reserva quando o principal é recusado", async () => {
     else process.env.OPENAI_FALLBACK_MODEL = before;
   }
 });
+
+test("ofertas pagas não dependem do gpt-4o-mini, desligado em 14/01/2027", async () => {
+  const keys = ["AI_MODEL_DEFAULT", "AI_MODEL_COMPLEX", "AI_MODEL_VISION", "AI_MODEL_DOCUMENT", "OPENAI_MODEL"] as const;
+  const saved = keys.map((k) => process.env[k]);
+  keys.forEach((k) => delete process.env[k]);
+  try {
+    const { AI_COMMERCE_MODELS: m } = await import("../ai-commerce/models");
+    for (const model of [m.default, m.complex, m.vision, m.document]) assert.equal(model, "gpt-6-luna");
+  } finally {
+    keys.forEach((k, i) => saved[i] !== undefined && (process.env[k] = saved[i]));
+  }
+});

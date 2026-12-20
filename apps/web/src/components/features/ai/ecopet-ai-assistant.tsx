@@ -315,7 +315,7 @@ export function EcopetAIAssistant() {
               initial={{ opacity: 0, y: 40, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 40, scale: 0.95 }}
-              className="ep-float-assistant flex h-[min(520px,calc(100vh-8rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] shadow-2xl"
+              className="ep-float-assistant-panel flex flex-col overflow-hidden rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-elevated)] shadow-2xl"
             >
               <header className="flex items-center justify-between border-b px-4 py-3 dark:border-white/10">
                 <div className="flex items-center gap-2">

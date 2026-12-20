@@ -25,6 +25,23 @@
   }
 }
 
+/* Painel aberto do assistente: no celular ocupa a largura toda, então fica acima do botão de acessibilidade. */
+.ep-float-assistant-panel {
+  position: fixed;
+  z-index: 50;
+  left: var(--ep-float-gutter);
+  bottom: calc(var(--ep-float-bottom-mobile) + var(--ep-float-support-offset));
+  height: min(520px, calc(100dvh - var(--ep-float-bottom-mobile) - var(--ep-float-support-offset) - 1rem));
+  width: min(400px, calc(100vw - 2rem));
+}
+
+@media (min-width: 1024px) {
+  .ep-float-assistant-panel {
+    bottom: var(--ep-float-bottom-desktop);
+    height: min(520px, calc(100dvh - 8rem));
+  }
+}
+
 .ep-float-a11y {
   position: fixed;
   z-index: var(--z-a11y, 45);

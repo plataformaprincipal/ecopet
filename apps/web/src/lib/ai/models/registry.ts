@@ -1,7 +1,7 @@
 import type { AiModelConfig, AiModelProvider } from "@/lib/ai/types";
 
 export const AI_MODEL_REGISTRY: Record<string, AiModelConfig> = {
-  /** Sucessor mais barato do gpt-4o-mini (US$ 0,10 / 0,50 por 1M tokens, dez/2026). Ativar via OPENAI_MODEL após testar no preview. */
+  /** Sucessor mais barato do gpt-4o-mini (US$ 0,10 / 0,50 por 1M tokens, dez/2026). Padrão do site. */
   "gpt-6-luna": {
     id: "gpt-6-luna",
     provider: "openai",
@@ -96,5 +96,5 @@ export function listModelsFromRegistry(filter?: { provider?: AiModelProvider }) 
 }
 
 export function getDefaultModelId(): string {
-  return "gpt-4o-mini";
+  return "gpt-6-luna";
 }
