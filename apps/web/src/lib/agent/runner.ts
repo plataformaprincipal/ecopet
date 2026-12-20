@@ -1,3 +1,4 @@
+import { replyLocale } from "@/lib/ai/reply-locale";
 import "server-only";
 import type { Prisma, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -88,7 +89,7 @@ export async function createAgentRun(input: {
   }
   await enforceAiLimits(input.userId);
 
-  const locale = normalizeLocale(input.locale);
+  const locale = replyLocale(input.goal, input.locale);
   const run = await prisma.agentRun.create({
     data: {
       userId: input.userId,

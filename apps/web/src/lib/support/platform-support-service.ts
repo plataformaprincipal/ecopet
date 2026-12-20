@@ -1,3 +1,4 @@
+import { replyLanguageInstruction, replyLocale } from "@/lib/ai/reply-locale";
 import "server-only";
 
 import { randomUUID } from "crypto";
@@ -221,7 +222,7 @@ export async function runPlatformSupportChat(params: {
               ...params.context,
               authStatus: userId ? "authenticated" : "anonymous",
               userRole: params.userRole,
-            })}`,
+            })}\n${replyLanguageInstruction(replyLocale(message, params.context?.locale))}`,
           },
           ...history.slice(-MAX_HISTORY),
           { role: "user", content: message },

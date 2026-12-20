@@ -2,11 +2,13 @@ import "server-only";
 import { toFile } from "openai";
 import { prisma } from "@/lib/prisma";
 import { getOpenAIClient } from "@/lib/ai/openai-client";
-import type { AiLocale } from "@/lib/ai/ai-config";
+import { AI_CONFIG, type AiLocale } from "@/lib/ai/ai-config";
+import { speakWithRealtime } from "@/lib/ai/voice/realtime-speech";
+import { transcribeLanguage } from "@/lib/ai/voice/transcribe-language";
 
 /**
  * Voz para os módulos de IA: transcrição (fala → texto) e síntese (texto → fala).
- * Modelos configuráveis por env; reserva automática para os modelos clássicos.
+ * Modelos configuráveis por env; reserva automática para o modelo anterior.
  */
 
 export const VOICE_LIMITS = {
@@ -15,15 +17,23 @@ export const VOICE_LIMITS = {
   allowedMime: ["audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/wav", "audio/x-wav", "audio/aac", "audio/m4a", "audio/x-m4a"],
 } as const;
 
-const TRANSCRIBE_MODEL = () => process.env.OPENAI_TRANSCRIBE_MODEL?.trim() || "gpt-4o-mini-transcribe";
-const TTS_MODEL = () => process.env.OPENAI_TTS_MODEL?.trim() || "gpt-4o-mini-tts";
+const TRANSCRIBE_MODEL = () => process.env.OPENAI_TRANSCRIBE_MODEL?.trim() || "gpt-transcribe";
+const TTS_MODEL = () => process.env.OPENAI_TTS_MODEL?.trim() || "gpt-realtime-2.1-mini";
 const TTS_VOICE = () => process.env.OPENAI_TTS_VOICE?.trim() || "coral";
 
 const LANG_CODE: Record<AiLocale, string> = { "pt-BR": "pt", "en-US": "en", "es-ES": "es" };
+const LANG_NAME: Record<AiLocale, string> = { "pt-BR": "Brazilian Portuguese", "en-US": "English", "es-ES": "Spanish" };
 
 /** Custos aproximados (USD) para o controle de orçamento. */
-const TRANSCRIBE_USD_PER_MB = 0.003;
+/** US$ 0,0045 por minuto; gravação do navegador tem cerca de 0,24 MB por minuto. */
+const TRANSCRIBE_USD_PER_MB = 0.019;
 const TTS_USD_PER_1K_CHARS = 0.012;
+/** US$ 20 por 1M de tokens de áudio, cerca de 20 tokens por segundo. */
+const REALTIME_USD_PER_SECOND = 0.0004;
+
+function warnVoice(action: string, model: string, e: unknown) {
+  console.warn(JSON.stringify({ scope: "AI_VOICE", action, model, error: (e instanceof Error ? e.message : String(e)).slice(0, 200) }));
+}
 
 function extFor(mime: string) {
   if (mime.includes("webm")) return "webm";
@@ -56,16 +66,18 @@ export async function transcribeAudio(input: {
   const base = input.mime.split(";")[0].trim().toLowerCase();
   const file = await toFile(Buffer.from(input.audio), `voice.${extFor(base)}`, { type: base });
   const cost = (input.audio.byteLength / (1024 * 1024)) * TRANSCRIBE_USD_PER_MB;
-  const models = [TRANSCRIBE_MODEL(), "whisper-1"].filter((m, i, a) => a.indexOf(m) === i);
+  // gpt-4o-mini-transcribe é só reserva até ser desligado, em 26/02/2027.
+  const models = [TRANSCRIBE_MODEL(), "gpt-4o-mini-transcribe"].filter((m, i, a) => a.indexOf(m) === i);
   let lastErr: unknown;
   for (const model of models) {
     try {
-      const res = await client.audio.transcriptions.create({ file, model, language: LANG_CODE[input.locale] });
+      const res = await client.audio.transcriptions.create({ file, model, ...transcribeLanguage(model, LANG_CODE[input.locale]) } as never) as unknown as { text?: string };
       const text = (res.text ?? "").trim();
       await recordVoiceUsage(input.userId, input.role, model, cost, true, input.module ?? "voice");
       return { text, model };
     } catch (e) {
       lastErr = e;
+      warnVoice("transcribe", model, e);
     }
   }
   await recordVoiceUsage(input.userId, input.role, models[0], 0, false, input.module ?? "voice");
@@ -78,27 +90,38 @@ export async function synthesizeSpeech(input: {
   text: string;
   locale: AiLocale;
   module?: string;
-}): Promise<{ audio: ArrayBuffer; model: string }> {
-  const client = getOpenAIClient();
+}): Promise<{ audio: Buffer; mimeType: string; model: string }> {
   const text = input.text.slice(0, VOICE_LIMITS.maxSpeakChars);
-  const cost = (text.length / 1000) * TTS_USD_PER_1K_CHARS;
-  const models = [TTS_MODEL(), "tts-1"].filter((m, i, a) => a.indexOf(m) === i);
+  const main = TTS_MODEL();
+  // gpt-4o-mini-tts é só reserva até 06/01/2027. Depois, quem cobre uma falha é a voz do navegador.
+  const models = [main, "gpt-4o-mini-tts"].filter((m, i, a) => a.indexOf(m) === i);
   let lastErr: unknown;
   for (const model of models) {
     try {
-      const res = await client.audio.speech.create({
-        model,
-        voice: (model === "tts-1" ? "alloy" : TTS_VOICE()) as never,
-        input: text,
-        response_format: "mp3",
-      });
-      const audio = await res.arrayBuffer();
+      let audio: Buffer;
+      let mimeType = "audio/mpeg";
+      let cost = (text.length / 1000) * TTS_USD_PER_1K_CHARS;
+      if (model.startsWith("gpt-realtime")) {
+        const out = await speakWithRealtime({
+          apiKey: AI_CONFIG.apiKey ?? "",
+          model,
+          voice: TTS_VOICE(),
+          text,
+          language: LANG_NAME[input.locale],
+        });
+        ({ audio, mimeType } = out);
+        cost = out.seconds * REALTIME_USD_PER_SECOND;
+      } else {
+        const res = await getOpenAIClient().audio.speech.create({ model, voice: TTS_VOICE() as never, input: text, response_format: "mp3" }, { timeout: 15_000, maxRetries: 0 });
+        audio = Buffer.from(await res.arrayBuffer());
+      }
       await recordVoiceUsage(input.userId, input.role, model, cost, true, input.module ?? "voice");
-      return { audio, model };
+      return { audio, mimeType, model };
     } catch (e) {
       lastErr = e;
+      warnVoice("speak", model, e);
     }
   }
-  await recordVoiceUsage(input.userId, input.role, models[0], 0, false, input.module ?? "voice");
+  await recordVoiceUsage(input.userId, input.role, main, 0, false, input.module ?? "voice");
   throw lastErr;
 }
