@@ -51,6 +51,6 @@ export const AI_COMMERCE_LIMITS = {
   maxFiles: 4,
   maxFileBytes: 8 * 1024 * 1024,
   maxTotalBytes: 20 * 1024 * 1024,
-  timeoutMs: Number(process.env.AI_COMMERCE_TIMEOUT_MS) || 60_000,
+  timeoutMs: Number(process.env.AI_COMMERCE_TIMEOUT_MS) || 90_000,
   maxRetries: 2,
 } as const;
