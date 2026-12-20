@@ -45,7 +45,7 @@ export const AI_CONFIG = {
     return key || undefined;
   },
   get model(): string {
-    return process.env.OPENAI_MODEL?.trim() || process.env.AI_MODEL?.trim() || "gpt-4o-mini";
+    return process.env.OPENAI_MODEL?.trim() || process.env.AI_MODEL?.trim() || "gpt-6-luna";
   },
   get embeddingModel(): string {
     return process.env.OPENAI_EMBEDDING_MODEL?.trim() || "text-embedding-3-small";

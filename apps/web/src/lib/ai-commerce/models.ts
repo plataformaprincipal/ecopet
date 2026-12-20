@@ -24,15 +24,18 @@ export function estimateOpenAiCostUsd(params: {
   return (uncached / 1000) * rates.input + (cached / 1000) * rates.cachedInput + (params.outputTokens / 1000) * rates.output;
 }
 
+/** gpt-4o-mini sai do ar em 14/01/2027; sem variável própria, as ofertas usam o mesmo modelo do site. */
+const siteModel = () => process.env.AI_MODEL_DEFAULT?.trim() || process.env.OPENAI_MODEL?.trim() || "gpt-6-luna";
+
 export const AI_COMMERCE_MODELS = {
   get default(): string {
-    return process.env.AI_MODEL_DEFAULT?.trim() || process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+    return siteModel();
   },
   get complex(): string {
-    return process.env.AI_MODEL_COMPLEX?.trim() || process.env.AI_MODEL_DEFAULT?.trim() || "gpt-4o-mini";
+    return process.env.AI_MODEL_COMPLEX?.trim() || siteModel();
   },
   get vision(): string {
-    return process.env.AI_MODEL_VISION?.trim() || process.env.AI_MODEL_DEFAULT?.trim() || "gpt-4o-mini";
+    return process.env.AI_MODEL_VISION?.trim() || siteModel();
   },
   get document(): string {
     return process.env.AI_MODEL_DOCUMENT?.trim() || process.env.AI_MODEL_COMPLEX?.trim() || this.complex;

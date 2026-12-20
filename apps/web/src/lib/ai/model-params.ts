@@ -27,6 +27,16 @@ export function defaultReasoningEffort(): string {
 
 type Body = Record<string, unknown>;
 
+/**
+ * O SDK já calculou `content-length` para o corpo original. Se o corpo muda, o Node recusa
+ * o envio ("Request body length does not match"), que o SDK mostra só como "Connection error.".
+ */
+function withBody(init: RequestInit, body: Body): RequestInit {
+  const headers = new Headers(init.headers);
+  headers.delete("content-length");
+  return { ...init, headers, body: JSON.stringify(body) };
+}
+
 /** Retorna um novo corpo adaptado; corpos de modelos clássicos voltam iguais. */
 export function adaptOpenAIRequestBody(path: string, body: Body, effort = defaultReasoningEffort()): Body {
   if (!body || typeof body !== "object" || !isReasoningModel(body.model)) return body;
@@ -82,7 +92,7 @@ export function createModelAwareFetch(baseFetch: typeof fetch = fetch): typeof f
     const adapted = adaptOpenAIRequestBody(new URL(url).pathname, parsed);
     if (adapted === parsed) return baseFetch(input, init);
 
-    const res = await baseFetch(input, { ...init, body: JSON.stringify(adapted) });
+    const res = await baseFetch(input, withBody(init, adapted));
     const fallback = fallbackModel();
     if ((res.status === 400 || res.status === 404) && !isReasoningModel(fallback) && fallback !== parsed.model) {
       const detail = await res.clone().text().catch(() => "");
@@ -95,7 +105,7 @@ export function createModelAwareFetch(baseFetch: typeof fetch = fetch): typeof f
           detail: detail.slice(0, 300),
         })
       );
-      return baseFetch(input, { ...init, body: JSON.stringify({ ...parsed, model: fallback }) });
+      return baseFetch(input, withBody(init, { ...parsed, model: fallback }));
     }
     return res;
   }) as typeof fetch;

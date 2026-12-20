@@ -20,7 +20,7 @@ export function resolveEnterpriseModel(purpose: ModelPurpose = "chat"): string {
 
   if (purpose === "embed") return AI_CONFIG.embeddingModel;
   if (purpose === "fallback") {
-    return process.env.OPENAI_FALLBACK_MODEL?.trim() || "gpt-4o-mini";
+    return process.env.OPENAI_FALLBACK_MODEL?.trim() || "gpt-6-luna";
   }
 
   const preferred = AI_CONFIG.model;
@@ -28,7 +28,7 @@ export function resolveEnterpriseModel(purpose: ModelPurpose = "chat"): string {
   if (entry?.enabled) return preferred;
 
   const firstEnabled = Object.values(AI_MODEL_REGISTRY).find((m) => m.enabled && m.provider === "openai");
-  return firstEnabled?.id ?? "gpt-4o-mini";
+  return firstEnabled?.id ?? "gpt-6-luna";
 }
 
 export function listEnterpriseModelStrategies() {
