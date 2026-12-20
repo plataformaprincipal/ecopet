@@ -17,7 +17,7 @@ const schema = z.object({
   module: z.string().max(40).optional(),
 });
 
-/** Texto → fala (MP3) para ouvir as respostas da IA. */
+/** Texto → fala para ouvir as respostas da IA. */
 export async function POST(request: Request) {
   const { user, error } = await requireAuth();
   if (error || !user) return error!;
@@ -42,8 +42,16 @@ export async function POST(request: Request) {
       locale: normalizeLocale(parsed.data.locale),
       module: parsed.data.module ?? "voice",
     });
-    return new Response(out.audio, {
-      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" },
+    // Em partes: a Vercel recusa respostas inteiras acima de 4,5 MB, e WAV longo passa disso.
+    let at = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(c) {
+        if (at >= out.audio.length) return c.close();
+        c.enqueue(new Uint8Array(out.audio.subarray(at, (at += 262_144))));
+      },
+    });
+    return new Response(body, {
+      headers: { "Content-Type": out.mimeType, "Cache-Control": "no-store" },
     });
   } catch (e) {
     if (e instanceof AiRuntimeError) return apiFailure(e.code, e.message, e.status);
