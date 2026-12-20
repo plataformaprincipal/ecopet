@@ -1,7 +1,8 @@
+import { replyLocale } from "@/lib/ai/reply-locale";
 import { randomUUID } from "crypto";
 import type { UserRole } from "@prisma/client";
 import type { AiModule, AiLocale } from "@/lib/ai/ai-config";
-import { AI_CONFIG, normalizeLocale } from "@/lib/ai/ai-config";
+import { AI_CONFIG } from "@/lib/ai/ai-config";
 import { canAccessModule, requiresExplicitConfirmation } from "@/lib/ai/ai-policy";
 import { enforceAiLimits, recordAiFailure, recordAiSuccess } from "@/lib/ai/ai-rate-limit";
 import { buildMinimalContext, type AiContextEntityIds } from "@/lib/ai/ai-context";
@@ -83,7 +84,7 @@ const MODULE_TO_AGENT: Partial<Record<AiModule, AiAgentId>> = {
  */
 export async function runEcoPetAI(params: RunEcoPetAIInput): Promise<RunEcoPetAIResult> {
   const started = Date.now();
-  const locale: AiLocale = normalizeLocale(params.locale);
+  const locale: AiLocale = replyLocale(params.input, params.locale);
   const requestId = randomUUID();
 
   try {

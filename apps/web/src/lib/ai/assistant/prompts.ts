@@ -1,3 +1,4 @@
+import { replyLanguageInstruction } from "@/lib/ai/reply-locale";
 import type { AiLocale } from "@/lib/ai/ai-config";
 import { AI_SAFETY_DISCLAIMER } from "@/lib/ai/ai-config";
 import { getModuleSystemPrompt } from "@/lib/ai/ai-prompts";
@@ -9,12 +10,7 @@ export function buildAssistantSystemPrompt(input: {
   locale: AiLocale;
   userDisplayName?: string | null;
 }): string {
-  const localeLine =
-    input.locale === "en-US"
-      ? "Respond in English."
-      : input.locale === "es-ES"
-        ? "Responde en español."
-        : "Responda em português do Brasil.";
+  const localeLine = replyLanguageInstruction(input.locale);
 
   const nameLine = input.userDisplayName
     ? `Usuário autenticado (primeiro nome): ${input.userDisplayName}.`

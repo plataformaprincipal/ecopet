@@ -1,3 +1,4 @@
+import { replyLanguageInstruction } from "@/lib/ai/reply-locale";
 import type { AiLocale, AiModule } from "@/lib/ai/ai-config";
 import { AI_SAFETY_DISCLAIMER } from "@/lib/ai/ai-config";
 import { VET_PROHIBITIONS, MARKETPLACE_PROHIBITIONS } from "@/lib/ai/ai-policy";
@@ -11,12 +12,7 @@ Não exponha dados de outros usuários.`;
 
 export function getModuleSystemPrompt(module: AiModule, locale: AiLocale): string {
   const disclaimer = AI_SAFETY_DISCLAIMER[locale];
-  const localeLine =
-    locale === "en-US"
-      ? "Respond in English (en-US)."
-      : locale === "es-ES"
-        ? "Responde en español (es-ES)."
-        : "Responda em português do Brasil (pt-BR).";
+  const localeLine = replyLanguageInstruction(locale);
 
   const modulePrompts: Partial<Record<AiModule, string>> = {
     "ecopet-ai": "Ajude com dúvidas gerais da plataforma, pets, marketplace e navegação.",

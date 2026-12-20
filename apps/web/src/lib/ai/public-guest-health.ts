@@ -8,6 +8,7 @@
  * levam direto à Emergência EccoPet, mesmo que a OpenAI esteja indisponível.
  */
 import type { AiLocale } from "@/lib/ai/ai-disclaimer";
+import { detectMessageLocale } from "@/lib/ai/reply-locale";
 
 export const EMERGENCY_PATH = "/marketplace/emergencia";
 export const VET_SERVICES_PATH = "/marketplace/servicos";
@@ -16,42 +17,11 @@ export const VET_SERVICES_PATH = "/marketplace/servicos";
 /* Idioma da mensagem                                                          */
 /* -------------------------------------------------------------------------- */
 
-const PT_MARKERS =
-  /\b(meu|minha|meus|minhas|est[áa]|n[ãa]o|voc[êe]|cachorro|cachorra|gatinho|ra[çc][ãa]o|vomitando|vomitou|sangue|t[áa]|tem|como|quando|preciso|ajuda|obrigad[oa]|ol[áa]|oi|bom dia|boa tarde|boa noite|tamb[ée]m|muito|comendo|bebendo|cocô|xixi|diarreia|dor|ele|ela|onde|qual|quero|pra|para|com|sem|est[ãa]o)\b/gi;
-const ES_MARKERS =
-  /\b(mi|mis|est[áa]|perro|perra|gatito|vomitando|vomit[óo]|sangre|tiene|c[óo]mo|cu[áa]ndo|necesito|ayuda|gracias|hola|buenos d[ií]as|tambi[ée]n|mucho|comiendo|bebiendo|diarrea|dolor|[ée]l|ella|d[óo]nde|cu[áa]l|quiero|para|con|sin|est[áa]n|pienso|qu[ée]|no)\b/gi;
-const EN_MARKERS =
-  /\b(my|is|are|the|dog|cat|puppy|kitten|vomiting|vomited|threw up|blood|has|have|how|when|need|help|thanks|hello|hi|also|very|eating|drinking|diarrh?ea|pain|he|she|where|which|want|for|with|without|what|not|it|isn'?t|won'?t|can'?t|doesn'?t)\b/gi;
-
-function countMatches(text: string, pattern: RegExp): number {
-  return text.match(pattern)?.length ?? 0;
-}
+export { detectMessageLocale };
 
 /**
- * Detecta o idioma da mensagem (PT/ES/EN). Retorna null quando não há sinal
- * suficiente — o chamador decide o padrão (PT-BR).
- */
-export function detectMessageLocale(message: string): AiLocale | null {
-  const text = message.toLowerCase();
-  if (!text.trim()) return null;
-  // Caracteres exclusivos são sinais fortes.
-  const ptStrong = /[ãõç]|\b(n[ãa]o|voc[êe])\b/.test(text) ? 2 : 0;
-  const esStrong = /[ñ¿¡]/.test(text) ? 2 : 0;
-  const pt = countMatches(text, PT_MARKERS) + ptStrong;
-  const es = countMatches(text, ES_MARKERS) + esStrong;
-  const en = countMatches(text, EN_MARKERS);
-  const best = Math.max(pt, es, en);
-  if (best === 0) return null;
-  // Empate PT/ES (palavras comuns às duas línguas): PT-BR é o padrão do site.
-  if (pt === best) return "pt-BR";
-  if (en === best && en > es) return "en-US";
-  if (es === best) return "es-ES";
-  return "pt-BR";
-}
-
-/**
- * Idioma da resposta: o idioma da mensagem vence o da interface.
- * Sem sinal claro, usa PT-BR (padrão do site), não o idioma da interface.
+ * Visitante: o idioma da mensagem vence; sem sinal claro usa PT-BR (o site detecta
+ * o idioma do navegador, que não é uma escolha do visitante).
  */
 export function resolveReplyLocale(message: string, _interfaceLocale?: string | null): AiLocale {
   return detectMessageLocale(message) ?? "pt-BR";

@@ -1,8 +1,9 @@
+import { replyLocale } from "@/lib/ai/reply-locale";
 import "server-only";
 
 import { randomUUID } from "crypto";
 import type { UserRole } from "@prisma/client";
-import { AI_CONFIG, normalizeLocale, type AiLocale } from "@/lib/ai/ai-config";
+import { AI_CONFIG, type AiLocale } from "@/lib/ai/ai-config";
 import { moderateContent, moderateAiOutput } from "@/lib/ai/ai-moderation";
 import {
   createConversation,
@@ -143,7 +144,7 @@ export async function* streamAssistantChat(input: {
   capabilityId?: string;
 }): AsyncGenerator<AssistantStreamEvent> {
   const started = Date.now();
-  const locale: AiLocale = normalizeLocale(input.locale);
+  const locale: AiLocale = replyLocale(input.message, input.locale);
   const requestId = randomUUID();
 
   try {

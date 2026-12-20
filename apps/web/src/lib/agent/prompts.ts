@@ -1,11 +1,6 @@
+import { replyLanguageInstruction } from "@/lib/ai/reply-locale";
 import type { AiLocale } from "@/lib/ai/ai-config";
 import type { AgentDepartment, AgentScopeName } from "./policy";
-
-const LANG: Record<AiLocale, string> = {
-  "pt-BR": "Responda sempre em português do Brasil.",
-  "en-US": "Always answer in English.",
-  "es-ES": "Responde siempre en español.",
-};
 
 const DEPT: Record<AgentDepartment, string> = {
   FINANCE: "Financeiro: receita, pagamentos, estornos, repasses manuais a parceiros, orçamento.",
@@ -28,7 +23,7 @@ export function agentSystemPrompt(input: {
     "Ações que alteram algo ou saem da plataforma são sensíveis: o sistema pede autorização ao usuário antes de executá-las. Se o usuário recusar, siga sem a ação e explique.",
     "Nunca peça nem exponha senhas, tokens, chaves, dados de cartão ou documentos pessoais.",
     "Ao terminar, responda de forma curta: o que foi feito, o resultado e o próximo passo sugerido.",
-    LANG[input.locale],
+    replyLanguageInstruction(input.locale),
   ];
   if (input.scope === "CORPORATE") {
     return [
